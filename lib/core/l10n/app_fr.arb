@@ -26,7 +26,7 @@
   "reset": "Réinitialiser",
   "undo": "Annuler",
   "speed": "Vitesse",
-  "xray": "Rayons X",
+  "xray": "Rayons X : voir à travers le cube",
   "prime": "Prime",
   "wide": "Large",
   "layer": "Couche {index}",
@@ -37,7 +37,7 @@
   "solved": "Résolu",
   "scrambled": "Mélangé",
   "orbitHint": "Faites glisser une rangée pour la tourner · Faites glisser le fond pour pivoter la vue",
-  "notationPad": "Clavier de notation",
+  "notationPad": "Boutons des mouvements",
   "solve": "Résoudre",
   "solving": "Résolution…",
   "solveFast": "Résolution rapide",
@@ -829,5 +829,11 @@
   "holdTitle": "Tiens ton cube comme ceci",
   "holdFlipBack": "La dernière face scannée était celle du dessous. Bascule le haut vers toi une fois, pour que la première face scannée te fasse de nouveau face.",
   "holdPromptScanned": "Tiens le cube comme pour scanner la première face : cette face vers toi, et la même face en haut.",
-  "holdReady": "Prêt, on résout"
+  "holdReady": "Prêt, on résout",
+  "timerNewScramble": "Nouveau mélange",
+  "introDetailsToggle": "Comment ça marche",
+  "glossaryDaisy": "Marguerite = le centre jaune avec les quatre arêtes blanches autour, comme une fleur.",
+  "glossaryPetal": "Pétale = une de ces arêtes blanches, son autocollant blanc vers le haut.",
+  "lessonMoveOf": "Mouvement {current} sur {total}",
+  "patternSuperflipSub": "Toutes les arêtes retournées"
 }

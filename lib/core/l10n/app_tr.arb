@@ -26,7 +26,7 @@
   "reset": "Sıfırla",
   "undo": "Geri al",
   "speed": "Hız",
-  "xray": "Röntgen",
+  "xray": "Röntgen: küpün içini gör",
   "prime": "Ters",
   "wide": "Geniş",
   "layer": "Katman {index}",
@@ -37,7 +37,7 @@
   "solved": "Çözüldü",
   "scrambled": "Karışık",
   "orbitHint": "Çevirmek için bir sırayı sürükle · Görüşü döndürmek için arka planı sürükle",
-  "notationPad": "Notasyon paneli",
+  "notationPad": "Hamle düğmeleri",
   "solve": "Çöz",
   "solving": "Çözülüyor…",
   "solveFast": "Hızlı çözüm",
@@ -829,5 +829,11 @@
   "holdTitle": "Küpünü böyle tut",
   "holdFlipBack": "En son alt yüzü taradın. Üst kısmı bir kez kendine doğru yatır; böylece ilk taradığın yüz yine sana baksın.",
   "holdPromptScanned": "Küpü ilk yüzü tararken tuttuğun gibi tut: o yüz sana dönük, aynı yüz üstte.",
-  "holdReady": "Hazırım, çözelim"
+  "holdReady": "Hazırım, çözelim",
+  "timerNewScramble": "Yeni karıştırma",
+  "introDetailsToggle": "Nasıl çalışır",
+  "glossaryDaisy": "Papatya = sarı merkez ve çevresindeki dört beyaz kenar, bir çiçek gibi.",
+  "glossaryPetal": "Yaprak = o beyaz kenarlardan biri, beyaz etiketi yukarı bakar.",
+  "lessonMoveOf": "Hamle {current}/{total}",
+  "patternSuperflipSub": "Tüm kenarlar ters"
 }

@@ -92,7 +92,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get speed => '速度';
 
   @override
-  String get xray => '透视';
+  String get xray => '透视：看穿魔方';
 
   @override
   String get prime => '逆时针';
@@ -135,7 +135,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get orbitHint => '拖动一行即可转动 · 拖动背景可旋转视角';
 
   @override
-  String get notationPad => '公式键盘';
+  String get notationPad => '转动按钮';
 
   @override
   String get solve => '还原';
@@ -2843,6 +2843,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get holdReady => '准备好了，开始还原';
+
+  @override
+  String get timerNewScramble => '换一个打乱';
+
+  @override
+  String get introDetailsToggle => '原理说明';
+
+  @override
+  String get glossaryDaisy => '小花 = 黄色中心块和它周围的四个白色棱块，像一朵花。';
+
+  @override
+  String get glossaryPetal => '花瓣 = 其中一个白色棱块，白色贴纸朝上。';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get patternSuperflipSub => '所有棱块都翻转';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -2932,7 +2952,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get speed => '速度';
 
   @override
-  String get xray => '透視';
+  String get xray => '透視：看穿方塊';
 
   @override
   String get prime => '逆時針';
@@ -2975,7 +2995,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get orbitHint => '拖曳一列即可轉動 · 拖曳背景可環繞檢視';
 
   @override
-  String get notationPad => '記號面板';
+  String get notationPad => '轉動按鈕';
 
   @override
   String get solve => '解開';
@@ -5697,4 +5717,24 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get holdReady => '準備好了，開始還原';
+
+  @override
+  String get timerNewScramble => '換一個打亂';
+
+  @override
+  String get introDetailsToggle => '原理說明';
+
+  @override
+  String get glossaryDaisy => '小花 = 黃色中心塊和它周圍的四個白色邊塊，像一朵花。';
+
+  @override
+  String get glossaryPetal => '花瓣 = 其中一個白色邊塊，白色貼紙朝上。';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return '第 $current 步，共 $total 步';
+  }
+
+  @override
+  String get patternSuperflipSub => '所有邊塊都翻轉';
 }

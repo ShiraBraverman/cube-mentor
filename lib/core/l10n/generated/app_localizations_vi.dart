@@ -95,7 +95,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get speed => 'Tốc độ';
 
   @override
-  String get xray => 'Nhìn xuyên';
+  String get xray => 'Nhìn xuyên: thấy cả mặt khuất của khối';
 
   @override
   String get prime => 'Ngược';
@@ -138,7 +138,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get orbitHint => 'Kéo một hàng để xoay · Kéo nền để xoay góc nhìn';
 
   @override
-  String get notationPad => 'Bảng ký hiệu';
+  String get notationPad => 'Nút xoay';
 
   @override
   String get solve => 'Giải';
@@ -3033,4 +3033,26 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get holdReady => 'Sẵn sàng, giải thôi';
+
+  @override
+  String get timerNewScramble => 'Xáo trộn mới';
+
+  @override
+  String get introDetailsToggle => 'Cách hoạt động';
+
+  @override
+  String get glossaryDaisy =>
+      'Bông hoa = tâm vàng cùng bốn cạnh trắng xung quanh, giống một bông hoa.';
+
+  @override
+  String get glossaryPetal =>
+      'Cánh hoa = một trong các cạnh trắng đó, nhãn trắng hướng lên.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Bước $current/$total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Mọi cạnh đều bị lật';
 }

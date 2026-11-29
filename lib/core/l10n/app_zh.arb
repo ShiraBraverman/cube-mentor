@@ -26,7 +26,7 @@
   "reset": "重置",
   "undo": "撤销",
   "speed": "速度",
-  "xray": "透视",
+  "xray": "透视：看穿魔方",
   "prime": "逆时针",
   "wide": "双层",
   "layer": "第 {index} 层",
@@ -37,7 +37,7 @@
   "solved": "已还原",
   "scrambled": "已打乱",
   "orbitHint": "拖动一行即可转动 · 拖动背景可旋转视角",
-  "notationPad": "公式键盘",
+  "notationPad": "转动按钮",
   "solve": "还原",
   "solving": "正在还原…",
   "solveFast": "快速还原",
@@ -829,5 +829,11 @@
   "holdTitle": "这样拿魔方",
   "holdFlipBack": "你最后扫描的是底面。把顶部朝自己翻转一次，让最先扫描的那一面重新朝向你。",
   "holdPromptScanned": "按扫描第一面时的方式拿魔方：那一面朝向你，同一面朝上。",
-  "holdReady": "准备好了，开始还原"
+  "holdReady": "准备好了，开始还原",
+  "timerNewScramble": "换一个打乱",
+  "introDetailsToggle": "原理说明",
+  "glossaryDaisy": "小花 = 黄色中心块和它周围的四个白色棱块，像一朵花。",
+  "glossaryPetal": "花瓣 = 其中一个白色棱块，白色贴纸朝上。",
+  "lessonMoveOf": "第 {current} 步，共 {total} 步",
+  "patternSuperflipSub": "所有棱块都翻转"
 }

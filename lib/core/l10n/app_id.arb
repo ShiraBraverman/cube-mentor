@@ -26,7 +26,7 @@
   "reset": "Atur ulang",
   "undo": "Urungkan",
   "speed": "Kecepatan",
-  "xray": "Sinar-X",
+  "xray": "Sinar-X: lihat tembus kubus",
   "prime": "Prime",
   "wide": "Lebar",
   "layer": "Lapisan {index}",
@@ -37,7 +37,7 @@
   "solved": "Selesai",
   "scrambled": "Teracak",
   "orbitHint": "Geser satu baris untuk memutarnya · Geser latar untuk memutar tampilan",
-  "notationPad": "Papan notasi",
+  "notationPad": "Tombol gerakan",
   "solve": "Selesaikan",
   "solving": "Menyelesaikan…",
   "solveFast": "Selesaikan cepat",
@@ -829,5 +829,11 @@
   "holdTitle": "Pegang kubus seperti ini",
   "holdFlipBack": "Sisi terakhir yang kamu pindai adalah sisi bawah. Miringkan bagian atas ke arahmu sekali, agar sisi pertama yang kamu pindai menghadapmu lagi.",
   "holdPromptScanned": "Pegang kubus seperti saat memindai sisi pertama: sisi itu menghadapmu, dan sisi yang sama di atas.",
-  "holdReady": "Siap, ayo selesaikan"
+  "holdReady": "Siap, ayo selesaikan",
+  "timerNewScramble": "Acakan baru",
+  "introDetailsToggle": "Cara kerjanya",
+  "glossaryDaisy": "Bunga = pusat kuning dengan empat rusuk putih di sekelilingnya, seperti bunga sungguhan.",
+  "glossaryPetal": "Kelopak = salah satu rusuk putih itu, stiker putihnya menghadap atas.",
+  "lessonMoveOf": "Gerakan {current} / {total}",
+  "patternSuperflipSub": "Semua rusuk terbalik"
 }

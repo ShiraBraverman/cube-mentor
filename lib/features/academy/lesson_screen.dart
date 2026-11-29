@@ -24,6 +24,7 @@ import 'model/lesson.dart';
 import 'model/lesson_catalog.dart';
 import 'model/lesson_goal.dart';
 import 'model/walkthrough.dart';
+import 'widgets/glossary_note.dart';
 import 'widgets/hold_prompt.dart';
 import 'widgets/lesson_intro.dart';
 import 'widgets/wing_parity_rule.dart';
@@ -107,6 +108,13 @@ class LessonScreen extends ConsumerStatefulWidget {
 
 class _LessonScreenState extends ConsumerState<LessonScreen> {
   late final List<_Page> _pages = _pagesOf(widget.lesson);
+
+  /// Pieces grayed out on concept pages, so the ones the lesson is about
+  /// (e.g. the four white edges of the daisy) stand out.
+  late final Set<int> _conceptMuted = goalPieces(
+    widget.lesson.id,
+    CubeState.solved(widget.lesson.size),
+  ).muted;
   final Map<int, List<WalkBeat>> _beats = {};
   int _page = 0;
 
@@ -276,7 +284,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             child: Stack(
               children: [
                 const Positioned.fill(child: CubeStage(intensity: 0.7)),
-                Positioned.fill(child: CubeViewport(size: size)),
+                Positioned.fill(
+                  child: CubeViewport(
+                    size: size,
+                    muted: page.stage == LessonStage.concept && !page.hasDemo
+                        ? _conceptMuted
+                        : const {},
+                  ),
+                ),
                 PositionedDirectional(
                   top: AppSpace.xs,
                   start: 0,
@@ -455,11 +470,18 @@ class LessonStageBar extends StatelessWidget {
                                     ),
                             ),
                             const SizedBox(height: 3),
-                            Flexible(
+                            // One line in every language ("Next / free"
+                            // must not break in two): long names shrink a
+                            // little instead.
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
                               child: Text(
                                 name,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
+                                key: ValueKey(
+                                  'lesson-stage-name-${stage.index}',
+                                ),
+                                maxLines: 1,
+                                softWrap: false,
                                 textAlign: TextAlign.center,
                                 style: textTheme.labelSmall?.copyWith(
                                   color: selected
@@ -508,14 +530,35 @@ class _LessonNav extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final finish = last && !stepsMove;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     Widget label(String text) =>
         FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
+    // The step-forward glyph does not mirror on its own: flip it in RTL so
+    // it points the reading way, like the arrows.
+    final nextIcon = finish
+        ? const Icon(Icons.check_rounded, size: 18)
+        : (stepsMove
+              ? Transform.flip(
+                  key: const ValueKey('lesson-next-step-icon'),
+                  flipX: rtl,
+                  child: const Icon(Icons.skip_next_rounded, size: 18),
+                )
+              : const Icon(Icons.arrow_forward_rounded, size: 18));
     return Row(
       children: [
+        // Secondary: outlined, so Next stays the one primary action.
         Expanded(
-          child: FilledButton.tonalIcon(
+          child: OutlinedButton.icon(
             key: const ValueKey('lesson-prev'),
-            style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size(0, 48),
+              foregroundColor: AppColors.textPrimary,
+              side: BorderSide(
+                color: onPrevious == null
+                    ? AppColors.glassBorder
+                    : AppColors.accent.withValues(alpha: 0.6),
+              ),
+            ),
             onPressed: onPrevious,
             icon: const Icon(Icons.arrow_back_rounded, size: 18),
             label: label(l10n.lessonPrevious),
@@ -527,14 +570,7 @@ class _LessonNav extends StatelessWidget {
             key: const ValueKey('lesson-next'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
             onPressed: onNext,
-            icon: Icon(
-              finish
-                  ? Icons.check_rounded
-                  : (stepsMove
-                        ? Icons.skip_next_rounded
-                        : Icons.arrow_forward_rounded),
-              size: 18,
-            ),
+            icon: nextIcon,
             label: label(finish ? l10n.lessonFinish : l10n.lessonNext),
           ),
         ),
@@ -563,6 +599,13 @@ class _Explanation extends ConsumerStatefulWidget {
 
 class _ExplanationState extends ConsumerState<_Explanation> {
   bool _expanded = true;
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -588,6 +631,17 @@ class _ExplanationState extends ConsumerState<_Explanation> {
     final front = beat?.front ?? step?.front ?? StickerColor.green;
     final hold = holdPrompt(l10n, top, front, scheme: scheme);
     final cue = beat == null ? '' : cueText(l10n, beat, scheme: scheme);
+    // Multi-move algorithms (parity fixes, triggers) get a tracker that
+    // stays visible above the folding text: "Move 5 / 15" and the
+    // sequence with the move on screen lit.
+    final tokens = beat == null
+        ? const <String>[]
+        : beat.moves.trim().split(RegExp(r'\s+'));
+    final tracked =
+        beat != null &&
+        session.hasPlayback &&
+        tokens.length > 1 &&
+        tokens.length == beat.end - beat.start;
 
     final Widget move;
     if (!session.hasPlayback || current == null) {
@@ -656,6 +710,22 @@ class _ExplanationState extends ConsumerState<_Explanation> {
                 ),
               ],
             ),
+            if (tracked)
+              Padding(
+                padding: EdgeInsetsDirectional.only(
+                  top: compact ? 2 : 6,
+                  end: 8,
+                ),
+                child: AlgorithmTracker(
+                  tokens: tokens,
+                  // The move on screen, counted inside this algorithm.
+                  index: session.currentStepIndex - beat.start,
+                  accent: beat.bonus
+                      ? AppColors.gold
+                      : AppColors.accentSecondary,
+                  compact: compact,
+                ),
+              ),
             if (session.stepHint case final hint?)
               Padding(
                 padding: const EdgeInsetsDirectional.only(top: 4, end: 8),
@@ -663,66 +733,102 @@ class _ExplanationState extends ConsumerState<_Explanation> {
               ),
             if (_expanded)
               // Long translations scroll inside the card instead of
-              // squeezing the cube away.
+              // squeezing the cube away. A visible scrollbar and a soft fade
+              // at the bottom edge show there is more, so a line cut by the
+              // cap never reads as clipped text.
               ConstrainedBox(
                 constraints: BoxConstraints(
                   maxHeight:
                       MediaQuery.sizeOf(context).height *
                       (compact ? 0.15 : 0.22),
                 ),
-                child: SingleChildScrollView(
-                  padding: EdgeInsetsDirectional.only(
-                    top: compact ? 4 : 8,
-                    end: 8,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (cue.isNotEmpty) ...[
-                        _CueCallout(
-                          text: cue,
-                          moves: beat!.moves,
-                          size: size,
-                          bonus: beat.bonus,
-                          compact: compact,
-                        ),
-                        SizedBox(height: compact ? 4 : 8),
-                      ],
-                      Text(
-                        hold,
-                        key: const ValueKey('lesson-hold-text'),
-                        style: secondary,
-                      ),
-                      const SizedBox(height: 6),
-                      if (step != null) ...[
-                        Text(
-                          lessonStepTitle(l10n, step.id),
-                          key: const ValueKey('lesson-step-title'),
-                          style: compact
-                              ? textTheme.titleSmall
-                              : textTheme.titleMedium,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(lessonStepBody(l10n, step.id), style: body),
-                        if (step.id == 'sixWingRule') ...[
-                          const SizedBox(height: 8),
-                          const WingParityRule(),
-                        ],
-                      ] else
-                        // Stage 3 goes straight to the coaching: how this
-                        // step is solved, in the lesson's own words.
-                        Text(
-                          introHowText(l10n, widget.lesson.id),
-                          key: const ValueKey('lesson-practice-coach'),
-                          style: body,
-                        ),
-                      if (session.guideMove != null &&
-                          session.stepHint == null) ...[
-                        const SizedBox(height: 6),
-                        Text(l10n.lessonTryIt, style: secondary),
-                      ],
+                child: ShaderMask(
+                  blendMode: BlendMode.dstIn,
+                  shaderCallback: (rect) => LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: const [
+                      Colors.white,
+                      Colors.white,
+                      Colors.transparent,
                     ],
+                    stops: [
+                      0,
+                      1 - 14 / rect.height.clamp(28, double.infinity),
+                      1,
+                    ],
+                  ).createShader(rect),
+                  child: Scrollbar(
+                    controller: _scroll,
+                    thumbVisibility: true,
+                    child: SingleChildScrollView(
+                      controller: _scroll,
+                      padding: EdgeInsetsDirectional.only(
+                        top: compact ? 4 : 8,
+                        end: 8,
+                        bottom: 14,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (cue.isNotEmpty) ...[
+                            _CueCallout(
+                              text: cue,
+                              // The tracker above already lists the moves.
+                              moves: tracked ? '' : beat!.moves,
+                              size: size,
+                              bonus: beat.bonus,
+                              compact: compact,
+                            ),
+                            SizedBox(height: compact ? 4 : 8),
+                          ],
+                          // Said once: skipped when the part's own text
+                          // already opens with how to hold the cube.
+                          if (step == null ||
+                              !kStepsSayingHold.contains(step.id)) ...[
+                            Text(
+                              hold,
+                              key: const ValueKey('lesson-hold-text'),
+                              style: secondary,
+                            ),
+                            const SizedBox(height: 6),
+                          ],
+                          if (step != null) ...[
+                            Text(
+                              lessonStepTitle(l10n, step.id),
+                              key: const ValueKey('lesson-step-title'),
+                              style: compact
+                                  ? textTheme.titleSmall
+                                  : textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 4),
+                            Text(lessonStepBody(l10n, step.id), style: body),
+                            if (page.stage == LessonStage.concept)
+                              GlossaryNote(
+                                lessonId: widget.lesson.id,
+                                compact: compact,
+                              ),
+                            if (step.id == 'sixWingRule') ...[
+                              const SizedBox(height: 8),
+                              const WingParityRule(),
+                            ],
+                          ] else
+                            // Stage 3 goes straight to the coaching: how this
+                            // step is solved, in the lesson's own words.
+                            Text(
+                              introHowText(l10n, widget.lesson.id),
+                              key: const ValueKey('lesson-practice-coach'),
+                              style: body,
+                            ),
+                          if (session.guideMove != null &&
+                              session.stepHint == null) ...[
+                            const SizedBox(height: 6),
+                            Text(l10n.lessonTryIt, style: secondary),
+                          ],
+                        ],
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -782,7 +888,7 @@ class _CueCallout extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
           ),
-          if (count > 0) ...[
+          if (count > 0 && moves.trim().isNotEmpty) ...[
             SizedBox(height: compact ? 3 : 6),
             Directionality(
               textDirection: TextDirection.ltr,
@@ -799,6 +905,90 @@ class _CueCallout extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// A multi-move algorithm as a row of moves: done ones dimmed, the one on
+/// screen lit, the rest plain, under "Move 5 / 15". Notation always reads
+/// left to right and wraps instead of being cut off.
+class AlgorithmTracker extends StatelessWidget {
+  const AlgorithmTracker({
+    super.key,
+    required this.tokens,
+    required this.index,
+    required this.accent,
+    this.compact = false,
+  });
+
+  /// The algorithm's moves in notation.
+  final List<String> tokens;
+
+  /// The move on screen, from 0; [tokens.length] or more once all are done.
+  final int index;
+  final Color accent;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final total = tokens.length;
+    final shown = index.clamp(0, total - 1) + 1;
+    final done = index >= total;
+    final style = (compact ? textTheme.labelMedium : textTheme.labelLarge)
+        ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0.3);
+    return Column(
+      key: const ValueKey('lesson-algorithm'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          l10n.lessonMoveOf(done ? total : shown, total),
+          key: const ValueKey('lesson-move-count'),
+          style: textTheme.labelSmall?.copyWith(
+            color: accent,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+        SizedBox(height: compact ? 2 : 4),
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Wrap(
+            spacing: 3,
+            runSpacing: 3,
+            children: [
+              for (final (i, token) in tokens.indexed)
+                AnimatedContainer(
+                  key: i == index && !done
+                      ? const ValueKey('lesson-algorithm-active')
+                      : null,
+                  duration: const Duration(milliseconds: 160),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 5,
+                    vertical: compact ? 1 : 2,
+                  ),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6),
+                    color: i == index && !done
+                        ? accent
+                        : accent.withValues(alpha: 0.08),
+                  ),
+                  child: Text(
+                    token,
+                    style: style?.copyWith(
+                      color: i == index && !done
+                          ? AppColors.onAccent
+                          : (i < index
+                                ? AppColors.textTertiary
+                                : AppColors.textPrimary),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

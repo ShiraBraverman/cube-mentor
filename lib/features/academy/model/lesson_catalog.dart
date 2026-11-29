@@ -1331,3 +1331,7 @@ String trackTitle(AppLocalizations l10n, LessonTrack track) => switch (track) {
   LessonTrack.fiveByFive => l10n.trackFiveByFive,
   LessonTrack.sixBySix => l10n.trackSixBySix,
 };
+
+/// Steps whose explanation already opens with how to hold the cube, so the
+/// lesson card does not repeat the hold sentence right above it.
+const Set<String> kStepsSayingHold = {'crossGoal'};

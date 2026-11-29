@@ -95,7 +95,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get speed => 'Velocidade';
 
   @override
-  String get xray => 'Raio X';
+  String get xray => 'Raio X: ver através do cubo';
 
   @override
   String get prime => 'Anti-horário';
@@ -140,7 +140,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'Arraste uma fila para a rodar · Arraste o fundo para rodar a vista';
 
   @override
-  String get notationPad => 'Teclado de notação';
+  String get notationPad => 'Botões de movimentos';
 
   @override
   String get solve => 'Resolver';
@@ -3106,6 +3106,28 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get holdReady => 'Pronto, vamos resolver';
+
+  @override
+  String get timerNewScramble => 'Novo baralhamento';
+
+  @override
+  String get introDetailsToggle => 'Como funciona';
+
+  @override
+  String get glossaryDaisy =>
+      'Margarida = o centro amarelo com as quatro arestas brancas à volta, como uma flor.';
+
+  @override
+  String get glossaryPetal =>
+      'Pétala = uma dessas arestas brancas, com o autocolante branco virado para cima.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Movimento $current de $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Todas as arestas viradas';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -3198,7 +3220,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get speed => 'Velocidade';
 
   @override
-  String get xray => 'Raio X';
+  String get xray => 'Raio X: ver através do cubo';
 
   @override
   String get prime => 'Anti-horário';
@@ -3243,7 +3265,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Arraste uma fileira para girá-la · Arraste o fundo para girar a visão';
 
   @override
-  String get notationPad => 'Teclado de notação';
+  String get notationPad => 'Botões de movimentos';
 
   @override
   String get solve => 'Resolver';
@@ -6203,4 +6225,26 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get holdReady => 'Pronto, vamos resolver';
+
+  @override
+  String get timerNewScramble => 'Novo embaralhamento';
+
+  @override
+  String get introDetailsToggle => 'Como funciona';
+
+  @override
+  String get glossaryDaisy =>
+      'Margarida = o centro amarelo com os quatro meios brancos em volta, como uma flor.';
+
+  @override
+  String get glossaryPetal =>
+      'Pétala = um desses meios brancos, com o adesivo branco virado para cima.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Movimento $current de $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Todos os meios virados';
 }

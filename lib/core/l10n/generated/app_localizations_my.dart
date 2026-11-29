@@ -95,7 +95,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get speed => 'အမြန်နှုန်း';
 
   @override
-  String get xray => 'ဖောက်မြင်';
+  String get xray => 'ဖောက်မြင်: ကုဗကို ဖောက်ကြည့်ပါ';
 
   @override
   String get prime => 'ပြောင်းပြန်';
@@ -139,7 +139,7 @@ class AppLocalizationsMy extends AppLocalizations {
       'လှည့်ရန် အတန်းကို ဆွဲပါ · မြင်ကွင်းလှည့်ရန် နောက်ခံကို ဆွဲပါ';
 
   @override
-  String get notationPad => 'သင်္ကေတ ခလုတ်ခုံ';
+  String get notationPad => 'လှည့်ခလုတ်များ';
 
   @override
   String get solve => 'ဖြေရှင်း';
@@ -3059,4 +3059,26 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get holdReady => 'အသင့်ပါ၊ ဖြေရှင်းကြစို့';
+
+  @override
+  String get timerNewScramble => 'ရောမွှေမှု အသစ်';
+
+  @override
+  String get introDetailsToggle => 'အလုပ်လုပ်ပုံ';
+
+  @override
+  String get glossaryDaisy =>
+      'Daisy = အဝါအလယ်နှင့် ၎င်းပတ်လည်ရှိ အဖြူအနား လေးခု၊ ပန်းပွင့်တစ်ပွင့်လို။';
+
+  @override
+  String get glossaryPetal =>
+      'ပွင့်ဖတ် = ထိုအဖြူအနားများထဲမှ တစ်ခု၊ အဖြူစတစ်ကာ အပေါ်မူသည်။';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'လှုပ်ရှားမှု $current / $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'အနားအားလုံး လှန်ထားသည်';
 }

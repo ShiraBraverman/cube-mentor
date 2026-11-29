@@ -1,6 +1,7 @@
 import 'package:cube_mentor/core/scramble/scrambler.dart';
 import 'package:cube_mentor/core/settings/clock.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
+import 'package:cube_mentor/core/theme/app_colors.dart';
 import 'package:cube_mentor/features/timer/model/solve_record.dart';
 import 'package:cube_mentor/features/timer/model/timer_controller.dart';
 import 'package:cube_mentor/features/timer/model/timer_stats.dart';
@@ -83,13 +84,21 @@ void main() {
     });
   });
 
+  test('inspection warning levels follow the WCA 8 s / 12 s calls', () {
+    expect(inspectionWarningLevel(0), 0);
+    expect(inspectionWarningLevel(7999), 0);
+    expect(inspectionWarningLevel(8000), 1);
+    expect(inspectionWarningLevel(11999), 1);
+    expect(inspectionWarningLevel(12000), 2);
+  });
+
   group('TimerController', () {
     test('hold, release, run and stop records a solve', () async {
       final c = await _container();
       final timer = c.read(timerProvider(3).notifier);
-      await Future<void>.delayed(Duration.zero);
-      // Free play is distraction-free: no scramble is generated.
-      expect(c.read(timerProvider(3)).scramble, isNull);
+      // Free play draws a random WCA-style scramble to solve.
+      await timer.newScramble();
+      expect(c.read(timerProvider(3)).scramble, FakeScrambler.random[0]);
 
       // A short tap does nothing without inspection.
       timer.press(1000);
@@ -108,9 +117,10 @@ void main() {
       final state = c.read(timerProvider(3));
       expect(state.phase, TimerPhase.idle);
       expect(state.history.single.millis, 12340);
-      expect(state.history.single.scramble, isEmpty);
+      expect(state.history.single.scramble, FakeScrambler.random[0]);
+      // The next solve gets a fresh scramble.
       await Future<void>.delayed(Duration.zero);
-      expect(c.read(timerProvider(3)).scramble, isNull);
+      expect(c.read(timerProvider(3)).scramble, FakeScrambler.random[1]);
     });
 
     test('inspection adds +2 after 15 s and DNF after 17 s', () async {
@@ -237,10 +247,15 @@ void main() {
       ),
     );
     await tester.pump();
-    // Free play shows no scramble notation, only the clock.
-    expect(find.byKey(const ValueKey('timer-scramble')), findsNothing);
-    expect(find.text(FakeScrambler.random[0]), findsNothing);
+    await tester.pump();
+    // Free play opens on a real scramble with a refresh icon.
+    expect(find.byKey(const ValueKey('timer-scramble')), findsOneWidget);
+    expect(find.text(FakeScrambler.random[0]), findsOneWidget);
     expect(find.text('0.00'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('timer-new-scramble')));
+    await tester.pump();
+    await tester.pump();
+    expect(find.text(FakeScrambler.random[1]), findsOneWidget);
 
     final pad = tester.getCenter(find.byKey(const ValueKey('timer-pad')));
     final gesture = await tester.startGesture(pad);
@@ -262,8 +277,11 @@ void main() {
     await stop.up();
     await tester.pump();
     expect(solved.single.millis, 8420);
+    expect(solved.single.scramble, FakeScrambler.random[1]);
     expect(find.text('8.42'), findsWidgets);
-    expect(find.byKey(const ValueKey('timer-scramble')), findsNothing);
+    // A fresh scramble for the next solve.
+    await tester.pump();
+    expect(find.text(FakeScrambler.random[2]), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('timer-plus2')));
     await tester.pump();
@@ -320,12 +338,40 @@ void main() {
     await tester.pump(const Duration(milliseconds: 16));
     expect(find.text('15'), findsWidgets);
     expect(find.text('Tap when ready to start solving'), findsOneWidget);
+    // Distraction-free countdown: no sizes, scramble, stats or app bar.
+    expect(find.byKey(const ValueKey('timer-size-3')), findsNothing);
+    expect(find.byKey(const ValueKey('timer-scramble')), findsNothing);
+    expect(find.byKey(const ValueKey('timer-stat-pb')), findsNothing);
+    expect(find.byKey(const ValueKey('timer-inspection')), findsNothing);
+    Color? digits() => tester
+        .widget<DefaultTextStyle>(
+          find
+              .ancestor(
+                of: find.byKey(const ValueKey('timer-display')),
+                matching: find.byType(DefaultTextStyle),
+              )
+              .first,
+        )
+        .style
+        .color;
+    expect(digits(), AppColors.textPrimary);
     now = now.add(const Duration(seconds: 4));
     await tester.pump(const Duration(milliseconds: 16));
     expect(find.text('11'), findsOneWidget);
+    // WCA calls: amber at 8 seconds, red at 12.
+    now = now.add(const Duration(seconds: 4));
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('7'), findsOneWidget);
+    expect(digits(), AppColors.gold);
+    now = now.add(const Duration(seconds: 4));
+    await tester.pump(const Duration(milliseconds: 16));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(find.text('3'), findsOneWidget);
+    expect(digits(), AppColors.danger);
 
     // The 15 seconds run out: the clock starts on its own with +2.
-    now = now.add(const Duration(seconds: 11, milliseconds: 500));
+    now = now.add(const Duration(seconds: 3, milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 16));
     await tester.pump(const Duration(milliseconds: 16));
     expect(

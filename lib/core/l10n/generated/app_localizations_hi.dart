@@ -94,7 +94,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get speed => 'गति';
 
   @override
-  String get xray => 'एक्स-रे';
+  String get xray => 'एक्स-रे: क्यूब के आर-पार देखें';
 
   @override
   String get prime => 'प्राइम';
@@ -139,7 +139,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'किसी पंक्ति को घुमाने के लिए खींचें · दृश्य घुमाने के लिए पृष्ठभूमि खींचें';
 
   @override
-  String get notationPad => 'नोटेशन पैड';
+  String get notationPad => 'चाल के बटन';
 
   @override
   String get solve => 'हल करें';
@@ -3070,4 +3070,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get holdReady => 'तैयार, चलिए हल करें';
+
+  @override
+  String get timerNewScramble => 'नया स्क्रैम्बल';
+
+  @override
+  String get introDetailsToggle => 'यह कैसे काम करता है';
+
+  @override
+  String get glossaryDaisy =>
+      'डेज़ी = पीला केंद्र और उसके चारों ओर चार सफ़ेद एज, एक फूल जैसा।';
+
+  @override
+  String get glossaryPetal =>
+      'पंखुड़ी = उनमें से एक सफ़ेद एज, जिसका सफ़ेद स्टिकर ऊपर की ओर हो।';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'चाल $current / $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'हर एज पलटा हुआ';
 }

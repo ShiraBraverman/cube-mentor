@@ -26,7 +26,7 @@
   "reset": "I-reset",
   "undo": "I-undo",
   "speed": "Bilis",
-  "xray": "X-ray",
+  "xray": "X-ray: tingnan ang loob ng cube",
   "prime": "Prime",
   "wide": "Wide",
   "layer": "Layer {index}",
@@ -37,7 +37,7 @@
   "solved": "Lutas na",
   "scrambled": "Gulo",
   "orbitHint": "I-drag ang isang hilera para paikutin · I-drag ang background para iikot ang view",
-  "notationPad": "Notation pad",
+  "notationPad": "Mga button ng galaw",
   "solve": "Lutasin",
   "solving": "Nilulutas…",
   "solveFast": "Mabilis na solusyon",
@@ -829,5 +829,11 @@
   "holdTitle": "Hawakan nang ganito ang cube",
   "holdFlipBack": "Ang huling face na na-scan mo ay ang ibaba. Ikiling nang isang beses ang itaas papunta sa iyo, para nakaharap ulit sa iyo ang unang face na na-scan mo.",
   "holdPromptScanned": "Hawakan ang cube gaya nang i-scan mo ang unang face: nakaharap sa iyo ang face na iyon, at pareho ang face sa itaas.",
-  "holdReady": "Handa na, simulan natin"
+  "holdReady": "Handa na, simulan natin",
+  "timerNewScramble": "Bagong scramble",
+  "introDetailsToggle": "Paano ito gumagana",
+  "glossaryDaisy": "Daisy = ang dilaw na center na may apat na puting edge sa paligid, parang bulaklak.",
+  "glossaryPetal": "Talulot = isa sa mga puting edge na iyon, nakataas ang puting sticker.",
+  "lessonMoveOf": "Galaw {current} / {total}",
+  "patternSuperflipSub": "Nakabaligtad ang lahat ng edge"
 }

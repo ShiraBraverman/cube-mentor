@@ -295,7 +295,7 @@ abstract class AppLocalizations {
   /// No description provided for @xray.
   ///
   /// In en, this message translates to:
-  /// **'X-ray'**
+  /// **'X-ray: see through the cube'**
   String get xray;
 
   /// No description provided for @prime.
@@ -361,7 +361,7 @@ abstract class AppLocalizations {
   /// No description provided for @notationPad.
   ///
   /// In en, this message translates to:
-  /// **'Notation pad'**
+  /// **'Move buttons'**
   String get notationPad;
 
   /// No description provided for @solve.
@@ -5115,6 +5115,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ready, let\'s solve'**
   String get holdReady;
+
+  /// Tooltip of the refresh icon next to the free-play timer scramble: draws another random scramble.
+  ///
+  /// In en, this message translates to:
+  /// **'New scramble'**
+  String get timerNewScramble;
+
+  /// Lesson intro: toggle opening the folded "how to hold it", "how do we do it" and "why it works" sections.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get introDetailsToggle;
+
+  /// Plain-language explanation (for beginners and kids) of the cubing word "daisy" used in the white cross lesson. Use the same word for daisy as the lesson texts.
+  ///
+  /// In en, this message translates to:
+  /// **'Daisy = the yellow center with the four white edges around it, like a flower.'**
+  String get glossaryDaisy;
+
+  /// Plain-language explanation of the cubing word "petal" (one white edge of the daisy). Use the same word for petal as the lesson texts.
+  ///
+  /// In en, this message translates to:
+  /// **'Petal = one of those white edges, its white sticker facing up.'**
+  String get glossaryPetal;
+
+  /// Progress through a multi-move algorithm in a lesson (e.g. a 4x4 parity fix): the move on screen and the number of moves.
+  ///
+  /// In en, this message translates to:
+  /// **'Move {current} / {total}'**
+  String lessonMoveOf(int current, int total);
+
+  /// Plain-language subtitle under the "Superflip" pattern name in the Pattern Library.
+  ///
+  /// In en, this message translates to:
+  /// **'Every edge flipped'**
+  String get patternSuperflipSub;
 }
 
 class _AppLocalizationsDelegate

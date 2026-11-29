@@ -94,7 +94,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get speed => 'السرعة';
 
   @override
-  String get xray => 'أشعة سينية';
+  String get xray => 'أشعة سينية: رؤية ما داخل المكعب';
 
   @override
   String get prime => 'عكسي';
@@ -141,7 +141,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get orbitHint => 'اسحب صفًا لتدويره · اسحب الخلفية لتدوير العرض';
 
   @override
-  String get notationPad => 'لوحة الرموز';
+  String get notationPad => 'أزرار الحركات';
 
   @override
   String get solve => 'حُلّ';
@@ -3133,4 +3133,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get holdReady => 'جاهز، لنبدأ الحل';
+
+  @override
+  String get timerNewScramble => 'بعثرة جديدة';
+
+  @override
+  String get introDetailsToggle => 'كيف يعمل ذلك';
+
+  @override
+  String get glossaryDaisy =>
+      'زهرة الأقحوان = المركز الأصفر وحوله الحواف البيضاء الأربع، مثل زهرة.';
+
+  @override
+  String get glossaryPetal =>
+      'البتلة = واحدة من تلك الحواف البيضاء، وملصقها الأبيض للأعلى.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'الحركة $current من $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'كل الحواف مقلوبة';
 }

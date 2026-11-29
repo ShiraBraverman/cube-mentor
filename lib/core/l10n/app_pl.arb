@@ -26,7 +26,7 @@
   "reset": "Resetuj",
   "undo": "Cofnij",
   "speed": "Prędkość",
-  "xray": "Prześwietlenie",
+  "xray": "Prześwietlenie: zobacz wnętrze kostki",
   "prime": "Odwrotny",
   "wide": "Szeroki",
   "layer": "Warstwa {index}",
@@ -37,7 +37,7 @@
   "solved": "Ułożona",
   "scrambled": "Pomieszana",
   "orbitHint": "Przeciągnij rząd, aby go obrócić · Przeciągnij tło, aby obrócić widok",
-  "notationPad": "Panel notacji",
+  "notationPad": "Przyciski ruchów",
   "solve": "Ułóż",
   "solving": "Układanie…",
   "solveFast": "Szybkie układanie",
@@ -829,5 +829,11 @@
   "holdTitle": "Trzymaj kostkę tak",
   "holdFlipBack": "Ostatnią zeskanowaną ścianą była dolna. Przechyl górę raz do siebie, aby pierwsza zeskanowana ściana znów była zwrócona do ciebie.",
   "holdPromptScanned": "Trzymaj kostkę tak jak przy skanowaniu pierwszej ściany: ta ściana do ciebie, ta sama ściana na górze.",
-  "holdReady": "Gotowe, układamy"
+  "holdReady": "Gotowe, układamy",
+  "timerNewScramble": "Nowy scramble",
+  "introDetailsToggle": "Jak to działa",
+  "glossaryDaisy": "Stokrotka = żółty środek z czterema białymi krawędziami wokół, jak kwiatek.",
+  "glossaryPetal": "Płatek = jedna z tych białych krawędzi, białą naklejką do góry.",
+  "lessonMoveOf": "Ruch {current} z {total}",
+  "patternSuperflipSub": "Wszystkie krawędzie odwrócone"
 }

@@ -14,6 +14,7 @@ import '../../shared/widgets/cube_icons/cube_icons.dart';
 import '../solver_3d/model/guide_script.dart';
 import '../solver_3d/solver_3d_screen.dart';
 import '../solver_3d/widgets/move_instruction.dart';
+import '../timer/model/solve_record.dart';
 import '../timer/model/timer_stats.dart';
 import '../timer/timer_screen.dart';
 import 'daily_controller.dart';
@@ -33,17 +34,9 @@ class DailyScreen extends ConsumerStatefulWidget {
 class _DailyScreenState extends ConsumerState<DailyScreen> {
   bool _showMoves = false;
 
-  /// A 3D solve is being reported: its congratulations dialog replaces the
-  /// celebration toast.
-  bool _dialogPending = false;
-
-  /// The personal best before today's challenge was finished.
-  int? _bestBefore;
-
   @override
   void initState() {
     super.initState();
-    _bestBefore = ref.read(dailyProvider).bestMillis;
     Future.microtask(() {
       if (mounted) ref.read(dailyProvider.notifier).loadScramble();
     });
@@ -83,15 +76,28 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
 
   void _openTimer({bool replace = false}) {
     final state = ref.read(dailyProvider);
-    final controller = ref.read(dailyProvider.notifier);
     if (state.scramble == null) return;
     _open(
       (_) => TimerScreen(
         size: kDailySize,
         scramble: state.scramble,
-        onSolved: (solve) => controller.complete(millis: solve.result),
+        onSolved: _reportTimerSolve,
       ),
       replace: replace,
+    );
+  }
+
+  /// A timed solve of today's scramble finished: records it, then opens
+  /// the completion summary over the timer (after every solve, not only
+  /// the first one of the day).
+  Future<void> _reportTimerSolve(SolveRecord solve) async {
+    final previousBest = ref.read(dailyProvider).bestMillis;
+    final millis = solve.result;
+    await ref.read(dailyProvider.notifier).complete(millis: millis);
+    if (!mounted) return;
+    _openComplete(
+      millis: millis,
+      newBest: previousBest != null && millis != null && millis < previousBest,
     );
   }
 
@@ -115,9 +121,7 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
   /// completion summary.
   Future<void> _reportVirtualSolve(int millis) async {
     final previousBest = ref.read(dailyProvider).bestMillis;
-    _dialogPending = true;
     await ref.read(dailyProvider.notifier).complete(millis: millis);
-    _dialogPending = false;
     if (!mounted) return;
     _openComplete(
       millis: millis,
@@ -158,22 +162,6 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
     final scramble = state.scramble == null
         ? null
         : MoveNotation.parseSequence(state.scramble!, kDailySize);
-
-    // Finishing today's challenge on the timer opens the completion
-    // summary over it (a 3D solve opens it from its own report).
-    ref.listen(dailyProvider, (previous, next) {
-      if (previous == null || previous.doneToday || !next.doneToday) return;
-      if (_dialogPending) return;
-      // The store updates the best time just before marking the day done,
-      // so compare with the best this page saw before the solve.
-      final before = _bestBefore;
-      final today = next.todayMillis;
-      _bestBefore = next.bestMillis;
-      _openComplete(
-        millis: today,
-        newBest: before != null && today != null && today < before,
-      );
-    });
 
     return GlassBackground(
       child: Scaffold(
@@ -749,6 +737,8 @@ class DailyCompleteScreen extends StatelessWidget {
                     ),
                   ],
                   const SizedBox(height: AppSpace.lg),
+                  // The summary: today's time and the streak up front,
+                  // the records below them.
                   GlassCard(
                     key: const ValueKey('daily-complete-stats'),
                     selected: true,
@@ -761,26 +751,14 @@ class DailyCompleteScreen extends StatelessWidget {
                           children: [
                             Expanded(
                               child: _StatTile(
+                                key: const ValueKey('daily-complete-time'),
                                 icon: Icons.timer_rounded,
                                 color: AppColors.accent,
                                 label: l10n.dailyStatTime,
                                 value: time == null ? '–' : formatTime(time),
+                                hero: true,
                               ),
                             ),
-                            Expanded(
-                              child: _StatTile(
-                                icon: Icons.emoji_events_rounded,
-                                color: AppColors.gold,
-                                label: l10n.dailyStatBest,
-                                value: best == null ? '–' : formatTime(best),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: AppSpace.md),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
                             Expanded(
                               child: _StatTile(
                                 key: const ValueKey('daily-complete-streak'),
@@ -788,6 +766,21 @@ class DailyCompleteScreen extends StatelessWidget {
                                 color: AppColors.accentWarm,
                                 label: l10n.dailyStatStreak,
                                 value: l10n.streakDays(streak),
+                                hero: true,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const Divider(height: AppSpace.lg),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: _StatTile(
+                                icon: Icons.emoji_events_rounded,
+                                color: AppColors.gold,
+                                label: l10n.dailyStatBest,
+                                value: best == null ? '–' : formatTime(best),
                               ),
                             ),
                             Expanded(
@@ -806,6 +799,9 @@ class DailyCompleteScreen extends StatelessWidget {
                   const SizedBox(height: AppSpace.lg),
                   FilledButton.icon(
                     key: const ValueKey('daily-congrats-done'),
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size.fromHeight(56),
+                    ),
                     onPressed: back,
                     icon: const Icon(Icons.arrow_back_rounded),
                     label: Text(
@@ -830,6 +826,7 @@ class _StatTile extends StatelessWidget {
     required this.color,
     required this.label,
     required this.value,
+    this.hero = false,
   });
 
   final IconData icon;
@@ -837,20 +834,21 @@ class _StatTile extends StatelessWidget {
   final String label;
   final String value;
 
+  /// A headline stat (today's time, the streak): bigger icon and value.
+  final bool hero;
+
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     return Column(
       children: [
-        Icon(icon, color: color, size: 26),
+        Icon(icon, color: color, size: hero ? 36 : 24),
         const SizedBox(height: AppSpace.xxs),
         Text(
           value,
           textAlign: TextAlign.center,
-          style: textTheme.titleLarge?.copyWith(
-            color: color,
-            fontWeight: FontWeight.w800,
-          ),
+          style: (hero ? textTheme.headlineSmall : textTheme.titleMedium)
+              ?.copyWith(color: color, fontWeight: FontWeight.w800),
         ),
         Text(
           label,

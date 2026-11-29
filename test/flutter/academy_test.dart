@@ -305,7 +305,13 @@ void main() {
     expect(find.text('Learning objective'), findsOneWidget);
     expect(find.text("What's the goal?"), findsNothing);
     expect(find.textContaining('Learn to read the cube'), findsOneWidget);
+    // Hold / how / why are folded behind one toggle, closed at first.
+    expect(find.textContaining('Centers never move'), findsNothing);
+    expect(find.byKey(const ValueKey('intro-why')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('intro-details-toggle')));
+    await _advance(tester);
     expect(find.textContaining('Centers never move'), findsOneWidget);
+    expect(find.byKey(const ValueKey('intro-why')), findsOneWidget);
     expect(find.text('Part 1 of 3'), findsNothing);
     // Four stage pills replace the old progress bar.
     expect(find.byKey(const ValueKey('lesson-stages')), findsOneWidget);
@@ -342,7 +348,16 @@ void main() {
     expect(find.text('Up'), findsOneWidget);
     expect(find.byKey(const ValueKey('move-arrow-up')), findsOneWidget);
     expect(find.textContaining('Turn the red face'), findsOneWidget);
-    expect(find.text("R R' U U' F F'"), findsOneWidget);
+    // The algorithm tracker lists the six moves and counts them.
+    expect(find.byKey(const ValueKey('lesson-algorithm')), findsOneWidget);
+    expect(find.text('Move 1 / 6'), findsOneWidget);
+    Text active() => tester.widget<Text>(
+      find.descendant(
+        of: find.byKey(const ValueKey('lesson-algorithm-active')),
+        matching: find.byType(Text),
+      ),
+    );
+    expect(active().data, 'R');
     final container = ProviderScope.containerOf(
       tester.element(find.byType(Scaffold).last),
     );
@@ -355,6 +370,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('lesson-next')));
     await _advance(tester, 12);
     expect(session().playbackIndex, 1, reason: 'Next plays the next move');
+    expect(find.text('Move 2 / 6'), findsOneWidget);
+    expect(active().data, "R'");
     expect(session().isPlaying, isFalse, reason: 'one move, then it waits');
     await tester.tap(find.byKey(const ValueKey('lesson-prev')));
     await _advance(tester, 12);

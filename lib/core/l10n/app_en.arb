@@ -40,7 +40,7 @@
   "reset": "Reset",
   "undo": "Undo",
   "speed": "Speed",
-  "xray": "X-ray",
+  "xray": "X-ray: see through the cube",
   "prime": "Prime",
   "wide": "Wide",
   "layer": "Layer {index}",
@@ -65,7 +65,7 @@
   "solved": "Solved",
   "scrambled": "Scrambled",
   "orbitHint": "Drag a row to turn it · Drag the background to orbit",
-  "notationPad": "Notation pad",
+  "notationPad": "Move buttons",
   "solve": "Solve",
   "solving": "Solving…",
   "solveFast": "Fast solve",
@@ -2265,5 +2265,37 @@
   "holdReady": "Ready, let's solve",
   "@holdReady": {
     "description": "Button closing the hold-the-cube dialog to start solving."
+  },
+  "timerNewScramble": "New scramble",
+  "@timerNewScramble": {
+    "description": "Tooltip of the refresh icon next to the free-play timer scramble: draws another random scramble."
+  },
+  "introDetailsToggle": "How it works",
+  "@introDetailsToggle": {
+    "description": "Lesson intro: toggle opening the folded \"how to hold it\", \"how do we do it\" and \"why it works\" sections."
+  },
+  "glossaryDaisy": "Daisy = the yellow center with the four white edges around it, like a flower.",
+  "@glossaryDaisy": {
+    "description": "Plain-language explanation (for beginners and kids) of the cubing word \"daisy\" used in the white cross lesson. Use the same word for daisy as the lesson texts."
+  },
+  "glossaryPetal": "Petal = one of those white edges, its white sticker facing up.",
+  "@glossaryPetal": {
+    "description": "Plain-language explanation of the cubing word \"petal\" (one white edge of the daisy). Use the same word for petal as the lesson texts."
+  },
+  "lessonMoveOf": "Move {current} / {total}",
+  "@lessonMoveOf": {
+    "description": "Progress through a multi-move algorithm in a lesson (e.g. a 4x4 parity fix): the move on screen and the number of moves.",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "patternSuperflipSub": "Every edge flipped",
+  "@patternSuperflipSub": {
+    "description": "Plain-language subtitle under the \"Superflip\" pattern name in the Pattern Library."
   }
 }

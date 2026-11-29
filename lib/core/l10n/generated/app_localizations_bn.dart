@@ -94,7 +94,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get speed => 'গতি';
 
   @override
-  String get xray => 'এক্স-রে';
+  String get xray => 'এক্স-রে: কিউবের ভেতর দিয়ে দেখুন';
 
   @override
   String get prime => 'প্রাইম';
@@ -138,7 +138,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get orbitHint => 'সারি টেনে ঘোরান · পটভূমি টেনে কিউব ঘুরিয়ে দেখুন';
 
   @override
-  String get notationPad => 'নোটেশন প্যাড';
+  String get notationPad => 'চালের বোতাম';
 
   @override
   String get solve => 'সমাধান';
@@ -3030,4 +3030,26 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get holdReady => 'প্রস্তুত, চলুন সমাধান করি';
+
+  @override
+  String get timerNewScramble => 'নতুন স্ক্র্যাম্বল';
+
+  @override
+  String get introDetailsToggle => 'এটা কীভাবে কাজ করে';
+
+  @override
+  String get glossaryDaisy =>
+      'ডেইজি = হলুদ কেন্দ্র আর তার চারপাশে চারটি সাদা কিনারা, একটি ফুলের মতো।';
+
+  @override
+  String get glossaryPetal =>
+      'পাপড়ি = ওই সাদা কিনারাগুলোর একটি, যার সাদা স্টিকার উপরের দিকে।';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'চাল $current / $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'সব কিনারা উল্টানো';
 }

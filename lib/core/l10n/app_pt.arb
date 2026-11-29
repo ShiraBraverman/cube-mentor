@@ -26,7 +26,7 @@
   "reset": "Repor",
   "undo": "Anular",
   "speed": "Velocidade",
-  "xray": "Raio X",
+  "xray": "Raio X: ver através do cubo",
   "prime": "Anti-horário",
   "wide": "Dupla",
   "layer": "Camada {index}",
@@ -37,7 +37,7 @@
   "solved": "Resolvido",
   "scrambled": "Baralhado",
   "orbitHint": "Arraste uma fila para a rodar · Arraste o fundo para rodar a vista",
-  "notationPad": "Teclado de notação",
+  "notationPad": "Botões de movimentos",
   "solve": "Resolver",
   "solving": "A resolver…",
   "solveFast": "Solução rápida",
@@ -829,5 +829,11 @@
   "holdTitle": "Segura o cubo assim",
   "holdFlipBack": "A última face que digitalizaste foi a de baixo. Inclina o topo na tua direção uma vez, para que a primeira face digitalizada volte a ficar virada para ti.",
   "holdPromptScanned": "Segura o cubo como quando digitalizaste a primeira face: essa face virada para ti e a mesma face em cima.",
-  "holdReady": "Pronto, vamos resolver"
+  "holdReady": "Pronto, vamos resolver",
+  "timerNewScramble": "Novo baralhamento",
+  "introDetailsToggle": "Como funciona",
+  "glossaryDaisy": "Margarida = o centro amarelo com as quatro arestas brancas à volta, como uma flor.",
+  "glossaryPetal": "Pétala = uma dessas arestas brancas, com o autocolante branco virado para cima.",
+  "lessonMoveOf": "Movimento {current} de {total}",
+  "patternSuperflipSub": "Todas as arestas viradas"
 }

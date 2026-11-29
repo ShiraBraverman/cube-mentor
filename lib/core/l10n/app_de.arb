@@ -26,7 +26,7 @@
   "reset": "Zurücksetzen",
   "undo": "Rückgängig",
   "speed": "Tempo",
-  "xray": "Röntgen",
+  "xray": "Röntgen: durch den Würfel sehen",
   "prime": "Gegen",
   "wide": "Breit",
   "layer": "Ebene {index}",
@@ -37,7 +37,7 @@
   "solved": "Gelöst",
   "scrambled": "Verdreht",
   "orbitHint": "Ziehe an einer Reihe, um sie zu drehen · Ziehe am Hintergrund, um die Ansicht zu drehen",
-  "notationPad": "Notationstasten",
+  "notationPad": "Zugtasten",
   "solve": "Lösen",
   "solving": "Wird gelöst…",
   "solveFast": "Schnell lösen",
@@ -829,5 +829,11 @@
   "holdTitle": "Halte deinen Würfel so",
   "holdFlipBack": "Zuletzt hast du die Unterseite gescannt. Kippe die Oberseite einmal zu dir, damit die zuerst gescannte Seite wieder zu dir zeigt.",
   "holdPromptScanned": "Halte den Würfel wie beim Scannen der ersten Seite: diese Seite zu dir und dieselbe Seite oben.",
-  "holdReady": "Bereit, los geht's"
+  "holdReady": "Bereit, los geht's",
+  "timerNewScramble": "Neuer Scramble",
+  "introDetailsToggle": "So funktioniert es",
+  "glossaryDaisy": "Gänseblümchen = die gelbe Mitte mit den vier weißen Kanten drumherum, wie eine Blume.",
+  "glossaryPetal": "Blütenblatt = eine dieser weißen Kanten, ihr weißer Sticker zeigt nach oben.",
+  "lessonMoveOf": "Zug {current} von {total}",
+  "patternSuperflipSub": "Alle Kanten gekippt"
 }

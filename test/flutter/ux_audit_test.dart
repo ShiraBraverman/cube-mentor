@@ -4,7 +4,6 @@ import 'package:cube_mentor/core/settings/clock.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/core/solver/cube_solver.dart';
 import 'package:cube_mentor/core/vision/scan_analyzer.dart';
-import 'package:cube_mentor/features/daily/daily_controller.dart';
 import 'package:cube_mentor/features/daily/daily_screen.dart';
 import 'package:cube_mentor/features/home/onboarding_patterns.dart';
 import 'package:cube_mentor/features/home/onboarding_screen.dart';
@@ -222,23 +221,63 @@ void main() {
       'daily_best_streak': 9,
       'daily_best_time_ms': 61000,
     });
-    await tester.pumpWidget(_scope(prefs, testApp(const DailyScreen())));
-    await _advance(tester);
-    final scope = ProviderScope.containerOf(
-      tester.element(find.byType(DailyScreen)),
+    var now = DateTime.utc(2026, 11, 16, 8);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          cubeSolverProvider.overrideWithValue(FakeCubeSolver()),
+          scanAnalyzerProvider.overrideWithValue(FakeScanAnalyzer()),
+          scramblerProvider.overrideWithValue(FakeScrambler()),
+          clockProvider.overrideWithValue(() => now),
+        ],
+        child: testApp(const DailyScreen()),
+      ),
     );
-    await scope.read(dailyProvider.notifier).complete(millis: 52300);
+    await _advance(tester);
+
+    // One timed solve of today's scramble on the real cube.
+    Future<void> solve(Duration time) async {
+      final pad = tester.getCenter(find.byKey(const ValueKey('timer-pad')));
+      final hold = await tester.startGesture(pad);
+      now = now.add(const Duration(milliseconds: 400));
+      await tester.pump(const Duration(milliseconds: 16));
+      await hold.up();
+      await tester.pump();
+      now = now.add(time);
+      await tester.pump(const Duration(milliseconds: 16));
+      final stop = await tester.startGesture(pad);
+      await stop.up();
+      await _advance(tester, 12);
+    }
+
+    final timer = find.byKey(const ValueKey('daily-timer'));
+    await tester.ensureVisible(timer);
+    await tester.tap(timer);
     await _advance(tester, 12);
+    await solve(const Duration(milliseconds: 52300));
     expect(find.byType(DailyCompleteScreen), findsOneWidget);
     expect(find.text('5-day streak'), findsOneWidget);
     expect(find.text('9-day streak'), findsOneWidget);
     // Today's time is also the new personal best.
     expect(find.text('52.30'), findsNWidgets(2));
     expect(find.byKey(const ValueKey('daily-congrats-pb')), findsOneWidget);
+    expect(find.byKey(const ValueKey('daily-complete-time')), findsOneWidget);
+    expect(find.byKey(const ValueKey('daily-complete-streak')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('daily-congrats-done')));
     await _advance(tester, 12);
     expect(find.byType(DailyCompleteScreen), findsNothing);
     expect(find.byType(DailyScreen), findsOneWidget);
+
+    // A second solve the same day gets its summary too (the streak stays).
+    await tester.ensureVisible(timer);
+    await tester.tap(timer);
+    await _advance(tester, 12);
+    await solve(const Duration(milliseconds: 58100));
+    expect(find.byType(DailyCompleteScreen), findsOneWidget);
+    expect(find.text('58.10'), findsOneWidget);
+    expect(find.text('5-day streak'), findsOneWidget);
+    expect(find.byKey(const ValueKey('daily-congrats-pb')), findsNothing);
   });
 
   testWidgets('Settings opens the in-app privacy policy', (tester) async {

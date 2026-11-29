@@ -92,7 +92,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get speed => '速度';
 
   @override
-  String get xray => '透視';
+  String get xray => '透視：キューブの裏まで見る';
 
   @override
   String get prime => '逆回転';
@@ -135,7 +135,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get orbitHint => '列をドラッグして回転 · 背景をドラッグして視点を回転';
 
   @override
-  String get notationPad => '記号パッド';
+  String get notationPad => '回転ボタン';
 
   @override
   String get solve => '解く';
@@ -2882,4 +2882,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get holdReady => '準備OK、解こう';
+
+  @override
+  String get timerNewScramble => '新しいスクランブル';
+
+  @override
+  String get introDetailsToggle => 'しくみ';
+
+  @override
+  String get glossaryDaisy => 'デイジー＝黄色のセンターと、そのまわりの4つの白いエッジ。花のような形です。';
+
+  @override
+  String get glossaryPetal => '花びら＝その白いエッジのひとつ。白いシールが上を向いています。';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return '$total手中 $current手目';
+  }
+
+  @override
+  String get patternSuperflipSub => 'すべてのエッジが反転';
 }

@@ -26,7 +26,7 @@
   "reset": "초기화",
   "undo": "실행 취소",
   "speed": "속도",
-  "xray": "투시",
+  "xray": "투시: 큐브 속까지 보기",
   "prime": "역방향",
   "wide": "와이드",
   "layer": "{index}번째 층",
@@ -37,7 +37,7 @@
   "solved": "완성",
   "scrambled": "섞임",
   "orbitHint": "줄을 드래그해 돌리기 · 배경을 드래그해 시점 회전",
-  "notationPad": "기호 패드",
+  "notationPad": "회전 버튼",
   "solve": "풀기",
   "solving": "푸는 중…",
   "solveFast": "빠르게 풀기",
@@ -829,5 +829,11 @@
   "holdTitle": "큐브를 이렇게 잡으세요",
   "holdFlipBack": "마지막으로 스캔한 면은 아랫면이에요. 윗부분을 몸 쪽으로 한 번 기울여 처음 스캔한 면이 다시 나를 향하게 하세요.",
   "holdPromptScanned": "첫 번째 면을 스캔할 때처럼 잡으세요: 그 면은 나를 향하고, 같은 면이 위로.",
-  "holdReady": "준비 완료, 풀어 봐요"
+  "holdReady": "준비 완료, 풀어 봐요",
+  "timerNewScramble": "새 스크램블",
+  "introDetailsToggle": "이렇게 돼요",
+  "glossaryDaisy": "데이지 = 노란색 센터와 그 둘레의 흰색 엣지 네 개, 꽃처럼 생겼어요.",
+  "glossaryPetal": "꽃잎 = 그 흰색 엣지 중 하나, 흰색 스티커가 위를 봐요.",
+  "lessonMoveOf": "{total}수 중 {current}번째",
+  "patternSuperflipSub": "모든 엣지가 뒤집힘"
 }

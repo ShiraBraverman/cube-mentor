@@ -96,7 +96,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get speed => 'Velocidad';
 
   @override
-  String get xray => 'Rayos X';
+  String get xray => 'Rayos X: ver a través del cubo';
 
   @override
   String get prime => 'Prima';
@@ -141,7 +141,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Arrastra una fila para girarla · Arrastra el fondo para rotar la vista';
 
   @override
-  String get notationPad => 'Teclado de notación';
+  String get notationPad => 'Botones de movimientos';
 
   @override
   String get solve => 'Resolver';
@@ -3106,4 +3106,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get holdReady => 'Listo, a resolver';
+
+  @override
+  String get timerNewScramble => 'Nueva mezcla';
+
+  @override
+  String get introDetailsToggle => 'Cómo funciona';
+
+  @override
+  String get glossaryDaisy =>
+      'Margarita = el centro amarillo con las cuatro aristas blancas alrededor, como una flor.';
+
+  @override
+  String get glossaryPetal =>
+      'Pétalo = una de esas aristas blancas, con su pegatina blanca hacia arriba.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Movimiento $current de $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Todas las aristas volteadas';
 }

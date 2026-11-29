@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/scramble/scrambler.dart';
 import '../../../core/settings/preferences.dart';
 import 'solve_record.dart';
 import 'timer_stats.dart';
@@ -13,6 +14,18 @@ const int kHoldMillis = 300;
 /// WCA inspection: 15 s, then +2 until 17 s, then DNF.
 const int kInspectionMillis = 15000;
 const int kInspectionDnfMillis = 17000;
+
+/// WCA judges call out "8 seconds" and "12 seconds" during inspection.
+const int kInspectionCall1Millis = 8000;
+const int kInspectionCall2Millis = 12000;
+
+/// How urgent the inspection is after [elapsed] milliseconds: 0 before the
+/// 8-second call, 1 from it, 2 from the 12-second call.
+int inspectionWarningLevel(int elapsed) {
+  if (elapsed >= kInspectionCall2Millis) return 2;
+  if (elapsed >= kInspectionCall1Millis) return 1;
+  return 0;
+}
 
 /// Solves kept per cube size (enough for ao100 and a long history).
 const int kHistoryLimit = 1000;
@@ -54,8 +67,9 @@ class TimerState {
   /// WCA inspection before each solve.
   final bool inspection;
 
-  /// The daily challenge's fixed scramble; null in free play, which is
-  /// kept distraction-free.
+  /// The scramble to solve: the daily challenge's fixed one, or in free
+  /// play a fresh WCA-style scramble for each solve; null while one is
+  /// being generated.
   final String? scramble;
 
   /// The scramble is given (daily challenge) and never replaced.
@@ -134,6 +148,9 @@ class TimerController extends Notifier<TimerState> {
   /// The touch that stopped a solve also ends with a release: ignore it.
   bool _ignoreRelease = false;
 
+  /// Bumped by every scramble request, so only the latest one lands.
+  int _scrambleRequest = 0;
+
   @override
   TimerState build() {
     final prefs = ref.watch(sharedPreferencesProvider);
@@ -157,8 +174,23 @@ class TimerController extends Notifier<TimerState> {
   }
 
   /// Uses [scramble] for every solve (daily challenge).
-  void useScramble(String scramble) =>
-      state = state.copyWith(scramble: scramble, fixedScramble: true);
+  void useScramble(String scramble) {
+    _scrambleRequest++;
+    state = state.copyWith(scramble: scramble, fixedScramble: true);
+  }
+
+  /// Generates a fresh random scramble for the next solve (free play only;
+  /// a fixed daily scramble is never replaced).
+  Future<void> newScramble() async {
+    if (state.fixedScramble) return;
+    final request = ++_scrambleRequest;
+    state = state.copyWith(clearScramble: true);
+    final text = await ref.read(scramblerProvider).scramble(size);
+    if (!ref.mounted || request != _scrambleRequest || state.fixedScramble) {
+      return;
+    }
+    state = state.copyWith(scramble: text);
+  }
 
   /// A finger touched the pad at [now].
   void press(int now) {
@@ -263,6 +295,8 @@ class TimerController extends Notifier<TimerState> {
       holdFromInspection: false,
       inspectionOverrun: false,
     );
+    // Free play: the next solve gets a new scramble.
+    if (!state.fixedScramble) newScramble();
   }
 
   /// Abandons the current attempt without recording it.

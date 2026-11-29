@@ -97,7 +97,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get speed => 'Kecepatan';
 
   @override
-  String get xray => 'Sinar-X';
+  String get xray => 'Sinar-X: lihat tembus kubus';
 
   @override
   String get prime => 'Prime';
@@ -141,7 +141,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Geser satu baris untuk memutarnya · Geser latar untuk memutar tampilan';
 
   @override
-  String get notationPad => 'Papan notasi';
+  String get notationPad => 'Tombol gerakan';
 
   @override
   String get solve => 'Selesaikan';
@@ -3041,4 +3041,26 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get holdReady => 'Siap, ayo selesaikan';
+
+  @override
+  String get timerNewScramble => 'Acakan baru';
+
+  @override
+  String get introDetailsToggle => 'Cara kerjanya';
+
+  @override
+  String get glossaryDaisy =>
+      'Bunga = pusat kuning dengan empat rusuk putih di sekelilingnya, seperti bunga sungguhan.';
+
+  @override
+  String get glossaryPetal =>
+      'Kelopak = salah satu rusuk putih itu, stiker putihnya menghadap atas.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Gerakan $current / $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Semua rusuk terbalik';
 }

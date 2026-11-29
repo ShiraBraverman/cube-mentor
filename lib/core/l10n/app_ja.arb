@@ -26,7 +26,7 @@
   "reset": "リセット",
   "undo": "元に戻す",
   "speed": "速度",
-  "xray": "透視",
+  "xray": "透視：キューブの裏まで見る",
   "prime": "逆回転",
   "wide": "ワイド",
   "layer": "{index}層目",
@@ -37,7 +37,7 @@
   "solved": "完成",
   "scrambled": "スクランブル済み",
   "orbitHint": "列をドラッグして回転 · 背景をドラッグして視点を回転",
-  "notationPad": "記号パッド",
+  "notationPad": "回転ボタン",
   "solve": "解く",
   "solving": "解いています…",
   "solveFast": "高速で解く",
@@ -829,5 +829,11 @@
   "holdTitle": "キューブをこう持ちます",
   "holdFlipBack": "最後にスキャンしたのは下面です。上面を一度手前に倒して、最初にスキャンした面がまた手前を向くようにします。",
   "holdPromptScanned": "最初の面をスキャンしたときと同じ持ち方にします：その面を手前、同じ面を上に。",
-  "holdReady": "準備OK、解こう"
+  "holdReady": "準備OK、解こう",
+  "timerNewScramble": "新しいスクランブル",
+  "introDetailsToggle": "しくみ",
+  "glossaryDaisy": "デイジー＝黄色のセンターと、そのまわりの4つの白いエッジ。花のような形です。",
+  "glossaryPetal": "花びら＝その白いエッジのひとつ。白いシールが上を向いています。",
+  "lessonMoveOf": "{total}手中 {current}手目",
+  "patternSuperflipSub": "すべてのエッジが反転"
 }

@@ -26,7 +26,7 @@
   "reset": "Reiniciar",
   "undo": "Desfazer",
   "speed": "Velocidade",
-  "xray": "Raio X",
+  "xray": "Raio X: ver através do cubo",
   "prime": "Anti-horário",
   "wide": "Dupla",
   "layer": "Camada {index}",
@@ -37,7 +37,7 @@
   "solved": "Resolvido",
   "scrambled": "Embaralhado",
   "orbitHint": "Arraste uma fileira para girá-la · Arraste o fundo para girar a visão",
-  "notationPad": "Teclado de notação",
+  "notationPad": "Botões de movimentos",
   "solve": "Resolver",
   "solving": "Resolvendo…",
   "solveFast": "Solução rápida",
@@ -829,5 +829,11 @@
   "holdTitle": "Segure o cubo assim",
   "holdFlipBack": "A última face que você escaneou foi a de baixo. Incline o topo na sua direção uma vez, para que a primeira face escaneada fique de frente para você de novo.",
   "holdPromptScanned": "Segure o cubo como quando escaneou a primeira face: essa face de frente para você e a mesma face em cima.",
-  "holdReady": "Pronto, vamos resolver"
+  "holdReady": "Pronto, vamos resolver",
+  "timerNewScramble": "Novo embaralhamento",
+  "introDetailsToggle": "Como funciona",
+  "glossaryDaisy": "Margarida = o centro amarelo com os quatro meios brancos em volta, como uma flor.",
+  "glossaryPetal": "Pétala = um desses meios brancos, com o adesivo branco virado para cima.",
+  "lessonMoveOf": "Movimento {current} de {total}",
+  "patternSuperflipSub": "Todos os meios virados"
 }

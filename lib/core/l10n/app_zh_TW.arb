@@ -26,7 +26,7 @@
   "reset": "重設",
   "undo": "復原",
   "speed": "速度",
-  "xray": "透視",
+  "xray": "透視：看穿方塊",
   "prime": "逆時針",
   "wide": "雙層",
   "layer": "第 {index} 層",
@@ -37,7 +37,7 @@
   "solved": "已復原",
   "scrambled": "已打亂",
   "orbitHint": "拖曳一列即可轉動 · 拖曳背景可環繞檢視",
-  "notationPad": "記號面板",
+  "notationPad": "轉動按鈕",
   "solve": "解開",
   "solving": "正在求解…",
   "solveFast": "快速解法",
@@ -829,5 +829,11 @@
   "holdTitle": "這樣拿魔術方塊",
   "holdFlipBack": "你最後掃描的是底面。把頂部朝自己翻轉一次，讓最先掃描的那一面重新朝向你。",
   "holdPromptScanned": "按掃描第一面時的方式拿魔術方塊：那一面朝向你，同一面朝上。",
-  "holdReady": "準備好了，開始還原"
+  "holdReady": "準備好了，開始還原",
+  "timerNewScramble": "換一個打亂",
+  "introDetailsToggle": "原理說明",
+  "glossaryDaisy": "小花 = 黃色中心塊和它周圍的四個白色邊塊，像一朵花。",
+  "glossaryPetal": "花瓣 = 其中一個白色邊塊，白色貼紙朝上。",
+  "lessonMoveOf": "第 {current} 步，共 {total} 步",
+  "patternSuperflipSub": "所有邊塊都翻轉"
 }

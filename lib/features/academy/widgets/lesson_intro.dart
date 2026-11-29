@@ -12,6 +12,7 @@ import '../../solver_3d/render/cube_painter.dart';
 import '../model/lesson.dart';
 import '../model/lesson_catalog.dart';
 import '../model/lesson_goal.dart';
+import 'glossary_note.dart';
 
 /// What the goal preview shows.
 enum GoalView {
@@ -223,8 +224,10 @@ class _PhasePill extends StatelessWidget {
 }
 
 /// "Before -> after" intro of a lesson (or of a guided solving sub-step):
-/// the goal on a live mini cube, one sentence on what to reach, two or
-/// three bullets on how, and a button to start step by step.
+/// the goal on a live mini cube, one sentence on what to reach and a button
+/// to start step by step. How to hold the cube, how it is done and why it
+/// works fold away behind one toggle (closed by default), so beginners see
+/// just the goal first.
 class LessonIntroCard extends StatefulWidget {
   const LessonIntroCard({
     super.key,
@@ -251,12 +254,16 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
   late GoalPreviewData _data = GoalPreviewData.of(widget.lesson);
   GoalView _view = GoalView.morph;
 
+  /// The hold / how / why details are open.
+  bool _details = false;
+
   @override
   void didUpdateWidget(LessonIntroCard old) {
     super.didUpdateWidget(old);
     if (old.lesson.id != widget.lesson.id) {
       _data = GoalPreviewData.of(widget.lesson);
       _view = GoalView.morph;
+      _details = false;
     }
   }
 
@@ -353,56 +360,80 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
                         key: const ValueKey('intro-goal'),
                         style: textTheme.bodyLarge,
                       ),
-                      const SizedBox(height: 14),
-                      _Heading(
-                        icon: Icons.pan_tool_alt_rounded,
-                        text: l10n.introHoldHeading,
-                      ),
+                      // Cubing words in plain language (e.g. the daisy).
+                      GlossaryNote(lessonId: id),
                       const SizedBox(height: 4),
-                      Text(
-                        introHoldText(l10n, id),
-                        key: const ValueKey('intro-hold'),
-                        style: textTheme.bodyMedium,
+                      _DetailsToggle(
+                        open: _details,
+                        onTap: () => setState(() => _details = !_details),
                       ),
-                      const SizedBox(height: 14),
-                      _Heading(
-                        icon: Icons.lightbulb_rounded,
-                        text: l10n.introHowHeading,
-                      ),
-                      const SizedBox(height: 4),
-                      for (final line in bullets)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Padding(
-                                padding: EdgeInsetsDirectional.only(
-                                  top: 7,
-                                  end: 8,
-                                ),
-                                child: Icon(
-                                  Icons.circle,
-                                  size: 6,
-                                  color: AppColors.accentSecondary,
-                                ),
+                      AnimatedSize(
+                        duration: const Duration(milliseconds: 200),
+                        curve: Curves.easeOutCubic,
+                        alignment: Alignment.topCenter,
+                        child: !_details
+                            ? const SizedBox(width: double.infinity)
+                            : Column(
+                                key: const ValueKey('intro-details'),
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const SizedBox(height: 6),
+                                  _Heading(
+                                    icon: Icons.pan_tool_alt_rounded,
+                                    text: l10n.introHoldHeading,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    introHoldText(l10n, id),
+                                    key: const ValueKey('intro-hold'),
+                                    style: textTheme.bodyMedium,
+                                  ),
+                                  const SizedBox(height: 14),
+                                  _Heading(
+                                    icon: Icons.lightbulb_rounded,
+                                    text: l10n.introHowHeading,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  for (final line in bullets)
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 4),
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          const Padding(
+                                            padding: EdgeInsetsDirectional.only(
+                                              top: 7,
+                                              end: 8,
+                                            ),
+                                            child: Icon(
+                                              Icons.circle,
+                                              size: 6,
+                                              color: AppColors.accentSecondary,
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Text(
+                                              line,
+                                              style: textTheme.bodyMedium,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  const SizedBox(height: 14),
+                                  _Heading(
+                                    icon: Icons.psychology_alt_rounded,
+                                    text: l10n.introWhyHeading,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    introWhyText(l10n, id),
+                                    key: const ValueKey('intro-why'),
+                                    style: textTheme.bodyMedium,
+                                  ),
+                                ],
                               ),
-                              Expanded(
-                                child: Text(line, style: textTheme.bodyMedium),
-                              ),
-                            ],
-                          ),
-                        ),
-                      const SizedBox(height: 14),
-                      _Heading(
-                        icon: Icons.psychology_alt_rounded,
-                        text: l10n.introWhyHeading,
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        introWhyText(l10n, id),
-                        key: const ValueKey('intro-why'),
-                        style: textTheme.bodyMedium,
                       ),
                     ],
                   ),
@@ -414,11 +445,64 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
         const SizedBox(height: 12),
         FilledButton.icon(
           key: const ValueKey('intro-start'),
+          style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
           onPressed: widget.onStart,
           icon: const Icon(Icons.play_arrow_rounded),
           label: Text(l10n.introStart, textAlign: TextAlign.center),
         ),
       ],
+    );
+  }
+}
+
+/// The "How and why" toggle opening the intro's details.
+class _DetailsToggle extends StatelessWidget {
+  const _DetailsToggle({required this.open, required this.onTap});
+
+  final bool open;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      button: true,
+      expanded: open,
+      child: InkWell(
+        key: const ValueKey('intro-details-toggle'),
+        borderRadius: BorderRadius.circular(8),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.lightbulb_rounded,
+                size: 18,
+                color: AppColors.accent,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  l10n.introDetailsToggle,
+                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                    color: AppColors.accent,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              AnimatedRotation(
+                turns: open ? 0.5 : 0,
+                duration: const Duration(milliseconds: 200),
+                child: const Icon(
+                  Icons.keyboard_arrow_down_rounded,
+                  color: AppColors.accent,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

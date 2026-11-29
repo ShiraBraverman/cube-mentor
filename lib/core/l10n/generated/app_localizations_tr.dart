@@ -93,7 +93,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get speed => 'Hız';
 
   @override
-  String get xray => 'Röntgen';
+  String get xray => 'Röntgen: küpün içini gör';
 
   @override
   String get prime => 'Ters';
@@ -138,7 +138,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çevirmek için bir sırayı sürükle · Görüşü döndürmek için arka planı sürükle';
 
   @override
-  String get notationPad => 'Notasyon paneli';
+  String get notationPad => 'Hamle düğmeleri';
 
   @override
   String get solve => 'Çöz';
@@ -3039,4 +3039,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get holdReady => 'Hazırım, çözelim';
+
+  @override
+  String get timerNewScramble => 'Yeni karıştırma';
+
+  @override
+  String get introDetailsToggle => 'Nasıl çalışır';
+
+  @override
+  String get glossaryDaisy =>
+      'Papatya = sarı merkez ve çevresindeki dört beyaz kenar, bir çiçek gibi.';
+
+  @override
+  String get glossaryPetal =>
+      'Yaprak = o beyaz kenarlardan biri, beyaz etiketi yukarı bakar.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Hamle $current/$total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Tüm kenarlar ters';
 }

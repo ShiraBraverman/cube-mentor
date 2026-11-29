@@ -96,7 +96,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get speed => 'Tempo';
 
   @override
-  String get xray => 'Röntgen';
+  String get xray => 'Röntgen: durch den Würfel sehen';
 
   @override
   String get prime => 'Gegen';
@@ -141,7 +141,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ziehe an einer Reihe, um sie zu drehen · Ziehe am Hintergrund, um die Ansicht zu drehen';
 
   @override
-  String get notationPad => 'Notationstasten';
+  String get notationPad => 'Zugtasten';
 
   @override
   String get solve => 'Lösen';
@@ -3114,4 +3114,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get holdReady => 'Bereit, los geht\'s';
+
+  @override
+  String get timerNewScramble => 'Neuer Scramble';
+
+  @override
+  String get introDetailsToggle => 'So funktioniert es';
+
+  @override
+  String get glossaryDaisy =>
+      'Gänseblümchen = die gelbe Mitte mit den vier weißen Kanten drumherum, wie eine Blume.';
+
+  @override
+  String get glossaryPetal =>
+      'Blütenblatt = eine dieser weißen Kanten, ihr weißer Sticker zeigt nach oben.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Zug $current von $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Alle Kanten gekippt';
 }

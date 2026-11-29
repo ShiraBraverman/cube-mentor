@@ -586,6 +586,29 @@ void main() {
     }
     await _advance(t, 20);
   });
+  // Stage 1 of the white cross: the four white edges lit, the rest gray.
+  shot('38_lesson_concept', (t) async {
+    await _show(t, LessonScreen(lesson: lesson));
+    await _tap(t, 'intro-start', 20);
+  });
+  // The intro's folded "How it works" details, opened.
+  shot('37_lesson_goal_details', (t) async {
+    await _show(t, LessonScreen(lesson: lesson));
+    await _tap(t, 'intro-details-toggle', 12);
+  });
+  // 4x4 parity, stage 2: the algorithm tracker at move 5 of the OLL parity.
+  shot('36_lesson_parity_moves', (t) async {
+    await _show(
+      t,
+      LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'bigParity')),
+    );
+    await _tap(t, 'intro-start');
+    await _tap(t, 'lesson-stage-1', 20);
+    for (var i = 0; i < 4; i++) {
+      await _tap(t, 'lesson-next', 14);
+    }
+    await _advance(t, 20);
+  });
   // 6x6 parity, stage 1: all 4 wings flipped vs only the 2 inner wings.
   shot('32_lesson_six_wing_rule', (t) async {
     await _show(

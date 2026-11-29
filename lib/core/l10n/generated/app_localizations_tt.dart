@@ -95,7 +95,7 @@ class AppLocalizationsTt extends AppLocalizations {
   String get speed => 'Тизлек';
 
   @override
-  String get xray => 'Рентген';
+  String get xray => 'Рентген: кубны аркылы күрү';
 
   @override
   String get prime => 'Прайм';
@@ -140,7 +140,7 @@ class AppLocalizationsTt extends AppLocalizations {
       'Борыр өчен рәтне тартыгыз · Әйләндерер өчен фонны тартыгыз';
 
   @override
-  String get notationPad => 'Нотация панеле';
+  String get notationPad => 'Адым төймәләре';
 
   @override
   String get solve => 'Җыю';
@@ -3029,4 +3029,26 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get holdReady => 'Әзер, җыябыз';
+
+  @override
+  String get timerNewScramble => 'Яңа бутау';
+
+  @override
+  String get introDetailsToggle => 'Бу ничек эшли';
+
+  @override
+  String get glossaryDaisy =>
+      'Ромашка = сары үзәк һәм аның тирәсендәге дүрт ак кыр, чәчәк кебек.';
+
+  @override
+  String get glossaryPetal =>
+      'Чәчәк яфрагы = шул ак кырларның берсе, ак стикеры өскә карый.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return '$total адымнан $current нчесе';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Барлык кырлар әйләндерелгән';
 }

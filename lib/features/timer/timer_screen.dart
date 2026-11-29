@@ -16,9 +16,11 @@ import 'model/timer_controller.dart';
 import 'model/timer_stats.dart';
 
 /// Speed timer: hold-to-start pad, optional inspection, penalties and
-/// ao5 / ao12 / ao100 / best statistics per cube size. Free play is kept
-/// distraction-free (no scramble text); only the daily challenge passes a
-/// fixed [scramble], which is shown above the pad.
+/// ao5 / ao12 / ao100 / best statistics per cube size. Free play shows a
+/// fresh WCA-style scramble above the pad (the refresh icon draws another
+/// one); the daily challenge passes a fixed [scramble] instead. While the
+/// inspection counts down and while the clock runs, everything but the pad
+/// is hidden.
 class TimerScreen extends ConsumerStatefulWidget {
   const TimerScreen({
     super.key,
@@ -45,8 +47,13 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
   late final Ticker _ticker = createTicker((_) {
     // Runs out the 15-second inspection (then the clock starts with +2).
     ref.read(timerProvider(_size).notifier).tick(_now());
+    _inspectionCue();
     setState(() {});
   });
+
+  /// The WCA inspection calls already given this countdown: 0 none, 1 the
+  /// 8-second one, 2 the 12-second one.
+  int _calls = 0;
 
   int _now() => ref.read(clockProvider)().millisecondsSinceEpoch;
 
@@ -54,11 +61,50 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
   void initState() {
     super.initState();
     final scramble = widget.scramble;
-    if (scramble != null) {
-      Future.microtask(() {
-        if (!mounted) return;
+    Future.microtask(() {
+      if (!mounted) return;
+      if (scramble != null) {
         ref.read(timerProvider(_size).notifier).useScramble(scramble);
-      });
+      } else {
+        _ensureScramble();
+      }
+    });
+  }
+
+  /// Free play: makes sure the selected size has a scramble to show.
+  void _ensureScramble() {
+    final state = ref.read(timerProvider(_size));
+    if (state.scramble == null && !state.fixedScramble) {
+      ref.read(timerProvider(_size).notifier).newScramble();
+    }
+  }
+
+  void _selectSize(int size) {
+    setState(() => _size = size);
+    Future.microtask(() {
+      if (mounted) _ensureScramble();
+    });
+  }
+
+  /// Gives the judge-style "8 seconds" and "12 seconds" inspection calls
+  /// as a gentle tick and a firmer double tap.
+  void _inspectionCue() {
+    final state = ref.read(timerProvider(_size));
+    final inspecting =
+        state.phase == TimerPhase.inspecting ||
+        (state.phase == TimerPhase.holding && state.holdFromInspection);
+    if (!inspecting) {
+      _calls = 0;
+      return;
+    }
+    final level = inspectionWarningLevel(_now() - state.inspectionStartedAt);
+    if (level <= _calls) return;
+    _calls = level;
+    final feedback = ref.read(feedbackProvider);
+    if (level == 1) {
+      feedback.step();
+    } else {
+      feedback.wrong();
     }
   }
 
@@ -114,7 +160,11 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
     final textTheme = Theme.of(context).textTheme;
     final state = ref.watch(timerProvider(_size));
     final notifier = ref.read(timerProvider(_size).notifier);
-    final busy = state.phase == TimerPhase.running;
+    // Focus mode: only the pad while inspecting and while timing.
+    final busy =
+        state.phase == TimerPhase.running ||
+        state.phase == TimerPhase.inspecting ||
+        (state.phase == TimerPhase.holding && state.holdFromInspection);
     _syncTicker(state.phase);
 
     ref.listen(timerProvider(_size).select((s) => s.history.length), (
@@ -175,14 +225,20 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
                 child: Column(
                   children: [
                     if (!busy && widget.scramble == null)
-                      _SizePicker(
-                        selected: _size,
-                        onSelect: (size) => setState(() => _size = size),
+                      _SizePicker(selected: _size, onSelect: _selectSize),
+                    // The scramble to solve: a fresh one in free play (with
+                    // a refresh icon), the fixed one in the daily challenge.
+                    if (!busy) ...[
+                      const SizedBox(height: AppSpace.sm),
+                      _ScrambleCard(
+                        state: state,
+                        onRefresh: widget.scramble == null
+                            ? () {
+                                ref.read(feedbackProvider).tap();
+                                notifier.newScramble();
+                              }
+                            : null,
                       ),
-                    // Daily challenge only: its fixed scramble.
-                    if (!busy && widget.scramble != null) ...[
-                      const SizedBox(height: AppSpace.md),
-                      _ScrambleCard(state: state),
                     ],
                     Expanded(
                       child: Listener(
@@ -203,7 +259,7 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
                       if (state.last != null)
                         _LastSolveActions(size: _size, state: state),
                     ],
-                    if (busy)
+                    if (state.phase == TimerPhase.running)
                       Text(
                         l10n.timerTapToStop,
                         style: textTheme.bodySmall?.copyWith(
@@ -248,9 +304,12 @@ class _SizePicker extends StatelessWidget {
 }
 
 class _ScrambleCard extends StatelessWidget {
-  const _ScrambleCard({required this.state});
+  const _ScrambleCard({required this.state, this.onRefresh});
 
   final TimerState state;
+
+  /// Free play: draws another scramble.
+  final VoidCallback? onRefresh;
 
   @override
   Widget build(BuildContext context) {
@@ -277,15 +336,28 @@ class _ScrambleCard extends StatelessWidget {
                   key: const ValueKey('timer-scramble'),
                   // Notation always reads left to right.
                   textDirection: TextDirection.ltr,
-                  style: textTheme.titleMedium?.copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                    letterSpacing: 0.5,
-                    height: 1.5,
-                  ),
+                  // Big-cube scrambles are long: a smaller font keeps the
+                  // pad roomy.
+                  style:
+                      (state.size >= 4
+                              ? textTheme.bodyMedium
+                              : textTheme.titleMedium)
+                          ?.copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                            letterSpacing: 0.5,
+                            height: 1.5,
+                          ),
                 ),
               ],
             ),
           ),
+          if (onRefresh case final refresh?)
+            IconButton(
+              key: const ValueKey('timer-new-scramble'),
+              tooltip: l10n.timerNewScramble,
+              onPressed: scramble == null ? null : refresh,
+              icon: const Icon(Icons.refresh_rounded),
+            ),
         ],
       ),
     );
@@ -326,7 +398,14 @@ class _TimeDisplay extends StatelessWidget {
         if (plus2) note = l10n.timerInspectPlus2(seconds);
       case TimerPhase.inspecting:
         time = '$secondsLeft';
-        color = AppColors.accentWarm;
+        // WCA calls: calm, amber from 8 seconds, red from 12 seconds.
+        color = switch (inspectionWarningLevel(
+          now - state.inspectionStartedAt,
+        )) {
+          0 => AppColors.textPrimary,
+          1 => AppColors.gold,
+          _ => AppColors.danger,
+        };
         hint = l10n.timerInspectTapReady;
       case TimerPhase.holding when state.holdFromInspection:
         time = _countdown(now - state.inspectionStartedAt);

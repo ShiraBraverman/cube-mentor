@@ -95,7 +95,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get speed => 'Speed';
 
   @override
-  String get xray => 'X-ray';
+  String get xray => 'X-ray: see through the cube';
 
   @override
   String get prime => 'Prime';
@@ -140,7 +140,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Drag a row to turn it · Drag the background to orbit';
 
   @override
-  String get notationPad => 'Notation pad';
+  String get notationPad => 'Move buttons';
 
   @override
   String get solve => 'Solve';
@@ -3090,4 +3090,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get holdReady => 'Ready, let\'s solve';
+
+  @override
+  String get timerNewScramble => 'New scramble';
+
+  @override
+  String get introDetailsToggle => 'How it works';
+
+  @override
+  String get glossaryDaisy =>
+      'Daisy = the yellow center with the four white edges around it, like a flower.';
+
+  @override
+  String get glossaryPetal =>
+      'Petal = one of those white edges, its white sticker facing up.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Move $current / $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Every edge flipped';
 }

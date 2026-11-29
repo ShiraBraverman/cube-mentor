@@ -89,36 +89,38 @@ class _PatternsScreenState extends ConsumerState<PatternsScreen> {
                     child: Padding(
                       padding: const EdgeInsetsDirectional.fromSTEB(
                         AppSpace.gutter,
-                        AppSpace.xxs,
+                        0,
                         AppSpace.gutter,
-                        AppSpace.md,
+                        AppSpace.xs,
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             l10n.patternsHint,
-                            style: textTheme.bodyMedium?.copyWith(
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: textTheme.bodySmall?.copyWith(
                               color: AppColors.textSecondary,
                             ),
                           ),
-                          const SizedBox(height: AppSpace.md),
-                          Wrap(
-                            spacing: AppSpace.xs,
-                            runSpacing: AppSpace.xs,
+                          const SizedBox(height: AppSpace.xs),
+                          // One compact row of five equal chips (size over
+                          // pattern count) that fits a 360 dp phone, so the
+                          // patterns start right below it.
+                          Row(
+                            key: const ValueKey('patterns-sizes'),
                             children: [
-                              for (final (i, size) in kCubeSizes.indexed)
-                                ChoiceChip(
-                                  key: ValueKey('patterns-size-$size'),
-                                  label: Text(
-                                    l10n.patternsSizeChip(
-                                      l10n.cubeSizeLabel(size),
-                                      patternsFor(size).length,
-                                    ),
+                              for (final (i, size) in kCubeSizes.indexed) ...[
+                                if (i > 0) const SizedBox(width: AppSpace.xxs),
+                                Expanded(
+                                  child: _SizeChip(
+                                    size: size,
+                                    selected: i == _page,
+                                    onSelected: () => _goTo(i),
                                   ),
-                                  selected: i == _page,
-                                  onSelected: (_) => _goTo(i),
                                 ),
+                              ],
                             ],
                           ),
                         ],
@@ -134,6 +136,77 @@ class _PatternsScreenState extends ConsumerState<PatternsScreen> {
                       itemBuilder: (context, i) =>
                           _PatternGrid(size: kCubeSizes[i]),
                     ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A size chip: the size in bold over a small grid icon and its number of
+/// patterns (spelled out in the tooltip and for screen readers).
+class _SizeChip extends StatelessWidget {
+  const _SizeChip({
+    required this.size,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final int size;
+  final bool selected;
+  final VoidCallback onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final count = patternsFor(size).length;
+    final color = selected ? AppColors.textPrimary : AppColors.textSecondary;
+    return Tooltip(
+      message: l10n.patternsSizeChip(l10n.cubeSizeLabel(size), count),
+      excludeFromSemantics: true,
+      child: Semantics(
+        label: l10n.patternsSizeChip(l10n.cubeSizeLabel(size), count),
+        excludeSemantics: true,
+        selected: selected,
+        button: true,
+        child: ChoiceChip(
+          key: ValueKey('patterns-size-$size'),
+          showCheckmark: false,
+          visualDensity: VisualDensity.compact,
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          labelPadding: EdgeInsets.zero,
+          selected: selected,
+          onSelected: (_) => onSelected(),
+          label: SizedBox(
+            width: double.infinity,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    l10n.cubeSizeLabel(size),
+                    style: textTheme.labelLarge?.copyWith(
+                      color: color,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.grid_view_rounded, size: 11, color: color),
+                      const SizedBox(width: 3),
+                      Text(
+                        '$count',
+                        key: ValueKey('patterns-size-$size-count'),
+                        style: textTheme.labelSmall?.copyWith(color: color),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -258,6 +331,7 @@ class _PatternCard extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final moves = pattern.movesFor(size);
     final name = patternName(l10n, pattern.id);
+    final subtitle = patternSubtitle(l10n, pattern.id);
     final left = timeLeft;
     return GlassCard(
       key: ValueKey('pattern-${pattern.id}'),
@@ -297,9 +371,19 @@ class _PatternCard extends ConsumerWidget {
             name,
             style: textTheme.titleSmall,
             textAlign: TextAlign.center,
-            maxLines: 2,
+            maxLines: subtitle == null ? 2 : 1,
             overflow: TextOverflow.ellipsis,
           ),
+          // Jargon names get a plain-language line (e.g. Superflip).
+          if (subtitle != null)
+            Text(
+              subtitle,
+              key: ValueKey('pattern-${pattern.id}-subtitle'),
+              style: textTheme.labelSmall?.copyWith(color: AppColors.gold),
+              textAlign: TextAlign.center,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           Text(
             left == null
                 ? l10n.solveSummary(moves.length)

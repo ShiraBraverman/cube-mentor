@@ -96,7 +96,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get speed => 'Bilis';
 
   @override
-  String get xray => 'X-ray';
+  String get xray => 'X-ray: tingnan ang loob ng cube';
 
   @override
   String get prime => 'Prime';
@@ -141,7 +141,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'I-drag ang isang hilera para paikutin · I-drag ang background para iikot ang view';
 
   @override
-  String get notationPad => 'Notation pad';
+  String get notationPad => 'Mga button ng galaw';
 
   @override
   String get solve => 'Lutasin';
@@ -3060,4 +3060,26 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get holdReady => 'Handa na, simulan natin';
+
+  @override
+  String get timerNewScramble => 'Bagong scramble';
+
+  @override
+  String get introDetailsToggle => 'Paano ito gumagana';
+
+  @override
+  String get glossaryDaisy =>
+      'Daisy = ang dilaw na center na may apat na puting edge sa paligid, parang bulaklak.';
+
+  @override
+  String get glossaryPetal =>
+      'Talulot = isa sa mga puting edge na iyon, nakataas ang puting sticker.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Galaw $current / $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Nakabaligtad ang lahat ng edge';
 }

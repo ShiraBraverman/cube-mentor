@@ -357,9 +357,20 @@ void main() {
         expect(
           find.descendant(
             of: find.byKey(ValueKey('patterns-size-$size')),
-            matching: find.text('$size×$size • $count patterns'),
+            matching: find.text('$count'),
           ),
           findsOneWidget,
+        );
+        expect(
+          tester
+              .widget<Tooltip>(
+                find.ancestor(
+                  of: find.byKey(ValueKey('patterns-size-$size')),
+                  matching: find.byType(Tooltip),
+                ),
+              )
+              .message,
+          '$size×$size • $count patterns',
         );
       }
       // No global unlock banner or countdown, no "Free" badge.

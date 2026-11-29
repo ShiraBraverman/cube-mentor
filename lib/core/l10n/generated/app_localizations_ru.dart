@@ -96,7 +96,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get speed => 'Скорость';
 
   @override
-  String get xray => 'Рентген';
+  String get xray => 'Рентген: видеть кубик насквозь';
 
   @override
   String get prime => 'Обратный';
@@ -143,7 +143,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Потяните ряд, чтобы повернуть его · Потяните фон, чтобы вращать вид';
 
   @override
-  String get notationPad => 'Панель нотации';
+  String get notationPad => 'Кнопки ходов';
 
   @override
   String get solve => 'Собрать';
@@ -3137,4 +3137,26 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get holdReady => 'Готово, собираем';
+
+  @override
+  String get timerNewScramble => 'Новый скрамбл';
+
+  @override
+  String get introDetailsToggle => 'Как это работает';
+
+  @override
+  String get glossaryDaisy =>
+      'Ромашка = жёлтый центр и четыре белых ребра вокруг него, как цветок.';
+
+  @override
+  String get glossaryPetal =>
+      'Лепесток = одно из этих белых рёбер, белой наклейкой вверх.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Ход $current из $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Все рёбра перевёрнуты';
 }

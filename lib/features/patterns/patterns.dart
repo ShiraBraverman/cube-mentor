@@ -221,3 +221,10 @@ String patternName(AppLocalizations l10n, String id) => switch (id) {
   'plusMinus' => l10n.patternPlusMinus,
   _ => id,
 };
+
+/// A plain-language line under a pattern whose name is cubing jargon; null
+/// when the name speaks for itself.
+String? patternSubtitle(AppLocalizations l10n, String id) => switch (id) {
+  'superflip' => l10n.patternSuperflipSub,
+  _ => null,
+};

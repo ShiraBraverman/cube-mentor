@@ -145,6 +145,28 @@ PieceGroup? pieceGroupOf(int id, int size) {
   return PieceGroup.middleEdges;
 }
 
+/// The pieces of [cube] that lesson [id] is about ([focus], drawn bright)
+/// and the ones that do not matter yet ([muted], drawn gray). Pieces the
+/// lesson takes as already solved, and centers in lessons that treat them
+/// as given, stay in color; lessons about the whole cube mute nothing.
+({Set<int> focus, Set<int> muted}) goalPieces(String id, CubeState cube) {
+  final spec = lessonGoal(id);
+  final focus = <int>{};
+  final muted = <int>{};
+  if (spec.target.isNotEmpty) {
+    for (final cubie in cube.cubies) {
+      final group = pieceGroupOf(cubie.id, cube.size);
+      if (group == null) continue;
+      if (spec.target.contains(group)) {
+        focus.add(cubie.id);
+      } else if (!spec.done.contains(group)) {
+        muted.add(cubie.id);
+      }
+    }
+  }
+  return (focus: Set.unmodifiable(focus), muted: Set.unmodifiable(muted));
+}
+
 /// Everything the intro card needs to show a lesson's goal: the cube before
 /// and after, the moves morphing one into the other, and how to color each
 /// piece.
@@ -177,26 +199,13 @@ class GoalPreviewData {
     }
     final start = goal.applyAll(moves.reversed.map((m) => m.inverse));
 
-    final spec = lessonGoal(lesson.id);
-    final focus = <int>{};
-    final muted = <int>{};
-    if (spec.target.isNotEmpty) {
-      for (final cubie in goal.cubies) {
-        final group = pieceGroupOf(cubie.id, size);
-        if (group == null) continue;
-        if (spec.target.contains(group)) {
-          focus.add(cubie.id);
-        } else if (!spec.done.contains(group)) {
-          muted.add(cubie.id);
-        }
-      }
-    }
+    final (:focus, :muted) = goalPieces(lesson.id, goal);
     return GoalPreviewData(
       start: start,
       goal: goal,
       moves: List.unmodifiable(moves),
-      focus: Set.unmodifiable(focus),
-      muted: Set.unmodifiable(muted),
+      focus: focus,
+      muted: muted,
     );
   }
 

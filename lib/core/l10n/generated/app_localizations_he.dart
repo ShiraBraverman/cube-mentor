@@ -92,7 +92,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get speed => 'מהירות';
 
   @override
-  String get xray => 'רנטגן';
+  String get xray => 'רנטגן: לראות דרך הקובייה';
 
   @override
   String get prime => 'הפוך';
@@ -137,7 +137,7 @@ class AppLocalizationsHe extends AppLocalizations {
       'גררו שורה כדי לסובב אותה · גררו את הרקע כדי לסובב את הקובייה';
 
   @override
-  String get notationPad => 'לוח סימונים';
+  String get notationPad => 'כפתורי מהלכים';
 
   @override
   String get solve => 'פתרון';
@@ -419,7 +419,7 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get scanManualInput => 'הזנת צבעים ידנית';
+  String get scanManualInput => 'הזנה ידנית';
 
   @override
   String get scanUseCamera => 'סריקה במצלמה';
@@ -3072,4 +3072,26 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get holdReady => 'מוכנים, בואו נפתור';
+
+  @override
+  String get timerNewScramble => 'ערבוב חדש';
+
+  @override
+  String get introDetailsToggle => 'איך זה עובד';
+
+  @override
+  String get glossaryDaisy =>
+      'חרצית = המרכז הצהוב עם ארבעת הקצוות הלבנים סביבו, כמו פרח.';
+
+  @override
+  String get glossaryPetal =>
+      'עלה כותרת = אחד מהקצוות הלבנים האלה, כשהמדבקה הלבנה פונה למעלה.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'מהלך $current מתוך $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'כל הקצוות הפוכים';
 }

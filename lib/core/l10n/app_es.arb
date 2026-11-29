@@ -26,7 +26,7 @@
   "reset": "Reiniciar",
   "undo": "Deshacer",
   "speed": "Velocidad",
-  "xray": "Rayos X",
+  "xray": "Rayos X: ver a través del cubo",
   "prime": "Prima",
   "wide": "Doble",
   "layer": "Capa {index}",
@@ -37,7 +37,7 @@
   "solved": "Resuelto",
   "scrambled": "Mezclado",
   "orbitHint": "Arrastra una fila para girarla · Arrastra el fondo para rotar la vista",
-  "notationPad": "Teclado de notación",
+  "notationPad": "Botones de movimientos",
   "solve": "Resolver",
   "solving": "Resolviendo…",
   "solveFast": "Solución rápida",
@@ -829,5 +829,11 @@
   "holdTitle": "Sujeta el cubo así",
   "holdFlipBack": "La última cara que escaneaste fue la inferior. Inclina la parte de arriba hacia ti una vez, para que la primera cara escaneada vuelva a mirarte.",
   "holdPromptScanned": "Sujeta el cubo como al escanear la primera cara: esa cara hacia ti y la misma cara arriba.",
-  "holdReady": "Listo, a resolver"
+  "holdReady": "Listo, a resolver",
+  "timerNewScramble": "Nueva mezcla",
+  "introDetailsToggle": "Cómo funciona",
+  "glossaryDaisy": "Margarita = el centro amarillo con las cuatro aristas blancas alrededor, como una flor.",
+  "glossaryPetal": "Pétalo = una de esas aristas blancas, con su pegatina blanca hacia arriba.",
+  "lessonMoveOf": "Movimiento {current} de {total}",
+  "patternSuperflipSub": "Todas las aristas volteadas"
 }

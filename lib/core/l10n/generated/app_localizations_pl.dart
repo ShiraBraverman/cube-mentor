@@ -96,7 +96,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get speed => 'Prędkość';
 
   @override
-  String get xray => 'Prześwietlenie';
+  String get xray => 'Prześwietlenie: zobacz wnętrze kostki';
 
   @override
   String get prime => 'Odwrotny';
@@ -143,7 +143,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Przeciągnij rząd, aby go obrócić · Przeciągnij tło, aby obrócić widok';
 
   @override
-  String get notationPad => 'Panel notacji';
+  String get notationPad => 'Przyciski ruchów';
 
   @override
   String get solve => 'Ułóż';
@@ -3136,4 +3136,26 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get holdReady => 'Gotowe, układamy';
+
+  @override
+  String get timerNewScramble => 'Nowy scramble';
+
+  @override
+  String get introDetailsToggle => 'Jak to działa';
+
+  @override
+  String get glossaryDaisy =>
+      'Stokrotka = żółty środek z czterema białymi krawędziami wokół, jak kwiatek.';
+
+  @override
+  String get glossaryPetal =>
+      'Płatek = jedna z tych białych krawędzi, białą naklejką do góry.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return 'Ruch $current z $total';
+  }
+
+  @override
+  String get patternSuperflipSub => 'Wszystkie krawędzie odwrócone';
 }

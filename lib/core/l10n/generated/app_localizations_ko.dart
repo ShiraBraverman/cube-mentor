@@ -92,7 +92,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get speed => '속도';
 
   @override
-  String get xray => '투시';
+  String get xray => '투시: 큐브 속까지 보기';
 
   @override
   String get prime => '역방향';
@@ -135,7 +135,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get orbitHint => '줄을 드래그해 돌리기 · 배경을 드래그해 시점 회전';
 
   @override
-  String get notationPad => '기호 패드';
+  String get notationPad => '회전 버튼';
 
   @override
   String get solve => '풀기';
@@ -2890,4 +2890,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get holdReady => '준비 완료, 풀어 봐요';
+
+  @override
+  String get timerNewScramble => '새 스크램블';
+
+  @override
+  String get introDetailsToggle => '이렇게 돼요';
+
+  @override
+  String get glossaryDaisy => '데이지 = 노란색 센터와 그 둘레의 흰색 엣지 네 개, 꽃처럼 생겼어요.';
+
+  @override
+  String get glossaryPetal => '꽃잎 = 그 흰색 엣지 중 하나, 흰색 스티커가 위를 봐요.';
+
+  @override
+  String lessonMoveOf(int current, int total) {
+    return '$total수 중 $current번째';
+  }
+
+  @override
+  String get patternSuperflipSub => '모든 엣지가 뒤집힘';
 }

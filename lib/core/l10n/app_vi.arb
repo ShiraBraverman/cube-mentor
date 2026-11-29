@@ -26,7 +26,7 @@
   "reset": "Đặt lại",
   "undo": "Hoàn tác",
   "speed": "Tốc độ",
-  "xray": "Nhìn xuyên",
+  "xray": "Nhìn xuyên: thấy cả mặt khuất của khối",
   "prime": "Ngược",
   "wide": "Tầng kép",
   "layer": "Tầng {index}",
@@ -37,7 +37,7 @@
   "solved": "Đã giải",
   "scrambled": "Đã xáo trộn",
   "orbitHint": "Kéo một hàng để xoay · Kéo nền để xoay góc nhìn",
-  "notationPad": "Bảng ký hiệu",
+  "notationPad": "Nút xoay",
   "solve": "Giải",
   "solving": "Đang giải…",
   "solveFast": "Giải nhanh",
@@ -829,5 +829,11 @@
   "holdTitle": "Cầm khối như thế này",
   "holdFlipBack": "Mặt bạn quét cuối cùng là mặt dưới. Nghiêng phần trên về phía bạn một lần để mặt quét đầu tiên lại hướng về bạn.",
   "holdPromptScanned": "Cầm khối như khi quét mặt đầu tiên: mặt đó hướng về bạn, cùng mặt đó ở trên.",
-  "holdReady": "Sẵn sàng, giải thôi"
+  "holdReady": "Sẵn sàng, giải thôi",
+  "timerNewScramble": "Xáo trộn mới",
+  "introDetailsToggle": "Cách hoạt động",
+  "glossaryDaisy": "Bông hoa = tâm vàng cùng bốn cạnh trắng xung quanh, giống một bông hoa.",
+  "glossaryPetal": "Cánh hoa = một trong các cạnh trắng đó, nhãn trắng hướng lên.",
+  "lessonMoveOf": "Bước {current}/{total}",
+  "patternSuperflipSub": "Mọi cạnh đều bị lật"
 }
