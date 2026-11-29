@@ -2869,7 +2869,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String settingsDailyReminderDesc(String time) {
-    return '若今天的挑战还未完成,在 $time 提醒你';
+    return '若今天的挑战还未完成，在 $time 提醒你';
   }
 
   @override
@@ -2879,7 +2879,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reminderPermissionDenied =>
-      '通知已被屏蔽。请在手机设置中允许 CubeMentor 发送通知,以便接收提醒。';
+      '通知已被屏蔽。请在手机设置中允许 CubeMentor 发送通知，以便接收提醒。';
 
   @override
   String get reminderChannelName => '每日挑战提醒';
@@ -2888,11 +2888,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reminderNotificationTitle => '你的每日挑战在等你';
 
   @override
-  String get reminderNotificationBody => '新的打乱已就绪。花几分钟就能保持连续记录!';
+  String get reminderNotificationBody => '新的打乱已就绪。花几分钟就能保持连续记录！';
 
   @override
   String dailyReminderOffer(String time) {
-    return '要在 $time 提醒你明天的挑战吗?';
+    return '要在 $time 提醒你明天的挑战吗？';
   }
 
   @override
@@ -2903,14 +2903,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyRemindersBody =>
-      '每日提醒默认关闭,只有你开启后才会生效。提醒由系统在你的设备上安排,不会向我们或任何人发送任何内容。你可以随时在设置中关闭。';
+      '每日提醒默认关闭，只有你开启后才会生效。提醒由系统在你的设备上安排，不会向我们或任何人发送任何内容。你可以随时在设置中关闭。';
 
   @override
   String get privacyDiagnosticsTitle => '崩溃报告';
 
   @override
   String get privacyDiagnosticsBody =>
-      '本应用没有自己的崩溃报告服务。如果你允许手机与 Google 共享使用情况和诊断数据,Google Play 可能会按其自身政策接收崩溃和性能报告;我们只能看到汇总的统计数据。';
+      '本应用没有自己的崩溃报告服务。如果你允许手机与 Google 共享使用情况和诊断数据，Google Play 可能会按其自身政策接收崩溃和性能报告；我们只能看到汇总的统计数据。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5791,7 +5791,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String settingsDailyReminderDesc(String time) {
-    return '若今天的挑戰尚未完成,於 $time 提醒你';
+    return '若今天的挑戰尚未完成，於 $time 提醒你';
   }
 
   @override
@@ -5801,7 +5801,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get reminderPermissionDenied =>
-      '通知已遭封鎖。請在手機設定中允許 CubeMentor 傳送通知,才能收到提醒。';
+      '通知已遭封鎖。請在手機設定中允許 CubeMentor 傳送通知，才能收到提醒。';
 
   @override
   String get reminderChannelName => '每日挑戰提醒';
@@ -5810,11 +5810,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get reminderNotificationTitle => '你的每日挑戰正在等你';
 
   @override
-  String get reminderNotificationBody => '新的打亂已準備好。花幾分鐘就能維持連續紀錄!';
+  String get reminderNotificationBody => '新的打亂已準備好。花幾分鐘就能維持連續紀錄！';
 
   @override
   String dailyReminderOffer(String time) {
-    return '要在 $time 提醒你明天的挑戰嗎?';
+    return '要在 $time 提醒你明天的挑戰嗎？';
   }
 
   @override
@@ -5825,12 +5825,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get privacyRemindersBody =>
-      '每日提醒預設為關閉,只有在你開啟後才會生效。提醒由系統在你的裝置上排定,不會傳送任何內容給我們或其他人。你可以隨時在設定中關閉。';
+      '每日提醒預設為關閉，只有在你開啟後才會生效。提醒由系統在你的裝置上排定，不會傳送任何內容給我們或其他人。你可以隨時在設定中關閉。';
 
   @override
   String get privacyDiagnosticsTitle => '當機報告';
 
   @override
   String get privacyDiagnosticsBody =>
-      '本應用程式沒有自己的當機回報服務。如果你允許手機與 Google 分享使用情形和診斷資料,Google Play 可能會依其自身政策接收當機與效能報告;我們只會看到彙總的統計資料。';
+      '本應用程式沒有自己的當機回報服務。如果你允許手機與 Google 分享使用情形和診斷資料，Google Play 可能會依其自身政策接收當機與效能報告；我們只會看到彙總的統計資料。';
 }

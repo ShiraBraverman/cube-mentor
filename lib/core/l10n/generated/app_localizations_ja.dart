@@ -2927,11 +2927,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get reminderNotificationTitle => 'デイリーチャレンジが待っています';
 
   @override
-  String get reminderNotificationBody => '新しいスクランブルの準備ができました。数分で連続記録をキープ!';
+  String get reminderNotificationBody => '新しいスクランブルの準備ができました。数分で連続記録をキープ！';
 
   @override
   String dailyReminderOffer(String time) {
-    return '明日のチャレンジを$timeにお知らせしますか?';
+    return '明日のチャレンジを$timeにお知らせしますか？';
   }
 
   @override
