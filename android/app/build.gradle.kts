@@ -19,8 +19,10 @@ val hasReleaseKeystore = keystorePropertiesFile.exists()
 
 android {
     namespace = "com.cubementor.cube_mentor"
-    // Android 16 (API 36).
-    compileSdk = 36
+    // Compiles against API 37: flutter_local_notifications and
+    // androidx.core 1.19 require it. Runtime behavior follows targetSdk
+    // (Android 16, API 36) below, which stays unchanged.
+    compileSdk = 37
     // NDK r27+ links 16 KB-page-aligned shared libraries for Android 15+
     // devices with 16 KB memory pages (Play requirement for targetSdk 35+).
     ndkVersion = "28.2.13676358" // NDK r28 (>= r27)

@@ -4,7 +4,8 @@
 
 | Setting | Value | Where |
 | --- | --- | --- |
-| `compileSdk` / `targetSdk` | 36 (Android 16) | `app/build.gradle.kts` |
+| `compileSdk` | 37 (required by `flutter_local_notifications` / `androidx.core` 1.19) | `app/build.gradle.kts` |
+| `targetSdk` | 36 (Android 16) | `app/build.gradle.kts` |
 | `minSdk` | 24 (required by `google_mobile_ads`) | `app/build.gradle.kts` |
 | NDK | r28 (`28.2.13676358`) | `app/build.gradle.kts` |
 | 16 KB memory pages | `ANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON` plus `-Wl,-z,max-page-size=16384` and `-Wl,-z,common-page-size=16384` on `libcubementor.so` | `app/build.gradle.kts`, `../src/cpp/CMakeLists.txt` |
