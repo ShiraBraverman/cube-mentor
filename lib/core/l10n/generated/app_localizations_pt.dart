@@ -40,9 +40,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get cubeLevel6 => 'Mestre';
 
   @override
-  String get cubeComingSoon => 'Novo cubo em breve';
-
-  @override
   String get carouselPrevious => 'Cubo anterior';
 
   @override
@@ -2565,6 +2562,37 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homePractice => 'Cronómetro e desafio diário';
 
   @override
+  String get homeTapToPlay => 'Toca no cubo para jogar em 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Câmara ou introdução manual';
+
+  @override
+  String get homeAcademyDesc => 'Lições passo a passo';
+
+  @override
+  String get homePatternsDesc => 'Padrões 3D incríveis';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'O desafio de hoje espera-te';
+
+  @override
   String get scanChoiceSubtitle => 'Como queres começar?';
 
   @override
@@ -2573,13 +2601,6 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Mostra cada face à câmara e obtém a solução.';
-
-  @override
-  String get scanChoice3d => 'Abrir cubo 3D';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Roda um cubo virtual, baralha-o e resolve-o passo a passo.';
 
   @override
   String get academyAllSizes => 'Todos os tamanhos';
@@ -2889,32 +2910,27 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'O CubeMentor ajuda-te a resolver, aprender e praticar qualquer cubo de 2×2 a 6×6, totalmente offline.';
+      'Resolve, aprende e joga com cubos de 2×2 a 6×6.';
 
   @override
   String get onboardingScanTitle => 'Digitaliza e resolve em segundos';
 
   @override
-  String get onboardingScanBody =>
-      'Mostra cada face à câmara (ou introduz as cores) e segue a solução em 3D movimento a movimento.';
+  String get onboardingScanBody => 'Aponta a câmara e segue a solução em 3D.';
 
   @override
   String get onboardingLearnTitle => 'Aprenda na Academia';
 
   @override
   String get onboardingLearnBody =>
-      'Domine o método por camadas em lições curtas, com um cubo 3D que mostra cada movimento.';
-
-  @override
-  String get onboardingPatternsTitle => 'Padrões fixes e Playground 3D';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Transforme qualquer cubo de 2×2 a 6×6 em padrões vistosos, ou rode e baralhe à vontade no Playground. Arraste o cubo para o rodar; toque num tamanho para mudar.';
+      'Lições curtas levam-te do zero ao cubo resolvido.';
 
   @override
   String get scanChoiceManualDesc =>
       'Introduz as cores de cada face, autocolante a autocolante.';
+
+  @override
+  String get scanChoiceManual => 'Introduzir cores manualmente';
 
   @override
   String get scanTryAgain => 'Tentar novamente';
@@ -3055,9 +3071,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get cubeLevel6 => 'Mestre';
-
-  @override
-  String get cubeComingSoon => 'Novo cubo em breve';
 
   @override
   String get carouselPrevious => 'Cubo anterior';
@@ -5576,6 +5589,37 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get homePractice => 'Cronômetro e desafio diário';
 
   @override
+  String get homeTapToPlay => 'Toque no cubo para jogar em 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Câmera ou entrada manual';
+
+  @override
+  String get homeAcademyDesc => 'Aulas passo a passo';
+
+  @override
+  String get homePatternsDesc => 'Padrões 3D incríveis';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'O desafio de hoje te espera';
+
+  @override
   String get scanChoiceSubtitle => 'Como você quer começar?';
 
   @override
@@ -5584,13 +5628,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get scanChoiceCameraDesc =>
       'Mostre cada face para a câmera e receba a solução.';
-
-  @override
-  String get scanChoice3d => 'Abrir cubo 3D';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Gire um cubo virtual, embaralhe e resolva passo a passo.';
 
   @override
   String get academyAllSizes => 'Todos os tamanhos';
@@ -5900,32 +5937,27 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get onboardingWhatBody =>
-      'O CubeMentor ajuda você a resolver, aprender e praticar qualquer cubo de 2×2 a 6×6, totalmente offline.';
+      'Resolva, aprenda e jogue com cubos de 2×2 a 6×6.';
 
   @override
   String get onboardingScanTitle => 'Escaneie e resolva em segundos';
 
   @override
-  String get onboardingScanBody =>
-      'Mostre cada face para a câmera (ou insira as cores) e siga a solução em 3D movimento por movimento.';
+  String get onboardingScanBody => 'Aponte a câmera e siga a solução em 3D.';
 
   @override
   String get onboardingLearnTitle => 'Aprenda na Academia';
 
   @override
   String get onboardingLearnBody =>
-      'Domine o método de camadas em lições curtas, com um cubo 3D que mostra cada movimento.';
-
-  @override
-  String get onboardingPatternsTitle => 'Padrões incríveis e Playground 3D';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Transforme qualquer cubo de 2×2 a 6×6 em padrões chamativos, ou gire e embaralhe à vontade no Playground. Arraste o cubo para girá-lo; toque em um tamanho para trocar.';
+      'Aulas curtas levam você do zero ao cubo resolvido.';
 
   @override
   String get scanChoiceManualDesc =>
       'Insira as cores de cada face, adesivo por adesivo.';
+
+  @override
+  String get scanChoiceManual => 'Inserir cores manualmente';
 
   @override
   String get scanTryAgain => 'Tentar de novo';

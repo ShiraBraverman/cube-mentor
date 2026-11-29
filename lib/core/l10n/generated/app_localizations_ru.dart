@@ -40,9 +40,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get cubeLevel6 => 'Мастер';
 
   @override
-  String get cubeComingSoon => 'Скоро новый кубик';
-
-  @override
   String get carouselPrevious => 'Предыдущий кубик';
 
   @override
@@ -2597,6 +2594,39 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homePractice => 'Таймер и задание дня';
 
   @override
+  String get homeTapToPlay => 'Нажмите на кубик, чтобы играть в 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Камера или ручной ввод';
+
+  @override
+  String get homeAcademyDesc => 'Уроки шаг за шагом';
+
+  @override
+  String get homePatternsDesc => 'Эффектные 3D-узоры';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Задание дня ждёт вас';
+
+  @override
   String get scanChoiceSubtitle => 'С чего начнём?';
 
   @override
@@ -2605,13 +2635,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Покажите камере каждую грань и получите решение.';
-
-  @override
-  String get scanChoice3d => 'Открыть 3D-кубик';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Вращайте виртуальный кубик, запутайте его и соберите шаг за шагом.';
 
   @override
   String get academyAllSizes => 'Все размеры';
@@ -2921,32 +2944,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor помогает собирать, изучать и тренировать любые кубики от 2×2 до 6×6 — полностью офлайн.';
+      'Собирайте, учитесь и играйте с кубиками от 2×2 до 6×6.';
 
   @override
   String get onboardingScanTitle => 'Сканируйте и собирайте за секунды';
 
   @override
-  String get onboardingScanBody =>
-      'Покажите камере каждую грань (или введите цвета) и следуйте 3D-решению ход за ходом.';
+  String get onboardingScanBody => 'Наведите камеру и следуйте 3D-решению.';
 
   @override
   String get onboardingLearnTitle => 'Учитесь в Академии';
 
   @override
   String get onboardingLearnBody =>
-      'Освойте послойную сборку короткими уроками — 3D-кубик покажет каждый ход.';
-
-  @override
-  String get onboardingPatternsTitle => 'Крутые узоры и 3D-песочница';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Превратите любой кубик от 2×2 до 6×6 в эффектный узор или крутите и запутывайте его в песочнице. Потяните кубик, чтобы повернуть; нажмите на размер, чтобы сменить.';
+      'Короткие уроки: от нуля до собранного кубика.';
 
   @override
   String get scanChoiceManualDesc =>
       'Введите цвета каждой грани, наклейку за наклейкой.';
+
+  @override
+  String get scanChoiceManual => 'Ввести цвета вручную';
 
   @override
   String get scanTryAgain => 'Повторить';

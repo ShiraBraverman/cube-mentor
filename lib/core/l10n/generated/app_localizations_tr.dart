@@ -39,9 +39,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get cubeLevel6 => 'Usta';
 
   @override
-  String get cubeComingSoon => 'Yeni küp çok yakında';
-
-  @override
   String get carouselPrevious => 'Önceki küp';
 
   @override
@@ -2503,6 +2500,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homePractice => 'Zamanlayıcı ve Günlük Görev';
 
   @override
+  String get homeTapToPlay => '3D oynamak için küpe dokun';
+
+  @override
+  String get homeScanSolveDesc => 'Kamera veya elle giriş';
+
+  @override
+  String get homeAcademyDesc => 'Adım adım dersler';
+
+  @override
+  String get homePatternsDesc => 'Göz alıcı 3D desenler';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gün',
+      one: '1 gün',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Bugünün görevi seni bekliyor';
+
+  @override
   String get scanChoiceSubtitle => 'Nasıl başlamak istersin?';
 
   @override
@@ -2510,13 +2538,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scanChoiceCameraDesc => 'Her yüzü kameraya göster ve çözümü al.';
-
-  @override
-  String get scanChoice3d => '3D küpü aç';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Sanal bir küpü çevir, karıştır ve adım adım çöz.';
 
   @override
   String get academyAllSizes => 'Tüm boyutlar';
@@ -2826,32 +2847,26 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor, 2×2’den 6×6’ya kadar her küpü çözmene, öğrenmene ve çalışmana yardım eder; tamamen çevrimdışı.';
+      '2×2’den 6×6’ya her küpü çöz, öğren ve oyna.';
 
   @override
   String get onboardingScanTitle => 'Saniyeler içinde tara ve çöz';
 
   @override
-  String get onboardingScanBody =>
-      'Her yüzü kameraya göster (ya da renkleri gir) ve 3D çözümü hamle hamle takip et.';
+  String get onboardingScanBody => 'Kamerayı tut, 3D çözümü takip et.';
 
   @override
   String get onboardingLearnTitle => 'Akademide öğren';
 
   @override
-  String get onboardingLearnBody =>
-      'Katman katman yöntemini kısa derslerle öğren; 3D küp her hamleyi gösterir.';
-
-  @override
-  String get onboardingPatternsTitle => 'Havalı desenler ve 3D Oyun Alanı';
-
-  @override
-  String get onboardingPatternsBody =>
-      '2×2\'den 6×6\'ya her küpü göz alıcı desenlere dönüştür ya da Oyun Alanı\'nda serbestçe çevir ve karıştır. Döndürmek için küpü sürükle; değiştirmek için bir boyuta dokun.';
+  String get onboardingLearnBody => 'Kısa derslerle sıfırdan çözülmüş küpe.';
 
   @override
   String get scanChoiceManualDesc =>
       'Her yüzün renklerini çıkartma çıkartma gir.';
+
+  @override
+  String get scanChoiceManual => 'Renkleri elle gir';
 
   @override
   String get scanTryAgain => 'Tekrar dene';

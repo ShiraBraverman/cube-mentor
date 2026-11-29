@@ -39,9 +39,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cubeLevel6 => '大师';
 
   @override
-  String get cubeComingSoon => '新魔方即将推出';
-
-  @override
   String get carouselPrevious => '上一个魔方';
 
   @override
@@ -2327,6 +2324,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homePractice => '计时器与每日挑战';
 
   @override
+  String get homeTapToPlay => '点击魔方，在 3D 中玩';
+
+  @override
+  String get homeScanSolveDesc => '相机或手动输入';
+
+  @override
+  String get homeAcademyDesc => '分步课程';
+
+  @override
+  String get homePatternsDesc => '炫酷 3D 花样';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => '今日挑战等你来';
+
+  @override
   String get scanChoiceSubtitle => '想怎么开始？';
 
   @override
@@ -2334,12 +2361,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scanChoiceCameraDesc => '把每个面对准相机，即可获得解法。';
-
-  @override
-  String get scanChoice3d => '打开 3D 魔方';
-
-  @override
-  String get scanChoice3dDesc => '转动虚拟魔方，打乱后一步步还原。';
 
   @override
   String get academyAllSizes => '全部尺寸';
@@ -2642,30 +2663,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingWhatTitle => '你的魔方好帮手';
 
   @override
-  String get onboardingWhatBody =>
-      'CubeMentor 帮你还原、学习和练习从 2×2 到 6×6 的每一种魔方，完全离线可用。';
+  String get onboardingWhatBody => '从 2×2 到 6×6，还原、学习、畅玩。';
 
   @override
   String get onboardingScanTitle => '几秒钟扫描并还原';
 
   @override
-  String get onboardingScanBody => '把每个面对准相机（或手动点选颜色），然后跟着 3D 解法一步步操作。';
+  String get onboardingScanBody => '对准相机，跟着 3D 解法走。';
 
   @override
   String get onboardingLearnTitle => '在学院里学习';
 
   @override
-  String get onboardingLearnBody => '通过简短的课程掌握层先法，3D 魔方会演示每一步。';
-
-  @override
-  String get onboardingPatternsTitle => '炫酷图案与 3D 游乐场';
-
-  @override
-  String get onboardingPatternsBody =>
-      '把 2×2 到 6×6 的任意魔方变成吸睛图案，或在游乐场里自由转动和打乱。拖动魔方即可旋转，点按尺寸即可切换。';
+  String get onboardingLearnBody => '短小课程，带你从零到还原。';
 
   @override
   String get scanChoiceManualDesc => '逐个贴纸点选每个面的颜色。';
+
+  @override
+  String get scanChoiceManual => '手动输入颜色';
 
   @override
   String get scanTryAgain => '重试';
@@ -2799,9 +2815,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get cubeLevel6 => '大師';
-
-  @override
-  String get cubeComingSoon => '新方塊即將推出';
 
   @override
   String get carouselPrevious => '上一顆方塊';
@@ -5103,6 +5116,36 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get homePractice => '計時器與每日挑戰';
 
   @override
+  String get homeTapToPlay => '點一下方塊，在 3D 中玩';
+
+  @override
+  String get homeScanSolveDesc => '相機或手動輸入';
+
+  @override
+  String get homeAcademyDesc => '逐步課程';
+
+  @override
+  String get homePatternsDesc => '炫目 3D 花式';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => '今日挑戰等你來';
+
+  @override
   String get scanChoiceSubtitle => '想怎麼開始？';
 
   @override
@@ -5110,12 +5153,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get scanChoiceCameraDesc => '把每一面對準相機，即可取得解法。';
-
-  @override
-  String get scanChoice3d => '開啟 3D 方塊';
-
-  @override
-  String get scanChoice3dDesc => '轉動虛擬方塊，打亂後一步步解開。';
 
   @override
   String get academyAllSizes => '全部尺寸';
@@ -5418,30 +5455,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get onboardingWhatTitle => '你的魔術方塊好幫手';
 
   @override
-  String get onboardingWhatBody =>
-      'CubeMentor 幫你解開、學習和練習從 2×2 到 6×6 的每一種魔術方塊，完全離線可用。';
+  String get onboardingWhatBody => '從 2×2 到 6×6，解開、學習、盡情玩。';
 
   @override
   String get onboardingScanTitle => '幾秒鐘掃描並解開';
 
   @override
-  String get onboardingScanBody => '把每一面對準相機（或手動點選顏色），然後跟著 3D 解法一步步操作。';
+  String get onboardingScanBody => '對準相機，跟著 3D 解法走。';
 
   @override
   String get onboardingLearnTitle => '在學院學習';
 
   @override
-  String get onboardingLearnBody => '透過簡短的課程學會層先法，3D 魔術方塊會示範每一步。';
-
-  @override
-  String get onboardingPatternsTitle => '酷炫圖案與 3D 遊樂場';
-
-  @override
-  String get onboardingPatternsBody =>
-      '把 2×2 到 6×6 的任何魔術方塊變成吸睛圖案，或在遊樂場自由轉動和打亂。拖曳方塊即可旋轉，點一下尺寸即可切換。';
+  String get onboardingLearnBody => '簡短課程，帶你從零到解開。';
 
   @override
   String get scanChoiceManualDesc => '逐一點選每一面每張貼紙的顏色。';
+
+  @override
+  String get scanChoiceManual => '手動輸入顏色';
 
   @override
   String get scanTryAgain => '再試一次';

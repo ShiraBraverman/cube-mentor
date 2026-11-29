@@ -132,41 +132,66 @@ void main() {
       expect(scan.top, greaterThan(carousel.bottom));
     });
 
-    testWidgets('every card shows the selected size', (tester) async {
+    testWidgets('cards show a short line instead of the size badge', (
+      tester,
+    ) async {
       await _pumpApp(tester, await _prefs());
-      for (final name in ['scan-solve', 'academy', 'patterns', 'practice']) {
-        expect(
-          find.descendant(
-            of: find.byKey(ValueKey('home-$name')),
-            matching: find.text('3×3'),
-          ),
-          findsOneWidget,
-        );
+      Finder inCard(String name, Finder matching) => find.descendant(
+        of: find.byKey(ValueKey('home-$name')),
+        matching: matching,
+      );
+      // The carousel shows the size; only the daily card has a (fixed) 3x3.
+      for (final name in ['scan-solve', 'academy', 'patterns']) {
+        expect(inCard(name, find.text('3×3')), findsNothing, reason: name);
       }
-      await tester.tap(find.byKey(const ValueKey('size-5')));
-      await _advance(tester, 12);
       expect(
-        find.descendant(
-          of: find.byKey(const ValueKey('home-academy')),
-          matching: find.text('5×5'),
-        ),
+        inCard('scan-solve', find.text('Camera or manual entry')),
         findsOneWidget,
       );
+      expect(
+        inCard('academy', find.text('Step-by-step lessons')),
+        findsOneWidget,
+      );
+      expect(
+        inCard('patterns', find.text('Stunning 3D designs')),
+        findsOneWidget,
+      );
+      expect(inCard('practice', find.text('3×3')), findsOneWidget);
+      expect(
+        inCard('practice', find.text("Today's challenge awaits")),
+        findsOneWidget,
+      );
+      final count = tester.widget<Text>(
+        find.descendant(
+          of: find.byKey(const ValueKey('home-academy-progress')),
+          matching: find.byType(Text),
+        ),
+      );
+      expect(count.data, matches(RegExp(r'^0 / \d+$')));
+
+      // The daily card keeps its 3x3 badge on any carousel size.
+      await tester.tap(find.byKey(const ValueKey('size-5')));
+      await _advance(tester, 12);
+      expect(inCard('practice', find.text('3×3')), findsOneWidget);
+      expect(inCard('academy', find.text('5×5')), findsNothing);
     });
 
-    testWidgets('Scan & Solve offers the camera or the 3D cube for the '
-        'selected size', (tester) async {
+    testWidgets('Scan & Solve offers the camera or manual entry for the '
+        'selected size; the cube itself opens the Playground', (tester) async {
       await _pumpApp(tester, await _prefs());
       await tester.tap(find.byKey(const ValueKey('size-4')));
       await _advance(tester, 12);
       await _openCard(tester, 'scan-solve');
       expect(find.byKey(const ValueKey('scan-solve-sheet')), findsOneWidget);
       expect(find.text('Scan with camera'), findsOneWidget);
-      expect(find.text('Open 3D cube'), findsOneWidget);
-
-      await tester.tap(find.byKey(const ValueKey('scan-choice-3d')));
+      expect(find.text('Enter colors manually'), findsOneWidget);
+      expect(find.byKey(const ValueKey('scan-choice-3d')), findsNothing);
+      await tester.tapAt(const Offset(10, 10));
       await _advance(tester, 12);
       expect(find.byKey(const ValueKey('scan-solve-sheet')), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('cube-carousel')));
+      await _advance(tester, 12);
       expect(find.byType(Solver3DScreen), findsOneWidget);
       expect(find.text('4×4 Playground'), findsOneWidget);
       await tester.pageBack();
@@ -182,17 +207,23 @@ void main() {
       expect(scanner.embedded, isFalse);
     });
 
-    testWidgets('Scan & Solve is off on the "coming soon" cube', (
+    testWidgets('the cards stay active on every size, the last one too', (
       tester,
     ) async {
       await _pumpApp(tester, await _prefs());
-      await tester.tap(find.byKey(const ValueKey('size-soon')));
+      await tester.tap(find.byKey(const ValueKey('size-6')));
       await _advance(tester, 12);
-      await tester.tap(find.byKey(const ValueKey('home-scan-solve')));
-      await _advance(tester, 8);
-      expect(find.byKey(const ValueKey('scan-solve-sheet')), findsNothing);
-      await tester.tap(find.byKey(const ValueKey('size-2')));
-      await _advance(tester, 12);
+      // There is no "coming soon" cube: 6x6 is the end of the loop.
+      expect(find.byKey(const ValueKey('size-soon')), findsNothing);
+      for (final name in ['scan-solve', 'academy', 'patterns', 'practice']) {
+        final opacity = tester.widget<AnimatedOpacity>(
+          find.descendant(
+            of: find.byKey(ValueKey('home-$name')),
+            matching: find.byType(AnimatedOpacity),
+          ),
+        );
+        expect(opacity.opacity, 1, reason: name);
+      }
       await _openCard(tester, 'scan-solve');
       expect(find.byKey(const ValueKey('scan-solve-sheet')), findsOneWidget);
     });
@@ -279,7 +310,7 @@ void main() {
       expect(find.text('סריקה ופתרון'), findsOneWidget);
       expect(find.text('האקדמיה'), findsOneWidget);
       expect(find.text('דוגמאות מגניבות'), findsOneWidget);
-      expect(find.text('טיימר ואימון'), findsOneWidget);
+      expect(find.text('טיימר ואתגר יומי'), findsOneWidget);
       final scan = tester.getCenter(
         find.byKey(const ValueKey('home-scan-solve')),
       );

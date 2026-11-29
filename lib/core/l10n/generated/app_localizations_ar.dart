@@ -40,9 +40,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cubeLevel6 => 'محترف';
 
   @override
-  String get cubeComingSoon => 'مكعب جديد قريبًا';
-
-  @override
   String get carouselPrevious => 'المكعب السابق';
 
   @override
@@ -2597,6 +2594,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homePractice => 'المؤقت والتحدي اليومي';
 
   @override
+  String get homeTapToPlay => 'اضغط على المكعب للعب بالأبعاد الثلاثية';
+
+  @override
+  String get homeScanSolveDesc => 'الكاميرا أو الإدخال اليدوي';
+
+  @override
+  String get homeAcademyDesc => 'دروس خطوة بخطوة';
+
+  @override
+  String get homePatternsDesc => 'أنماط ثلاثية الأبعاد مذهلة';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'تحدي اليوم بانتظارك';
+
+  @override
   String get scanChoiceSubtitle => 'كيف تريد أن تبدأ؟';
 
   @override
@@ -2604,13 +2635,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scanChoiceCameraDesc => 'اعرض كل وجه على الكاميرا واحصل على الحل.';
-
-  @override
-  String get scanChoice3d => 'فتح المكعب ثلاثي الأبعاد';
-
-  @override
-  String get scanChoice3dDesc =>
-      'دوّر مكعبًا افتراضيًا، وبعثره، ثم حُلّه خطوة بخطوة.';
 
   @override
   String get academyAllSizes => 'كل الأحجام';
@@ -2919,32 +2943,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingWhatTitle => 'رفيقك في المكعبات';
 
   @override
-  String get onboardingWhatBody =>
-      'يساعدك CubeMentor على حل كل مكعب من 2×2 إلى 6×6 وتعلّمه والتدرّب عليه، دون اتصال بالإنترنت.';
+  String get onboardingWhatBody => 'حُلّ وتعلّم والعب بكل مكعب من 2×2 إلى 6×6.';
 
   @override
   String get onboardingScanTitle => 'امسح وحُلّ في ثوانٍ';
 
   @override
-  String get onboardingScanBody =>
-      'اعرض كل وجه على الكاميرا (أو أدخل الألوان) واتبع الحل ثلاثي الأبعاد حركةً بحركة.';
+  String get onboardingScanBody => 'وجّه الكاميرا واتبع الحل ثلاثي الأبعاد.';
 
   @override
   String get onboardingLearnTitle => 'تعلّم في الأكاديمية';
 
   @override
-  String get onboardingLearnBody =>
-      'أتقِن طريقة الطبقات درسًا قصيرًا تلو الآخر، مع مكعب ثلاثي الأبعاد يعرض كل حركة.';
-
-  @override
-  String get onboardingPatternsTitle => 'أنماط رائعة وساحة لعب ثلاثية الأبعاد';
-
-  @override
-  String get onboardingPatternsBody =>
-      'حوّل أي مكعب من 2×2 إلى 6×6 إلى أنماط لافتة، أو أدِر واخلط بحرية في ساحة اللعب. اسحب المكعب لتدويره، واضغط على حجم للتبديل.';
+  String get onboardingLearnBody => 'دروس قصيرة تأخذك من الصفر إلى مكعب محلول.';
 
   @override
   String get scanChoiceManualDesc => 'أدخل ألوان كل وجه، ملصقًا بعد ملصق.';
+
+  @override
+  String get scanChoiceManual => 'إدخال الألوان يدويًا';
 
   @override
   String get scanTryAgain => 'حاول مرة أخرى';

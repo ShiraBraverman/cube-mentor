@@ -40,9 +40,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cubeLevel6 => 'Master';
 
   @override
-  String get cubeComingSoon => 'New cube coming soon';
-
-  @override
   String get carouselPrevious => 'Previous cube';
 
   @override
@@ -2552,6 +2549,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homePractice => 'Timer & Daily Challenge';
 
   @override
+  String get homeTapToPlay => 'Tap the cube to play in 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Camera or manual entry';
+
+  @override
+  String get homeAcademyDesc => 'Step-by-step lessons';
+
+  @override
+  String get homePatternsDesc => 'Stunning 3D designs';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Today\'s challenge awaits';
+
+  @override
   String get scanChoiceSubtitle => 'How would you like to start?';
 
   @override
@@ -2560,13 +2588,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Show each face to the camera and get the solution.';
-
-  @override
-  String get scanChoice3d => 'Open 3D cube';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Turn a virtual cube, scramble it and solve it step by step.';
 
   @override
   String get academyAllSizes => 'All sizes';
@@ -2876,32 +2897,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor helps you solve, learn and practice every cube from 2×2 to 6×6, fully offline.';
+      'Solve, learn and play every cube from 2×2 to 6×6.';
 
   @override
   String get onboardingScanTitle => 'Scan & solve in seconds';
 
   @override
-  String get onboardingScanBody =>
-      'Show each face to the camera (or tap in the colors) and follow the 3D solution move by move.';
+  String get onboardingScanBody => 'Point the camera, follow the 3D solution.';
 
   @override
   String get onboardingLearnTitle => 'Learn in the Academy';
 
   @override
   String get onboardingLearnBody =>
-      'Master the layer-by-layer method one short lesson at a time, with a 3D cube that shows every move.';
-
-  @override
-  String get onboardingPatternsTitle => 'Cool patterns & 3D Playground';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Turn any cube from 2×2 to 6×6 into eye-catching patterns, or twist and scramble freely in the Playground. Drag the cube to spin it; tap a size to switch.';
+      'Short lessons take you from zero to solved.';
 
   @override
   String get scanChoiceManualDesc =>
       'Tap in the colors of each face, sticker by sticker.';
+
+  @override
+  String get scanChoiceManual => 'Enter colors manually';
 
   @override
   String get scanTryAgain => 'Try again';

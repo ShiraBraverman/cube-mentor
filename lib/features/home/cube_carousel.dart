@@ -1,38 +1,35 @@
 import 'dart:math' as math;
-import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/cube/cube_state.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/ui_kit.dart';
 import '../solver_3d/interaction/eager_pan.dart';
 import '../solver_3d/render/cube_painter.dart';
+import '../solver_3d/solver_3d_screen.dart';
 import '../solver_3d/widgets/cube_preview.dart';
 import 'home_controller.dart';
 
-/// Number of carousel items: every cube size plus the "coming soon" cube.
-const int kCarouselItems = 6;
+/// Number of carousel items: one per cube size.
+const int kCarouselItems = 5;
 
-/// Index of the "coming soon" mystery cube in the carousel.
-const int kMysteryItem = 5;
+/// Cube size of carousel [item].
+int carouselSize(int item) => kCubeSizes[item];
 
-/// Cube size of carousel [item], or null for the mystery cube.
-int? carouselSize(int item) =>
-    item < kCubeSizes.length ? kCubeSizes[item] : null;
-
-/// The home hero: an endless carousel `2x2 -> ... -> 6x6 -> ? -> 2x2` on a
+/// The home hero: an endless carousel `2x2 -> ... -> 6x6 -> 2x2` on a
 /// slowly turning glowing stage.
 ///
 /// One gesture layer covers the whole hero, so a drag works wherever the
 /// finger lands, on the cube or beside it. A drag that starts sideways slides
 /// the carousel (following the finger, settling on the nearest cube); one
 /// that starts up, down or diagonally orbits the cube freely in 360 degrees
-/// for the rest of that touch. Chevrons and the dots below switch with one
-/// tap.
+/// for the rest of that touch. A tap opens the 3D Playground on the shown
+/// size. Chevrons and the dots below switch with one tap; the cubes slide in
+/// a clipped lane between the chevrons, never underneath them.
 class CubeCarousel extends ConsumerStatefulWidget {
   const CubeCarousel({super.key, this.height = 280});
 
@@ -79,10 +76,6 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
     _page = _base + kCubeSizes.indexOf(size);
     _pages = PageController(initialPage: _page);
     _ticker = createTicker(_onTick)..start();
-    // A new carousel opens on a real size, never on the mystery cube.
-    Future.microtask(() {
-      if (mounted) ref.read(showingMysteryProvider.notifier).set(false);
-    });
   }
 
   @override
@@ -113,9 +106,7 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
       if (page != target) return;
       _targetPage = null;
     }
-    final size = carouselSize(_item);
-    ref.read(showingMysteryProvider.notifier).set(size == null);
-    if (size != null) ref.read(selectedCubeSizeProvider.notifier).select(size);
+    ref.read(selectedCubeSizeProvider.notifier).select(carouselSize(_item));
   }
 
   /// Animates to the nearest page showing [item], in either direction.
@@ -129,15 +120,17 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
     _animateTo(current + delta);
   }
 
-  /// A dot tap: a size is selected at once (the carousel follows), the
-  /// mystery cube is just shown.
-  void _selectItem(int item) {
-    final size = carouselSize(item);
-    if (size == null) {
-      _goToItem(item);
-    } else {
-      ref.read(selectedCubeSizeProvider.notifier).select(size);
-    }
+  /// A dot tap: the size is selected at once (the carousel follows).
+  void _selectItem(int item) =>
+      ref.read(selectedCubeSizeProvider.notifier).select(carouselSize(item));
+
+  /// A tap on the hero opens the free 3D Playground on the selected size
+  /// (the cube shown, or the one the carousel is sliding to).
+  void _openPlayground() {
+    final size = ref.read(selectedCubeSizeProvider);
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => Solver3DScreen(size: size)));
   }
 
   void _animateTo(int page) {
@@ -157,7 +150,7 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
     _animateTo(current + by);
   }
 
-  // ---- One gesture layer: slide pages or orbit the cube ----
+  // ---- One gesture layer: slide pages, orbit the cube or tap to play ----
 
   /// Sideways finger travel in "page" direction: positive moves toward the
   /// next cube (leftward in LTR, rightward in RTL).
@@ -246,40 +239,69 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
               const Positioned.fill(child: RotatingCubeStage()),
               Positioned.fill(
                 top: AppSpace.xl,
-                bottom: AppSpace.md,
-                child: RawGestureDetector(
-                  key: const ValueKey('cube-carousel'),
-                  behavior: HitTestBehavior.opaque,
-                  gestures: {
-                    EagerPanGestureRecognizer:
-                        GestureRecognizerFactoryWithHandlers<
-                          EagerPanGestureRecognizer
-                        >(EagerPanGestureRecognizer.new, (r) {
-                          r
-                            ..onStart = _onDragStart
-                            ..onUpdate = _onDragUpdate
-                            ..onEnd = _onDragEnd
-                            ..onCancel = _onDragCancel;
-                        }),
-                  },
-                  child: PageView.builder(
-                    controller: _pages,
-                    // Every drag goes through the recognizer above.
-                    physics: const NeverScrollableScrollPhysics(),
-                    onPageChanged: _onPageChanged,
-                    itemBuilder: (context, page) {
-                      final item = page % kCarouselItems;
-                      final size = carouselSize(item);
-                      return size == null
-                          ? _MysteryCube(orbit: _orbit)
-                          : CubePreview(
-                              key: ValueKey('carousel-cube-$size'),
-                              size: size,
-                              orbit: _orbit,
-                            );
+                child: Semantics(
+                  button: true,
+                  label:
+                      '${l10n.modePlayground}, '
+                      '${l10n.cubeSizeLabel(carouselSize(_item))}',
+                  onTap: _openPlayground,
+                  child: RawGestureDetector(
+                    key: const ValueKey('cube-carousel'),
+                    behavior: HitTestBehavior.opaque,
+                    gestures: {
+                      // A touch that does not travel is a tap; the eager pan
+                      // wins as soon as the finger moves.
+                      TapGestureRecognizer:
+                          GestureRecognizerFactoryWithHandlers<
+                            TapGestureRecognizer
+                          >(TapGestureRecognizer.new, (r) {
+                            r.onTap = _openPlayground;
+                          }),
+                      EagerPanGestureRecognizer:
+                          GestureRecognizerFactoryWithHandlers<
+                            EagerPanGestureRecognizer
+                          >(EagerPanGestureRecognizer.new, (r) {
+                            r
+                              ..onStart = _onDragStart
+                              ..onUpdate = _onDragUpdate
+                              ..onEnd = _onDragEnd
+                              ..onCancel = _onDragCancel;
+                          }),
                     },
+                    // The cubes slide in a lane between the chevrons and
+                    // above the hint; the PageView clips to that lane.
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        _kChevronLane,
+                        0,
+                        _kChevronLane,
+                        _kHintLane,
+                      ),
+                      child: PageView.builder(
+                        controller: _pages,
+                        // Every drag goes through the recognizer above.
+                        physics: const NeverScrollableScrollPhysics(),
+                        onPageChanged: _onPageChanged,
+                        itemBuilder: (context, page) {
+                          final size = carouselSize(page % kCarouselItems);
+                          return CubePreview(
+                            key: ValueKey('carousel-cube-$size'),
+                            size: size,
+                            orbit: _orbit,
+                          );
+                        },
+                      ),
+                    ),
                   ),
                 ),
+              ),
+              const PositionedDirectional(
+                // Below the chevrons, so the hint may use the full width.
+                start: 0,
+                end: 0,
+                bottom: AppSpace.xxs,
+                // Taps on the hint fall through to the hero's tap.
+                child: IgnorePointer(child: Center(child: _PlayHint())),
               ),
               PositionedDirectional(
                 top: 0,
@@ -322,81 +344,64 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
             ],
           ),
         ),
-        const SizedBox(height: AppSpace.xs),
         _Dots(active: _item, onSelect: _selectItem),
       ],
     );
   }
 }
 
-/// Frosted gray silhouette of a cube with a "?" badge.
-class _MysteryCube extends StatelessWidget {
-  const _MysteryCube({required this.orbit});
+/// Diameter of the carousel chevrons.
+const double _kChevronSize = 48;
 
-  final ValueNotifier<CubeOrientation> orbit;
+/// Width of each side lane the chevrons sit in; the sliding cubes are
+/// clipped to the space between the two lanes.
+const double _kChevronLane = _kChevronSize + AppSpace.xxs;
 
-  static final CubeState _cube = CubeState.solved(3);
-  static final Set<int> _allPieces = {for (final c in _cube.cubies) c.id};
+/// Height kept free under the cubes for the "tap to play" hint.
+const double _kHintLane = 30;
+
+/// Subtle affordance under the cube: tapping the cube opens the 3D
+/// Playground.
+class _PlayHint extends StatelessWidget {
+  const _PlayHint();
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      key: const ValueKey('carousel-mystery'),
-      alignment: Alignment.center,
-      children: [
-        Positioned.fill(
-          child: ImageFiltered(
-            imageFilter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
-            child: Opacity(
-              opacity: 0.75,
-              child: CubePreview(
-                size: 3,
-                cube: _cube,
-                orbit: orbit,
-                muted: _allPieces,
-              ),
+    final l10n = AppLocalizations.of(context);
+    final style = Theme.of(context).textTheme.labelMedium
+        ?.copyWith(color: AppColors.textSecondary, fontWeight: FontWeight.w600);
+    return Container(
+      key: const ValueKey('carousel-play-hint'),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        color: AppColors.glassFill,
+        border: Border.all(color: AppColors.glassBorder),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.touch_app_rounded,
+            size: 16,
+            color: AppColors.accentSecondary,
+          ),
+          const SizedBox(width: AppSpace.xxs),
+          Flexible(
+            child: Text(
+              l10n.homeTapToPlay,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: style,
             ),
           ),
-        ),
-        ClipOval(
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
-            child: Container(
-              width: 72,
-              height: 72,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.glassFillStrong,
-                border: Border.all(
-                  color: AppColors.accent.withValues(alpha: 0.7),
-                  width: 1.5,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: AppColors.accent.withValues(alpha: 0.45),
-                    blurRadius: 24,
-                  ),
-                ],
-              ),
-              child: const Text(
-                '?',
-                style: TextStyle(
-                  fontSize: 40,
-                  fontWeight: FontWeight.w900,
-                  color: AppColors.textPrimary,
-                  height: 1,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-/// "3×3  Classic" or "?  New cube coming soon" above the cube.
+/// "3×3  Classic" above the cube.
 class _Title extends StatelessWidget {
   const _Title({super.key, required this.item});
 
@@ -412,7 +417,7 @@ class _Title extends StatelessWidget {
       textBaseline: TextBaseline.alphabetic,
       children: [
         Text(
-          size == null ? '?' : l10n.cubeSizeLabel(size),
+          l10n.cubeSizeLabel(size),
           key: const ValueKey('hero-size'),
           textDirection: TextDirection.ltr,
           style: textTheme.headlineLarge,
@@ -420,11 +425,11 @@ class _Title extends StatelessWidget {
         const SizedBox(width: AppSpace.sm),
         Flexible(
           child: Text(
-            size == null ? l10n.cubeComingSoon : cubeLevelName(l10n, size),
+            cubeLevelName(l10n, size),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: textTheme.titleMedium?.copyWith(
-              color: size == null ? AppColors.accent : AppColors.textSecondary,
+              color: AppColors.textSecondary,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -456,8 +461,8 @@ class _Chevron extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: onTap,
           child: Container(
-            width: AppSpace.touch,
-            height: AppSpace.touch,
+            width: _kChevronSize,
+            height: _kChevronSize,
             alignment: Alignment.center,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
@@ -473,7 +478,7 @@ class _Chevron extends StatelessWidget {
   }
 }
 
-/// One dot per carousel item; the current one stretches into a pill.
+/// One dot per cube size; the current one stretches into a pill.
 class _Dots extends StatelessWidget {
   const _Dots({required this.active, required this.onSelect});
 
@@ -490,23 +495,15 @@ class _Dots extends StatelessWidget {
           Semantics(
             button: true,
             selected: item == active,
-            label: switch (carouselSize(item)) {
-              final size? =>
-                '${l10n.cubeSizeLabel(size)} ${cubeLevelName(l10n, size)}',
-              null => l10n.cubeComingSoon,
-            },
+            label:
+                '${l10n.cubeSizeLabel(carouselSize(item))} '
+                '${cubeLevelName(l10n, carouselSize(item))}',
             child: InkWell(
-              key: ValueKey(switch (carouselSize(item)) {
-                final size? => 'size-$size',
-                null => 'size-soon',
-              }),
+              key: ValueKey('size-${carouselSize(item)}'),
               borderRadius: BorderRadius.circular(12),
               onTap: () => onSelect(item),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 5,
-                  vertical: 10,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 8),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
                   curve: Curves.easeOutCubic,
@@ -515,9 +512,7 @@ class _Dots extends StatelessWidget {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(4),
                     color: item == active
-                        ? (item == kMysteryItem
-                              ? AppColors.accentSecondary
-                              : AppColors.accent)
+                        ? AppColors.accent
                         : AppColors.glassBorder,
                     boxShadow: item == active
                         ? [

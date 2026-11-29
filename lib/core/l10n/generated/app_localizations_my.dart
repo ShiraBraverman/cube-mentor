@@ -40,9 +40,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get cubeLevel6 => 'ဆရာကြီး';
 
   @override
-  String get cubeComingSoon => 'ကုဗအသစ် မကြာမီ လာမည်';
-
-  @override
   String get carouselPrevious => 'ယခင်ကုဗ';
 
   @override
@@ -2521,6 +2518,36 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homePractice => 'အချိန်တိုင်းနှင့် နေ့စဉ်';
 
   @override
+  String get homeTapToPlay => '3D ဖြင့် ကစားရန် ကုဗကို တို့ပါ';
+
+  @override
+  String get homeScanSolveDesc => 'ကင်မရာ သို့ လက်ဖြင့်';
+
+  @override
+  String get homeAcademyDesc => 'အဆင့်လိုက် သင်ခန်းစာ';
+
+  @override
+  String get homePatternsDesc => 'လှပသော 3D ပုံစံများ';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ရက်',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'ယနေ့စိန်ခေါ်မှု စောင့်နေသည်';
+
+  @override
   String get scanChoiceSubtitle => 'ဘယ်လို စတင်မလဲ?';
 
   @override
@@ -2529,13 +2556,6 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'မျက်နှာတိုင်းကို ကင်မရာသို့ပြပြီး အဖြေရယူပါ။';
-
-  @override
-  String get scanChoice3d => '3D ကုဗ ဖွင့်ရန်';
-
-  @override
-  String get scanChoice3dDesc =>
-      'ကုဗကို လှည့်၊ ရောမွှေပြီး တစ်ဆင့်ချင်း ဖြေရှင်းပါ။';
 
   @override
   String get academyAllSizes => 'အရွယ်အစား အားလုံး';
@@ -2844,33 +2864,28 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingWhatTitle => 'သင့်ကုဗ အဖော်';
 
   @override
-  String get onboardingWhatBody =>
-      'CubeMentor က 2×2 မှ 6×6 အထိ ကုဗတိုင်းကို အင်တာနက်မလိုဘဲ ဖြေရှင်း၊ လေ့လာ၊ လေ့ကျင့်နိုင်အောင် ကူညီပေးသည်။';
+  String get onboardingWhatBody => '2×2 မှ 6×6 အထိ ဖြေရှင်း၊ လေ့လာ၊ ကစားပါ။';
 
   @override
   String get onboardingScanTitle => 'စက္ကန့်ပိုင်းအတွင်း စကင်ဖတ်ပြီး ဖြေရှင်း';
 
   @override
   String get onboardingScanBody =>
-      'မျက်နှာတစ်ခုစီကို ကင်မရာသို့ ပြပါ (သို့မဟုတ် အရောင်များကို နှိပ်ထည့်ပါ)၊ ပြီးလျှင် 3D ဖြေရှင်းချက်ကို တစ်လှည့်ချင်း လိုက်လုပ်ပါ။';
+      'ကင်မရာ ချိန်ပြီး 3D ဖြေရှင်းနည်းကို လိုက်ပါ။';
 
   @override
   String get onboardingLearnTitle => 'Academy တွင် လေ့လာပါ';
 
   @override
   String get onboardingLearnBody =>
-      'အလွှာလိုက်နည်းကို သင်ခန်းစာတိုများဖြင့် ကျွမ်းကျင်အောင်လေ့လာပါ၊ လှည့်ကွက်တိုင်းကို 3D ကုဗက ပြပေးသည်။';
-
-  @override
-  String get onboardingPatternsTitle => 'မိုက်သော ပုံစံများနှင့် 3D Playground';
-
-  @override
-  String get onboardingPatternsBody =>
-      '2×2 မှ 6×6 အထိ မည်သည့်ကုဗကိုမဆို လှပသော ပုံစံများအဖြစ် ပြောင်းပါ၊ သို့မဟုတ် Playground တွင် စိတ်ကြိုက် လှည့်၊ ရှုပ်ပါ။ လှည့်ရန် ကုဗကို ဆွဲပါ၊ ပြောင်းရန် အရွယ်ကို နှိပ်ပါ။';
+      'တိုတောင်းသော သင်ခန်းစာများဖြင့် အစမှ အဆုံးထိ။';
 
   @override
   String get scanChoiceManualDesc =>
       'မျက်နှာတစ်ခုစီ၏ အရောင်များကို စတစ်ကာတစ်ခုချင်း နှိပ်ထည့်ပါ။';
+
+  @override
+  String get scanChoiceManual => 'အရောင်ကို လက်ဖြင့် ထည့်ပါ';
 
   @override
   String get scanTryAgain => 'ထပ်စမ်းကြည့်ရန်';

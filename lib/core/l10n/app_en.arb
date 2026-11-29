@@ -16,7 +16,6 @@
   "cubeLevel4": "Advanced",
   "cubeLevel5": "Expert",
   "cubeLevel6": "Master",
-  "cubeComingSoon": "New cube coming soon",
   "carouselPrevious": "Previous cube",
   "carouselNext": "Next cube",
   "chooseMode": "What do you want to do?",
@@ -1465,6 +1464,47 @@
   "@homePractice": {
     "description": "Home action card (and hub title) for the speed timer and the daily challenge."
   },
+  "homeTapToPlay": "Tap the cube to play in 3D",
+  "@homeTapToPlay": {
+    "description": "Small hint under the home carousel cube: tapping the cube opens the 3D Playground."
+  },
+  "homeScanSolveDesc": "Camera or manual entry",
+  "@homeScanSolveDesc": {
+    "description": "Short line (3-4 words) under the Scan & Solve home card."
+  },
+  "homeAcademyDesc": "Step-by-step lessons",
+  "@homeAcademyDesc": {
+    "description": "Short line (3-4 words) under the Academy home card."
+  },
+  "homePatternsDesc": "Stunning 3D designs",
+  "@homePatternsDesc": {
+    "description": "Short line (3-4 words) under the Cool Patterns home card."
+  },
+  "homeAcademyCount": "{done} / {total}",
+  "@homeAcademyCount": {
+    "description": "Compact Academy progress badge on the home card: finished lessons / all lessons.",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDailyStreak": "{count, plural, =1{1 day} other{{count} days}}",
+  "@homeDailyStreak": {
+    "description": "Daily Challenge streak under the Timer & Daily Challenge home card, shown after a fire icon.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homeDailyAwaits": "Today's challenge awaits",
+  "@homeDailyAwaits": {
+    "description": "Shown under the Timer & Daily Challenge home card when there is no streak."
+  },
   "scanChoiceSubtitle": "How would you like to start?",
   "@scanChoiceSubtitle": {
     "description": "Subtitle of the Scan & Solve choice sheet."
@@ -1476,14 +1516,6 @@
   "scanChoiceCameraDesc": "Show each face to the camera and get the solution.",
   "@scanChoiceCameraDesc": {
     "description": "Description of the camera scan option."
-  },
-  "scanChoice3d": "Open 3D cube",
-  "@scanChoice3d": {
-    "description": "Scan & Solve sheet option: open the interactive 3D cube."
-  },
-  "scanChoice3dDesc": "Turn a virtual cube, scramble it and solve it step by step.",
-  "@scanChoice3dDesc": {
-    "description": "Description of the 3D cube option."
   },
   "academyAllSizes": "All sizes",
   "@academyAllSizes": {
@@ -1979,7 +2011,7 @@
   "@onboardingWhatTitle": {
     "description": "First-launch intro, page 1 title: what CubeMentor is."
   },
-  "onboardingWhatBody": "CubeMentor helps you solve, learn and practice every cube from 2×2 to 6×6, fully offline.",
+  "onboardingWhatBody": "Solve, learn and play every cube from 2×2 to 6×6.",
   "@onboardingWhatBody": {
     "description": "First-launch intro, page 1 text."
   },
@@ -1987,7 +2019,7 @@
   "@onboardingScanTitle": {
     "description": "First-launch intro, page 2 title: scanning and solving."
   },
-  "onboardingScanBody": "Show each face to the camera (or tap in the colors) and follow the 3D solution move by move.",
+  "onboardingScanBody": "Point the camera, follow the 3D solution.",
   "@onboardingScanBody": {
     "description": "First-launch intro, page 2 text."
   },
@@ -1995,21 +2027,17 @@
   "@onboardingLearnTitle": {
     "description": "First-launch intro, page 3 title: the Academy."
   },
-  "onboardingLearnBody": "Master the layer-by-layer method one short lesson at a time, with a 3D cube that shows every move.",
+  "onboardingLearnBody": "Short lessons take you from zero to solved.",
   "@onboardingLearnBody": {
     "description": "First-launch intro, page 3 text."
-  },
-  "onboardingPatternsTitle": "Cool patterns & 3D Playground",
-  "@onboardingPatternsTitle": {
-    "description": "First-launch intro, page 4 title: Pattern Library and 3D Playground."
-  },
-  "onboardingPatternsBody": "Turn any cube from 2×2 to 6×6 into eye-catching patterns, or twist and scramble freely in the Playground. Drag the cube to spin it; tap a size to switch.",
-  "@onboardingPatternsBody": {
-    "description": "First-launch intro, page 4 text, under live 3D pattern cubes for every size."
   },
   "scanChoiceManualDesc": "Tap in the colors of each face, sticker by sticker.",
   "@scanChoiceManualDesc": {
     "description": "Scan & Solve sheet: description of the manual color entry choice."
+  },
+  "scanChoiceManual": "Enter colors manually",
+  "@scanChoiceManual": {
+    "description": "Scan & Solve sheet option: enter the cube colors by hand instead of scanning."
   },
   "scanTryAgain": "Try again",
   "@scanTryAgain": {

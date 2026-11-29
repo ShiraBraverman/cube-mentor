@@ -1,8 +1,10 @@
 import 'package:cube_mentor/app.dart';
+import 'package:cube_mentor/core/settings/clock.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/core/solver/cube_solver.dart';
 import 'package:cube_mentor/core/theme/ui_kit.dart';
 import 'package:cube_mentor/features/home/home_controller.dart';
+import 'package:cube_mentor/features/solver_3d/solver_3d_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,10 +15,12 @@ import 'fake_cube_solver.dart';
 Future<ProviderContainer> _pumpHome(
   WidgetTester tester, {
   String? locale,
+  Map<String, Object> values = const {},
 }) async {
   SharedPreferences.setMockInitialValues({
     'app_locale': ?locale,
     'onboarding_done': true,
+    ...values,
   });
   final prefs = await SharedPreferences.getInstance();
   tester.view.physicalSize = const Size(1080, 2340);
@@ -27,6 +31,7 @@ Future<ProviderContainer> _pumpHome(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         cubeSolverProvider.overrideWithValue(FakeCubeSolver()),
+        clockProvider.overrideWithValue(() => DateTime.utc(2026, 11, 16, 8)),
       ],
       child: const CubeMentorApp(),
     ),
@@ -48,7 +53,7 @@ String _heroSize(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const ValueKey('hero-size'))).data!;
 
 void main() {
-  testWidgets('the chevrons loop 2x2 -> ... -> 6x6 -> ? -> 2x2 both ways', (
+  testWidgets('the chevrons loop 2x2 -> ... -> 6x6 -> 2x2 both ways', (
     tester,
   ) async {
     final container = await _pumpHome(tester);
@@ -63,16 +68,8 @@ void main() {
       expect(_heroSize(tester), '$size×$size');
       expect(selected(), size);
     }
-
-    // The mystery cube: frosted silhouette, "?" and the coming-soon label.
-    await tester.tap(next);
-    await _advance(tester);
-    expect(_heroSize(tester), '?');
-    expect(find.text('New cube coming soon'), findsOneWidget);
-    expect(find.byKey(const ValueKey('carousel-mystery')), findsOneWidget);
-    expect(selected(), 6, reason: 'modes keep the last real cube');
-
-    // ...and around again.
+    // No "coming soon" cube: 6x6 wraps straight to 2x2.
+    expect(find.byKey(const ValueKey('size-soon')), findsNothing);
     await tester.tap(next);
     await _advance(tester);
     expect(_heroSize(tester), '2×2');
@@ -81,11 +78,78 @@ void main() {
     // Backwards across the seam too.
     await tester.tap(prev);
     await _advance(tester);
-    expect(_heroSize(tester), '?');
-    await tester.tap(prev);
-    await _advance(tester);
     expect(_heroSize(tester), '6×6');
     expect(selected(), 6);
+  });
+
+  testWidgets('the chosen size survives a cold restart', (tester) async {
+    final container = await _pumpHome(tester);
+    await tester.tap(find.byKey(const ValueKey('size-5')));
+    await _advance(tester);
+    expect(container.read(selectedCubeSizeProvider), 5);
+    final prefs = container.read(sharedPreferencesProvider);
+    expect(prefs.getInt('home_cube_size'), 5);
+
+    // A fresh app on the same storage opens on the 5x5.
+    await tester.pumpWidget(const SizedBox());
+    await _pumpHome(tester, values: {'home_cube_size': 5});
+    expect(_heroSize(tester), '5×5');
+    // A broken stored value falls back to the 3x3.
+    await tester.pumpWidget(const SizedBox());
+    await _pumpHome(tester, values: {'home_cube_size': 9});
+    expect(_heroSize(tester), '3×3');
+  });
+
+  testWidgets('a tap on the cube opens the 3D Playground on that size', (
+    tester,
+  ) async {
+    await _pumpHome(tester);
+    expect(find.byKey(const ValueKey('carousel-play-hint')), findsOneWidget);
+    expect(find.text('Tap the cube to play in 3D'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('size-4')));
+    await _advance(tester);
+    await tester.tap(find.byKey(const ValueKey('cube-carousel')));
+    await _advance(tester, 12);
+    final screen = tester.widget<Solver3DScreen>(find.byType(Solver3DScreen));
+    expect(screen.size, 4);
+  });
+
+  testWidgets('the sliding cubes stay clear of the chevrons', (tester) async {
+    await _pumpHome(tester);
+    final lane = tester.getRect(find.byType(PageView));
+    final prev = tester.getRect(find.byKey(const ValueKey('carousel-prev')));
+    final next = tester.getRect(find.byKey(const ValueKey('carousel-next')));
+    expect(lane.left, greaterThanOrEqualTo(prev.right));
+    expect(lane.right, lessThanOrEqualTo(next.left));
+    // Mid-swipe the neighbours are clipped to that lane.
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byType(PageView)),
+    );
+    await gesture.moveBy(const Offset(-60, 0));
+    await tester.pump();
+    final view = tester.widget<PageView>(find.byType(PageView));
+    expect(view.clipBehavior, Clip.hardEdge);
+    await gesture.up();
+    await _advance(tester);
+  });
+
+  testWidgets('the daily card shows the streak', (tester) async {
+    await _pumpHome(
+      tester,
+      values: {'daily_last_day': '2026-11-15', 'daily_streak': 4},
+    );
+    final card = find.byKey(const ValueKey('home-practice'));
+    expect(
+      find.descendant(of: card, matching: find.text('4 days')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: card,
+        matching: find.byIcon(Icons.local_fire_department_rounded),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a sideways swipe anywhere on the hero switches cubes', (
@@ -152,9 +216,7 @@ void main() {
     expect(rotation(), isNot(second));
   });
 
-  testWidgets('in Hebrew the loop runs right to left with its own label', (
-    tester,
-  ) async {
+  testWidgets('in Hebrew the loop runs right to left', (tester) async {
     final container = await _pumpHome(tester, locale: 'he');
     final hero = find.byKey(const ValueKey('cube-carousel'));
     // In RTL the next cube comes in from the left: swipe right.
@@ -162,9 +224,8 @@ void main() {
     await _advance(tester);
     expect(container.read(selectedCubeSizeProvider), 4);
 
-    await tester.tap(find.byKey(const ValueKey('size-soon')));
-    await _advance(tester, 14);
-    expect(find.text('קובייה חדשה בקרוב'), findsOneWidget);
-    expect(container.read(selectedCubeSizeProvider), 4);
+    expect(find.byIcon(Icons.local_fire_department_rounded), findsNothing);
+    expect(find.text('האתגר של היום מחכה'), findsOneWidget);
+    expect(find.text('טיימר ואתגר יומי'), findsOneWidget);
   });
 }

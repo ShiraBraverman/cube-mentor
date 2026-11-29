@@ -40,9 +40,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cubeLevel6 => 'Bậc thầy';
 
   @override
-  String get cubeComingSoon => 'Sắp có khối mới';
-
-  @override
   String get carouselPrevious => 'Khối trước';
 
   @override
@@ -2498,6 +2495,36 @@ class AppLocalizationsVi extends AppLocalizations {
   String get homePractice => 'Hẹn giờ & Thử thách ngày';
 
   @override
+  String get homeTapToPlay => 'Chạm vào khối để chơi 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Camera hoặc nhập tay';
+
+  @override
+  String get homeAcademyDesc => 'Bài học từng bước';
+
+  @override
+  String get homePatternsDesc => 'Họa tiết 3D ấn tượng';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Thử thách hôm nay đang chờ';
+
+  @override
   String get scanChoiceSubtitle => 'Bạn muốn bắt đầu thế nào?';
 
   @override
@@ -2506,12 +2533,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Đưa từng mặt vào camera và nhận lời giải.';
-
-  @override
-  String get scanChoice3d => 'Mở khối 3D';
-
-  @override
-  String get scanChoice3dDesc => 'Xoay khối ảo, xáo trộn rồi giải từng bước.';
 
   @override
   String get academyAllSizes => 'Mọi kích thước';
@@ -2820,33 +2841,27 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingWhatTitle => 'Người bạn đồng hành với khối lập phương';
 
   @override
-  String get onboardingWhatBody =>
-      'CubeMentor giúp bạn giải, học và luyện tập mọi khối từ 2×2 đến 6×6, hoàn toàn ngoại tuyến.';
+  String get onboardingWhatBody => 'Giải, học và chơi mọi khối từ 2×2 đến 6×6.';
 
   @override
   String get onboardingScanTitle => 'Quét và giải trong vài giây';
 
   @override
-  String get onboardingScanBody =>
-      'Đưa từng mặt vào camera (hoặc chạm nhập màu) và làm theo lời giải 3D từng bước xoay.';
+  String get onboardingScanBody => 'Hướng camera, làm theo lời giải 3D.';
 
   @override
   String get onboardingLearnTitle => 'Học trong Học viện';
 
   @override
   String get onboardingLearnBody =>
-      'Thành thạo cách giải theo tầng qua các bài học ngắn, với khối 3D cho thấy từng bước xoay.';
-
-  @override
-  String get onboardingPatternsTitle => 'Hoa văn đẹp mắt & Sân chơi 3D';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Biến mọi khối từ 2×2 đến 6×6 thành hoa văn bắt mắt, hoặc xoay và đảo thoải mái trong Sân chơi. Kéo khối để xoay; chạm vào một kích cỡ để đổi.';
+      'Bài học ngắn đưa bạn từ con số 0 đến khi giải xong.';
 
   @override
   String get scanChoiceManualDesc =>
       'Chạm nhập màu của từng mặt, từng nhãn dán một.';
+
+  @override
+  String get scanChoiceManual => 'Nhập màu thủ công';
 
   @override
   String get scanTryAgain => 'Thử lại';

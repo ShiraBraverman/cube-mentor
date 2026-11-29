@@ -40,9 +40,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get cubeLevel6 => 'Maestro';
 
   @override
-  String get cubeComingSoon => 'Nuevo cubo muy pronto';
-
-  @override
   String get carouselPrevious => 'Cubo anterior';
 
   @override
@@ -2564,6 +2561,37 @@ class AppLocalizationsEs extends AppLocalizations {
   String get homePractice => 'Cronómetro y reto diario';
 
   @override
+  String get homeTapToPlay => 'Toca el cubo para jugar en 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Cámara o entrada manual';
+
+  @override
+  String get homeAcademyDesc => 'Lecciones paso a paso';
+
+  @override
+  String get homePatternsDesc => 'Diseños 3D increíbles';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count días',
+      one: '1 día',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'El reto de hoy te espera';
+
+  @override
   String get scanChoiceSubtitle => '¿Cómo quieres empezar?';
 
   @override
@@ -2572,13 +2600,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Muestra cada cara a la cámara y obtén la solución.';
-
-  @override
-  String get scanChoice3d => 'Abrir cubo 3D';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Gira un cubo virtual, mézclalo y resuélvelo paso a paso.';
 
   @override
   String get academyAllSizes => 'Todos los tamaños';
@@ -2888,32 +2909,28 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor te ayuda a resolver, aprender y practicar cualquier cubo de 2×2 a 6×6, totalmente sin conexión.';
+      'Resuelve, aprende y juega con cubos de 2×2 a 6×6.';
 
   @override
   String get onboardingScanTitle => 'Escanea y resuelve en segundos';
 
   @override
   String get onboardingScanBody =>
-      'Muestra cada cara a la cámara (o introduce los colores) y sigue la solución en 3D movimiento a movimiento.';
+      'Apunta la cámara y sigue la solución en 3D.';
 
   @override
   String get onboardingLearnTitle => 'Aprende en la Academia';
 
   @override
   String get onboardingLearnBody =>
-      'Domina el método por capas con lecciones cortas y un cubo 3D que muestra cada movimiento.';
-
-  @override
-  String get onboardingPatternsTitle => 'Patrones geniales y Playground 3D';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Convierte cualquier cubo de 2×2 a 6×6 en patrones llamativos, o gira y mezcla libremente en el Playground. Arrastra el cubo para girarlo; toca un tamaño para cambiar.';
+      'Lecciones cortas que te llevan de cero a resuelto.';
 
   @override
   String get scanChoiceManualDesc =>
       'Introduce los colores de cada cara, pegatina a pegatina.';
+
+  @override
+  String get scanChoiceManual => 'Introducir colores a mano';
 
   @override
   String get scanTryAgain => 'Reintentar';

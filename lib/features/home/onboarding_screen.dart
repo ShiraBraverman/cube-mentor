@@ -9,9 +9,9 @@ import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/cube_icons/cube_icons.dart';
 import 'onboarding_patterns.dart';
 
-/// First-launch intro: four swipeable pages (what CubeMentor is, scan &
-/// solve, the Academy, live patterns and the 3D Playground), page dots,
-/// Skip and Next / Get started. Finishing
+/// First-launch intro: three swipeable pages (live 3D patterns of every
+/// size with what CubeMentor is, scan & solve, the Academy), each with a
+/// one-line body, page dots, Skip and Next / Get started. Finishing
 /// or skipping marks it seen, so it never shows again; [onDone] then opens
 /// the app.
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -29,7 +29,7 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
-  static const _pages = 4;
+  static const _pages = 3;
   late final _controller = PageController(initialPage: widget.initialPage);
   late int _page = widget.initialPage;
 
@@ -60,21 +60,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final l10n = AppLocalizations.of(context);
     final last = _page == _pages - 1;
     final pages = [
+      // The hook: moving 3D patterns from the very first second.
       _OnboardingPage(
         key: const ValueKey('onboarding-page-0'),
-        icon: const AnimatedSolveCubeIcon(),
-        accent: AppColors.gold,
+        hero: const OnboardingPatternShowcase(),
         title: l10n.onboardingWhatTitle,
         body: l10n.onboardingWhatBody,
-        footer: Wrap(
-          alignment: WrapAlignment.center,
-          spacing: AppSpace.xs,
-          runSpacing: AppSpace.xs,
-          children: [
-            for (var n = 2; n <= 6; n++)
-              AppPill(label: l10n.cubeSizeLabel(n), color: AppColors.gold),
-          ],
-        ),
       ),
       _OnboardingPage(
         key: const ValueKey('onboarding-page-1'),
@@ -89,12 +80,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         accent: AppColors.accentSecondary,
         title: l10n.onboardingLearnTitle,
         body: l10n.onboardingLearnBody,
-      ),
-      _OnboardingPage(
-        key: const ValueKey('onboarding-page-3'),
-        hero: const OnboardingPatternShowcase(),
-        title: l10n.onboardingPatternsTitle,
-        body: l10n.onboardingPatternsBody,
       ),
     ];
 
@@ -173,7 +158,6 @@ class _OnboardingPage extends StatelessWidget {
     this.hero,
     required this.title,
     required this.body,
-    this.footer,
   });
 
   final Widget? icon;
@@ -183,7 +167,6 @@ class _OnboardingPage extends StatelessWidget {
   final Widget? hero;
   final String title;
   final String body;
-  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -220,10 +203,6 @@ class _OnboardingPage extends StatelessWidget {
                   color: AppColors.textSecondary,
                 ),
               ),
-              if (footer case final footer?) ...[
-                const SizedBox(height: AppSpace.md),
-                footer,
-              ],
             ],
           ),
         ),

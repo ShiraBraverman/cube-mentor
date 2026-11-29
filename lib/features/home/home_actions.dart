@@ -9,14 +9,18 @@ import '../../shared/widgets/cube_icons/cube_icons.dart';
 import '../academy/academy_screen.dart';
 import '../academy/model/academy_progress.dart';
 import '../academy/model/lesson_catalog.dart';
+import '../daily/daily_controller.dart';
 import '../patterns/patterns_screen.dart';
 import '../scanner/scanner_screen.dart';
-import '../solver_3d/solver_3d_screen.dart';
 import '../train/train_screen.dart';
 import 'home_controller.dart';
 
 /// The four core experiences as a balanced 2x2 grid of glass cards, each
-/// opening on the cube size selected in the carousel above.
+/// opening on the cube size selected in the carousel above (which already
+/// shows that size, so the cards carry no size badge). Each card has a short
+/// line under its title; the Academy card shows its lesson count and the
+/// Timer & Daily Challenge card the daily streak with a fixed 3x3 badge
+/// (the daily challenge is always a 3x3).
 class HomeActionGrid extends ConsumerWidget {
   const HomeActionGrid({super.key});
 
@@ -24,10 +28,8 @@ class HomeActionGrid extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final size = ref.watch(selectedCubeSizeProvider);
-    // The "coming soon" cube has nothing to scan or solve.
-    final mystery = ref.watch(showingMysteryProvider);
-    final sizeLabel = l10n.cubeSizeLabel(size);
     final academy = ref.watch(academyProgressProvider);
+    final streak = ref.watch(dailyProvider.select((d) => d.streak));
 
     void open(Widget screen) =>
         Navigator.of(context)
@@ -54,23 +56,28 @@ class HomeActionGrid extends ConsumerWidget {
           row(
             HomeActionCard(
               key: const ValueKey('home-scan-solve'),
-              icon: AnimatedScannerCubeIcon(animate: !mystery),
+              icon: const AnimatedScannerCubeIcon(),
               title: l10n.modeScanSolve,
-              badge: sizeLabel,
+              subtitle: l10n.homeScanSolveDesc,
               accent: AppColors.accent,
               // The hero action: accent border, tint and glow draw the eye.
               primary: true,
-              onTap: mystery ? null : () => showScanSolveSheet(context, size),
+              onTap: () => showScanSolveSheet(context, size),
             ),
             HomeActionCard(
               key: const ValueKey('home-academy'),
               icon: const AnimatedAcademyCubeIcon(),
               title: l10n.homeAcademy,
-              subtitle: l10n.homeAcademyProgress(
+              subtitle: l10n.homeAcademyDesc,
+              badge: l10n.homeAcademyCount(
                 academy.completedCount,
                 kLessons.length,
               ),
-              badge: sizeLabel,
+              badgeKey: const ValueKey('home-academy-progress'),
+              semanticBadge: l10n.homeAcademyProgress(
+                academy.completedCount,
+                kLessons.length,
+              ),
               accent: AppColors.gold,
               onTap: () => open(AcademyScreen(initialSize: size)),
             ),
@@ -81,7 +88,7 @@ class HomeActionGrid extends ConsumerWidget {
               key: const ValueKey('home-patterns'),
               icon: const AnimatedPatternCubeIcon(),
               title: l10n.homePatterns,
-              badge: sizeLabel,
+              subtitle: l10n.homePatternsDesc,
               accent: AppColors.accentSecondary,
               onTap: () => open(PatternsScreen(initialSize: size)),
             ),
@@ -89,7 +96,17 @@ class HomeActionGrid extends ConsumerWidget {
               key: const ValueKey('home-practice'),
               icon: const AnimatedTimerCubeIcon(),
               title: l10n.homePractice,
-              badge: sizeLabel,
+              subtitle: streak > 0
+                  ? l10n.homeDailyStreak(streak)
+                  : l10n.homeDailyAwaits,
+              subtitleKey: const ValueKey('home-daily-streak'),
+              subtitleColor: AppColors.danger,
+              // The streak reads "🔥 4 days"; the flame is an icon so it
+              // renders the same on every device.
+              subtitleIcon: streak > 0
+                  ? Icons.local_fire_department_rounded
+                  : null,
+              badge: l10n.cubeSizeLabel(kDailySize),
               accent: AppColors.danger,
               onTap: () => open(TrainScreen(size: size)),
             ),
@@ -100,95 +117,45 @@ class HomeActionGrid extends ConsumerWidget {
   }
 }
 
-/// Slim full-width pill under the action grid: opens the free 3D
-/// Playground on the selected size, so new users find it right away.
-class HomePlaygroundButton extends ConsumerWidget {
-  const HomePlaygroundButton({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final size = ref.watch(selectedCubeSizeProvider);
-    final mystery = ref.watch(showingMysteryProvider);
-    final onTap = mystery
-        ? null
-        : () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (_) => Solver3DScreen(size: size)),
-          );
-    return Semantics(
-      button: true,
-      enabled: onTap != null,
-      label: '${l10n.modePlayground}, ${l10n.cubeSizeLabel(size)}',
-      excludeSemantics: true,
-      child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 200),
-        opacity: onTap == null ? 0.45 : 1,
-        child: GlassCard(
-          key: const ValueKey('home-playground'),
-          onTap: onTap,
-          accent: AppColors.accentSecondary,
-          borderRadius: AppRadius.pill,
-          padding: const EdgeInsetsDirectional.fromSTEB(6, 6, AppSpace.sm, 6),
-          child: Row(
-            children: [
-              const CubeIconTile(
-                accent: AppColors.accentSecondary,
-                size: 28,
-                child: AnimatedSolveCubeIcon(),
-              ),
-              const SizedBox(width: AppSpace.sm),
-              Expanded(
-                child: Text(
-                  l10n.modePlayground,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              const SizedBox(width: AppSpace.xs),
-              _SizeBadge(
-                label: l10n.cubeSizeLabel(size),
-                color: AppColors.accentSecondary,
-              ),
-              const SizedBox(width: AppSpace.xs),
-              // Mirrors automatically in RTL (matchTextDirection).
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: AppColors.textTertiary,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// One home action: animated mini-cube icon on an accent tile, the
-/// selected size as a badge, and a short title (up to two lines).
+/// One home action: animated mini-cube icon on an accent tile, an optional
+/// badge beside it, a short title (up to two lines) and a short line under
+/// it.
 class HomeActionCard extends StatelessWidget {
   const HomeActionCard({
     super.key,
     required this.icon,
     required this.title,
-    required this.badge,
     required this.accent,
     required this.onTap,
     this.subtitle,
+    this.subtitleKey,
+    this.subtitleColor,
+    this.subtitleIcon,
+    this.badge,
+    this.badgeKey,
+    this.semanticBadge,
     this.primary = false,
   });
 
   final Widget icon;
   final String title;
 
-  /// A short status line under the title, e.g. the Academy's progress.
+  /// A short description or status line under the title.
   final String? subtitle;
+  final Key? subtitleKey;
 
-  /// The selected cube size, e.g. "3×3".
-  final String badge;
+  /// Color of [subtitle]; secondary text by default.
+  final Color? subtitleColor;
+
+  /// Small icon before [subtitle], e.g. the streak flame.
+  final IconData? subtitleIcon;
+
+  /// A small pill beside the icon, e.g. "3×3" or the lesson count.
+  final String? badge;
+  final Key? badgeKey;
+
+  /// Spoken in place of [badge] by screen readers.
+  final String? semanticBadge;
   final Color accent;
 
   /// Null disables the card (dimmed).
@@ -203,7 +170,7 @@ class HomeActionCard extends StatelessWidget {
     return Semantics(
       button: true,
       enabled: onTap != null,
-      label: [title, ?subtitle, badge].join(', '),
+      label: [title, ?subtitle, ?(semanticBadge ?? badge)].join(', '),
       excludeSemantics: true,
       child: AnimatedOpacity(
         duration: const Duration(milliseconds: 200),
@@ -232,10 +199,16 @@ class HomeActionCard extends StatelessWidget {
                     glow: true,
                     child: icon,
                   ),
-                  const SizedBox(width: AppSpace.xs),
-                  Flexible(
-                    child: _SizeBadge(label: badge, color: accent),
-                  ),
+                  if (badge case final label?) ...[
+                    const SizedBox(width: AppSpace.xs),
+                    Flexible(
+                      child: _SizeBadge(
+                        key: badgeKey,
+                        label: label,
+                        color: accent,
+                      ),
+                    ),
+                  ],
                 ],
               ),
               const SizedBox(height: AppSpace.xs),
@@ -249,15 +222,32 @@ class HomeActionCard extends StatelessWidget {
               ),
               if (subtitle case final line?) ...[
                 const SizedBox(height: 2),
-                Text(
-                  line,
-                  key: const ValueKey('home-academy-progress'),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: accent,
-                    fontWeight: FontWeight.w600,
-                  ),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (subtitleIcon case final glyph?) ...[
+                      Icon(
+                        glyph,
+                        size: 16,
+                        color: subtitleColor ?? AppColors.textSecondary,
+                      ),
+                      const SizedBox(width: 2),
+                    ],
+                    Flexible(
+                      child: Text(
+                        line,
+                        key: subtitleKey,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: subtitleColor ?? AppColors.textSecondary,
+                          fontWeight: subtitleColor == null
+                              ? FontWeight.w500
+                              : FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ],
@@ -268,10 +258,10 @@ class HomeActionCard extends StatelessWidget {
   }
 }
 
-/// Small pill with the selected size. Unlike `AppPill` it has no layout
+/// Small pill with a size or a count. Unlike `AppPill` it has no layout
 /// builder, so the grid rows can size the cards to the taller one.
 class _SizeBadge extends StatelessWidget {
-  const _SizeBadge({required this.label, required this.color});
+  const _SizeBadge({super.key, required this.label, required this.color});
 
   final String label;
   final Color color;
@@ -299,7 +289,8 @@ class _SizeBadge extends StatelessWidget {
 }
 
 /// Asks how to start solving a [size] cube: scan the real one with the
-/// camera, enter its colors by hand, or open the 3D cube.
+/// camera or enter its colors by hand. (The 3D cube opens from a tap on
+/// the home carousel.)
 Future<void> showScanSolveSheet(BuildContext context, int size) =>
     showModalBottomSheet<void>(
       context: context,
@@ -308,7 +299,7 @@ Future<void> showScanSolveSheet(BuildContext context, int size) =>
       builder: (_) => ScanSolveSheet(size: size),
     );
 
-/// Content of [showScanSolveSheet]: three big choices for the [size] cube.
+/// Content of [showScanSolveSheet]: two big choices for the [size] cube.
 class ScanSolveSheet extends StatelessWidget {
   const ScanSolveSheet({super.key, required this.size});
 
@@ -390,19 +381,10 @@ class ScanSolveSheet extends StatelessWidget {
                       size: 26,
                     ),
                     accent: AppColors.gold,
-                    title: l10n.scanManualInput,
+                    title: l10n.scanChoiceManual,
                     description: l10n.scanChoiceManualDesc,
                     onTap: () =>
                         go(ScannerScreen(size: size, startManual: true)),
-                  ),
-                  const SizedBox(height: AppSpace.sm),
-                  _ChoiceTile(
-                    key: const ValueKey('scan-choice-3d'),
-                    icon: const AnimatedSolveCubeIcon(),
-                    accent: AppColors.accentSecondary,
-                    title: l10n.scanChoice3d,
-                    description: l10n.scanChoice3dDesc,
-                    onTap: () => go(Solver3DScreen(size: size)),
                   ),
                 ],
               ),
@@ -449,7 +431,13 @@ class _ChoiceTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: textTheme.titleMedium),
+                // One line in every language: long titles shrink a little
+                // instead of wrapping.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(title, maxLines: 1, style: textTheme.titleMedium),
+                ),
                 const SizedBox(height: 2),
                 Text(description, style: textTheme.bodySmall),
               ],

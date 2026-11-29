@@ -392,12 +392,11 @@ void main() {
       }
 
       await show(const HomeScreen());
-      // The carousel's "coming soon" cube and its label.
+      // The last size of the carousel, with the cards still active.
       await show(const HomeScreen(), scroll: false);
-      await tester.tap(find.byKey(const ValueKey('size-soon')));
+      await tester.tap(find.byKey(const ValueKey('size-6')));
       await _advance(tester, 10);
-      expect(find.byKey(const ValueKey('carousel-mystery')), findsOneWidget);
-      expect(tester.takeException(), isNull, reason: 'coming soon cube');
+      expect(tester.takeException(), isNull, reason: 'home on 6x6');
       await show(const AcademyScreen());
       await show(const AcademyScreen(initialSize: 2));
       await show(const TrainScreen());
@@ -526,7 +525,7 @@ void main() {
       expect(find.byKey(const ValueKey('daily-congrats')), findsOneWidget);
       // The first-launch intro, every page.
       await show(const OnboardingScreen(), scroll: false);
-      for (var page = 1; page < 4; page++) {
+      for (var page = 1; page < 3; page++) {
         await tester.tap(find.byKey(const ValueKey('onboarding-next')));
         await _advance(tester, 10);
         expect(find.byKey(ValueKey('onboarding-page-$page')), findsOneWidget);

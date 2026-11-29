@@ -39,9 +39,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cubeLevel6 => 'マスター';
 
   @override
-  String get cubeComingSoon => '新しいキューブ近日登場';
-
-  @override
   String get carouselPrevious => '前のキューブ';
 
   @override
@@ -2360,6 +2357,36 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homePractice => 'タイマー＆デイリー';
 
   @override
+  String get homeTapToPlay => 'キューブをタップして3Dで遊ぶ';
+
+  @override
+  String get homeScanSolveDesc => 'カメラまたは手動入力';
+
+  @override
+  String get homeAcademyDesc => 'ステップごとのレッスン';
+
+  @override
+  String get homePatternsDesc => '美しい3Dパターン';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count日',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => '今日のチャレンジが待っています';
+
+  @override
   String get scanChoiceSubtitle => 'どの方法で始めますか？';
 
   @override
@@ -2367,12 +2394,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get scanChoiceCameraDesc => '各面をカメラに映すと解き方がわかります。';
-
-  @override
-  String get scanChoice3d => '3Dキューブを開く';
-
-  @override
-  String get scanChoice3dDesc => 'バーチャルキューブを回し、崩して、一手ずつ解きましょう。';
 
   @override
   String get academyAllSizes => 'すべてのサイズ';
@@ -2677,32 +2698,25 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingWhatTitle => 'キューブの頼れる相棒';
 
   @override
-  String get onboardingWhatBody =>
-      'CubeMentor は 2×2 から 6×6 までのキューブを解く・学ぶ・練習するのを、完全オフラインでサポートします。';
+  String get onboardingWhatBody => '2×2から6×6まで、解いて、学んで、遊ぼう。';
 
   @override
   String get onboardingScanTitle => '数秒でスキャンして解く';
 
   @override
-  String get onboardingScanBody =>
-      '各面をカメラに見せる（または色をタップで入力する）だけで、3D の解法を1手ずつたどれます。';
+  String get onboardingScanBody => 'カメラを向けて、3Dの解法に従うだけ。';
 
   @override
   String get onboardingLearnTitle => 'アカデミーで学ぶ';
 
   @override
-  String get onboardingLearnBody =>
-      '短いレッスンで段ごとにそろえる解法をマスター。3Dキューブが手順を1手ずつ見せてくれます。';
-
-  @override
-  String get onboardingPatternsTitle => 'かっこいい模様と3Dプレイグラウンド';
-
-  @override
-  String get onboardingPatternsBody =>
-      '2×2から6×6までどのキューブも目を引く模様に変身。プレイグラウンドでは自由に回して崩せます。キューブをドラッグで回転、サイズをタップで切り替え。';
+  String get onboardingLearnBody => '短いレッスンでゼロから完成まで。';
 
   @override
   String get scanChoiceManualDesc => '各面の色をステッカーごとにタップで入力します。';
+
+  @override
+  String get scanChoiceManual => '色を手動で入力';
 
   @override
   String get scanTryAgain => 'もう一度試す';

@@ -40,9 +40,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get cubeLevel6 => 'Meister';
 
   @override
-  String get cubeComingSoon => 'Neuer Würfel kommt bald';
-
-  @override
   String get carouselPrevious => 'Vorheriger Würfel';
 
   @override
@@ -2573,6 +2570,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homePractice => 'Timer & Tages-Challenge';
 
   @override
+  String get homeTapToPlay => 'Tippe auf den Würfel, um in 3D zu spielen';
+
+  @override
+  String get homeScanSolveDesc => 'Kamera oder manuelle Eingabe';
+
+  @override
+  String get homeAcademyDesc => 'Lektionen Schritt für Schritt';
+
+  @override
+  String get homePatternsDesc => 'Faszinierende 3D-Muster';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Tage',
+      one: '1 Tag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Die Tages-Challenge wartet';
+
+  @override
   String get scanChoiceSubtitle => 'Wie möchtest du starten?';
 
   @override
@@ -2581,13 +2609,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Zeig der Kamera jede Seite und erhalte die Lösung.';
-
-  @override
-  String get scanChoice3d => '3D-Würfel öffnen';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Dreh einen virtuellen Würfel, misch ihn und löse ihn Schritt für Schritt.';
 
   @override
   String get academyAllSizes => 'Alle Größen';
@@ -2897,32 +2918,28 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor hilft dir, jeden Würfel von 2×2 bis 6×6 zu lösen, zu lernen und zu üben – komplett offline.';
+      'Löse, lerne und spiele jeden Würfel von 2×2 bis 6×6.';
 
   @override
   String get onboardingScanTitle => 'Scannen und lösen in Sekunden';
 
   @override
   String get onboardingScanBody =>
-      'Zeig der Kamera jede Seite (oder tippe die Farben ein) und folge der 3D-Lösung Zug für Zug.';
+      'Kamera drauf, der 3D-Lösung folgen, fertig.';
 
   @override
   String get onboardingLearnTitle => 'Lernen in der Akademie';
 
   @override
   String get onboardingLearnBody =>
-      'Meistere die Ebene-für-Ebene-Methode in kurzen Lektionen, mit einem 3D-Würfel, der jeden Zug zeigt.';
-
-  @override
-  String get onboardingPatternsTitle => 'Coole Muster & 3D-Playground';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Verwandle jeden Würfel von 2×2 bis 6×6 in auffällige Muster oder drehe und mische frei im Playground. Ziehe am Würfel, um ihn zu drehen; tippe auf eine Größe zum Wechseln.';
+      'Kurze Lektionen bringen dich von null zum gelösten Würfel.';
 
   @override
   String get scanChoiceManualDesc =>
       'Tippe die Farben jeder Seite ein, Aufkleber für Aufkleber.';
+
+  @override
+  String get scanChoiceManual => 'Farben manuell eingeben';
 
   @override
   String get scanTryAgain => 'Erneut versuchen';

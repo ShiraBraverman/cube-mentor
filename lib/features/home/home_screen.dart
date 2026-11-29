@@ -11,9 +11,9 @@ import 'language_sheet.dart';
 import 'settings_sheet.dart';
 
 /// The home screen: the endless cube carousel as the hero size selector
-/// and, below it, four action cards (Scan & Solve, Academy, Cool Patterns,
-/// Timer & Daily Challenge) and a slim 3D Playground pill, all opening on
-/// the selected size.
+/// (a tap on the cube opens the 3D Playground) and, right below it, four
+/// action cards (Scan & Solve, Academy, Cool Patterns, Timer & Daily
+/// Challenge) opening on the selected size.
 /// Everything fits above the fold; very short screens scroll as a fallback.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -40,10 +40,8 @@ class HomeScreen extends ConsumerWidget {
                   SectionHeader(title: l10n.chooseCubeSize, top: AppSpace.sm),
                 ];
                 const actions = [
-                  SizedBox(height: AppSpace.sm),
-                  HomeActionGrid(),
                   SizedBox(height: AppSpace.xs),
-                  HomePlaygroundButton(),
+                  HomeActionGrid(),
                 ];
                 // Very short screens (landscape, split screen) scroll.
                 if (constraints.maxHeight < _kMinFoldHeight) {
@@ -60,7 +58,9 @@ class HomeScreen extends ConsumerWidget {
                   );
                 }
                 // Otherwise the hero takes whatever the header and the
-                // action cards leave: no scrolling.
+                // action cards leave: no scrolling. It sits on the cards, so
+                // any spare height goes above the cube, never between the
+                // dots and the cards.
                 return Padding(
                   padding: padding,
                   child: Column(
@@ -70,11 +70,11 @@ class HomeScreen extends ConsumerWidget {
                       Expanded(
                         child: LayoutBuilder(
                           builder: (context, hero) => Align(
-                            alignment: Alignment.topCenter,
+                            alignment: Alignment.bottomCenter,
                             child: CubeCarousel(
                               height: (hero.maxHeight - _kCarouselChrome).clamp(
                                 100.0,
-                                380.0,
+                                440.0,
                               ),
                             ),
                           ),
@@ -99,8 +99,8 @@ const double _kMinFoldHeight = 600;
 /// Smallest comfortable hero (cube and stage) height.
 const double _kMinHeroHeight = 200;
 
-/// Height the carousel adds below its hero: the gap and the dots.
-const double _kCarouselChrome = 64;
+/// Height the carousel adds below its hero: the dots row.
+const double _kCarouselChrome = 24;
 
 /// App title with the language and settings buttons.
 class HomeHeader extends StatelessWidget {

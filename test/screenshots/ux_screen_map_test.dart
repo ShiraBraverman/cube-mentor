@@ -647,8 +647,8 @@ void main() {
   // First launch and Settings extras.
   shot('26_onboarding', (t) => _show(t, const OnboardingScreen(), root: true));
   shot(
-    '26b_onboarding_patterns',
-    (t) => _show(t, const OnboardingScreen(initialPage: 3), root: true),
+    '26b_onboarding_learn',
+    (t) => _show(t, const OnboardingScreen(initialPage: 2), root: true),
   );
   shot('27_privacy', (t) => _show(t, const PrivacyPolicyScreen()));
 

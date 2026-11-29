@@ -56,13 +56,11 @@ Future<void> _advance(WidgetTester tester, [int frames = 12]) async {
   }
 }
 
-/// Home: Scan & Solve, then "Open 3D cube" in the choice sheet.
+/// Home: a tap on the carousel cube opens the 3D Playground.
 Future<void> _openSolver(WidgetTester tester) async {
-  await tester.ensureVisible(find.byKey(const ValueKey('home-scan-solve')));
+  await tester.ensureVisible(find.byKey(const ValueKey('cube-carousel')));
   await tester.pump();
-  await tester.tap(find.byKey(const ValueKey('home-scan-solve')));
-  await _advance(tester, 8);
-  await tester.tap(find.byKey(const ValueKey('scan-choice-3d')));
+  await tester.tap(find.byKey(const ValueKey('cube-carousel')));
 }
 
 TextDirection _directionOf(WidgetTester tester) =>

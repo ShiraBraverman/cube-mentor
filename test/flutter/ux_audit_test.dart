@@ -54,7 +54,7 @@ Widget _scope(SharedPreferences prefs, Widget child) => ProviderScope(
 );
 
 void main() {
-  testWidgets('first launch shows the 4-page intro once; Skip opens home', (
+  testWidgets('first launch shows the 3-page intro once; Skip opens home', (
     tester,
   ) async {
     final prefs = await _phone(tester);
@@ -62,6 +62,9 @@ void main() {
     await _advance(tester);
     expect(find.byKey(const ValueKey('onboarding')), findsOneWidget);
     expect(find.byKey(const ValueKey('root-shell')), findsNothing);
+    // The hook: live 3D patterns right on the first page.
+    expect(find.byKey(const ValueKey('onboarding-page-0')), findsOneWidget);
+    expect(find.byType(OnboardingPatternShowcase), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('onboarding-next')));
     await _advance(tester, 12);
     expect(find.byKey(const ValueKey('onboarding-page-1')), findsOneWidget);
@@ -71,16 +74,14 @@ void main() {
     expect(prefs.getBool('onboarding_done'), isTrue);
   });
 
-  testWidgets('intro patterns page: a live pattern for every size', (
+  testWidgets('intro first page: a live pattern for every size', (
     tester,
   ) async {
     final prefs = await _phone(tester);
-    await tester.pumpWidget(
-      _scope(prefs, testApp(const OnboardingScreen(initialPage: 3))),
-    );
+    await tester.pumpWidget(_scope(prefs, testApp(const OnboardingScreen())));
     await _advance(tester);
-    expect(find.byKey(const ValueKey('onboarding-page-3')), findsOneWidget);
-    expect(find.text('Cool patterns & 3D Playground'), findsOneWidget);
+    expect(find.byKey(const ValueKey('onboarding-page-0')), findsOneWidget);
+    expect(find.text('Your cube companion'), findsOneWidget);
     for (final (size, _) in kOnboardingPatterns) {
       expect(find.byKey(ValueKey('onboarding-pattern-$size')), findsOneWidget);
     }
@@ -102,25 +103,33 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Block checkerboard'), findsWidgets);
-    // Dragging spins the large cube without errors; Get started finishes.
+    // Dragging spins the large cube without errors; two Nexts and Get
+    // started finish.
     await tester.drag(
       find.byKey(const ValueKey('onboarding-patterns-hero')),
       const Offset(80, 30),
     );
     await _advance(tester);
     expect(tester.takeException(), isNull);
+    for (var i = 0; i < 2; i++) {
+      await tester.tap(find.byKey(const ValueKey('onboarding-next')));
+      await _advance(tester, 12);
+    }
+    expect(find.byKey(const ValueKey('onboarding-page-2')), findsOneWidget);
+    expect(prefs.getBool('onboarding_done'), isNot(isTrue));
     await tester.tap(find.byKey(const ValueKey('onboarding-next')));
     await _advance(tester);
     expect(prefs.getBool('onboarding_done'), isTrue);
   });
 
-  testWidgets('home: Playground pill and the manual entry choice', (
+  testWidgets('home: the cube opens the Playground; manual entry choice', (
     tester,
   ) async {
     final prefs = await _phone(tester, {'onboarding_done': true});
     await tester.pumpWidget(_scope(prefs, testApp(const RootShell())));
     await _advance(tester);
-    await tester.tap(find.byKey(const ValueKey('home-playground')));
+    expect(find.byKey(const ValueKey('home-playground')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('cube-carousel')));
     await _advance(tester, 12);
     expect(find.byType(Solver3DScreen), findsOneWidget);
     // Every pushed screen has a visible back arrow.
@@ -131,7 +140,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('home-scan-solve')));
     await _advance(tester, 8);
     expect(find.byKey(const ValueKey('scan-choice-camera')), findsOneWidget);
-    expect(find.byKey(const ValueKey('scan-choice-3d')), findsOneWidget);
+    expect(find.byKey(const ValueKey('scan-choice-3d')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('scan-choice-manual')));
     await _advance(tester, 12);
     final scanner = ProviderScope.containerOf(

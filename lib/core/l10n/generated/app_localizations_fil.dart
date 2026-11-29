@@ -40,9 +40,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get cubeLevel6 => 'Master';
 
   @override
-  String get cubeComingSoon => 'Bagong cube, malapit na';
-
-  @override
   String get carouselPrevious => 'Nakaraang cube';
 
   @override
@@ -2518,6 +2515,37 @@ class AppLocalizationsFil extends AppLocalizations {
   String get homePractice => 'Timer at Araw-araw na Hamon';
 
   @override
+  String get homeTapToPlay => 'I-tap ang cube para maglaro sa 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Camera o mano-manong input';
+
+  @override
+  String get homeAcademyDesc => 'Mga aralin, hakbang-hakbang';
+
+  @override
+  String get homePatternsDesc => 'Magagandang 3D pattern';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count araw',
+      one: '1 araw',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Naghihintay ang hamon ngayon';
+
+  @override
   String get scanChoiceSubtitle => 'Paano mo gustong magsimula?';
 
   @override
@@ -2526,13 +2554,6 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Ipakita ang bawat mukha sa camera at kunin ang solusyon.';
-
-  @override
-  String get scanChoice3d => 'Buksan ang 3D cube';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Paikutin ang virtual cube, i-scramble, at lutasin nang hakbang-hakbang.';
 
   @override
   String get academyAllSizes => 'Lahat ng laki';
@@ -2842,7 +2863,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'Tinutulungan ka ng CubeMentor na lutasin, pag-aralan at sanayin ang bawat cube mula 2×2 hanggang 6×6, kahit offline.';
+      'Lutasin, pag-aralan at laruin ang bawat cube mula 2×2 hanggang 6×6.';
 
   @override
   String get onboardingScanTitle =>
@@ -2850,25 +2871,21 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get onboardingScanBody =>
-      'Ipakita ang bawat mukha sa camera (o i-tap ang mga kulay) at sundan ang 3D na solusyon bawat galaw.';
+      'Itutok ang camera, sundan ang 3D na solusyon.';
 
   @override
   String get onboardingLearnTitle => 'Matuto sa Academy';
 
   @override
   String get onboardingLearnBody =>
-      'Masterin ang layer-by-layer na paraan sa maiikling aralin, kasama ang 3D cube na nagpapakita ng bawat galaw.';
-
-  @override
-  String get onboardingPatternsTitle => 'Astig na pattern at 3D Playground';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Gawing kapansin-pansing pattern ang anumang cube mula 2×2 hanggang 6×6, o mag-ikot at mag-scramble nang malaya sa Playground. I-drag ang cube para paikutin; i-tap ang laki para magpalit.';
+      'Maiikling aralin mula umpisa hanggang lutas.';
 
   @override
   String get scanChoiceManualDesc =>
       'I-tap ang mga kulay ng bawat mukha, sticker kada sticker.';
+
+  @override
+  String get scanChoiceManual => 'Ilagay ang kulay nang mano-mano';
 
   @override
   String get scanTryAgain => 'Subukan ulit';

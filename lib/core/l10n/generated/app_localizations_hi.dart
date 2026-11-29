@@ -40,9 +40,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get cubeLevel6 => 'मास्टर';
 
   @override
-  String get cubeComingSoon => 'नया क्यूब जल्द आ रहा है';
-
-  @override
   String get carouselPrevious => 'पिछला क्यूब';
 
   @override
@@ -2534,6 +2531,37 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homePractice => 'टाइमर और डेली चैलेंज';
 
   @override
+  String get homeTapToPlay => '3D में खेलने के लिए क्यूब पर टैप करें';
+
+  @override
+  String get homeScanSolveDesc => 'कैमरा या ख़ुद दर्ज करें';
+
+  @override
+  String get homeAcademyDesc => 'क़दम-दर-क़दम पाठ';
+
+  @override
+  String get homePatternsDesc => 'शानदार 3D पैटर्न';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'आज का चैलेंज इंतज़ार में है';
+
+  @override
   String get scanChoiceSubtitle => 'आप कैसे शुरू करना चाहेंगे?';
 
   @override
@@ -2541,13 +2569,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get scanChoiceCameraDesc => 'हर फ़ेस कैमरे को दिखाएँ और हल पाएँ।';
-
-  @override
-  String get scanChoice3d => '3D क्यूब खोलें';
-
-  @override
-  String get scanChoice3dDesc =>
-      'वर्चुअल क्यूब घुमाएँ, स्क्रैम्बल करें और स्टेप-बाय-स्टेप हल करें।';
 
   @override
   String get academyAllSizes => 'सभी साइज़';
@@ -2856,32 +2877,27 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor आपको 2×2 से 6×6 तक हर क्यूब हल करने, सीखने और अभ्यास करने में मदद करता है, पूरी तरह ऑफ़लाइन।';
+      '2×2 से 6×6 तक हर क्यूब हल करें, सीखें और खेलें।';
 
   @override
   String get onboardingScanTitle => 'सेकंडों में स्कैन करें और हल करें';
 
   @override
-  String get onboardingScanBody =>
-      'हर फलक कैमरे को दिखाएँ (या रंग टैप करें) और 3D हल को एक-एक चाल करके फ़ॉलो करें।';
+  String get onboardingScanBody => 'कैमरा दिखाएँ और 3D हल को फ़ॉलो करें।';
 
   @override
   String get onboardingLearnTitle => 'अकादमी में सीखें';
 
   @override
   String get onboardingLearnBody =>
-      'छोटे-छोटे पाठों में परत-दर-परत तरीका सीखें, ऐसे 3D क्यूब के साथ जो हर चाल दिखाता है।';
-
-  @override
-  String get onboardingPatternsTitle => 'शानदार पैटर्न और 3D प्लेग्राउंड';
-
-  @override
-  String get onboardingPatternsBody =>
-      '2×2 से 6×6 तक किसी भी क्यूब को आकर्षक पैटर्न में बदलें, या प्लेग्राउंड में खुलकर घुमाएँ और मिलाएँ। घुमाने के लिए क्यूब को खींचें; बदलने के लिए कोई आकार दबाएँ।';
+      'छोटे पाठ आपको शुरुआत से हल तक ले जाते हैं।';
 
   @override
   String get scanChoiceManualDesc =>
       'हर फलक के रंग एक-एक स्टिकर करके टैप करें।';
+
+  @override
+  String get scanChoiceManual => 'रंग ख़ुद दर्ज करें';
 
   @override
   String get scanTryAgain => 'फिर से कोशिश करें';

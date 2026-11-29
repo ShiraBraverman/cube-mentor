@@ -190,12 +190,6 @@ abstract class AppLocalizations {
   /// **'Master'**
   String get cubeLevel6;
 
-  /// No description provided for @cubeComingSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'New cube coming soon'**
-  String get cubeComingSoon;
-
   /// No description provided for @carouselPrevious.
   ///
   /// In en, this message translates to:
@@ -4300,6 +4294,48 @@ abstract class AppLocalizations {
   /// **'Timer & Daily Challenge'**
   String get homePractice;
 
+  /// Small hint under the home carousel cube: tapping the cube opens the 3D Playground.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the cube to play in 3D'**
+  String get homeTapToPlay;
+
+  /// Short line (3-4 words) under the Scan & Solve home card.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera or manual entry'**
+  String get homeScanSolveDesc;
+
+  /// Short line (3-4 words) under the Academy home card.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step lessons'**
+  String get homeAcademyDesc;
+
+  /// Short line (3-4 words) under the Cool Patterns home card.
+  ///
+  /// In en, this message translates to:
+  /// **'Stunning 3D designs'**
+  String get homePatternsDesc;
+
+  /// Compact Academy progress badge on the home card: finished lessons / all lessons.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String homeAcademyCount(int done, int total);
+
+  /// Daily Challenge streak under the Timer & Daily Challenge home card, shown after a fire icon.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String homeDailyStreak(int count);
+
+  /// Shown under the Timer & Daily Challenge home card when there is no streak.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s challenge awaits'**
+  String get homeDailyAwaits;
+
   /// Subtitle of the Scan & Solve choice sheet.
   ///
   /// In en, this message translates to:
@@ -4317,18 +4353,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show each face to the camera and get the solution.'**
   String get scanChoiceCameraDesc;
-
-  /// Scan & Solve sheet option: open the interactive 3D cube.
-  ///
-  /// In en, this message translates to:
-  /// **'Open 3D cube'**
-  String get scanChoice3d;
-
-  /// Description of the 3D cube option.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn a virtual cube, scramble it and solve it step by step.'**
-  String get scanChoice3dDesc;
 
   /// Academy size filter chip that shows the lessons of every cube size.
   ///
@@ -4747,7 +4771,7 @@ abstract class AppLocalizations {
   /// First-launch intro, page 1 text.
   ///
   /// In en, this message translates to:
-  /// **'CubeMentor helps you solve, learn and practice every cube from 2×2 to 6×6, fully offline.'**
+  /// **'Solve, learn and play every cube from 2×2 to 6×6.'**
   String get onboardingWhatBody;
 
   /// First-launch intro, page 2 title: scanning and solving.
@@ -4759,7 +4783,7 @@ abstract class AppLocalizations {
   /// First-launch intro, page 2 text.
   ///
   /// In en, this message translates to:
-  /// **'Show each face to the camera (or tap in the colors) and follow the 3D solution move by move.'**
+  /// **'Point the camera, follow the 3D solution.'**
   String get onboardingScanBody;
 
   /// First-launch intro, page 3 title: the Academy.
@@ -4771,26 +4795,20 @@ abstract class AppLocalizations {
   /// First-launch intro, page 3 text.
   ///
   /// In en, this message translates to:
-  /// **'Master the layer-by-layer method one short lesson at a time, with a 3D cube that shows every move.'**
+  /// **'Short lessons take you from zero to solved.'**
   String get onboardingLearnBody;
-
-  /// First-launch intro, page 4 title: Pattern Library and 3D Playground.
-  ///
-  /// In en, this message translates to:
-  /// **'Cool patterns & 3D Playground'**
-  String get onboardingPatternsTitle;
-
-  /// First-launch intro, page 4 text, under live 3D pattern cubes for every size.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn any cube from 2×2 to 6×6 into eye-catching patterns, or twist and scramble freely in the Playground. Drag the cube to spin it; tap a size to switch.'**
-  String get onboardingPatternsBody;
 
   /// Scan & Solve sheet: description of the manual color entry choice.
   ///
   /// In en, this message translates to:
   /// **'Tap in the colors of each face, sticker by sticker.'**
   String get scanChoiceManualDesc;
+
+  /// Scan & Solve sheet option: enter the cube colors by hand instead of scanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter colors manually'**
+  String get scanChoiceManual;
 
   /// Scanner recovery button: start the camera / the scan again.
   ///

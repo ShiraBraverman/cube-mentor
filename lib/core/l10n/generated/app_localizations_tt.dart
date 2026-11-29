@@ -40,9 +40,6 @@ class AppLocalizationsTt extends AppLocalizations {
   String get cubeLevel6 => 'Оста';
 
   @override
-  String get cubeComingSoon => 'Яңа куб тиздән';
-
-  @override
   String get carouselPrevious => 'Алдагы куб';
 
   @override
@@ -2494,6 +2491,36 @@ class AppLocalizationsTt extends AppLocalizations {
   String get homePractice => 'Таймер һәм көндәлек бурыч';
 
   @override
+  String get homeTapToPlay => '3D уйнау өчен кубикка басыгыз';
+
+  @override
+  String get homeScanSolveDesc => 'Камера яки кулдан кертү';
+
+  @override
+  String get homeAcademyDesc => 'Адымлап дәресләр';
+
+  @override
+  String get homePatternsDesc => 'Гаҗәеп 3D бизәкләр';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count көн',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Бүгенге бурыч көтә';
+
+  @override
   String get scanChoiceSubtitle => 'Ничек башлыйсыз?';
 
   @override
@@ -2502,13 +2529,6 @@ class AppLocalizationsTt extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Һәр ягын камерага күрсәтегез һәм чишелешне алыгыз.';
-
-  @override
-  String get scanChoice3d => '3D кубны ачу';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Виртуаль кубны борыгыз, болгатыгыз һәм адымлап җыегыз.';
 
   @override
   String get academyAllSizes => 'Барлык зурлыклар';
@@ -2818,31 +2838,26 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor 2×2 дән 6×6 га кадәр һәр кубикны җыярга, өйрәнергә һәм күнегергә ярдәм итә, интернетсыз да.';
+      '2×2 дән 6×6 га кадәр һәр кубикны җый, өйрән, уйна.';
 
   @override
   String get onboardingScanTitle => 'Берничә секундта сканерла һәм җый';
 
   @override
-  String get onboardingScanBody =>
-      'Һәр якны камерага күрсәт (яки төсләрне кулдан керт) һәм 3D чишелешне адымлап кабатла.';
+  String get onboardingScanBody => 'Камераны юнәлт тә 3D чишелешкә иярүче бул.';
 
   @override
   String get onboardingLearnTitle => 'Академиядә өйрән';
 
   @override
   String get onboardingLearnBody =>
-      'Катлам-катлам ысулын кыска дәресләр белән үзләштерегез, 3D кубик һәр хәрәкәтне күрсәтә.';
-
-  @override
-  String get onboardingPatternsTitle => 'Матур үрнәкләр һәм 3D мәйданчык';
-
-  @override
-  String get onboardingPatternsBody =>
-      '2×2 дән 6×6 га кадәр теләсә кайсы кубикны күз явын алырлык үрнәкләргә әйләндерегез яки мәйданчыкта иркен әйләндерегез һәм бутагыз. Әйләндерү өчен кубикны тартыгыз; алыштыру өчен зурлыкка басыгыз.';
+      'Кыска дәресләр нульдән җыелган кубикка кадәр.';
 
   @override
   String get scanChoiceManualDesc => 'Һәр якның төсләрен стикерлап кертеп чык.';
+
+  @override
+  String get scanChoiceManual => 'Төсләрне кулдан кертү';
 
   @override
   String get scanTryAgain => 'Кабат тырышып карау';

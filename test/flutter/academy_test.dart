@@ -459,7 +459,13 @@ void main() {
       tester.element(find.byKey(const ValueKey('continue-learning'))),
     ).pop();
     await _advance(tester);
-    expect(find.text('1 / 29 lessons completed'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const ValueKey('home-academy-progress')),
+        matching: find.text('1 / 29'),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the stage pills jump straight to the lesson complete stage', (

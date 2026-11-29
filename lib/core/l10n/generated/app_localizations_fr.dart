@@ -40,9 +40,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get cubeLevel6 => 'Maître';
 
   @override
-  String get cubeComingSoon => 'Nouveau cube bientôt disponible';
-
-  @override
   String get carouselPrevious => 'Cube précédent';
 
   @override
@@ -2574,6 +2571,37 @@ class AppLocalizationsFr extends AppLocalizations {
   String get homePractice => 'Chrono et défi du jour';
 
   @override
+  String get homeTapToPlay => 'Touchez le cube pour jouer en 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Caméra ou saisie manuelle';
+
+  @override
+  String get homeAcademyDesc => 'Leçons pas à pas';
+
+  @override
+  String get homePatternsDesc => 'Motifs 3D spectaculaires';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jours',
+      one: '1 jour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Le défi du jour vous attend';
+
+  @override
   String get scanChoiceSubtitle => 'Comment veux-tu commencer ?';
 
   @override
@@ -2582,13 +2610,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Montre chaque face à la caméra et obtiens la solution.';
-
-  @override
-  String get scanChoice3d => 'Ouvrir le cube 3D';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Tourne un cube virtuel, mélange-le et résous-le étape par étape.';
 
   @override
   String get academyAllSizes => 'Toutes les tailles';
@@ -2898,32 +2919,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor vous aide à résoudre, apprendre et pratiquer tous les cubes du 2×2 au 6×6, entièrement hors ligne.';
+      'Résolvez, apprenez et jouez avec tous les cubes du 2×2 au 6×6.';
 
   @override
   String get onboardingScanTitle => 'Scannez et résolvez en quelques secondes';
 
   @override
   String get onboardingScanBody =>
-      'Montrez chaque face à la caméra (ou saisissez les couleurs) et suivez la solution en 3D mouvement par mouvement.';
+      'Visez avec la caméra, suivez la solution en 3D.';
 
   @override
   String get onboardingLearnTitle => 'Apprenez à l’Académie';
 
   @override
   String get onboardingLearnBody =>
-      'Maîtrisez la méthode des 3 couronnes en courtes leçons, avec un cube 3D qui montre chaque mouvement.';
-
-  @override
-  String get onboardingPatternsTitle => 'Motifs stylés et bac à sable 3D';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Transformez n’importe quel cube du 2×2 au 6×6 en motifs saisissants, ou tournez et mélangez librement dans le Bac à sable. Faites glisser le cube pour le faire pivoter ; touchez une taille pour changer.';
+      'De courtes leçons, de zéro au cube résolu.';
 
   @override
   String get scanChoiceManualDesc =>
       'Saisissez les couleurs de chaque face, autocollant par autocollant.';
+
+  @override
+  String get scanChoiceManual => 'Saisir les couleurs';
 
   @override
   String get scanTryAgain => 'Réessayer';

@@ -39,9 +39,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get cubeLevel6 => 'אלופים';
 
   @override
-  String get cubeComingSoon => 'קובייה חדשה בקרוב';
-
-  @override
   String get carouselPrevious => 'הקובייה הקודמת';
 
   @override
@@ -2533,7 +2530,39 @@ class AppLocalizationsHe extends AppLocalizations {
   String get homePatterns => 'דוגמאות מגניבות';
 
   @override
-  String get homePractice => 'טיימר ואימון';
+  String get homePractice => 'טיימר ואתגר יומי';
+
+  @override
+  String get homeTapToPlay => 'הקישו על הקובייה לשחק בתלת־ממד';
+
+  @override
+  String get homeScanSolveDesc => 'מצלמה או הזנה ידנית';
+
+  @override
+  String get homeAcademyDesc => 'שיעורים צעד אחר צעד';
+
+  @override
+  String get homePatternsDesc => 'דוגמאות מרהיבות בתלת־ממד';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ימים',
+      two: 'יומיים',
+      one: 'יום אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'האתגר של היום מחכה';
 
   @override
   String get scanChoiceSubtitle => 'איך תרצו להתחיל?';
@@ -2543,13 +2572,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get scanChoiceCameraDesc => 'הראו למצלמה כל פאה וקבלו את הפתרון.';
-
-  @override
-  String get scanChoice3d => 'פתיחת קובייה בתלת־ממד';
-
-  @override
-  String get scanChoice3dDesc =>
-      'סובבו קובייה וירטואלית, ערבבו אותה ופתרו שלב אחר שלב.';
 
   @override
   String get academyAllSizes => 'כל הגדלים';
@@ -2859,31 +2881,27 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor עוזרת לפתור, ללמוד ולהתאמן על כל קובייה מ־2×2 ועד 6×6, בלי חיבור לאינטרנט.';
+      'פותרים, לומדים ומשחקים בכל קובייה מ־2×2 ועד 6×6.';
 
   @override
   String get onboardingScanTitle => 'סורקים ופותרים בשניות';
 
   @override
   String get onboardingScanBody =>
-      'הראו כל פאה למצלמה (או הקישו את הצבעים) ועקבו אחרי הפתרון בתלת־ממד מהלך אחר מהלך.';
+      'מכוונים מצלמה ועוקבים אחרי הפתרון בתלת־ממד.';
 
   @override
   String get onboardingLearnTitle => 'לומדים באקדמיה';
 
   @override
   String get onboardingLearnBody =>
-      'שולטים בשיטת השכבות שיעור קצר אחרי שיעור, עם קובייה תלת־ממדית שמראה כל מהלך.';
-
-  @override
-  String get onboardingPatternsTitle => 'דוגמאות מגניבות ומגרש משחקים תלת־ממדי';
-
-  @override
-  String get onboardingPatternsBody =>
-      'הפכו כל קובייה מ־2×2 ועד 6×6 לדוגמאות מרהיבות, או סובבו וערבבו בחופשיות במגרש המשחקים. גררו את הקובייה כדי לסובב אותה; הקישו על גודל כדי להחליף.';
+      'שיעורים קצרים שלוקחים אתכם מאפס לקובייה פתורה.';
 
   @override
   String get scanChoiceManualDesc => 'הקישו את צבעי כל פאה, מדבקה אחר מדבקה.';
+
+  @override
+  String get scanChoiceManual => 'הזנה ידנית של צבעים';
 
   @override
   String get scanTryAgain => 'נסו שוב';

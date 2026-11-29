@@ -40,9 +40,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get cubeLevel6 => 'Mistrz';
 
   @override
-  String get cubeComingSoon => 'Nowa kostka już wkrótce';
-
-  @override
   String get carouselPrevious => 'Poprzednia kostka';
 
   @override
@@ -2594,6 +2591,39 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homePractice => 'Stoper i wyzwanie dnia';
 
   @override
+  String get homeTapToPlay => 'Dotknij kostki, by grać w 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Aparat lub ręczne wpisanie';
+
+  @override
+  String get homeAcademyDesc => 'Lekcje krok po kroku';
+
+  @override
+  String get homePatternsDesc => 'Efektowne wzory 3D';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dnia',
+      many: '$count dni',
+      few: '$count dni',
+      one: '$count dzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Dzisiejsze wyzwanie czeka';
+
+  @override
   String get scanChoiceSubtitle => 'Jak chcesz zacząć?';
 
   @override
@@ -2602,13 +2632,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Pokaż aparatowi każdą ścianę i otrzymaj rozwiązanie.';
-
-  @override
-  String get scanChoice3d => 'Otwórz kostkę 3D';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Obracaj wirtualną kostkę, pomieszaj ją i ułóż krok po kroku.';
 
   @override
   String get academyAllSizes => 'Wszystkie rozmiary';
@@ -2918,32 +2941,28 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor pomaga układać, poznawać i ćwiczyć każdą kostkę od 2×2 do 6×6 — całkowicie offline.';
+      'Układaj, ucz się i baw się kostkami od 2×2 do 6×6.';
 
   @override
   String get onboardingScanTitle => 'Skanuj i układaj w kilka sekund';
 
   @override
   String get onboardingScanBody =>
-      'Pokaż aparatowi każdą ścianę (albo wpisz kolory) i podążaj za rozwiązaniem 3D ruch po ruchu.';
+      'Skieruj aparat i podążaj za rozwiązaniem 3D.';
 
   @override
   String get onboardingLearnTitle => 'Ucz się w Akademii';
 
   @override
   String get onboardingLearnBody =>
-      'Opanuj metodę warstwową w krótkich lekcjach, z kostką 3D, która pokazuje każdy ruch.';
-
-  @override
-  String get onboardingPatternsTitle => 'Fajne wzory i Playground 3D';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Zamień dowolną kostkę od 2×2 do 6×6 w efektowne wzory albo kręć i mieszaj swobodnie w Playground. Przeciągnij kostkę, aby ją obrócić; stuknij rozmiar, aby zmienić.';
+      'Krótkie lekcje: od zera do ułożonej kostki.';
 
   @override
   String get scanChoiceManualDesc =>
       'Wpisz kolory każdej ściany, naklejka po naklejce.';
+
+  @override
+  String get scanChoiceManual => 'Wprowadź kolory ręcznie';
 
   @override
   String get scanTryAgain => 'Spróbuj ponownie';

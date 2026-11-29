@@ -40,9 +40,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get cubeLevel6 => 'মাস্টার';
 
   @override
-  String get cubeComingSoon => 'নতুন কিউব শিগগিরই আসছে';
-
-  @override
   String get carouselPrevious => 'আগের কিউব';
 
   @override
@@ -2494,6 +2491,37 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homePractice => 'টাইমার ও দৈনিক চ্যালেঞ্জ';
 
   @override
+  String get homeTapToPlay => '3D-তে খেলতে কিউবে ট্যাপ করুন';
+
+  @override
+  String get homeScanSolveDesc => 'ক্যামেরা বা হাতে লিখুন';
+
+  @override
+  String get homeAcademyDesc => 'ধাপে ধাপে পাঠ';
+
+  @override
+  String get homePatternsDesc => 'চমৎকার 3D প্যাটার্ন';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count দিন',
+      one: '1 দিন',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'আজকের চ্যালেঞ্জ অপেক্ষায়';
+
+  @override
   String get scanChoiceSubtitle => 'কীভাবে শুরু করতে চান?';
 
   @override
@@ -2502,13 +2530,6 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'প্রতিটি দিক ক্যামেরায় দেখান আর সমাধান পান।';
-
-  @override
-  String get scanChoice3d => '3D কিউব খুলুন';
-
-  @override
-  String get scanChoice3dDesc =>
-      'ভার্চুয়াল কিউব ঘোরান, এলোমেলো করুন আর ধাপে ধাপে সমাধান করুন।';
 
   @override
   String get academyAllSizes => 'সব সাইজ';
@@ -2818,32 +2839,26 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor আপনাকে 2×2 থেকে 6×6 পর্যন্ত প্রতিটি কিউব সমাধান করতে, শিখতে ও অনুশীলন করতে সাহায্য করে, পুরোপুরি অফলাইনে।';
+      '2×2 থেকে 6×6, প্রতিটি কিউব সমাধান করুন, শিখুন, খেলুন।';
 
   @override
   String get onboardingScanTitle => 'কয়েক সেকেন্ডে স্ক্যান করে সমাধান';
 
   @override
-  String get onboardingScanBody =>
-      'প্রতিটি দিক ক্যামেরায় দেখান (বা রং ট্যাপ করে দিন) এবং 3D সমাধান এক চাল করে অনুসরণ করুন।';
+  String get onboardingScanBody => 'ক্যামেরা ধরুন, 3D সমাধান অনুসরণ করুন।';
 
   @override
   String get onboardingLearnTitle => 'অ্যাকাডেমিতে শিখুন';
 
   @override
-  String get onboardingLearnBody =>
-      'ছোট ছোট পাঠে স্তর-ধরে-ধরে পদ্ধতি আয়ত্ত করুন, প্রতিটি চাল দেখায় এমন একটি 3D কিউবের সাথে।';
-
-  @override
-  String get onboardingPatternsTitle => 'দারুণ প্যাটার্ন ও 3D প্লেগ্রাউন্ড';
-
-  @override
-  String get onboardingPatternsBody =>
-      '2×2 থেকে 6×6 যেকোনো কিউবকে নজরকাড়া প্যাটার্নে বদলে দিন, অথবা প্লেগ্রাউন্ডে ইচ্ছেমতো ঘোরান আর এলোমেলো করুন। ঘোরাতে কিউবটি টানুন; বদলাতে একটি আকারে চাপুন।';
+  String get onboardingLearnBody => 'ছোট ছোট পাঠে শূন্য থেকে সমাধান পর্যন্ত।';
 
   @override
   String get scanChoiceManualDesc =>
       'প্রতিটি দিকের রং একটি একটি স্টিকার করে ট্যাপ করে দিন।';
+
+  @override
+  String get scanChoiceManual => 'হাতে রং লিখুন';
 
   @override
   String get scanTryAgain => 'আবার চেষ্টা করুন';

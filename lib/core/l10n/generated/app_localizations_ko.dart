@@ -39,9 +39,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cubeLevel6 => '마스터';
 
   @override
-  String get cubeComingSoon => '새 큐브 곧 출시';
-
-  @override
   String get carouselPrevious => '이전 큐브';
 
   @override
@@ -2367,6 +2364,36 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homePractice => '타이머 & 오늘의 도전';
 
   @override
+  String get homeTapToPlay => '큐브를 탭해 3D로 플레이';
+
+  @override
+  String get homeScanSolveDesc => '카메라 또는 직접 입력';
+
+  @override
+  String get homeAcademyDesc => '단계별 강의';
+
+  @override
+  String get homePatternsDesc => '멋진 3D 패턴';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => '오늘의 도전이 기다려요';
+
+  @override
   String get scanChoiceSubtitle => '어떻게 시작할까요?';
 
   @override
@@ -2374,12 +2401,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get scanChoiceCameraDesc => '각 면을 카메라에 보여 주면 해법을 알려 드려요.';
-
-  @override
-  String get scanChoice3d => '3D 큐브 열기';
-
-  @override
-  String get scanChoice3dDesc => '가상 큐브를 돌리고 섞은 뒤 단계별로 풀어 보세요.';
 
   @override
   String get academyAllSizes => '모든 크기';
@@ -2685,32 +2706,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingWhatTitle => '나만의 큐브 도우미';
 
   @override
-  String get onboardingWhatBody =>
-      'CubeMentor는 2×2부터 6×6까지 모든 큐브를 풀고, 배우고, 연습하도록 도와줘요. 완전히 오프라인으로요.';
+  String get onboardingWhatBody => '2×2부터 6×6까지 풀고, 배우고, 즐기세요.';
 
   @override
   String get onboardingScanTitle => '몇 초 만에 스캔하고 풀기';
 
   @override
-  String get onboardingScanBody =>
-      '각 면을 카메라에 보여 주거나 색을 직접 입력하고, 3D 풀이를 한 수씩 따라 하세요.';
+  String get onboardingScanBody => '카메라를 비추고 3D 해법을 따라가세요.';
 
   @override
   String get onboardingLearnTitle => '아카데미에서 배우기';
 
   @override
-  String get onboardingLearnBody =>
-      '짧은 레슨으로 층별 맞추기를 익히세요. 3D 큐브가 모든 동작을 보여 줍니다.';
-
-  @override
-  String get onboardingPatternsTitle => '멋진 패턴과 3D 놀이터';
-
-  @override
-  String get onboardingPatternsBody =>
-      '2×2부터 6×6까지 어떤 큐브든 눈길을 끄는 패턴으로 바꾸거나, 놀이터에서 마음껏 돌리고 섞어 보세요. 큐브를 드래그해 돌리고, 크기를 탭해 바꾸세요.';
+  String get onboardingLearnBody => '짧은 강의로 처음부터 완성까지.';
 
   @override
   String get scanChoiceManualDesc => '각 면의 색을 스티커 하나씩 입력하세요.';
+
+  @override
+  String get scanChoiceManual => '색을 직접 입력';
 
   @override
   String get scanTryAgain => '다시 시도';

@@ -40,9 +40,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get cubeLevel6 => 'Master';
 
   @override
-  String get cubeComingSoon => 'Kubus baru segera hadir';
-
-  @override
   String get carouselPrevious => 'Kubus sebelumnya';
 
   @override
@@ -2502,6 +2499,36 @@ class AppLocalizationsId extends AppLocalizations {
   String get homePractice => 'Timer & Tantangan Harian';
 
   @override
+  String get homeTapToPlay => 'Ketuk kubus untuk bermain 3D';
+
+  @override
+  String get homeScanSolveDesc => 'Kamera atau input manual';
+
+  @override
+  String get homeAcademyDesc => 'Pelajaran langkah demi langkah';
+
+  @override
+  String get homePatternsDesc => 'Pola 3D yang memukau';
+
+  @override
+  String homeAcademyCount(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String homeDailyStreak(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homeDailyAwaits => 'Tantangan hari ini menanti';
+
+  @override
   String get scanChoiceSubtitle => 'Mau mulai dari mana?';
 
   @override
@@ -2510,13 +2537,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get scanChoiceCameraDesc =>
       'Tunjukkan setiap sisi ke kamera dan dapatkan solusinya.';
-
-  @override
-  String get scanChoice3d => 'Buka kubus 3D';
-
-  @override
-  String get scanChoice3dDesc =>
-      'Putar kubus virtual, acak, lalu selesaikan langkah demi langkah.';
 
   @override
   String get academyAllSizes => 'Semua ukuran';
@@ -2826,32 +2846,27 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get onboardingWhatBody =>
-      'CubeMentor membantu Anda menyelesaikan, mempelajari, dan berlatih semua kubus dari 2×2 hingga 6×6, sepenuhnya offline.';
+      'Selesaikan, pelajari, dan mainkan kubus 2×2 hingga 6×6.';
 
   @override
   String get onboardingScanTitle => 'Pindai & selesaikan dalam hitungan detik';
 
   @override
-  String get onboardingScanBody =>
-      'Tunjukkan setiap sisi ke kamera (atau ketuk warnanya) dan ikuti solusi 3D langkah demi langkah.';
+  String get onboardingScanBody => 'Arahkan kamera, ikuti solusi 3D-nya.';
 
   @override
   String get onboardingLearnTitle => 'Belajar di Akademi';
 
   @override
   String get onboardingLearnBody =>
-      'Kuasai metode lapis demi lapis lewat pelajaran singkat, dengan kubus 3D yang menampilkan setiap gerakan.';
-
-  @override
-  String get onboardingPatternsTitle => 'Pola keren & Playground 3D';
-
-  @override
-  String get onboardingPatternsBody =>
-      'Ubah kubus apa pun dari 2×2 sampai 6×6 menjadi pola yang memukau, atau putar dan acak sesukamu di Playground. Seret kubus untuk memutarnya; ketuk ukuran untuk berganti.';
+      'Pelajaran singkat dari nol sampai kubus selesai.';
 
   @override
   String get scanChoiceManualDesc =>
       'Ketuk warna setiap sisi, stiker demi stiker.';
+
+  @override
+  String get scanChoiceManual => 'Masukkan warna secara manual';
 
   @override
   String get scanTryAgain => 'Coba lagi';
