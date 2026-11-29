@@ -478,18 +478,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanCapture => 'Chụp mặt';
 
   @override
-  String get scanTurnLeft => 'Xoay cả khối sang trái';
-
-  @override
-  String get scanTurnRight => 'Xoay cả khối sang phải';
-
-  @override
-  String get scanTipTop => 'Nghiêng mặt trên về phía bạn';
-
-  @override
-  String get scanTipBottom => 'Nghiêng mặt dưới về phía bạn';
-
-  @override
   String get scanGlareTip =>
       'Phát hiện lóa sáng: nghiêng khối một chút, hoặc giơ điện thoại che bớt đèn trên đầu.';
 
@@ -2949,4 +2937,63 @@ class AppLocalizationsVi extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'Có câu hỏi về quyền riêng tư? Hãy viết cho chúng tôi tại $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Xoay sang trái';
+
+  @override
+  String get scanTurnRightShort => 'Xoay sang phải';
+
+  @override
+  String get scanTurnDownShort => 'Lật xuống';
+
+  @override
+  String get scanTurnUpShort => 'Lật lên';
+
+  @override
+  String get scanFlipCube => 'Lật ngược khối (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Xem trước · màu cuối cùng được kiểm tra sau 6 mặt';
+
+  @override
+  String get scanRescanThisFace => 'Quét lại mặt này';
+
+  @override
+  String get scanStartOverTitle => 'Bắt đầu lại?';
+
+  @override
+  String get scanStartOverBody =>
+      'Thao tác này xóa cả 6 mặt đã quét. Để sửa một mặt, chỉ cần quét lại mặt đó.';
+
+  @override
+  String get scanZoomHint => 'Chạm vào một mặt để phóng to và sửa màu';
+
+  @override
+  String get scanFaceEditorDone => 'Xong';
+
+  @override
+  String get scanReportInaccurate => 'Báo cáo quét không chính xác';
+
+  @override
+  String get scanReportSaved =>
+      'Đã lưu bản quét trên thiết bị này để giúp cải thiện trình quét.';
+
+  @override
+  String get scanReportCopy => 'Sao chép';
+
+  @override
+  String get scanReportCopied => 'Đã sao chép dữ liệu quét';
+
+  @override
+  String get scanReportFailed => 'Không lưu được bản quét.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Một số miếng dán tâm có vẻ sai: mỗi màu cần số tâm bằng nhau.';
+
+  @override
+  String get scanIssueEdges =>
+      'Một số viên cạnh không thể có trên khối thật. Hãy kiểm tra các miếng dán cạnh được đánh dấu.';
 }

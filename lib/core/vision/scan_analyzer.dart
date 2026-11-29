@@ -17,6 +17,12 @@ enum ScanIssue {
   flip,
   parity,
 
+  /// 4x4 and up: only the inner center stickers have wrong color counts.
+  badInnerCenters,
+
+  /// 4x4 and up: an edge wing or midge that cannot exist or repeats.
+  badEdges,
+
   /// The native engine is missing or failed.
   unavailable;
 

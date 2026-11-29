@@ -452,18 +452,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanCapture => '면 촬영';
 
   @override
-  String get scanTurnLeft => '큐브 전체를 왼쪽으로 돌리세요';
-
-  @override
-  String get scanTurnRight => '큐브 전체를 오른쪽으로 돌리세요';
-
-  @override
-  String get scanTipTop => '윗면을 내 쪽으로 기울이세요';
-
-  @override
-  String get scanTipBottom => '아랫면을 내 쪽으로 기울이세요';
-
-  @override
   String get scanGlareTip =>
       '빛 반사가 감지됐어요. 큐브를 살짝 기울이거나 휴대폰으로 위를 가려 천장 조명을 막아 보세요.';
 
@@ -2811,4 +2799,59 @@ class AppLocalizationsKo extends AppLocalizations {
   String privacyContactBody(String email) {
     return '개인정보에 관해 궁금한 점이 있나요? $email로 연락해 주세요.';
   }
+
+  @override
+  String get scanTurnLeftShort => '왼쪽으로 돌리기';
+
+  @override
+  String get scanTurnRightShort => '오른쪽으로 돌리기';
+
+  @override
+  String get scanTurnDownShort => '아래로 기울이기';
+
+  @override
+  String get scanTurnUpShort => '위로 기울이기';
+
+  @override
+  String get scanFlipCube => '큐브 뒤집기 (180°)';
+
+  @override
+  String get scanPreviewBadge => '미리보기 · 최종 색은 6면을 모두 찍은 뒤 확인합니다';
+
+  @override
+  String get scanRescanThisFace => '이 면 다시 스캔';
+
+  @override
+  String get scanStartOverTitle => '처음부터 다시 할까요?';
+
+  @override
+  String get scanStartOverBody => '스캔한 6면이 모두 지워집니다. 한 면만 고치려면 그 면만 다시 스캔하세요.';
+
+  @override
+  String get scanZoomHint => '면을 탭하면 크게 보고 색을 고칠 수 있어요';
+
+  @override
+  String get scanFaceEditorDone => '완료';
+
+  @override
+  String get scanReportInaccurate => '부정확한 스캔 신고';
+
+  @override
+  String get scanReportSaved => '스캐너 개선을 위해 이 기기에 스캔을 저장했습니다.';
+
+  @override
+  String get scanReportCopy => '복사';
+
+  @override
+  String get scanReportCopied => '스캔 데이터를 복사했습니다';
+
+  @override
+  String get scanReportFailed => '스캔을 저장하지 못했습니다.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      '일부 센터 스티커가 잘못된 것 같아요: 색마다 센터 개수가 같아야 합니다.';
+
+  @override
+  String get scanIssueEdges => '실제 큐브에 있을 수 없는 엣지 조각이 있어요. 표시된 엣지 스티커를 확인하세요.';
 }

@@ -450,18 +450,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanCapture => '拍摄此面';
 
   @override
-  String get scanTurnLeft => '将整个魔方向左转';
-
-  @override
-  String get scanTurnRight => '将整个魔方向右转';
-
-  @override
-  String get scanTipTop => '把顶面朝你翻转';
-
-  @override
-  String get scanTipBottom => '把底面朝你翻转';
-
-  @override
   String get scanGlareTip => '检测到反光：稍微倾斜魔方，或把手机举在魔方上方挡住顶灯。';
 
   @override
@@ -2765,6 +2753,60 @@ class AppLocalizationsZh extends AppLocalizations {
   String privacyContactBody(String email) {
     return '对隐私有疑问？请发邮件至 $email。';
   }
+
+  @override
+  String get scanTurnLeftShort => '向左转';
+
+  @override
+  String get scanTurnRightShort => '向右转';
+
+  @override
+  String get scanTurnDownShort => '向下翻';
+
+  @override
+  String get scanTurnUpShort => '向上翻';
+
+  @override
+  String get scanFlipCube => '把魔方翻过来（180°）';
+
+  @override
+  String get scanPreviewBadge => '预览 · 扫完 6 个面后再核对最终颜色';
+
+  @override
+  String get scanRescanThisFace => '重新扫描这个面';
+
+  @override
+  String get scanStartOverTitle => '要重新开始吗？';
+
+  @override
+  String get scanStartOverBody => '这会清除已扫描的全部 6 个面。只想修正一个面的话，重新扫描那个面即可。';
+
+  @override
+  String get scanZoomHint => '点按一个面即可放大并修正颜色';
+
+  @override
+  String get scanFaceEditorDone => '完成';
+
+  @override
+  String get scanReportInaccurate => '报告扫描不准确';
+
+  @override
+  String get scanReportSaved => '扫描已保存在本设备上，用于帮助改进扫描功能。';
+
+  @override
+  String get scanReportCopy => '复制';
+
+  @override
+  String get scanReportCopied => '已复制扫描数据';
+
+  @override
+  String get scanReportFailed => '无法保存扫描。';
+
+  @override
+  String get scanIssueInnerCenters => '部分中心贴纸看起来不对：每种颜色的中心块数量应相同。';
+
+  @override
+  String get scanIssueEdges => '有些棱块在真实魔方上不可能存在。请检查标记的棱块贴纸。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -3210,18 +3252,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get scanCapture => '拍下這一面';
-
-  @override
-  String get scanTurnLeft => '把整顆方塊向左轉';
-
-  @override
-  String get scanTurnRight => '把整顆方塊向右轉';
-
-  @override
-  String get scanTipTop => '把頂面朝你傾斜';
-
-  @override
-  String get scanTipBottom => '把底面朝你傾斜';
 
   @override
   String get scanGlareTip => '偵測到反光：稍微傾斜方塊，或用手機遮住上方的燈光。';
@@ -5541,4 +5571,58 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String privacyContactBody(String email) {
     return '對隱私權有疑問？請寫信到 $email。';
   }
+
+  @override
+  String get scanTurnLeftShort => '向左轉';
+
+  @override
+  String get scanTurnRightShort => '向右轉';
+
+  @override
+  String get scanTurnDownShort => '向下翻';
+
+  @override
+  String get scanTurnUpShort => '向上翻';
+
+  @override
+  String get scanFlipCube => '把方塊翻過來（180°）';
+
+  @override
+  String get scanPreviewBadge => '預覽 · 掃完 6 個面後再確認最終顏色';
+
+  @override
+  String get scanRescanThisFace => '重新掃描這個面';
+
+  @override
+  String get scanStartOverTitle => '要重新開始嗎？';
+
+  @override
+  String get scanStartOverBody => '這會清除已掃描的全部 6 個面。只想修正一個面的話，重新掃描那個面就好。';
+
+  @override
+  String get scanZoomHint => '點一下某個面即可放大並修正顏色';
+
+  @override
+  String get scanFaceEditorDone => '完成';
+
+  @override
+  String get scanReportInaccurate => '回報掃描不準確';
+
+  @override
+  String get scanReportSaved => '掃描已儲存在這部裝置上，用來協助改善掃描功能。';
+
+  @override
+  String get scanReportCopy => '複製';
+
+  @override
+  String get scanReportCopied => '已複製掃描資料';
+
+  @override
+  String get scanReportFailed => '無法儲存掃描。';
+
+  @override
+  String get scanIssueInnerCenters => '部分中心貼紙看起來不對：每種顏色的中心塊數量應該相同。';
+
+  @override
+  String get scanIssueEdges => '有些邊塊在真實方塊上不可能存在。請檢查標記的邊塊貼紙。';
 }

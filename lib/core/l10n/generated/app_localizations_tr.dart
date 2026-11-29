@@ -481,18 +481,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanCapture => 'Yüzü yakala';
 
   @override
-  String get scanTurnLeft => 'Tüm küpü sola çevir';
-
-  @override
-  String get scanTurnRight => 'Tüm küpü sağa çevir';
-
-  @override
-  String get scanTipTop => 'Üst yüzü kendine doğru eğ';
-
-  @override
-  String get scanTipBottom => 'Alt yüzü kendine doğru eğ';
-
-  @override
   String get scanGlareTip =>
       'Parlama algılandı: küpü biraz eğ ya da tepedeki ışığı engellemek için telefonunu üzerinde tut.';
 
@@ -2955,4 +2943,63 @@ class AppLocalizationsTr extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'Gizlilikle ilgili soruların mı var? Bize $email adresinden yaz.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Sola çevir';
+
+  @override
+  String get scanTurnRightShort => 'Sağa çevir';
+
+  @override
+  String get scanTurnDownShort => 'Aşağı çevir';
+
+  @override
+  String get scanTurnUpShort => 'Yukarı çevir';
+
+  @override
+  String get scanFlipCube => 'Küpü ters çevir (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Önizleme · son renkler 6 yüzden sonra kontrol edilir';
+
+  @override
+  String get scanRescanThisFace => 'Bu yüzü yeniden tara';
+
+  @override
+  String get scanStartOverTitle => 'Baştan başlansın mı?';
+
+  @override
+  String get scanStartOverBody =>
+      'Bu, taranan 6 yüzün hepsini siler. Bir yüzü düzeltmek için yalnızca o yüzü yeniden tara.';
+
+  @override
+  String get scanZoomHint => 'Büyütüp renklerini düzeltmek için bir yüze dokun';
+
+  @override
+  String get scanFaceEditorDone => 'Bitti';
+
+  @override
+  String get scanReportInaccurate => 'Hatalı taramayı bildir';
+
+  @override
+  String get scanReportSaved =>
+      'Tarayıcıyı iyileştirmeye yardımcı olmak için tarama bu cihaza kaydedildi.';
+
+  @override
+  String get scanReportCopy => 'Kopyala';
+
+  @override
+  String get scanReportCopied => 'Tarama verileri kopyalandı';
+
+  @override
+  String get scanReportFailed => 'Tarama kaydedilemedi.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Bazı merkez etiketleri yanlış görünüyor: her renkten aynı sayıda merkez olmalı.';
+
+  @override
+  String get scanIssueEdges =>
+      'Bazı kenar parçaları gerçek bir küpte olamaz. İşaretli kenar etiketlerini kontrol et.';
 }

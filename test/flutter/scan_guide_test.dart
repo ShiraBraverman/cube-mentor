@@ -202,7 +202,7 @@ void main() {
         expect(stickers[i] != null, front, reason: 'sticker $i');
       }
       expect(find.text('Right face'), findsWidgets);
-      expect(find.text('Turn the whole cube to the left'), findsOneWidget);
+      expect(find.text('Turn left'), findsOneWidget);
       final guide = tester.widget<MiniCube>(
         find.byKey(const ValueKey('scan-minicube')),
       );
@@ -217,9 +217,20 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(seconds: 2));
       }
-      expect(find.text('Turn the whole cube to the left'), findsOneWidget);
-      expect(find.text('Tip the top toward you'), findsOneWidget);
+      expect(find.text('Turn left'), findsOneWidget);
+      expect(find.text('Turn down'), findsOneWidget);
       expect(find.byKey(const ValueKey('scan-turn-1')), findsOneWidget);
+      // Only the bold prompts while turning: no extra hint lines.
+      expect(find.byKey(const ValueKey('scan-light-hint')), findsNothing);
+
+      // Top to bottom: one "flip" prompt instead of two identical tips.
+      controller.capture(faceSamples(truth, 3, kFaceU));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
+      expect(container.read(scanSessionProvider(3)).face, kFaceD);
+      expect(find.byKey(const ValueKey('scan-turn-flip')), findsOneWidget);
+      expect(find.text('Flip the cube (180°)'), findsOneWidget);
+      expect(find.byKey(const ValueKey('scan-turn-0')), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
@@ -237,10 +248,19 @@ void main() {
       expect(container.read(scanSessionProvider(3)).face, kFaceL);
 
       // Unscanned pills do nothing.
+      // The strip keeps the current face in view; bring others in first.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('scan-pill-$kFaceU')),
+      );
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('scan-pill-$kFaceU')));
       await tester.pump();
       expect(container.read(scanSessionProvider(3)).face, kFaceL);
 
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('scan-pill-$kFaceR')),
+      );
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('scan-pill-$kFaceR')));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));

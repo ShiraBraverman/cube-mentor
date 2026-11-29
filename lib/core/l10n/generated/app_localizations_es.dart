@@ -487,18 +487,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scanCapture => 'Capturar cara';
 
   @override
-  String get scanTurnLeft => 'Gira el cubo entero hacia la izquierda';
-
-  @override
-  String get scanTurnRight => 'Gira el cubo entero hacia la derecha';
-
-  @override
-  String get scanTipTop => 'Inclina la parte superior hacia ti';
-
-  @override
-  String get scanTipBottom => 'Inclina la parte inferior hacia ti';
-
-  @override
   String get scanGlareTip =>
       'Hay reflejos: inclina un poco el cubo o pon el móvil encima para tapar la luz del techo.';
 
@@ -3019,4 +3007,64 @@ class AppLocalizationsEs extends AppLocalizations {
   String privacyContactBody(String email) {
     return '¿Preguntas sobre privacidad? Escríbenos a $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Gira a la izquierda';
+
+  @override
+  String get scanTurnRightShort => 'Gira a la derecha';
+
+  @override
+  String get scanTurnDownShort => 'Gira hacia abajo';
+
+  @override
+  String get scanTurnUpShort => 'Gira hacia arriba';
+
+  @override
+  String get scanFlipCube => 'Da la vuelta al cubo (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Vista previa · los colores finales se comprueban tras las 6 caras';
+
+  @override
+  String get scanRescanThisFace => 'Escanear esta cara de nuevo';
+
+  @override
+  String get scanStartOverTitle => '¿Empezar de nuevo?';
+
+  @override
+  String get scanStartOverBody =>
+      'Se borrarán las 6 caras escaneadas. Para corregir una sola cara, vuelve a escanear solo esa.';
+
+  @override
+  String get scanZoomHint =>
+      'Toca una cara para ampliarla y corregir sus colores';
+
+  @override
+  String get scanFaceEditorDone => 'Listo';
+
+  @override
+  String get scanReportInaccurate => 'Informar de un escaneo incorrecto';
+
+  @override
+  String get scanReportSaved =>
+      'Escaneo guardado en este dispositivo para ayudar a mejorar el escáner.';
+
+  @override
+  String get scanReportCopy => 'Copiar';
+
+  @override
+  String get scanReportCopied => 'Datos del escaneo copiados';
+
+  @override
+  String get scanReportFailed => 'No se pudo guardar el escaneo.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Algunas pegatinas de centro parecen incorrectas: cada color necesita el mismo número de centros.';
+
+  @override
+  String get scanIssueEdges =>
+      'Algunas aristas no pueden existir en un cubo real. Revisa las pegatinas de arista marcadas.';
 }

@@ -14,6 +14,11 @@ Color pipeline of the scanner (Milestone 3), exposed through
 - `validator.*`: color counts, distinct centers, scheme inference (centers on
   odd cubes; corners, then dominant face colors on even cubes), impossible or
   duplicate pieces, twist / flip / parity, with the exact stickers to fix.
+  4x4 and up also check the inner centers (`badInnerCenters` when only their
+  color counts are off) and every edge wing (ordered color pair by
+  handedness, which no layer turn changes) and midge (`badEdges`).
 
-Tests: `test/cpp/test_vision.cpp` (warm, cool, dim, bright and mixed
-per-face lighting, off-brand schemes, validator edge cases).
+Tests: `test/cpp/test_vision.cpp` (warm, 2700K tungsten, cool, dim, bright
+and mixed per-face lighting, stickerless and off-brand schemes, glossy glare
+residue, validator edge cases including mirrored wings and misread inner
+centers on 4x4-6x6).

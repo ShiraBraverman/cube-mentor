@@ -1,6 +1,7 @@
 // Vision tests: CIELAB conversion, balanced K-Means under simulated lighting
-// (warm, cool, dim and mixed per-face exposure), off-brand color schemes and
-// the cube state validator.
+// (warm, 2700K tungsten, cool, dim and mixed per-face exposure), stickerless
+// and off-brand color schemes, glossy glare residue and the cube state
+// validator (including 4x4-6x6 inner centers and edge wings).
 #include <algorithm>
 #include <cmath>
 #include <map>
@@ -9,6 +10,7 @@
 #include <vector>
 
 #include "core/cubie.hpp"
+#include "core/geometry.hpp"
 #include "ffi_bridge.h"
 #include "test_framework.hpp"
 #include "vision/color.hpp"
@@ -35,11 +37,21 @@ const Lighting kWarm{"warm", 1.0, 0.80, 0.52, 0.95};   // tungsten bulb
 const Lighting kCool{"cool", 0.78, 0.92, 1.12, 0.95};  // shade / cold LED
 const Lighting kDim{"dim", 1.0, 1.0, 1.0, 0.22};       // dark room
 const Lighting kBright{"bright", 1.0, 1.0, 1.0, 1.25}; // near a window
+// A 2700K incandescent / warm-white LED bulb indoors, with the camera's auto
+// white balance only partly compensating (linear-light gains vs. D65).
+const Lighting kTungsten2700{"2700K", 1.0, 0.66, 0.34, 0.85};
 
 /// Standard sticker colors keyed by the letters of solvedColored().
 std::map<char, Rgb> standardScheme() {
   return {{'W', {245, 245, 245}}, {'Y', {255, 213, 0}}, {'G', {0, 155, 72}},
           {'B', {0, 70, 173}},    {'R', {183, 18, 52}}, {'O', {255, 88, 0}}};
+}
+
+/// A stickerless (plastic-tile) cube: brighter, more saturated colors and no
+/// black borders, so blue and green are lighter and orange is yellower.
+std::map<char, Rgb> stickerlessScheme() {
+  return {{'W', {250, 250, 250}}, {'Y', {255, 238, 20}}, {'G', {20, 215, 90}},
+          {'B', {10, 125, 250}},  {'R', {235, 20, 40}},  {'O', {255, 135, 10}}};
 }
 
 Rgb shoot(Rgb color, const Lighting& light, std::mt19937& rng) {
@@ -66,6 +78,44 @@ std::vector<Rgb> photograph(const FaceletCube& cube, const std::map<char, Rgb>& 
     out.push_back(shoot(scheme.at(cube.f[i]), faceLight[i / perFace], rng));
   }
   return out;
+}
+
+/// A glossy cube under a lamp: on [share] of the stickers part of the
+/// highlight survives the per-pixel glare filter and blends the averaged
+/// color toward the light's white by up to [strength].
+void addGlare(std::vector<Rgb>& shot, double share, double strength, std::mt19937& rng) {
+  std::uniform_real_distribution<double> unit(0.0, 1.0);
+  for (Rgb& c : shot) {
+    if (unit(rng) >= share) continue;
+    const double t = strength * (0.5 + 0.5 * unit(rng));
+    auto blend = [t](uint8_t v) {
+      return static_cast<uint8_t>(std::clamp(v + t * (255 - v), 0.0, 255.0));
+    };
+    c = {blend(c.r), blend(c.g), blend(c.b)};
+  }
+}
+
+/// Facelets of the cubie at the same position as facelet [index].
+std::vector<int> cubieOf(int n, int index) {
+  const CubeGeometry& g = CubeGeometry::get(n);
+  std::vector<int> out;
+  for (int i = 0; i < g.faceletCount(); ++i) {
+    if (g.cubiePosition(i) == g.cubiePosition(index)) out.push_back(i);
+  }
+  return out;
+}
+
+/// The first edge wing sticker (not a corner, center or midge) of a big cube.
+int firstWing(int n) {
+  for (int i = 0; i < 6 * n * n; ++i) {
+    const int row = (i % (n * n)) / n;
+    const int col = i % n;
+    const bool rim = row == 0 || row == n - 1 || col == 0 || col == n - 1;
+    const bool corner = (row == 0 || row == n - 1) && (col == 0 || col == n - 1);
+    const bool middle = n % 2 == 1 && (row == n / 2 || col == n / 2);
+    if (rim && !corner && !middle) return i;
+  }
+  return -1;
 }
 
 /// True when [classified] equals [truth] up to renaming the colors.
@@ -209,6 +259,52 @@ TEST_CASE("vision: off-brand color schemes are learned, not assumed") {
     const int warm = scanSuccesses(offBrand, uniform(kWarm), n, 500 + n);
     CHECK(warm == 40);
   }
+}
+
+TEST_CASE("vision: 2700K indoor tungsten light classifies every size") {
+  for (int n = 2; n <= 6; ++n) {
+    const int ok = scanSuccesses(standardScheme(), uniform(kTungsten2700), n, 600 + n);
+    std::printf("    2700K %dx%d: %d/40\n", n, n, ok);
+    CHECK(ok >= 39);
+    // Some faces under the bulb, others toward a window.
+    const std::array<Lighting, 6> mixed = {kTungsten2700, kTungsten2700, kNeutral,
+                                           kTungsten2700, kBright, kDim};
+    const int mixedOk = scanSuccesses(standardScheme(), mixed, n, 650 + n);
+    std::printf("    2700K mixed %dx%d: %d/40\n", n, n, mixedOk);
+    CHECK(mixedOk >= 38);
+  }
+}
+
+TEST_CASE("vision: stickerless cubes under neutral and warm light") {
+  for (int n = 2; n <= 6; ++n) {
+    const int ok = scanSuccesses(stickerlessScheme(), uniform(kNeutral), n, 700 + n);
+    const int warm = scanSuccesses(stickerlessScheme(), uniform(kTungsten2700), n, 750 + n);
+    std::printf("    stickerless %dx%d: %d/40 neutral, %d/40 2700K\n", n, n, ok, warm);
+    CHECK(ok == 40);
+    CHECK(warm >= 38);
+  }
+}
+
+TEST_CASE("vision: glossy glare residue is classified or flagged, never silently wrong") {
+  int right = 0;
+  int silentlyWrong = 0;
+  int total = 0;
+  for (int n = 3; n <= 6; ++n) {
+    std::mt19937 rng(800 + n);
+    for (int t = 0; t < 40; ++t) {
+      const FaceletCube cube = scrambled(n, rng);
+      std::vector<Rgb> shot = photograph(cube, standardScheme(), uniform(kWarm), rng);
+      addGlare(shot, 0.08, 0.35, rng);
+      const ScanResult result = classifyScan(n, shot);
+      const bool same = sameUpToRenaming(cube.f, result.facelets);
+      ++total;
+      if (same && result.validation.ok()) ++right;
+      if (!same && result.validation.ok()) ++silentlyWrong;
+    }
+  }
+  std::printf("    glare: %d/%d right, %d silently wrong\n", right, total, silentlyWrong);
+  CHECK(right >= total * 9 / 10);
+  CHECK(silentlyWrong <= total / 40);
 }
 
 TEST_CASE("vision: confidence drops for a sticker between two colors") {
@@ -356,6 +452,96 @@ TEST_CASE("validator: 2x2 corner swaps are legal, even-cube schemes are inferred
     std::array<char, 6> scheme{};
     CHECK(inferScheme(2, odd.f, scheme));
     CHECK(validateCube(2, odd.f, {}).ok());
+  }
+}
+
+TEST_CASE("validator: big cubes stay valid after wide and inner slice turns") {
+  std::mt19937 rng(27);
+  const char* faces[] = {"U", "D", "R", "L", "F", "B"};
+  const char* suffix[] = {"", "'", "2"};
+  for (int n = 4; n <= 6; ++n) {
+    for (int t = 0; t < 30; ++t) {
+      FaceletCube cube = cmtest::solvedColored(n);
+      std::vector<std::string> tokens;
+      for (int k = 0; k < 40; ++k) {
+        const int layer = 1 + static_cast<int>(rng() % (n / 2));
+        const std::string face = faces[rng() % 6];
+        const std::string depth = layer > 1 ? std::to_string(layer) : "";
+        const std::string token = rng() % 3 == 0 ? depth + face + "w" : depth + face;
+        tokens.push_back(token + suffix[rng() % 3]);
+      }
+      cmtest::applyTokens(cube, tokens);
+      REQUIRE(!cube.isSolved());
+      const Validation v = validateCube(n, cube.f, {});
+      CHECK(v.ok());
+      if (!v.ok()) std::printf("    %dx%d: %s\n", n, n, scanErrorName(v.error));
+    }
+  }
+}
+
+TEST_CASE("validator: a mirrored wing on 4x4-6x6 is flagged in place") {
+  std::mt19937 rng(28);
+  for (int n = 4; n <= 6; ++n) {
+    const FaceletCube cube = scrambled(n, rng);
+    const int a = firstWing(n);
+    REQUIRE(a >= 0);
+    const std::vector<int> wing = cubieOf(n, a);
+    REQUIRE(wing.size() == 2);
+    std::string f = cube.f;
+    if (f[wing[0]] == f[wing[1]]) continue;
+    std::swap(f[wing[0]], f[wing[1]]);
+    // Color counts and corners are untouched: only the wing check sees it.
+    const Validation v = validateCube(n, f, confidences(f.size(), a));
+    CHECK(v.error == ScanError::kBadEdges);
+    REQUIRE(!v.invalid.empty());
+    CHECK(v.invalid.front() == a);
+    CHECK(contains(v.invalid, wing[0] == a ? wing[1] : wing[0]));
+    // Hand-entered (no confidence): the look-alike wings are all flagged.
+    const Validation manual = validateCube(n, f, {});
+    CHECK(manual.error == ScanError::kBadEdges);
+    CHECK(contains(manual.invalid, a));
+  }
+}
+
+TEST_CASE("validator: a wing showing one color twice is flagged") {
+  std::mt19937 rng(29);
+  for (int n = 4; n <= 6; ++n) {
+    const FaceletCube cube = scrambled(n, rng);
+    const std::vector<int> wing = cubieOf(n, firstWing(n));
+    // Swap one of its stickers with an edge sticker elsewhere that has the
+    // color of its partner: counts stay right, the pair becomes impossible.
+    std::string f = cube.f;
+    int other = -1;
+    for (int i = 0; i < 6 * n * n && other < 0; ++i) {
+      if (i == wing[0] || i == wing[1] || cubieOf(n, i).size() != 2) continue;
+      if (f[i] == f[wing[1]] && f[wing[0]] != f[wing[1]]) other = i;
+    }
+    if (other < 0) continue;
+    std::swap(f[other], f[wing[0]]);
+    const Validation v = validateCube(n, f, {});
+    CHECK(v.error == ScanError::kBadEdges);
+    CHECK(contains(v.invalid, wing[0]) && contains(v.invalid, wing[1]));
+  }
+}
+
+TEST_CASE("validator: a misread inner center on 4x4-6x6 is pinpointed") {
+  std::mt19937 rng(30);
+  for (int n = 4; n <= 6; ++n) {
+    const FaceletCube cube = scrambled(n, rng);
+    // An inner center sticker of the F face (never the fixed 5x5 middle).
+    const int target = 2 * n * n + 1 * n + 1;
+    REQUIRE(cubieOf(n, target).size() == 1);
+    std::string f = cube.f;
+    f[target] = f[target] == 'W' ? 'Y' : 'W';
+    const Validation v = validateCube(n, f, confidences(f.size(), target));
+    CHECK(v.error == ScanError::kBadInnerCenters);
+    REQUIRE(!v.invalid.empty());
+    CHECK(v.invalid.front() == target);
+    // An edge sticker misread the same way is a color count problem.
+    std::string g = cube.f;
+    const int wing = firstWing(n);
+    g[wing] = g[wing] == 'W' ? 'Y' : 'W';
+    CHECK(validateCube(n, g, confidences(g.size(), wing)).error == ScanError::kBadColors);
   }
 }
 

@@ -189,14 +189,19 @@ void main() {
     }
     await _advance(tester, 20);
     expect(scope.read(scanSessionProvider(3)).isValid, isFalse);
-    expect(find.byKey(const ValueKey('scan-status-again')), findsOneWidget);
+    // Rescanning the bad face is the main way out; starting over is quiet.
+    expect(
+      find.byKey(const ValueKey('scan-status-rescan-face')),
+      findsOneWidget,
+    );
+    expect(find.byKey(const ValueKey('scan-status-restart')), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('scan-status-manual')));
     await _advance(tester);
     final session = scope.read(scanSessionProvider(3));
     expect(session.manual, isTrue);
     // The scanned colors stay, ready to be fixed by hand.
     expect(session.samples, hasLength(6));
-    expect(find.byKey(const ValueKey('scan-status-again')), findsNothing);
+    expect(find.byKey(const ValueKey('scan-status-rescan-face')), findsNothing);
   });
 
   testWidgets('finishing the daily challenge opens its summary page', (

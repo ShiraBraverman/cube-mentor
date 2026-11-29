@@ -277,10 +277,6 @@
   "scanHintDown": "From the front, tip the bottom toward you so it faces the camera.",
   "scanAlignHint": "Fill the grid with the face, then tap the shutter.",
   "scanCapture": "Capture face",
-  "scanTurnLeft": "Turn the whole cube to the left",
-  "scanTurnRight": "Turn the whole cube to the right",
-  "scanTipTop": "Tip the top toward you",
-  "scanTipBottom": "Tip the bottom toward you",
   "scanGlareTip": "Glare detected: tilt the cube slightly, or hold your phone over it to block the overhead light.",
   "scanDimTip": "Too dim: move to brighter light or turn on the flashlight.",
   "scanTorch": "Flashlight",
@@ -2140,5 +2136,77 @@
         "example": "name@example.com"
       }
     }
+  },
+  "scanTurnLeftShort": "Turn left",
+  "@scanTurnLeftShort": {
+    "description": "Scanner: bold two-word prompt to turn the whole cube a quarter turn to the left (shown next to a left arrow)."
+  },
+  "scanTurnRightShort": "Turn right",
+  "@scanTurnRightShort": {
+    "description": "Scanner: bold two-word prompt to turn the whole cube a quarter turn to the right."
+  },
+  "scanTurnDownShort": "Turn down",
+  "@scanTurnDownShort": {
+    "description": "Scanner: bold two-word prompt to tip the cube so the top face comes down toward you (down arrow)."
+  },
+  "scanTurnUpShort": "Turn up",
+  "@scanTurnUpShort": {
+    "description": "Scanner: bold two-word prompt to tip the cube so the bottom face comes up toward you (up arrow)."
+  },
+  "scanFlipCube": "Flip the cube (180°)",
+  "@scanFlipCube": {
+    "description": "Scanner, last face: single prompt to flip the cube over (top to bottom, 180 degrees)."
+  },
+  "scanPreviewBadge": "Preview · final colors checked after 6 faces",
+  "@scanPreviewBadge": {
+    "description": "Scanner: small badge under the grid saying the live color dots are only a preview."
+  },
+  "scanRescanThisFace": "Rescan this face",
+  "@scanRescanThisFace": {
+    "description": "Scan review: primary button that rescans only the face with the flagged stickers."
+  },
+  "scanStartOverTitle": "Start over?",
+  "@scanStartOverTitle": {
+    "description": "Scan review: title of the confirmation before erasing all six scanned faces."
+  },
+  "scanStartOverBody": "This clears all 6 scanned faces. To fix one face, just rescan that face.",
+  "@scanStartOverBody": {
+    "description": "Scan review: body of the start-over confirmation."
+  },
+  "scanZoomHint": "Tap a face to zoom in and fix its colors",
+  "@scanZoomHint": {
+    "description": "Scan review on 4x4-6x6: hint that tapping a face of the net enlarges it for editing."
+  },
+  "scanFaceEditorDone": "Done",
+  "@scanFaceEditorDone": {
+    "description": "Enlarged face editor: closes the editor."
+  },
+  "scanReportInaccurate": "Report inaccurate scan",
+  "@scanReportInaccurate": {
+    "description": "Scan review: optional button that saves the scan data on the device for debugging."
+  },
+  "scanReportSaved": "Scan saved on this device to help improve the scanner.",
+  "@scanReportSaved": {
+    "description": "Snackbar after saving a scan report on the device."
+  },
+  "scanReportCopy": "Copy",
+  "@scanReportCopy": {
+    "description": "Snackbar action: copy the scan report data to the clipboard."
+  },
+  "scanReportCopied": "Scan data copied",
+  "@scanReportCopied": {
+    "description": "Snackbar after copying the scan report."
+  },
+  "scanReportFailed": "Couldn't save the scan.",
+  "@scanReportFailed": {
+    "description": "Snackbar when the scan report could not be saved."
+  },
+  "scanIssueInnerCenters": "Some center stickers look wrong: every color needs the same number of centers.",
+  "@scanIssueInnerCenters": {
+    "description": "Scan check, 4x4-6x6: only the inner center stickers have wrong color counts."
+  },
+  "scanIssueEdges": "Some edge pieces can't exist on a real cube. Check the marked edge stickers.",
+  "@scanIssueEdges": {
+    "description": "Scan check, 4x4-6x6: an edge piece (wing) that cannot exist or appears twice."
   }
 }

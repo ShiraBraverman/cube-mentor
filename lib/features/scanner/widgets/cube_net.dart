@@ -182,40 +182,58 @@ class _CubeNetState extends State<CubeNet> with SingleTickerProviderStateMixin {
     final fill = color == null
         ? AppColors.glassFill
         : StickerPalette.of(context)[color]!;
+    // Flagged stickers get a dark ring around a white ring: it stands out on
+    // every sticker color (a red or orange outline vanished on orange), plus
+    // a "!" badge (invalid) or "?" badge (uncertain) once there is room.
+    final ring = invalid
+        ? math.max(2.0, extent * 0.11)
+        : math.max(1.2, extent * 0.06);
+    final flagged = invalid || uncertain;
+    final badge = flagged && extent >= 20;
     Widget tile = AnimatedBuilder(
       animation: _pulse,
-      builder: (context, _) {
+      builder: (context, child) {
         final t = invalid ? Curves.easeInOut.transform(_pulse.value) : 0.0;
-        return Transform.scale(
-          scale: 1 - 0.12 * t,
-          child: Container(
-            margin: EdgeInsets.all(extent > 20 ? 1.5 : 0.75),
-            decoration: BoxDecoration(
-              color: fill,
-              borderRadius: radius,
-              border: invalid
-                  ? Border.all(
-                      color: Color.lerp(AppColors.danger, Colors.white, t)!,
-                      width: math.max(2, extent * 0.1),
-                    )
-                  : uncertain
-                  ? Border.all(
-                      color: AppColors.accentWarm,
-                      width: math.max(1.5, extent * 0.06),
-                    )
-                  : null,
-              boxShadow: invalid
-                  ? [
-                      BoxShadow(
-                        color: AppColors.danger.withValues(alpha: 0.6 * t),
-                        blurRadius: 10,
-                      ),
-                    ]
-                  : null,
-            ),
-          ),
-        );
+        return Transform.scale(scale: 1 - 0.1 * t, child: child);
       },
+      child: Container(
+        margin: EdgeInsets.all(extent > 20 ? 1.5 : 0.75),
+        decoration: flagged
+            ? BoxDecoration(
+                borderRadius: radius,
+                color: Colors.black,
+                boxShadow: invalid
+                    ? const [BoxShadow(color: Colors.black, blurRadius: 4)]
+                    : null,
+              )
+            : null,
+        padding: flagged ? EdgeInsets.all(ring * 0.7) : null,
+        child: Stack(
+          fit: StackFit.expand,
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: fill,
+                borderRadius: radius,
+                border: flagged
+                    ? Border.all(color: Colors.white, width: ring)
+                    : null,
+              ),
+            ),
+            if (badge)
+              PositionedDirectional(
+                top: -ring,
+                end: -ring,
+                child: StickerFlagBadge(
+                  key: invalid ? const ValueKey('net-invalid-badge') : null,
+                  size: math.min(16, extent * 0.42),
+                  invalid: invalid,
+                ),
+              ),
+          ],
+        ),
+      ),
     );
     final onTap = widget.onStickerTap;
     final onLongPress = widget.onStickerLongPress;
@@ -231,5 +249,45 @@ class _CubeNetState extends State<CubeNet> with SingleTickerProviderStateMixin {
       );
     }
     return tile;
+  }
+}
+
+/// Corner badge of a flagged sticker: "!" (invalid) or "?" (uncertain),
+/// white on black so it reads on every sticker color.
+class StickerFlagBadge extends StatelessWidget {
+  const StickerFlagBadge({
+    super.key,
+    required this.size,
+    required this.invalid,
+  });
+
+  final double size;
+  final bool invalid;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: invalid ? Colors.white : Colors.black,
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: invalid ? Colors.black : Colors.white,
+          width: 1.5,
+        ),
+      ),
+      child: Text(
+        invalid ? '!' : '?',
+        textScaler: TextScaler.noScaling,
+        style: TextStyle(
+          color: invalid ? Colors.black : Colors.white,
+          fontSize: size * 0.7,
+          height: 1,
+          fontWeight: FontWeight.w900,
+        ),
+      ),
+    );
   }
 }

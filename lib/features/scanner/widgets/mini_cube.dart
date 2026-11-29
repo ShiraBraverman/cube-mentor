@@ -9,7 +9,8 @@ import '../../../core/theme/app_colors.dart';
 import '../model/scan_turns.dart';
 
 /// Compact 3D scan guide: the faces scanned so far in their colors, the
-/// others gray with an "x". When [face] changes it turns, a quarter turn at
+/// others light slate, and the face to scan now framed in white (tinted
+/// blue until scanned). When [face] changes it turns, a quarter turn at
 /// a time with an arrow, the way the physical cube has to be turned, until
 /// [face] is in front. Tapping a visible face calls [onFaceTap].
 class MiniCube extends StatefulWidget {
@@ -279,7 +280,11 @@ class _MiniCubePainter extends CustomPainter {
   final MiniCubeScene scene;
   final ScanTurn? turn;
 
-  static const Color _blank = Color(0xFF4A5068);
+  /// Faces not scanned yet: a light slate that reads on the camera image.
+  static const Color _blank = Color(0xFF8C95AE);
+
+  /// The face to scan now, while it has no colors yet.
+  static const Color _target = Color(0xFF9DB1FF);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -288,36 +293,37 @@ class _MiniCubePainter extends CustomPainter {
     final stroke = Paint()
       ..isAntiAlias = true
       ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
     for (final face in scene.project(size)) {
       // Faces turned away are darker, like the main viewport.
-      final shade = 0.55 + 0.45 * face.depth.clamp(0.0, 1.0);
+      final shade = 0.6 + 0.4 * face.depth.clamp(0.0, 1.0);
+      final target = face.face == scene.highlight;
       fill.color = AppColors.cubeBody;
       canvas.drawPath(MiniCubeScene._polygon(face.outline), fill);
       for (final cell in face.stickers) {
-        final quad = _inset(cell.quad, 0.8);
+        final quad = _inset(cell.quad, 0.82);
         final color = cell.color;
         fill.color = _shade(
-          color == null ? _blank : AppColors.stickers[color]!,
+          color != null
+              ? AppColors.stickers[color]!
+              : (target ? _target : _blank),
           shade,
         );
         canvas.drawPath(MiniCubeScene._polygon(quad), fill);
-        if (color == null) {
-          // Not scanned yet: a faint "x".
-          final mark = _inset(quad, 0.45);
-          stroke
-            ..color = Colors.white.withValues(alpha: 0.35 * shade)
-            ..strokeWidth = math.max(1, scene.size <= 3 ? 1.6 : 1.1);
-          canvas
-            ..drawLine(mark[0], mark[2], stroke)
-            ..drawLine(mark[1], mark[3], stroke);
-        }
       }
-      if (face.face == scene.highlight && face.depth > 0.6) {
+      if (target && face.depth > 0.6) {
+        // A dark halo, then a bright white frame: the face to scan stands
+        // out against any background and any sticker colors.
+        final outline = MiniCubeScene._polygon(face.outline);
         stroke
-          ..color = AppColors.accent
-          ..strokeWidth = 2.4;
-        canvas.drawPath(MiniCubeScene._polygon(face.outline), stroke);
+          ..color = Colors.black.withValues(alpha: 0.8)
+          ..strokeWidth = 5;
+        canvas.drawPath(outline, stroke);
+        stroke
+          ..color = Colors.white
+          ..strokeWidth = 2.6;
+        canvas.drawPath(outline, stroke);
       }
     }
     final turn = this.turn;
@@ -350,39 +356,46 @@ class _MiniCubePainter extends CustomPainter {
         c + Offset(1.55 * k, -1.1 * k),
       ),
     };
+    final width = math.max(3.2, k * 0.17);
     final paint = Paint()
       ..isAntiAlias = true
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = math.max(2.5, k * 0.13)
-      ..color = AppColors.accentWarm;
-    canvas.drawPath(
-      Path()
-        ..moveTo(start.dx, start.dy)
-        ..quadraticBezierTo(control.dx, control.dy, end.dx, end.dy),
-      paint,
-    );
+      ..strokeJoin = StrokeJoin.round;
     final direction = end - control;
     final unit = direction / direction.distance;
-    final head = k * 0.42;
+    final head = k * 0.5;
     Offset rotate(Offset v, double a) => Offset(
       v.dx * math.cos(a) - v.dy * math.sin(a),
       v.dx * math.sin(a) + v.dy * math.cos(a),
     );
-    canvas.drawPath(
-      Path()
-        ..moveTo(
-          (end - rotate(unit, 0.5) * head).dx,
-          (end - rotate(unit, 0.5) * head).dy,
-        )
-        ..lineTo(end.dx, end.dy)
-        ..lineTo(
-          (end - rotate(unit, -0.5) * head).dx,
-          (end - rotate(unit, -0.5) * head).dy,
-        ),
-      paint,
-    );
+    final curve = Path()
+      ..moveTo(start.dx, start.dy)
+      ..quadraticBezierTo(control.dx, control.dy, end.dx, end.dy);
+    final tip = Path()
+      ..moveTo(
+        (end - rotate(unit, 0.5) * head).dx,
+        (end - rotate(unit, 0.5) * head).dy,
+      )
+      ..lineTo(end.dx, end.dy)
+      ..lineTo(
+        (end - rotate(unit, -0.5) * head).dx,
+        (end - rotate(unit, -0.5) * head).dy,
+      );
+    // A dark outline under the bright arrow keeps it readable over any
+    // camera image.
+    paint
+      ..color = Colors.black.withValues(alpha: 0.85)
+      ..strokeWidth = width + 3;
+    canvas
+      ..drawPath(curve, paint)
+      ..drawPath(tip, paint);
+    paint
+      ..color = AppColors.gold
+      ..strokeWidth = width;
+    canvas
+      ..drawPath(curve, paint)
+      ..drawPath(tip, paint);
   }
 
   static List<Offset> _inset(List<Offset> quad, double factor) {

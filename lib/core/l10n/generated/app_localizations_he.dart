@@ -479,18 +479,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get scanCapture => 'צילום הפאה';
 
   @override
-  String get scanTurnLeft => 'סובבו את כל הקובייה שמאלה';
-
-  @override
-  String get scanTurnRight => 'סובבו את כל הקובייה ימינה';
-
-  @override
-  String get scanTipTop => 'הטו את הפאה העליונה אליכם';
-
-  @override
-  String get scanTipBottom => 'הטו את הפאה התחתונה אליכם';
-
-  @override
   String get scanGlareTip =>
       'זוהה בוהק: הטו מעט את הקובייה, או החזיקו את הטלפון מעליה כדי לחסום את האור מלמעלה.';
 
@@ -2986,4 +2974,62 @@ class AppLocalizationsHe extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'שאלות על פרטיות? כתבו לנו לכתובת $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'סובבו שמאלה';
+
+  @override
+  String get scanTurnRightShort => 'סובבו ימינה';
+
+  @override
+  String get scanTurnDownShort => 'סובבו למטה';
+
+  @override
+  String get scanTurnUpShort => 'סובבו למעלה';
+
+  @override
+  String get scanFlipCube => 'הפכו את הקובייה (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'תצוגה מקדימה · הצבעים הסופיים ייבדקו אחרי 6 פאות';
+
+  @override
+  String get scanRescanThisFace => 'סרקו שוב את הפאה הזו';
+
+  @override
+  String get scanStartOverTitle => 'להתחיל מחדש?';
+
+  @override
+  String get scanStartOverBody =>
+      'פעולה זו תמחק את כל 6 הפאות שנסרקו. כדי לתקן פאה אחת, פשוט סרקו אותה שוב.';
+
+  @override
+  String get scanZoomHint => 'הקישו על פאה כדי להגדיל אותה ולתקן את הצבעים';
+
+  @override
+  String get scanFaceEditorDone => 'סיום';
+
+  @override
+  String get scanReportInaccurate => 'דיווח על סריקה לא מדויקת';
+
+  @override
+  String get scanReportSaved => 'הסריקה נשמרה במכשיר כדי לעזור לשפר את הסורק.';
+
+  @override
+  String get scanReportCopy => 'העתקה';
+
+  @override
+  String get scanReportCopied => 'נתוני הסריקה הועתקו';
+
+  @override
+  String get scanReportFailed => 'לא ניתן היה לשמור את הסריקה.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'חלק ממדבקות המרכז נראות שגויות: לכל צבע צריך אותו מספר של מרכזים.';
+
+  @override
+  String get scanIssueEdges =>
+      'חלק מחלקי הקצה לא יכולים להתקיים בקובייה אמיתית. בדקו את מדבקות הקצה המסומנות.';
 }

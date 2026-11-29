@@ -484,18 +484,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get scanCapture => 'မျက်နှာကို ရိုက်ယူ';
 
   @override
-  String get scanTurnLeft => 'ကုဗတစ်ခုလုံးကို ဘယ်ဘက်သို့ လှည့်ပါ';
-
-  @override
-  String get scanTurnRight => 'ကုဗတစ်ခုလုံးကို ညာဘက်သို့ လှည့်ပါ';
-
-  @override
-  String get scanTipTop => 'အပေါ်ဘက်ကို သင့်ဘက်သို့ ငဲ့ပါ';
-
-  @override
-  String get scanTipBottom => 'အောက်ဘက်ကို သင့်ဘက်သို့ ငဲ့ပါ';
-
-  @override
   String get scanGlareTip =>
       'အလင်းပြန်မှု တွေ့ရသည်- ကုဗကို အနည်းငယ် စောင်းပါ၊ သို့မဟုတ် အပေါ်မီးကို ဖုန်းဖြင့် ကွယ်ပါ။';
 
@@ -2974,4 +2962,64 @@ class AppLocalizationsMy extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'ကိုယ်ရေးလုံခြုံမှုနှင့် ပတ်သက်၍ မေးစရာရှိပါသလား။ $email သို့ စာရေးပါ။';
   }
+
+  @override
+  String get scanTurnLeftShort => 'ဘယ်ဘက်လှည့်ပါ';
+
+  @override
+  String get scanTurnRightShort => 'ညာဘက်လှည့်ပါ';
+
+  @override
+  String get scanTurnDownShort => 'အောက်သို့လှည့်ပါ';
+
+  @override
+  String get scanTurnUpShort => 'အပေါ်သို့လှည့်ပါ';
+
+  @override
+  String get scanFlipCube => 'ကုဗကို ပြောင်းပြန်လှန်ပါ (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'အစမ်းကြည့်ခြင်း · နောက်ဆုံးအရောင်များကို မျက်နှာ 6 ခုပြီးမှ စစ်ဆေးမည်';
+
+  @override
+  String get scanRescanThisFace => 'ဤမျက်နှာကို ပြန်စကင်ဖတ်ပါ';
+
+  @override
+  String get scanStartOverTitle => 'အစမှ ပြန်စမလား?';
+
+  @override
+  String get scanStartOverBody =>
+      'စကင်ဖတ်ထားသော မျက်နှာ 6 ခုလုံးကို ဖျက်ပါမည်။ မျက်နှာတစ်ခုတည်းကို ပြင်လိုပါက ၎င်းကိုသာ ပြန်စကင်ဖတ်ပါ။';
+
+  @override
+  String get scanZoomHint =>
+      'အရောင်များကို ချဲ့ပြီး ပြင်ရန် မျက်နှာတစ်ခုကို နှိပ်ပါ';
+
+  @override
+  String get scanFaceEditorDone => 'ပြီးပါပြီ';
+
+  @override
+  String get scanReportInaccurate => 'မတိကျသော စကင်ကို တိုင်ကြားရန်';
+
+  @override
+  String get scanReportSaved =>
+      'စကင်နာ ပိုကောင်းလာစေရန် ဤစက်ပေါ်တွင် စကင်ကို သိမ်းထားပါသည်။';
+
+  @override
+  String get scanReportCopy => 'ကူးယူရန်';
+
+  @override
+  String get scanReportCopied => 'စကင်ဒေတာကို ကူးယူပြီးပါပြီ';
+
+  @override
+  String get scanReportFailed => 'စကင်ကို သိမ်း၍ မရပါ။';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'အလယ်စတစ်ကာအချို့ မှားနေပုံရသည်- အရောင်တိုင်းတွင် အလယ်အရေအတွက် တူညီရမည်။';
+
+  @override
+  String get scanIssueEdges =>
+      'တကယ့်ကုဗတွင် မရှိနိုင်သော အစွန်းအပိုင်းအချို့ ရှိနေသည်။ အမှတ်အသားပြထားသော အစွန်းစတစ်ကာများကို စစ်ဆေးပါ။';
 }

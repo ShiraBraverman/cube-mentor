@@ -922,30 +922,6 @@ abstract class AppLocalizations {
   /// **'Capture face'**
   String get scanCapture;
 
-  /// No description provided for @scanTurnLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn the whole cube to the left'**
-  String get scanTurnLeft;
-
-  /// No description provided for @scanTurnRight.
-  ///
-  /// In en, this message translates to:
-  /// **'Turn the whole cube to the right'**
-  String get scanTurnRight;
-
-  /// No description provided for @scanTipTop.
-  ///
-  /// In en, this message translates to:
-  /// **'Tip the top toward you'**
-  String get scanTipTop;
-
-  /// No description provided for @scanTipBottom.
-  ///
-  /// In en, this message translates to:
-  /// **'Tip the bottom toward you'**
-  String get scanTipBottom;
-
   /// No description provided for @scanGlareTip.
   ///
   /// In en, this message translates to:
@@ -4977,6 +4953,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Questions about privacy? Write to us at {email}.'**
   String privacyContactBody(String email);
+
+  /// Scanner: bold two-word prompt to turn the whole cube a quarter turn to the left (shown next to a left arrow).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn left'**
+  String get scanTurnLeftShort;
+
+  /// Scanner: bold two-word prompt to turn the whole cube a quarter turn to the right.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn right'**
+  String get scanTurnRightShort;
+
+  /// Scanner: bold two-word prompt to tip the cube so the top face comes down toward you (down arrow).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn down'**
+  String get scanTurnDownShort;
+
+  /// Scanner: bold two-word prompt to tip the cube so the bottom face comes up toward you (up arrow).
+  ///
+  /// In en, this message translates to:
+  /// **'Turn up'**
+  String get scanTurnUpShort;
+
+  /// Scanner, last face: single prompt to flip the cube over (top to bottom, 180 degrees).
+  ///
+  /// In en, this message translates to:
+  /// **'Flip the cube (180°)'**
+  String get scanFlipCube;
+
+  /// Scanner: small badge under the grid saying the live color dots are only a preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview · final colors checked after 6 faces'**
+  String get scanPreviewBadge;
+
+  /// Scan review: primary button that rescans only the face with the flagged stickers.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan this face'**
+  String get scanRescanThisFace;
+
+  /// Scan review: title of the confirmation before erasing all six scanned faces.
+  ///
+  /// In en, this message translates to:
+  /// **'Start over?'**
+  String get scanStartOverTitle;
+
+  /// Scan review: body of the start-over confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'This clears all 6 scanned faces. To fix one face, just rescan that face.'**
+  String get scanStartOverBody;
+
+  /// Scan review on 4x4-6x6: hint that tapping a face of the net enlarges it for editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a face to zoom in and fix its colors'**
+  String get scanZoomHint;
+
+  /// Enlarged face editor: closes the editor.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get scanFaceEditorDone;
+
+  /// Scan review: optional button that saves the scan data on the device for debugging.
+  ///
+  /// In en, this message translates to:
+  /// **'Report inaccurate scan'**
+  String get scanReportInaccurate;
+
+  /// Snackbar after saving a scan report on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan saved on this device to help improve the scanner.'**
+  String get scanReportSaved;
+
+  /// Snackbar action: copy the scan report data to the clipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get scanReportCopy;
+
+  /// Snackbar after copying the scan report.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan data copied'**
+  String get scanReportCopied;
+
+  /// Snackbar when the scan report could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the scan.'**
+  String get scanReportFailed;
+
+  /// Scan check, 4x4-6x6: only the inner center stickers have wrong color counts.
+  ///
+  /// In en, this message translates to:
+  /// **'Some center stickers look wrong: every color needs the same number of centers.'**
+  String get scanIssueInnerCenters;
+
+  /// Scan check, 4x4-6x6: an edge piece (wing) that cannot exist or appears twice.
+  ///
+  /// In en, this message translates to:
+  /// **'Some edge pieces can\'t exist on a real cube. Check the marked edge stickers.'**
+  String get scanIssueEdges;
 }
 
 class _AppLocalizationsDelegate

@@ -481,18 +481,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scanCapture => 'फ़ेस कैप्चर करें';
 
   @override
-  String get scanTurnLeft => 'पूरे क्यूब को बाईं ओर घुमाएँ';
-
-  @override
-  String get scanTurnRight => 'पूरे क्यूब को दाईं ओर घुमाएँ';
-
-  @override
-  String get scanTipTop => 'ऊपरी हिस्से को अपनी ओर झुकाएँ';
-
-  @override
-  String get scanTipBottom => 'निचले हिस्से को अपनी ओर झुकाएँ';
-
-  @override
   String get scanGlareTip =>
       'चमक दिख रही है: क्यूब को थोड़ा झुकाएँ, या ऊपर की रोशनी रोकने के लिए फ़ोन को उसके ऊपर रखें।';
 
@@ -2984,4 +2972,64 @@ class AppLocalizationsHi extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'गोपनीयता के बारे में सवाल हैं? हमें $email पर लिखें।';
   }
+
+  @override
+  String get scanTurnLeftShort => 'बाईं ओर घुमाएँ';
+
+  @override
+  String get scanTurnRightShort => 'दाईं ओर घुमाएँ';
+
+  @override
+  String get scanTurnDownShort => 'नीचे की ओर घुमाएँ';
+
+  @override
+  String get scanTurnUpShort => 'ऊपर की ओर घुमाएँ';
+
+  @override
+  String get scanFlipCube => 'क्यूब को पलटें (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'पूर्वावलोकन · अंतिम रंग 6 फ़ेस के बाद जाँचे जाएँगे';
+
+  @override
+  String get scanRescanThisFace => 'इस फ़ेस को फिर से स्कैन करें';
+
+  @override
+  String get scanStartOverTitle => 'फिर से शुरू करें?';
+
+  @override
+  String get scanStartOverBody =>
+      'इससे स्कैन किए गए सभी 6 फ़ेस मिट जाएँगे। एक फ़ेस ठीक करने के लिए बस उसी को फिर से स्कैन करें।';
+
+  @override
+  String get scanZoomHint =>
+      'बड़ा करके रंग ठीक करने के लिए किसी फ़ेस पर टैप करें';
+
+  @override
+  String get scanFaceEditorDone => 'हो गया';
+
+  @override
+  String get scanReportInaccurate => 'गलत स्कैन की रिपोर्ट करें';
+
+  @override
+  String get scanReportSaved =>
+      'स्कैनर को बेहतर बनाने के लिए स्कैन इस डिवाइस पर सहेजा गया।';
+
+  @override
+  String get scanReportCopy => 'कॉपी करें';
+
+  @override
+  String get scanReportCopied => 'स्कैन डेटा कॉपी हो गया';
+
+  @override
+  String get scanReportFailed => 'स्कैन सहेजा नहीं जा सका।';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'कुछ सेंटर स्टिकर गलत लग रहे हैं: हर रंग के सेंटर बराबर संख्या में होने चाहिए।';
+
+  @override
+  String get scanIssueEdges =>
+      'कुछ एज टुकड़े असली क्यूब में हो ही नहीं सकते। चिह्नित एज स्टिकर जाँचें।';
 }

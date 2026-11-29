@@ -17,6 +17,8 @@ enum class ScanError {
   kTwist,       // one corner twisted in place
   kFlip,        // one edge flipped in place (3x3)
   kParity,      // two pieces swapped (3x3)
+  kBadInnerCenters,  // 4x4+: only the center stickers have wrong color counts
+  kBadEdges,         // 4x4+: an edge wing / midge that cannot exist or repeats
 };
 
 const char* scanErrorName(ScanError error);
@@ -47,7 +49,9 @@ bool inferScheme(int n, const std::string& facelets, std::array<char, 6>& scheme
 /// Validates [facelets] (6 * n^2 colors in URFDLB order). [confidence] is
 /// either empty (hand-entered colors) or one value in [0, 1] per sticker.
 /// Checks color counts and centers for every size, corner pieces and twist
-/// for every size, and edges, flips and parity for the 3x3.
+/// for every size, edges, flips and parity for the 3x3, and for 4x4 and up
+/// the inner center counts plus every edge wing (by color pair and
+/// handedness, which no layer turn can change) and midge.
 Validation validateCube(int n, const std::string& facelets,
                         const std::vector<double>& confidence);
 

@@ -122,7 +122,9 @@ Future<void> _loadFonts() async {
       '${Platform.environment['WINDIR'] ?? r'C:\Windows'}/Fonts/$file',
     );
     if (font.existsSync()) {
-      hebrew.addFont(Future.value(ByteData.sublistView(font.readAsBytesSync())));
+      hebrew.addFont(
+        Future.value(ByteData.sublistView(font.readAsBytesSync())),
+      );
     }
   }
   await hebrew.load();
@@ -353,9 +355,7 @@ ThemeData _withFallbackFonts(ThemeData theme) {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: b(theme.outlinedButtonTheme.style),
     ),
-    textButtonTheme: TextButtonThemeData(
-      style: b(theme.textButtonTheme.style),
-    ),
+    textButtonTheme: TextButtonThemeData(style: b(theme.textButtonTheme.style)),
     dialogTheme: theme.dialogTheme.copyWith(
       titleTextStyle: f(theme.dialogTheme.titleTextStyle),
       contentTextStyle: f(theme.dialogTheme.contentTextStyle),
@@ -458,6 +458,34 @@ void main() {
       );
     }
     await _advance(t, 30);
+  });
+  // A 4x4 scan whose colors do not add up: rescan just the flagged face,
+  // fix by hand, or (quietly) start over / report the scan.
+  Future<void> badBigScan(WidgetTester t) async {
+    await _show(t, const ScannerScreen(size: 4, cameraOverride: false));
+    final scope = ProviderScope.containerOf(
+      t.element(find.byType(ScannerScreen)),
+    );
+    final scan = scope.read(scanSessionProvider(4).notifier)..restart();
+    final truth = scrambledFacelets(4, 6);
+    for (var i = 0; i < 6; i++) {
+      scan.capture(
+        faceSamples(
+          truth,
+          4,
+          // The last capture repeats the front face: one bad face.
+          i < 5 ? scope.read(scanSessionProvider(4)).face : kFaceF,
+        ),
+      );
+    }
+    await _advance(t, 30);
+  }
+
+  shot('33_scanner_review_issue', badBigScan);
+  // 4x4-6x6: a tapped face of the net opens enlarged, 48 dp stickers.
+  shot('34_scanner_face_editor', (t) async {
+    await badBigScan(t);
+    await _tap(t, 'scan-face-$kFaceF', 30);
   });
   final scrambled = CubeState.solved(3)
       .applyAll(MoveNotation.parseSequence("R2 U F' L D2 B R' U2 F", 3));
@@ -754,6 +782,7 @@ class _SimulatedCameraScanState extends ConsumerState<_SimulatedCameraScan> {
           onManual: () {},
         ),
         grid: ScanGridOverlay(n: 3, colors: _colors),
+        tip: const ScanPreviewBadge(),
         onGridRect: (grid, _) {
           if (grid != _grid) {
             WidgetsBinding.instance.addPostFrameCallback((_) {

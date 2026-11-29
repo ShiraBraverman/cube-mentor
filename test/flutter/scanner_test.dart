@@ -397,6 +397,11 @@ void main() {
         );
       }
       await tester.pump();
+      // The review scrolls on phones: bring the chip into view.
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('scan-rescan-$kFaceB')),
+      );
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('scan-rescan-$kFaceB')));
       await tester.pump();
       // The face name also appears on its pill.
