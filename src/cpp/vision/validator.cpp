@@ -1,7 +1,10 @@
 #include "vision/validator.hpp"
 
 #include <algorithm>
+#include <map>
+#include <mutex>
 #include <set>
+#include <utility>
 
 #include "core/cubie.hpp"
 #include "core/geometry.hpp"
@@ -89,7 +92,52 @@ void sortBySuspicion(std::vector<int>& indices, const std::vector<double>& confi
   indices.erase(std::unique(indices.begin(), indices.end()), indices.end());
 }
 
-/// Every piece's facelets: corners for every size, edges for the 3x3.
+/// Inner pieces of a 4x4 and up, found by grouping facelets by cubie.
+struct BigPieces {
+  /// Edge wings as (first, second) facelets, ordered so that
+  /// (normal(first) x normal(second)) . position > 0. That handedness is
+  /// invariant under every layer turn and whole-cube rotation, so each
+  /// wing slot only accepts one of the two mirror-image wings of a color
+  /// pair.
+  std::vector<std::array<int, 2>> wings;
+  /// Middle edges of odd cubes (5x5): they can flip, order is arbitrary.
+  std::vector<std::array<int, 2>> midges;
+  /// Center stickers, the fixed middle one of odd cubes included.
+  std::vector<int> centers;
+};
+
+const BigPieces& bigPieces(int n) {
+  static std::array<BigPieces, 8> cache;
+  static std::once_flag once[8];
+  std::call_once(once[n], [n] {
+    const CubeGeometry& g = CubeGeometry::get(n);
+    std::map<std::array<int, 3>, std::vector<int>> cubies;
+    for (int i = 0; i < g.faceletCount(); ++i) {
+      const Vec3& p = g.cubiePosition(i);
+      cubies[{p.x, p.y, p.z}].push_back(i);
+    }
+    BigPieces& out = cache[n];
+    for (const auto& [key, facelets] : cubies) {
+      if (facelets.size() == 1) {
+        out.centers.push_back(facelets[0]);
+      } else if (facelets.size() == 2) {
+        const Vec3 p{key[0], key[1], key[2]};
+        const int hand = dot(cross(g.normal(facelets[0]), g.normal(facelets[1])), p);
+        if (hand == 0) {
+          out.midges.push_back({facelets[0], facelets[1]});
+        } else if (hand > 0) {
+          out.wings.push_back({facelets[0], facelets[1]});
+        } else {
+          out.wings.push_back({facelets[1], facelets[0]});
+        }
+      }
+    }
+  });
+  return cache[n];
+}
+
+/// Every piece's facelets: corners for every size, edges for the 3x3, and
+/// wings and midges for 4x4 and up.
 std::vector<std::vector<int>> pieceFacelets(int n) {
   const CubieFacelets& slots = cubieFacelets(n);
   std::vector<std::vector<int>> pieces;
@@ -97,7 +145,63 @@ std::vector<std::vector<int>> pieceFacelets(int n) {
   if (n == 3) {
     for (const auto& edge : slots.edge) pieces.push_back({edge[0], edge[1]});
   }
+  if (n >= 4) {
+    const BigPieces& big = bigPieces(n);
+    for (const auto& wing : big.wings) pieces.push_back({wing[0], wing[1]});
+    for (const auto& midge : big.midges) pieces.push_back({midge[0], midge[1]});
+  }
   return pieces;
+}
+
+/// The least confident [excess] pieces of [holders] (all of them when the
+/// confidences are unknown), as stickers.
+void flagExcess(const std::vector<std::array<int, 2>>& holders, int excess,
+                const std::vector<double>& confidence, std::vector<int>& out) {
+  std::vector<std::array<int, 2>> order = holders;
+  if (!confidence.empty()) {
+    std::stable_sort(order.begin(), order.end(), [&](const auto& a, const auto& b) {
+      return std::min(confidence[a[0]], confidence[a[1]]) <
+             std::min(confidence[b[0]], confidence[b[1]]);
+    });
+    order.resize(static_cast<size_t>(std::min<int>(excess, static_cast<int>(order.size()))));
+  }
+  for (const auto& piece : order) out.insert(out.end(), piece.begin(), piece.end());
+}
+
+/// 4x4 and up: every wing (ordered color pair) and midge (unordered pair)
+/// must appear exactly as often as on the solved cube under [scheme].
+/// Returns the stickers of impossible or repeated edge pieces.
+std::vector<int> badBigEdges(int n, const std::string& f, const std::array<char, 6>& scheme,
+                             const std::vector<double>& confidence) {
+  const CubeGeometry& g = CubeGeometry::get(n);
+  const BigPieces& big = bigPieces(n);
+  std::vector<int> bad;
+  auto check = [&](const std::vector<std::array<int, 2>>& pieces, bool ordered) {
+    auto key = [ordered](char a, char b) {
+      if (!ordered && b < a) std::swap(a, b);
+      return std::make_pair(a, b);
+    };
+    std::map<std::pair<char, char>, int> expected;
+    for (const auto& piece : pieces) {
+      ++expected[key(scheme[g.face(piece[0])], scheme[g.face(piece[1])])];
+    }
+    std::map<std::pair<char, char>, std::vector<std::array<int, 2>>> holders;
+    for (const auto& piece : pieces) {
+      const auto k = key(f[piece[0]], f[piece[1]]);
+      if (expected.count(k) == 0) {
+        bad.insert(bad.end(), piece.begin(), piece.end());
+      } else {
+        holders[k].push_back(piece);
+      }
+    }
+    for (const auto& [k, list] : holders) {
+      const int excess = static_cast<int>(list.size()) - expected[k];
+      if (excess > 0) flagExcess(list, excess, confidence, bad);
+    }
+  };
+  check(big.wings, true);
+  check(big.midges, false);
+  return bad;
 }
 
 /// Stickers of the least confident piece among [pieces] (empty when the
@@ -130,6 +234,8 @@ const char* scanErrorName(ScanError error) {
     case ScanError::kTwist: return "twist";
     case ScanError::kFlip: return "flip";
     case ScanError::kParity: return "parity";
+    case ScanError::kBadInnerCenters: return "badInnerCenters";
+    case ScanError::kBadEdges: return "badEdges";
   }
   return "unknown";
 }
@@ -245,6 +351,39 @@ Validation validateCube(int n, const std::string& f, const std::vector<double>& 
   }
   if (!countsOk) {
     v.error = ScanError::kBadColors;
+    // 4x4 and up: when every color count outside the centers is right, the
+    // inner centers alone are off. Flag their least confident stickers of
+    // each over-represented color first.
+    if (n >= 4) {
+      const BigPieces& big = bigPieces(n);
+      const int inner = (n - 2) * (n - 2);
+      std::map<char, std::vector<int>> centersOf;
+      for (int index : big.centers) centersOf[f[index]].push_back(index);
+      bool onlyCenters = colors.size() == 6;
+      for (char c : colors) {
+        const int total = static_cast<int>(std::count(f.begin(), f.end(), c));
+        const int inCenters = static_cast<int>(centersOf[c].size());
+        if (total - inCenters != n * n - inner) onlyCenters = false;
+      }
+      if (onlyCenters) {
+        std::vector<int> suspects;
+        for (auto& [c, list] : centersOf) {
+          const int excess = static_cast<int>(list.size()) - inner;
+          if (excess <= 0) continue;
+          sortBySuspicion(list, confidence);
+          suspects.insert(suspects.end(), list.begin(),
+                          confidence.empty() ? list.end() : list.begin() + excess);
+        }
+        sortBySuspicion(suspects, confidence);
+        for (int index : v.invalid) {
+          if (std::find(suspects.begin(), suspects.end(), index) == suspects.end()) {
+            suspects.push_back(index);
+          }
+        }
+        v.invalid = suspects;
+        v.error = ScanError::kBadInnerCenters;
+      }
+    }
     return v;
   }
 
@@ -313,6 +452,20 @@ Validation validateCube(int n, const std::string& f, const std::vector<double>& 
     v.invalid = bad;
     v.error = ScanError::kBadPieces;
     return v;
+  }
+
+  // 3b. 4x4 and up: every edge wing and midge must exist, as often as on a
+  // solved cube (wings keep their handedness, so a mirrored read is caught).
+  if (n >= 4) {
+    bad = badBigEdges(n, f, v.scheme, confidence);
+    if (!bad.empty()) {
+      std::sort(bad.begin(), bad.end());
+      bad.erase(std::unique(bad.begin(), bad.end()), bad.end());
+      sortBySuspicion(bad, confidence);
+      v.invalid = bad;
+      v.error = ScanError::kBadEdges;
+      return v;
+    }
   }
 
   // 4. Orientation and permutation invariants.

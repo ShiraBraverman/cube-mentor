@@ -484,18 +484,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanCapture => 'Seite aufnehmen';
 
   @override
-  String get scanTurnLeft => 'Drehe den ganzen Würfel nach links';
-
-  @override
-  String get scanTurnRight => 'Drehe den ganzen Würfel nach rechts';
-
-  @override
-  String get scanTipTop => 'Kippe die Oberseite zu dir';
-
-  @override
-  String get scanTipBottom => 'Kippe die Unterseite zu dir';
-
-  @override
   String get scanGlareTip =>
       'Spiegelung erkannt: Neige den Würfel etwas oder halte dein Handy darüber, um das Deckenlicht abzuschirmen.';
 
@@ -3044,4 +3032,64 @@ class AppLocalizationsDe extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'Fragen zum Datenschutz? Schreib uns an $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Nach links drehen';
+
+  @override
+  String get scanTurnRightShort => 'Nach rechts drehen';
+
+  @override
+  String get scanTurnDownShort => 'Nach unten kippen';
+
+  @override
+  String get scanTurnUpShort => 'Nach oben kippen';
+
+  @override
+  String get scanFlipCube => 'Würfel umdrehen (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Vorschau · endgültige Farben werden nach 6 Seiten geprüft';
+
+  @override
+  String get scanRescanThisFace => 'Diese Seite neu scannen';
+
+  @override
+  String get scanStartOverTitle => 'Neu beginnen?';
+
+  @override
+  String get scanStartOverBody =>
+      'Damit werden alle 6 gescannten Seiten gelöscht. Um eine Seite zu korrigieren, scanne einfach nur diese neu.';
+
+  @override
+  String get scanZoomHint =>
+      'Tippe auf eine Seite, um sie zu vergrößern und ihre Farben zu korrigieren';
+
+  @override
+  String get scanFaceEditorDone => 'Fertig';
+
+  @override
+  String get scanReportInaccurate => 'Ungenauen Scan melden';
+
+  @override
+  String get scanReportSaved =>
+      'Scan auf diesem Gerät gespeichert, um den Scanner zu verbessern.';
+
+  @override
+  String get scanReportCopy => 'Kopieren';
+
+  @override
+  String get scanReportCopied => 'Scandaten kopiert';
+
+  @override
+  String get scanReportFailed => 'Der Scan konnte nicht gespeichert werden.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Einige Mittelaufkleber scheinen falsch: Jede Farbe braucht gleich viele Mittelstücke.';
+
+  @override
+  String get scanIssueEdges =>
+      'Einige Kantensteine kann es auf einem echten Würfel nicht geben. Prüfe die markierten Kantenaufkleber.';
 }

@@ -689,6 +689,50 @@ void main() {
       }
       await _advance(tester, 40);
       expect(tester.takeException(), isNull, reason: 'scanner capture');
+      // The last face: the single flip prompt, the strip scrolled to it.
+      scan.capture(faceSamples(truth, 3, kFaceU));
+      await _advance(tester, 40);
+      expect(find.byKey(const ValueKey('scan-turn-flip')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'scanner flip');
+
+      // A 4x4 scan that does not add up: rescan this face, start over and
+      // report, then the enlarged face editor and the start-over dialog.
+      await show(
+        const ScannerScreen(size: 4, cameraOverride: false),
+        scroll: false,
+      );
+      final bigScope = ProviderScope.containerOf(
+        tester.element(find.byType(ScannerScreen)),
+      );
+      final bigScan = bigScope.read(scanSessionProvider(4).notifier)..restart();
+      final bigTruth = scrambledFacelets(4, 6);
+      for (var i = 0; i < 6; i++) {
+        bigScan.capture(faceSamples(bigTruth, 4, kFaceF));
+      }
+      await _advance(tester, 20);
+      expect(
+        find.byKey(const ValueKey('scan-status-rescan-face')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull, reason: '4x4 scan review');
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('scan-face-$kFaceF')),
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('scan-face-$kFaceF')));
+      await _advance(tester, 20);
+      expect(find.byKey(const ValueKey('scan-face-editor')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'face editor');
+      await tester.tap(find.byKey(const ValueKey('scan-face-editor-done')));
+      await _advance(tester, 20);
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('scan-status-restart')),
+      );
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('scan-status-restart')));
+      await _advance(tester, 20);
+      expect(find.byKey(const ValueKey('scan-restart-dialog')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'start over dialog');
 
       // Lighting tips inside a preview-sized box.
       for (final hint in [LightingHint.glare, LightingHint.tooDark]) {

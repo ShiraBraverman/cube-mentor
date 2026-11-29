@@ -191,8 +191,10 @@ Offset displayToSensor(Offset p, int sensorOrientation) =>
 
 /// Samples an `n x n` grid laid over [grid] (normalized preview rect):
 /// averages a 5 x 5 lattice over the middle half of every cell (stickers
-/// have dark borders and rounded corners). Cells come row-major as seen on
-/// screen.
+/// have dark borders and rounded corners). Specular glare pixels are left
+/// out of the average so a highlight cannot wash a red out into pink; only
+/// a cell that is all glare falls back to every pixel. Cells come row-major
+/// as seen on screen.
 List<CellSample> sampleGrid(
   CameraFrame frame,
   int n,
@@ -207,6 +209,7 @@ List<CellSample> sampleGrid(
       for (var col = 0; col < n; col++)
         () {
           var r = 0, g = 0, b = 0, glare = 0;
+          var gr = 0, gg = 0, gb = 0;
           for (var i = 0; i < lattice; i++) {
             for (var j = 0; j < lattice; j++) {
               final u =
@@ -220,19 +223,32 @@ List<CellSample> sampleGrid(
                 frame.height - 1,
               );
               final p = frame.pixel(x, y);
-              r += p.r;
-              g += p.g;
-              b += p.b;
-              if (isSpecular(p)) glare++;
+              if (isSpecular(p)) {
+                glare++;
+                gr += p.r;
+                gg += p.g;
+                gb += p.b;
+              } else {
+                r += p.r;
+                g += p.g;
+                b += p.b;
+              }
             }
           }
           const count = lattice * lattice;
+          final clean = count - glare;
           return (
-            color: (
-              r: (r / count).round(),
-              g: (g / count).round(),
-              b: (b / count).round(),
-            ),
+            color: clean == 0
+                ? (
+                    r: (gr / count).round(),
+                    g: (gg / count).round(),
+                    b: (gb / count).round(),
+                  )
+                : (
+                    r: (r / clean).round(),
+                    g: (g / clean).round(),
+                    b: (b / clean).round(),
+                  ),
             glare: glare / count,
           );
         }(),

@@ -486,18 +486,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanCapture => 'Снять грань';
 
   @override
-  String get scanTurnLeft => 'Поверните весь кубик влево';
-
-  @override
-  String get scanTurnRight => 'Поверните весь кубик вправо';
-
-  @override
-  String get scanTipTop => 'Наклоните верх к себе';
-
-  @override
-  String get scanTipBottom => 'Наклоните низ к себе';
-
-  @override
   String get scanGlareTip =>
       'Обнаружен блик: слегка наклоните кубик или держите телефон над ним, чтобы закрыть верхний свет.';
 
@@ -3067,4 +3055,64 @@ class AppLocalizationsRu extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'Вопросы о конфиденциальности? Напишите нам: $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Поверните влево';
+
+  @override
+  String get scanTurnRightShort => 'Поверните вправо';
+
+  @override
+  String get scanTurnDownShort => 'Наклоните вниз';
+
+  @override
+  String get scanTurnUpShort => 'Наклоните вверх';
+
+  @override
+  String get scanFlipCube => 'Переверните кубик (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Предпросмотр · итоговые цвета проверяются после 6 граней';
+
+  @override
+  String get scanRescanThisFace => 'Пересканировать эту грань';
+
+  @override
+  String get scanStartOverTitle => 'Начать заново?';
+
+  @override
+  String get scanStartOverBody =>
+      'Все 6 отсканированных граней будут удалены. Чтобы исправить одну грань, просто отсканируйте её заново.';
+
+  @override
+  String get scanZoomHint =>
+      'Нажмите на грань, чтобы увеличить её и исправить цвета';
+
+  @override
+  String get scanFaceEditorDone => 'Готово';
+
+  @override
+  String get scanReportInaccurate => 'Сообщить о неточном сканировании';
+
+  @override
+  String get scanReportSaved =>
+      'Скан сохранён на этом устройстве, чтобы помочь улучшить сканер.';
+
+  @override
+  String get scanReportCopy => 'Копировать';
+
+  @override
+  String get scanReportCopied => 'Данные скана скопированы';
+
+  @override
+  String get scanReportFailed => 'Не удалось сохранить скан.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Некоторые центральные наклейки выглядят неверно: у каждого цвета должно быть одинаковое число центров.';
+
+  @override
+  String get scanIssueEdges =>
+      'Некоторых рёбер не может быть на настоящем кубике. Проверьте отмеченные наклейки рёбер.';
 }

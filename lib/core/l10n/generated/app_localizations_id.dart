@@ -483,18 +483,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanCapture => 'Ambil sisi';
 
   @override
-  String get scanTurnLeft => 'Putar seluruh kubus ke kiri';
-
-  @override
-  String get scanTurnRight => 'Putar seluruh kubus ke kanan';
-
-  @override
-  String get scanTipTop => 'Miringkan bagian atas ke arahmu';
-
-  @override
-  String get scanTipBottom => 'Miringkan bagian bawah ke arahmu';
-
-  @override
   String get scanGlareTip =>
       'Ada silau: miringkan kubus sedikit, atau pegang ponsel di atasnya untuk menghalangi lampu dari atas.';
 
@@ -2971,4 +2959,64 @@ class AppLocalizationsId extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'Ada pertanyaan tentang privasi? Tulis kepada kami di $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Putar ke kiri';
+
+  @override
+  String get scanTurnRightShort => 'Putar ke kanan';
+
+  @override
+  String get scanTurnDownShort => 'Putar ke bawah';
+
+  @override
+  String get scanTurnUpShort => 'Putar ke atas';
+
+  @override
+  String get scanFlipCube => 'Balik kubusnya (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Pratinjau · warna akhir diperiksa setelah 6 sisi';
+
+  @override
+  String get scanRescanThisFace => 'Pindai ulang sisi ini';
+
+  @override
+  String get scanStartOverTitle => 'Mulai dari awal?';
+
+  @override
+  String get scanStartOverBody =>
+      'Ini menghapus ke-6 sisi yang sudah dipindai. Untuk memperbaiki satu sisi, cukup pindai ulang sisi itu.';
+
+  @override
+  String get scanZoomHint =>
+      'Ketuk sisi untuk memperbesar dan memperbaiki warnanya';
+
+  @override
+  String get scanFaceEditorDone => 'Selesai';
+
+  @override
+  String get scanReportInaccurate => 'Laporkan pemindaian yang tidak akurat';
+
+  @override
+  String get scanReportSaved =>
+      'Pemindaian disimpan di perangkat ini untuk membantu menyempurnakan pemindai.';
+
+  @override
+  String get scanReportCopy => 'Salin';
+
+  @override
+  String get scanReportCopied => 'Data pemindaian disalin';
+
+  @override
+  String get scanReportFailed => 'Pemindaian tidak bisa disimpan.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Beberapa stiker tengah tampak salah: setiap warna butuh jumlah tengah yang sama.';
+
+  @override
+  String get scanIssueEdges =>
+      'Beberapa kepingan tepi tidak mungkin ada pada kubus asli. Periksa stiker tepi yang ditandai.';
 }

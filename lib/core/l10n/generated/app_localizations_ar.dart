@@ -480,18 +480,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanCapture => 'التقاط الوجه';
 
   @override
-  String get scanTurnLeft => 'أدر المكعب كله إلى اليسار';
-
-  @override
-  String get scanTurnRight => 'أدر المكعب كله إلى اليمين';
-
-  @override
-  String get scanTipTop => 'أمِل الجزء العلوي نحوك';
-
-  @override
-  String get scanTipBottom => 'أمِل الجزء السفلي نحوك';
-
-  @override
   String get scanGlareTip =>
       'تم رصد وهج: أمِل المكعب قليلًا، أو أمسك هاتفك فوقه لحجب الضوء العلوي.';
 
@@ -3064,4 +3052,63 @@ class AppLocalizationsAr extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'لديك أسئلة عن الخصوصية؟ راسلنا على $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'أدر لليسار';
+
+  @override
+  String get scanTurnRightShort => 'أدر لليمين';
+
+  @override
+  String get scanTurnDownShort => 'أدر للأسفل';
+
+  @override
+  String get scanTurnUpShort => 'أدر للأعلى';
+
+  @override
+  String get scanFlipCube => 'اقلب المكعب (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'معاينة · تُفحص الألوان النهائية بعد الأوجه الستة';
+
+  @override
+  String get scanRescanThisFace => 'أعد مسح هذا الوجه';
+
+  @override
+  String get scanStartOverTitle => 'البدء من جديد؟';
+
+  @override
+  String get scanStartOverBody =>
+      'سيؤدي هذا إلى حذف الأوجه الستة الممسوحة. لإصلاح وجه واحد، أعد مسحه فقط.';
+
+  @override
+  String get scanZoomHint => 'اضغط على وجه لتكبيره وتصحيح ألوانه';
+
+  @override
+  String get scanFaceEditorDone => 'تم';
+
+  @override
+  String get scanReportInaccurate => 'الإبلاغ عن مسح غير دقيق';
+
+  @override
+  String get scanReportSaved =>
+      'حُفظ المسح على هذا الجهاز للمساعدة في تحسين الماسح.';
+
+  @override
+  String get scanReportCopy => 'نسخ';
+
+  @override
+  String get scanReportCopied => 'نُسخت بيانات المسح';
+
+  @override
+  String get scanReportFailed => 'تعذّر حفظ المسح.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'تبدو بعض ملصقات المراكز خاطئة: يحتاج كل لون إلى العدد نفسه من المراكز.';
+
+  @override
+  String get scanIssueEdges =>
+      'بعض قطع الحواف لا يمكن أن توجد في مكعب حقيقي. تحقق من ملصقات الحواف المحددة.';
 }

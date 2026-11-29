@@ -485,18 +485,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get scanCapture => 'Kunan ang mukha';
 
   @override
-  String get scanTurnLeft => 'Paikutin pakaliwa ang buong cube';
-
-  @override
-  String get scanTurnRight => 'Paikutin pakanan ang buong cube';
-
-  @override
-  String get scanTipTop => 'Ikiling ang itaas papunta sa iyo';
-
-  @override
-  String get scanTipBottom => 'Ikiling ang ibaba papunta sa iyo';
-
-  @override
   String get scanGlareTip =>
       'May silaw: ikiling nang kaunti ang cube, o itapat ang phone sa ibabaw nito para matakpan ang ilaw sa itaas.';
 
@@ -2990,4 +2978,64 @@ class AppLocalizationsFil extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'May tanong tungkol sa privacy? Sumulat sa amin sa $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Ikot pakaliwa';
+
+  @override
+  String get scanTurnRightShort => 'Ikot pakanan';
+
+  @override
+  String get scanTurnDownShort => 'Ikot pababa';
+
+  @override
+  String get scanTurnUpShort => 'Ikot pataas';
+
+  @override
+  String get scanFlipCube => 'Baligtarin ang cube (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Preview · susuriin ang mga huling kulay pagkatapos ng 6 na mukha';
+
+  @override
+  String get scanRescanThisFace => 'I-scan ulit ang mukhang ito';
+
+  @override
+  String get scanStartOverTitle => 'Magsimula ulit?';
+
+  @override
+  String get scanStartOverBody =>
+      'Buburahin nito ang lahat ng 6 na na-scan na mukha. Para ayusin ang isang mukha, i-scan lang ulit iyon.';
+
+  @override
+  String get scanZoomHint =>
+      'I-tap ang isang mukha para palakihin ito at ayusin ang mga kulay';
+
+  @override
+  String get scanFaceEditorDone => 'Tapos na';
+
+  @override
+  String get scanReportInaccurate => 'I-report ang maling scan';
+
+  @override
+  String get scanReportSaved =>
+      'Na-save ang scan sa device na ito para makatulong na pahusayin ang scanner.';
+
+  @override
+  String get scanReportCopy => 'Kopyahin';
+
+  @override
+  String get scanReportCopied => 'Nakopya ang data ng scan';
+
+  @override
+  String get scanReportFailed => 'Hindi ma-save ang scan.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Mukhang mali ang ilang sticker sa gitna: kailangan ng bawat kulay ng parehong bilang ng gitna.';
+
+  @override
+  String get scanIssueEdges =>
+      'May mga edge na piraso na hindi puwedeng umiral sa totoong cube. Tingnan ang mga minarkahang edge sticker.';
 }

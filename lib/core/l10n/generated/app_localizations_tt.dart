@@ -479,18 +479,6 @@ class AppLocalizationsTt extends AppLocalizations {
   String get scanCapture => 'Якны төшерү';
 
   @override
-  String get scanTurnLeft => 'Бөтен кубны сулга борыгыз';
-
-  @override
-  String get scanTurnRight => 'Бөтен кубны уңга борыгыз';
-
-  @override
-  String get scanTipTop => 'Өске якны үзегезгә авыштырыгыз';
-
-  @override
-  String get scanTipBottom => 'Аскы якны үзегезгә авыштырыгыз';
-
-  @override
   String get scanGlareTip =>
       'Ялтырау бар: кубны бераз авыштырыгыз яки өстәге яктыны каплар өчен телефонны аның өстендә тотыгыз.';
 
@@ -2960,4 +2948,63 @@ class AppLocalizationsTt extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'Хосусыйлык буенча сораулар бармы? Безгә $email адресына яз.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Сулга борыгыз';
+
+  @override
+  String get scanTurnRightShort => 'Уңга борыгыз';
+
+  @override
+  String get scanTurnDownShort => 'Аска авыштырыгыз';
+
+  @override
+  String get scanTurnUpShort => 'Өскә авыштырыгыз';
+
+  @override
+  String get scanFlipCube => 'Кубны әйләндерегез (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Алдан карау · соңгы төсләр 6 яктан соң тикшерелә';
+
+  @override
+  String get scanRescanThisFace => 'Бу якны кабат сканерлагыз';
+
+  @override
+  String get scanStartOverTitle => 'Яңадан башларгамы?';
+
+  @override
+  String get scanStartOverBody =>
+      'Бу сканерланган барлык 6 якны да бетерә. Бер якны төзәтү өчен, аны гына кабат сканерлагыз.';
+
+  @override
+  String get scanZoomHint => 'Төсләрне зурайтып төзәтү өчен якка басыгыз';
+
+  @override
+  String get scanFaceEditorDone => 'Әзер';
+
+  @override
+  String get scanReportInaccurate => 'Төгәл булмаган скан турында хәбәр итү';
+
+  @override
+  String get scanReportSaved =>
+      'Сканерны яхшыртуга ярдәм итү өчен скан бу җайланмада сакланды.';
+
+  @override
+  String get scanReportCopy => 'Күчереп алу';
+
+  @override
+  String get scanReportCopied => 'Скан мәгълүматлары күчереп алынды';
+
+  @override
+  String get scanReportFailed => 'Сканны саклап булмады.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Кайбер үзәк стикерлар дөрес түгел кебек: һәр төснең үзәкләре саны бертигез булырга тиеш.';
+
+  @override
+  String get scanIssueEdges =>
+      'Кайбер кырый кисәкләре чын кубта була алмый. Билгеләнгән кырый стикерларын тикшерегез.';
 }

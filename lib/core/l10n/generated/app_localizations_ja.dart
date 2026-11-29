@@ -449,18 +449,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanCapture => '面を撮影';
 
   @override
-  String get scanTurnLeft => 'キューブ全体を左に回す';
-
-  @override
-  String get scanTurnRight => 'キューブ全体を右に回す';
-
-  @override
-  String get scanTipTop => '上面を手前に倒す';
-
-  @override
-  String get scanTipBottom => '下面を手前に起こす';
-
-  @override
   String get scanGlareTip =>
       '反射を検出しました。キューブを少し傾けるか、スマホをキューブの上にかざして天井の光をさえぎってください。';
 
@@ -2816,4 +2804,61 @@ class AppLocalizationsJa extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'プライバシーについてのご質問は $email までお寄せください。';
   }
+
+  @override
+  String get scanTurnLeftShort => '左に回す';
+
+  @override
+  String get scanTurnRightShort => '右に回す';
+
+  @override
+  String get scanTurnDownShort => '下に倒す';
+
+  @override
+  String get scanTurnUpShort => '上に倒す';
+
+  @override
+  String get scanFlipCube => 'キューブをひっくり返す（180°）';
+
+  @override
+  String get scanPreviewBadge => 'プレビュー · 最終的な色は6面の後に確認';
+
+  @override
+  String get scanRescanThisFace => 'この面をスキャンし直す';
+
+  @override
+  String get scanStartOverTitle => '最初からやり直しますか？';
+
+  @override
+  String get scanStartOverBody =>
+      'スキャンした6面がすべて消えます。1面だけ直すなら、その面だけをスキャンし直してください。';
+
+  @override
+  String get scanZoomHint => '面をタップすると拡大して色を直せます';
+
+  @override
+  String get scanFaceEditorDone => '完了';
+
+  @override
+  String get scanReportInaccurate => 'スキャンの誤りを報告';
+
+  @override
+  String get scanReportSaved => 'スキャナー改善のため、この端末にスキャンを保存しました。';
+
+  @override
+  String get scanReportCopy => 'コピー';
+
+  @override
+  String get scanReportCopied => 'スキャンデータをコピーしました';
+
+  @override
+  String get scanReportFailed => 'スキャンを保存できませんでした。';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'センターのステッカーに誤りがあるようです：各色のセンターは同じ数になるはずです。';
+
+  @override
+  String get scanIssueEdges =>
+      '実際のキューブにはありえないエッジがあります。印の付いたエッジのステッカーを確認してください。';
 }

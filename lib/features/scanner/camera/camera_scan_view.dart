@@ -12,9 +12,13 @@ import '../widgets/scan_layout.dart';
 import 'frame_sampler.dart';
 
 /// Live camera preview with an `n x n` alignment grid. Every grid cell shows
-/// the color it currently sees, smoothed over a few frames, and
-/// [onCapture] receives the averaged colors (row-major) when the user taps
-/// the shutter.
+/// the color it currently sees, smoothed over a few frames and white
+/// balanced for the preview, and [onCapture] receives the raw averaged
+/// colors (row-major) when the user taps the shutter.
+///
+/// One instance stays mounted for all six faces: the camera keeps running
+/// (no black frame between faces) and the flashlight stays as the user set
+/// it. A new [face] only clears the smoothed colors of the previous one.
 class CameraScanView extends StatefulWidget {
   const CameraScanView({
     super.key,
@@ -23,9 +27,22 @@ class CameraScanView extends StatefulWidget {
     required this.onUnavailable,
     required this.headerBuilder,
     required this.footerBuilder,
+    this.face,
+    this.initialTorch = false,
+    this.onTorchChanged,
   });
 
   final int size;
+
+  /// Face being captured; a change resets the smoothed preview colors.
+  final int? face;
+
+  /// Turns the flashlight on as soon as the camera starts (it was on when
+  /// the scanner last showed the camera, e.g. before a rescan).
+  final bool initialTorch;
+
+  /// The user switched the flashlight on or off.
+  final ValueChanged<bool>? onTorchChanged;
   final ValueChanged<List<Rgb>> onCapture;
 
   /// Called with a message key when no usable camera exists.
@@ -64,6 +81,10 @@ class _CameraScanViewState extends State<CameraScanView>
   bool _torch = false;
   bool _hasTorch = true;
 
+  /// White balance of the live preview dots, estimated from white stickers
+  /// and kept across faces (the room light stays the same between them).
+  WhiteBalance _balance = kNeutralBalance;
+
   /// Where [ScanLayout] put the grid on screen, and the full screen size:
   /// frames are sampled exactly under it. Written during layout only.
   Rect? _screenGrid;
@@ -82,7 +103,9 @@ class _CameraScanViewState extends State<CameraScanView>
   @override
   void didUpdateWidget(CameraScanView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.size != widget.size) _smoothed = null;
+    if (oldWidget.size != widget.size || oldWidget.face != widget.face) {
+      _smoothed = null;
+    }
   }
 
   @override
@@ -128,7 +151,20 @@ class _CameraScanViewState extends State<CameraScanView>
       }
       _sensorOrientation = camera.sensorOrientation;
       await controller.startImageStream(_onFrame);
-      setState(() => _controller = controller);
+      var torch = false;
+      if (widget.initialTorch) {
+        try {
+          await controller.setFlashMode(FlashMode.torch);
+          torch = true;
+        } on CameraException {
+          _hasTorch = false;
+        }
+      }
+      if (!mounted) return;
+      setState(() {
+        _controller = controller;
+        _torch = torch;
+      });
     } on CameraException catch (error) {
       if (!mounted) return;
       widget.onUnavailable(
@@ -146,6 +182,7 @@ class _CameraScanViewState extends State<CameraScanView>
     try {
       await controller.setFlashMode(on ? FlashMode.torch : FlashMode.off);
       if (mounted) setState(() => _torch = on);
+      widget.onTorchChanged?.call(on);
     } on CameraException {
       // No flash unit (front cameras, some tablets): hide the button.
       if (mounted) setState(() => _hasTorch = false);
@@ -206,7 +243,14 @@ class _CameraScanViewState extends State<CameraScanView>
           }(),
       ];
       final lighting = _monitor.add(assessLighting(cells));
+      final estimate = estimateWhiteBalance([
+        for (final c in cells)
+          if (c.glare < kGlareCellShare) c.color,
+      ]);
       setState(() {
+        if (estimate != null) {
+          _balance = blendWhiteBalance(_balance, estimate, 0.3);
+        }
         _smoothed = next;
         _lighting = lighting;
         _glare = lighting == LightingHint.glare ? glareCells(cells) : const {};
@@ -315,16 +359,24 @@ class _CameraScanViewState extends State<CameraScanView>
       ),
       header: widget.headerBuilder(context, torch),
       footer: widget.footerBuilder(context, shutter),
-      grid: ScanGridOverlay(n: widget.size, colors: colors, glare: _glare),
-      // Under the grid, never over it, and it never blocks a capture.
+      grid: ScanGridOverlay(
+        n: widget.size,
+        colors: colors,
+        glare: _glare,
+        balance: _balance,
+      ),
+      // Under the grid, never over it, and it never blocks a capture. In
+      // good light the slot says the dots are only a preview.
       tip: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
-        child: LightingTip(
-          key: ValueKey(_lighting),
-          hint: _lighting,
-          torchOn: _torch,
-          onTorch: _hasTorch ? _toggleTorch : null,
-        ),
+        child: _lighting == LightingHint.ok
+            ? const ScanPreviewBadge(key: ValueKey('scan-preview-badge'))
+            : LightingTip(
+                key: ValueKey(_lighting),
+                hint: _lighting,
+                torchOn: _torch,
+                onTorch: _hasTorch ? _toggleTorch : null,
+              ),
       ),
       onGridRect: (grid, viewport) {
         _screenGrid = grid;
@@ -344,6 +396,7 @@ class ScanGridOverlay extends StatelessWidget {
     required this.n,
     required this.colors,
     this.glare = const {},
+    this.balance = kNeutralBalance,
   });
 
   final int n;
@@ -351,6 +404,9 @@ class ScanGridOverlay extends StatelessWidget {
 
   /// Cells to outline as washed out by glare.
   final Set<int> glare;
+
+  /// White balance applied to the preview dots.
+  final WhiteBalance balance;
 
   @override
   Widget build(BuildContext context) {
@@ -369,6 +425,7 @@ class ScanGridOverlay extends StatelessWidget {
                         key: ValueKey('scan-cell-${row * n + col}'),
                         color: colors?[row * n + col],
                         glare: glare.contains(row * n + col),
+                        balance: balance,
                       ),
                     ),
                 ],
@@ -381,17 +438,25 @@ class ScanGridOverlay extends StatelessWidget {
 }
 
 class _Cell extends StatelessWidget {
-  const _Cell({super.key, required this.color, this.glare = false});
+  const _Cell({
+    super.key,
+    required this.color,
+    this.glare = false,
+    this.balance = kNeutralBalance,
+  });
 
   final Rgb? color;
   final bool glare;
+  final WhiteBalance balance;
 
   @override
   Widget build(BuildContext context) {
     final sample = color;
     final guess = sample == null
         ? null
-        : AppColors.stickers[nearestStickerColor(sample)];
+        : AppColors.stickers[nearestStickerColor(
+            applyWhiteBalance(sample, balance),
+          )];
     return Container(
       margin: const EdgeInsets.all(2),
       decoration: BoxDecoration(
@@ -403,24 +468,83 @@ class _Cell extends StatelessWidget {
           width: glare ? 3 : 2,
         ),
       ),
-      alignment: Alignment.bottomRight,
-      padding: const EdgeInsets.all(4),
+      // The dot sits at the geometric center of the cell: exactly where
+      // the sampler reads the sticker, on every size up to 6x6.
+      alignment: Alignment.center,
       child: guess == null
           ? null
-          : Container(
-              width: 14,
-              height: 14,
-              decoration: BoxDecoration(
-                color: guess,
-                shape: BoxShape.circle,
-                border: Border.all(color: Colors.black54),
-              ),
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                final side = (constraints.biggest.shortestSide * 0.34).clamp(
+                  8.0,
+                  18.0,
+                );
+                return Container(
+                  key: const ValueKey('scan-cell-dot'),
+                  width: side,
+                  height: side,
+                  decoration: BoxDecoration(
+                    color: guess,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 1.5),
+                    boxShadow: const [
+                      BoxShadow(color: Colors.black54, blurRadius: 2),
+                    ],
+                  ),
+                );
+              },
             ),
     );
   }
 }
 
-/// Mid-capture sticker color guess for one face (used by the scan guide).
-List<StickerColor> previewColors(List<Rgb> samples) => [
-  for (final s in samples) nearestStickerColor(s),
+/// Small pill under the grid in good light: the dots are a quick guess,
+/// the real colors are worked out from all six faces together.
+class ScanPreviewBadge extends StatelessWidget {
+  const ScanPreviewBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return IgnorePointer(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.55),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: Colors.white24),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.visibility_rounded,
+              size: 12,
+              color: Colors.white70,
+            ),
+            const SizedBox(width: 6),
+            Flexible(
+              child: Text(
+                l10n.scanPreviewBadge,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: Colors.white70, height: 1.2),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Mid-capture sticker color guess for one face (used by the scan guide),
+/// white balanced like the live dots.
+List<StickerColor> previewColors(
+  List<Rgb> samples, {
+  WhiteBalance balance = kNeutralBalance,
+}) => [
+  for (final s in samples) nearestStickerColor(applyWhiteBalance(s, balance)),
 ];

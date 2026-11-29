@@ -483,18 +483,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scanCapture => 'Capturar face';
 
   @override
-  String get scanTurnLeft => 'Rode o cubo inteiro para a esquerda';
-
-  @override
-  String get scanTurnRight => 'Rode o cubo inteiro para a direita';
-
-  @override
-  String get scanTipTop => 'Incline o topo na sua direção';
-
-  @override
-  String get scanTipBottom => 'Incline a base na sua direção';
-
-  @override
   String get scanGlareTip =>
       'Reflexo detetado: incline ligeiramente o cubo ou segure o telemóvel por cima dele para tapar a luz do teto.';
 
@@ -3036,6 +3024,66 @@ class AppLocalizationsPt extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'Dúvidas sobre privacidade? Escreve-nos para $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Rode para a esquerda';
+
+  @override
+  String get scanTurnRightShort => 'Rode para a direita';
+
+  @override
+  String get scanTurnDownShort => 'Rode para baixo';
+
+  @override
+  String get scanTurnUpShort => 'Rode para cima';
+
+  @override
+  String get scanFlipCube => 'Vire o cubo ao contrário (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Pré-visualização · as cores finais são verificadas após as 6 faces';
+
+  @override
+  String get scanRescanThisFace => 'Digitalizar esta face de novo';
+
+  @override
+  String get scanStartOverTitle => 'Recomeçar?';
+
+  @override
+  String get scanStartOverBody =>
+      'Isto apaga as 6 faces digitalizadas. Para corrigir uma face, basta digitalizá-la de novo.';
+
+  @override
+  String get scanZoomHint =>
+      'Toque numa face para a ampliar e corrigir as cores';
+
+  @override
+  String get scanFaceEditorDone => 'Concluído';
+
+  @override
+  String get scanReportInaccurate => 'Comunicar digitalização incorreta';
+
+  @override
+  String get scanReportSaved =>
+      'Digitalização guardada neste dispositivo para ajudar a melhorar o leitor.';
+
+  @override
+  String get scanReportCopy => 'Copiar';
+
+  @override
+  String get scanReportCopied => 'Dados da digitalização copiados';
+
+  @override
+  String get scanReportFailed => 'Não foi possível guardar a digitalização.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Alguns autocolantes de centro parecem errados: cada cor precisa do mesmo número de centros.';
+
+  @override
+  String get scanIssueEdges =>
+      'Algumas arestas não podem existir num cubo verdadeiro. Verifique os autocolantes de aresta assinalados.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -3514,18 +3562,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get scanCapture => 'Capturar face';
-
-  @override
-  String get scanTurnLeft => 'Gire o cubo inteiro para a esquerda';
-
-  @override
-  String get scanTurnRight => 'Gire o cubo inteiro para a direita';
-
-  @override
-  String get scanTipTop => 'Incline o topo na sua direção';
-
-  @override
-  String get scanTipBottom => 'Incline a base na sua direção';
 
   @override
   String get scanGlareTip =>
@@ -6063,4 +6099,64 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String privacyContactBody(String email) {
     return 'Dúvidas sobre privacidade? Escreva para $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Gire para a esquerda';
+
+  @override
+  String get scanTurnRightShort => 'Gire para a direita';
+
+  @override
+  String get scanTurnDownShort => 'Gire para baixo';
+
+  @override
+  String get scanTurnUpShort => 'Gire para cima';
+
+  @override
+  String get scanFlipCube => 'Vire o cubo de cabeça para baixo (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Prévia · as cores finais são conferidas após as 6 faces';
+
+  @override
+  String get scanRescanThisFace => 'Escanear esta face de novo';
+
+  @override
+  String get scanStartOverTitle => 'Recomeçar?';
+
+  @override
+  String get scanStartOverBody =>
+      'Isso apaga as 6 faces escaneadas. Para corrigir uma face, é só escaneá-la de novo.';
+
+  @override
+  String get scanZoomHint =>
+      'Toque em uma face para ampliá-la e corrigir as cores';
+
+  @override
+  String get scanFaceEditorDone => 'Concluído';
+
+  @override
+  String get scanReportInaccurate => 'Relatar escaneamento incorreto';
+
+  @override
+  String get scanReportSaved =>
+      'Escaneamento salvo neste dispositivo para ajudar a melhorar o scanner.';
+
+  @override
+  String get scanReportCopy => 'Copiar';
+
+  @override
+  String get scanReportCopied => 'Dados do escaneamento copiados';
+
+  @override
+  String get scanReportFailed => 'Não foi possível salvar o escaneamento.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Alguns adesivos de centro parecem errados: cada cor precisa do mesmo número de centros.';
+
+  @override
+  String get scanIssueEdges =>
+      'Algumas arestas não podem existir em um cubo de verdade. Confira os adesivos de aresta marcados.';
 }

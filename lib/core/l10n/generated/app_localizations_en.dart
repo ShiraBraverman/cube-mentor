@@ -480,18 +480,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanCapture => 'Capture face';
 
   @override
-  String get scanTurnLeft => 'Turn the whole cube to the left';
-
-  @override
-  String get scanTurnRight => 'Turn the whole cube to the right';
-
-  @override
-  String get scanTipTop => 'Tip the top toward you';
-
-  @override
-  String get scanTipBottom => 'Tip the bottom toward you';
-
-  @override
   String get scanGlareTip =>
       'Glare detected: tilt the cube slightly, or hold your phone over it to block the overhead light.';
 
@@ -3022,4 +3010,62 @@ class AppLocalizationsEn extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'Questions about privacy? Write to us at $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Turn left';
+
+  @override
+  String get scanTurnRightShort => 'Turn right';
+
+  @override
+  String get scanTurnDownShort => 'Turn down';
+
+  @override
+  String get scanTurnUpShort => 'Turn up';
+
+  @override
+  String get scanFlipCube => 'Flip the cube (180°)';
+
+  @override
+  String get scanPreviewBadge => 'Preview · final colors checked after 6 faces';
+
+  @override
+  String get scanRescanThisFace => 'Rescan this face';
+
+  @override
+  String get scanStartOverTitle => 'Start over?';
+
+  @override
+  String get scanStartOverBody =>
+      'This clears all 6 scanned faces. To fix one face, just rescan that face.';
+
+  @override
+  String get scanZoomHint => 'Tap a face to zoom in and fix its colors';
+
+  @override
+  String get scanFaceEditorDone => 'Done';
+
+  @override
+  String get scanReportInaccurate => 'Report inaccurate scan';
+
+  @override
+  String get scanReportSaved =>
+      'Scan saved on this device to help improve the scanner.';
+
+  @override
+  String get scanReportCopy => 'Copy';
+
+  @override
+  String get scanReportCopied => 'Scan data copied';
+
+  @override
+  String get scanReportFailed => 'Couldn\'t save the scan.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Some center stickers look wrong: every color needs the same number of centers.';
+
+  @override
+  String get scanIssueEdges =>
+      'Some edge pieces can\'t exist on a real cube. Check the marked edge stickers.';
 }

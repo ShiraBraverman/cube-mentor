@@ -478,18 +478,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get scanCapture => 'দিক ক্যাপচার করুন';
 
   @override
-  String get scanTurnLeft => 'পুরো কিউবটি বাঁদিকে ঘোরান';
-
-  @override
-  String get scanTurnRight => 'পুরো কিউবটি ডানদিকে ঘোরান';
-
-  @override
-  String get scanTipTop => 'উপরের দিকটি নিজের দিকে কাত করুন';
-
-  @override
-  String get scanTipBottom => 'নিচের দিকটি নিজের দিকে কাত করুন';
-
-  @override
   String get scanGlareTip =>
       'ঝলক ধরা পড়েছে: কিউবটি একটু কাত করুন, অথবা উপরের আলো আটকাতে ফোনটি তার উপরে ধরুন।';
 
@@ -2962,4 +2950,62 @@ class AppLocalizationsBn extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'গোপনীয়তা নিয়ে প্রশ্ন আছে? আমাদের $email-এ লিখুন।';
   }
+
+  @override
+  String get scanTurnLeftShort => 'বাঁদিকে ঘোরান';
+
+  @override
+  String get scanTurnRightShort => 'ডানদিকে ঘোরান';
+
+  @override
+  String get scanTurnDownShort => 'নিচের দিকে ঘোরান';
+
+  @override
+  String get scanTurnUpShort => 'উপরের দিকে ঘোরান';
+
+  @override
+  String get scanFlipCube => 'কিউবটি উল্টে দিন (180°)';
+
+  @override
+  String get scanPreviewBadge => 'প্রিভিউ · ৬টি দিক শেষে চূড়ান্ত রং যাচাই হবে';
+
+  @override
+  String get scanRescanThisFace => 'এই দিকটি আবার স্ক্যান করুন';
+
+  @override
+  String get scanStartOverTitle => 'আবার শুরু করবেন?';
+
+  @override
+  String get scanStartOverBody =>
+      'এতে স্ক্যান করা ৬টি দিকই মুছে যাবে। একটি দিক ঠিক করতে শুধু সেটিই আবার স্ক্যান করুন।';
+
+  @override
+  String get scanZoomHint => 'বড় করে রং ঠিক করতে একটি দিকে ট্যাপ করুন';
+
+  @override
+  String get scanFaceEditorDone => 'হয়ে গেছে';
+
+  @override
+  String get scanReportInaccurate => 'ভুল স্ক্যানের রিপোর্ট করুন';
+
+  @override
+  String get scanReportSaved =>
+      'স্ক্যানার উন্নত করতে স্ক্যানটি এই ডিভাইসে সংরক্ষণ করা হয়েছে।';
+
+  @override
+  String get scanReportCopy => 'কপি করুন';
+
+  @override
+  String get scanReportCopied => 'স্ক্যান ডেটা কপি হয়েছে';
+
+  @override
+  String get scanReportFailed => 'স্ক্যান সংরক্ষণ করা যায়নি।';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'কিছু সেন্টার স্টিকার ভুল মনে হচ্ছে: প্রতিটি রঙের সেন্টার সমান সংখ্যায় থাকতে হবে।';
+
+  @override
+  String get scanIssueEdges =>
+      'কিছু এজ টুকরো আসল কিউবে থাকতে পারে না। চিহ্নিত এজ স্টিকারগুলো দেখে নিন।';
 }

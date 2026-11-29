@@ -485,18 +485,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get scanCapture => 'Zrób zdjęcie ściany';
 
   @override
-  String get scanTurnLeft => 'Obróć całą kostkę w lewo';
-
-  @override
-  String get scanTurnRight => 'Obróć całą kostkę w prawo';
-
-  @override
-  String get scanTipTop => 'Przechyl górę do siebie';
-
-  @override
-  String get scanTipBottom => 'Przechyl spód do siebie';
-
-  @override
   String get scanGlareTip =>
       'Wykryto odblask: lekko przechyl kostkę albo zasłoń telefonem światło z góry.';
 
@@ -3066,4 +3054,64 @@ class AppLocalizationsPl extends AppLocalizations {
   String privacyContactBody(String email) {
     return 'Pytania o prywatność? Napisz do nas: $email.';
   }
+
+  @override
+  String get scanTurnLeftShort => 'Obróć w lewo';
+
+  @override
+  String get scanTurnRightShort => 'Obróć w prawo';
+
+  @override
+  String get scanTurnDownShort => 'Przechyl w dół';
+
+  @override
+  String get scanTurnUpShort => 'Przechyl w górę';
+
+  @override
+  String get scanFlipCube => 'Odwróć kostkę (180°)';
+
+  @override
+  String get scanPreviewBadge =>
+      'Podgląd · ostateczne kolory sprawdzimy po 6 ścianach';
+
+  @override
+  String get scanRescanThisFace => 'Zeskanuj tę ścianę ponownie';
+
+  @override
+  String get scanStartOverTitle => 'Zacząć od nowa?';
+
+  @override
+  String get scanStartOverBody =>
+      'To usunie wszystkie 6 zeskanowanych ścian. Aby poprawić jedną ścianę, po prostu zeskanuj ją ponownie.';
+
+  @override
+  String get scanZoomHint =>
+      'Stuknij ścianę, aby ją powiększyć i poprawić kolory';
+
+  @override
+  String get scanFaceEditorDone => 'Gotowe';
+
+  @override
+  String get scanReportInaccurate => 'Zgłoś niedokładne skanowanie';
+
+  @override
+  String get scanReportSaved =>
+      'Skan zapisany na tym urządzeniu, aby pomóc ulepszyć skaner.';
+
+  @override
+  String get scanReportCopy => 'Kopiuj';
+
+  @override
+  String get scanReportCopied => 'Skopiowano dane skanu';
+
+  @override
+  String get scanReportFailed => 'Nie udało się zapisać skanu.';
+
+  @override
+  String get scanIssueInnerCenters =>
+      'Niektóre naklejki centrów wyglądają na błędne: każdy kolor potrzebuje tej samej liczby centrów.';
+
+  @override
+  String get scanIssueEdges =>
+      'Niektóre krawędzie nie mogą istnieć na prawdziwej kostce. Sprawdź zaznaczone naklejki krawędzi.';
 }

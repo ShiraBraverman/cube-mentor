@@ -73,3 +73,61 @@ StickerColor nearestStickerColor(Rgb rgb) {
   }
   return best;
 }
+
+/// Per-channel gains (linear light) that turn the light's white neutral: a
+/// von Kries correction for the live preview dots only. The final colors
+/// are classified relative to each other in the native scanner.
+typedef WhiteBalance = ({double r, double g, double b});
+
+const WhiteBalance kNeutralBalance = (r: 1.0, g: 1.0, b: 1.0);
+
+/// Largest gain applied to one channel (a strongly tinted light).
+const double kMaxBalanceGain = 3.0;
+
+double _toSrgb(double linear) {
+  final c = linear.clamp(0.0, 1.0);
+  return c <= 0.0031308 ? 12.92 * c : 1.055 * math.pow(c, 1 / 2.4) - 0.055;
+}
+
+/// Estimates the light's white from [samples]: the brightest sample that is
+/// close enough to neutral to be a white sticker under tinted light (every
+/// linear channel at least a quarter of the strongest; yellow, orange and
+/// red stickers have almost no blue). Null when no sample qualifies.
+WhiteBalance? estimateWhiteBalance(Iterable<Rgb> samples) {
+  ({double r, double g, double b})? best;
+  var bestSum = 0.0;
+  for (final s in samples) {
+    final r = _toLinear(s.r), g = _toLinear(s.g), b = _toLinear(s.b);
+    final hi = math.max(r, math.max(g, b));
+    final lo = math.min(r, math.min(g, b));
+    if (hi < 0.2 || lo < 0.25 * hi) continue;
+    final sum = r + g + b;
+    if (sum > bestSum) {
+      bestSum = sum;
+      best = (r: r, g: g, b: b);
+    }
+  }
+  if (best == null) return null;
+  final hi = math.max(best.r, math.max(best.g, best.b));
+  double gain(double v) => (hi / v).clamp(1.0, kMaxBalanceGain);
+  return (r: gain(best.r), g: gain(best.g), b: gain(best.b));
+}
+
+/// Blends two balances (exponential smoothing across frames).
+WhiteBalance blendWhiteBalance(WhiteBalance from, WhiteBalance to, double t) =>
+    (
+      r: from.r + (to.r - from.r) * t,
+      g: from.g + (to.g - from.g) * t,
+      b: from.b + (to.b - from.b) * t,
+    );
+
+/// [rgb] corrected by [balance].
+Rgb applyWhiteBalance(Rgb rgb, WhiteBalance balance) {
+  int channel(int value, double gain) =>
+      (_toSrgb(_toLinear(value) * gain) * 255).round().clamp(0, 255);
+  return (
+    r: channel(rgb.r, balance.r),
+    g: channel(rgb.g, balance.g),
+    b: channel(rgb.b, balance.b),
+  );
+}
