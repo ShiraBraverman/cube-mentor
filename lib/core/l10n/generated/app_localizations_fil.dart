@@ -3038,4 +3038,26 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'May mga edge na piraso na hindi puwedeng umiral sa totoong cube. Tingnan ang mga minarkahang edge sticker.';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size na Solve';
+  }
+
+  @override
+  String get resetView => 'I-reset ang view';
+
+  @override
+  String get holdTitle => 'Hawakan nang ganito ang cube';
+
+  @override
+  String get holdFlipBack =>
+      'Ang huling face na na-scan mo ay ang ibaba. Ikiling nang isang beses ang itaas papunta sa iyo, para nakaharap ulit sa iyo ang unang face na na-scan mo.';
+
+  @override
+  String get holdPromptScanned =>
+      'Hawakan ang cube gaya nang i-scan mo ang unang face: nakaharap sa iyo ang face na iyon, at pareho ang face sa itaas.';
+
+  @override
+  String get holdReady => 'Handa na, simulan natin';
 }

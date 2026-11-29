@@ -3068,4 +3068,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Some edge pieces can\'t exist on a real cube. Check the marked edge stickers.';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size Solve';
+  }
+
+  @override
+  String get resetView => 'Reset view';
+
+  @override
+  String get holdTitle => 'Hold your cube like this';
+
+  @override
+  String get holdFlipBack =>
+      'You scanned the bottom face last. Tip the top toward you once, so the first face you scanned looks at you again.';
+
+  @override
+  String get holdPromptScanned =>
+      'Hold the cube the way you scanned the first face: that face toward you, the same face on top.';
+
+  @override
+  String get holdReady => 'Ready, let\'s solve';
 }

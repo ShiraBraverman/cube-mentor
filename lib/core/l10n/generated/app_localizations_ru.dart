@@ -3115,4 +3115,26 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Некоторых рёбер не может быть на настоящем кубике. Проверьте отмеченные наклейки рёбер.';
+
+  @override
+  String solveTitle(int size) {
+    return 'Сборка $size×$size';
+  }
+
+  @override
+  String get resetView => 'Сбросить вид';
+
+  @override
+  String get holdTitle => 'Держите кубик так';
+
+  @override
+  String get holdFlipBack =>
+      'Последней вы сканировали нижнюю грань. Один раз наклоните верх к себе, чтобы первая отсканированная грань снова смотрела на вас.';
+
+  @override
+  String get holdPromptScanned =>
+      'Держите кубик так же, как при сканировании первой грани: эта грань к вам, та же грань сверху.';
+
+  @override
+  String get holdReady => 'Готово, собираем';
 }

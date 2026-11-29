@@ -823,5 +823,11 @@
   "scanReportCopied": "Dados do escaneamento copiados",
   "scanReportFailed": "Não foi possível salvar o escaneamento.",
   "scanIssueInnerCenters": "Alguns adesivos de centro parecem errados: cada cor precisa do mesmo número de centros.",
-  "scanIssueEdges": "Algumas arestas não podem existir em um cubo de verdade. Confira os adesivos de aresta marcados."
+  "scanIssueEdges": "Algumas arestas não podem existir em um cubo de verdade. Confira os adesivos de aresta marcados.",
+  "solveTitle": "Resolver {size}×{size}",
+  "resetView": "Redefinir visão",
+  "holdTitle": "Segure o cubo assim",
+  "holdFlipBack": "A última face que você escaneou foi a de baixo. Incline o topo na sua direção uma vez, para que a primeira face escaneada fique de frente para você de novo.",
+  "holdPromptScanned": "Segure o cubo como quando escaneou a primeira face: essa face de frente para você e a mesma face em cima.",
+  "holdReady": "Pronto, vamos resolver"
 }

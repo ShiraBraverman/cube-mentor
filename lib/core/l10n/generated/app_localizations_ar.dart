@@ -3111,4 +3111,26 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'بعض قطع الحواف لا يمكن أن توجد في مكعب حقيقي. تحقق من ملصقات الحواف المحددة.';
+
+  @override
+  String solveTitle(int size) {
+    return 'حل $size×$size';
+  }
+
+  @override
+  String get resetView => 'إعادة ضبط العرض';
+
+  @override
+  String get holdTitle => 'أمسك مكعبك هكذا';
+
+  @override
+  String get holdFlipBack =>
+      'آخر وجه مسحته كان الوجه السفلي. أمِل الجزء العلوي نحوك مرة واحدة، ليعود أول وجه مسحته مواجهًا لك.';
+
+  @override
+  String get holdPromptScanned =>
+      'أمسك المكعب كما مسحت الوجه الأول: ذلك الوجه مواجهًا لك، والوجه نفسه في الأعلى.';
+
+  @override
+  String get holdReady => 'جاهز، لنبدأ الحل';
 }

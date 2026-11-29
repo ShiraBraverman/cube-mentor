@@ -3008,4 +3008,26 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'কিছু এজ টুকরো আসল কিউবে থাকতে পারে না। চিহ্নিত এজ স্টিকারগুলো দেখে নিন।';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size সমাধান';
+  }
+
+  @override
+  String get resetView => 'ভিউ রিসেট করুন';
+
+  @override
+  String get holdTitle => 'কিউবটি এভাবে ধরুন';
+
+  @override
+  String get holdFlipBack =>
+      'আপনি শেষে নিচের ফেসটি স্ক্যান করেছেন। উপরের অংশটি একবার নিজের দিকে কাত করুন, যাতে প্রথম স্ক্যান করা ফেসটি আবার আপনার দিকে থাকে।';
+
+  @override
+  String get holdPromptScanned =>
+      'প্রথম ফেস স্ক্যান করার সময় যেভাবে ধরেছিলেন সেভাবে ধরুন: সেই ফেস আপনার দিকে, আর একই ফেস উপরে।';
+
+  @override
+  String get holdReady => 'প্রস্তুত, চলুন সমাধান করি';
 }

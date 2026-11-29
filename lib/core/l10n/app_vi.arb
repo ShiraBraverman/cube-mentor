@@ -823,5 +823,11 @@
   "scanReportCopied": "Đã sao chép dữ liệu quét",
   "scanReportFailed": "Không lưu được bản quét.",
   "scanIssueInnerCenters": "Một số miếng dán tâm có vẻ sai: mỗi màu cần số tâm bằng nhau.",
-  "scanIssueEdges": "Một số viên cạnh không thể có trên khối thật. Hãy kiểm tra các miếng dán cạnh được đánh dấu."
+  "scanIssueEdges": "Một số viên cạnh không thể có trên khối thật. Hãy kiểm tra các miếng dán cạnh được đánh dấu.",
+  "solveTitle": "Giải {size}×{size}",
+  "resetView": "Đặt lại góc nhìn",
+  "holdTitle": "Cầm khối như thế này",
+  "holdFlipBack": "Mặt bạn quét cuối cùng là mặt dưới. Nghiêng phần trên về phía bạn một lần để mặt quét đầu tiên lại hướng về bạn.",
+  "holdPromptScanned": "Cầm khối như khi quét mặt đầu tiên: mặt đó hướng về bạn, cùng mặt đó ở trên.",
+  "holdReady": "Sẵn sàng, giải thôi"
 }

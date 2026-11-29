@@ -823,5 +823,11 @@
   "scanReportCopied": "已复制扫描数据",
   "scanReportFailed": "无法保存扫描。",
   "scanIssueInnerCenters": "部分中心贴纸看起来不对：每种颜色的中心块数量应相同。",
-  "scanIssueEdges": "有些棱块在真实魔方上不可能存在。请检查标记的棱块贴纸。"
+  "scanIssueEdges": "有些棱块在真实魔方上不可能存在。请检查标记的棱块贴纸。",
+  "solveTitle": "{size}×{size} 还原",
+  "resetView": "重置视角",
+  "holdTitle": "这样拿魔方",
+  "holdFlipBack": "你最后扫描的是底面。把顶部朝自己翻转一次，让最先扫描的那一面重新朝向你。",
+  "holdPromptScanned": "按扫描第一面时的方式拿魔方：那一面朝向你，同一面朝上。",
+  "holdReady": "准备好了，开始还原"
 }

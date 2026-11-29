@@ -823,5 +823,11 @@
   "scanReportCopied": "Données du scan copiées",
   "scanReportFailed": "Impossible d'enregistrer le scan.",
   "scanIssueInnerCenters": "Certains autocollants de centre semblent faux : chaque couleur doit avoir le même nombre de centres.",
-  "scanIssueEdges": "Certaines arêtes ne peuvent pas exister sur un vrai cube. Vérifiez les autocollants d'arête marqués."
+  "scanIssueEdges": "Certaines arêtes ne peuvent pas exister sur un vrai cube. Vérifiez les autocollants d'arête marqués.",
+  "solveTitle": "Résolution {size}×{size}",
+  "resetView": "Réinitialiser la vue",
+  "holdTitle": "Tiens ton cube comme ceci",
+  "holdFlipBack": "La dernière face scannée était celle du dessous. Bascule le haut vers toi une fois, pour que la première face scannée te fasse de nouveau face.",
+  "holdPromptScanned": "Tiens le cube comme pour scanner la première face : cette face vers toi, et la même face en haut.",
+  "holdReady": "Prêt, on résout"
 }

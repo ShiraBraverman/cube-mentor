@@ -43,8 +43,7 @@ class ScannerScreen extends ConsumerStatefulWidget {
   /// choice on the home screen's Scan & Solve sheet).
   final bool startManual;
 
-  /// Hosted in the Scan tab of the root shell: the solver opens on top
-  /// instead of replacing this screen, and the scan restarts on return.
+  /// Hosted in the Scan tab of the root shell (no back button).
   final bool embedded;
 
   /// Forces camera support on or off (tests); by default phones only.
@@ -93,22 +92,20 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
       return;
     }
     if (!mounted) return;
-    final route = MaterialPageRoute<void>(
-      builder: (_) =>
-          Solver3DScreen(size: size, initialCube: cube, autoSolve: method),
+    final manual = ref.read(scanSessionProvider(size)).manual;
+    // Pushed on top of the review (the camera is already off there): Back
+    // from the solver returns to the scanned net, so one wrong sticker can
+    // be fixed without scanning the whole cube again.
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Solver3DScreen(
+          size: size,
+          initialCube: cube,
+          autoSolve: method,
+          scanSource: manual ? ScanSource.manual : ScanSource.camera,
+        ),
+      ),
     );
-    if (!widget.embedded) {
-      await Navigator.of(context).pushReplacement(route);
-      return;
-    }
-    // The camera is already off in review, where the solver is opened.
-    await Navigator.of(context).push(route);
-    if (!mounted) return;
-    if (widget.cameraSupported) {
-      _controller.restart();
-    } else {
-      _controller.startManual();
-    }
   }
 
   @override

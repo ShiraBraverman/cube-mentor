@@ -544,6 +544,52 @@ void main() {
         scroll: false,
       );
       await show(const Scaffold(body: GuidedSolvedDialog()), scroll: false);
+      // "Hold your cube like this": after a camera scan (with the flip
+      // back from the bottom face) and on an even cube (no centers).
+      await show(
+        const Scaffold(
+          body: HoldCubeDialog(
+            top: StickerColor.white,
+            front: StickerColor.green,
+            bottom: StickerColor.yellow,
+            flipBack: true,
+          ),
+        ),
+        scroll: false,
+      );
+      expect(find.byKey(const ValueKey('hold-cube-flip-cue')), findsOneWidget);
+      await show(
+        const Scaffold(body: HoldCubeDialog(flipBack: true)),
+        scroll: false,
+      );
+      // A scanned cube in the solver: Solve title, hold prompt first, the
+      // Reset view button, then the guided solve to its "Solved!" card.
+      await show(
+        Solver3DScreen(
+          size: 3,
+          initialCube: CubeState.solved(3)
+              .applyAll(MoveNotation.parseSequence('R U', 3)),
+          autoSolve: SolveMethod.layerByLayer,
+          scanSource: ScanSource.camera,
+        ),
+        scroll: false,
+      );
+      expect(find.byKey(const ValueKey('hold-cube')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'post-scan hold');
+      await tester.tap(find.byKey(const ValueKey('hold-cube-ready')));
+      await _advance(tester, 10);
+      expect(find.byKey(const ValueKey('reset-view')), findsOneWidget);
+      final solveScope = ProviderScope.containerOf(
+        tester.element(find.byType(Solver3DScreen)),
+      );
+      for (var i = 0; i < 2; i++) {
+        solveScope.read(cubeSessionProvider(3).notifier).stepForward();
+        await _advance(tester, 16);
+      }
+      await _advance(tester, 16);
+      expect(find.byKey(const ValueKey('solved-again')), findsOneWidget);
+      expect(find.byKey(const ValueKey('solved-home')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'post-scan solved card');
       // The camera recovery state, with Try again and manual entry.
       await show(
         Scaffold(

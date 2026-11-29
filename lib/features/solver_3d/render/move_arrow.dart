@@ -6,6 +6,7 @@ import 'package:flutter/painting.dart' show TextPainter, TextSpan, TextStyle;
 import 'package:vector_math/vector_math_64.dart' show Vector3;
 
 import '../../../core/cube/cube_move.dart';
+import '../../../core/l10n/move_words.dart' show kDoubleTurnMark;
 import '../../../core/theme/app_colors.dart';
 import 'cube_geometry.dart';
 
@@ -119,7 +120,7 @@ abstract final class MoveArrow {
 
     final text = TextPainter(
       text: TextSpan(
-        text: '×2',
+        text: kDoubleTurnMark,
         style: TextStyle(
           color: AppColors.onAccent,
           fontFamily: 'Roboto',
@@ -185,7 +186,9 @@ abstract final class MoveArrow {
       Vector3(0, 0, CubeProjection.cameraDistance),
     );
     final facing = math.atan2(camera.dot(e2), camera.dot(e1));
-    final turns = move.signedQuarterTurns;
+    // Half turns point the way the move card says (the named face's
+    // clockwise way), never the opposite one.
+    final turns = move.displayQuarterTurns(n);
     final span = turns.abs() == 2 ? math.pi * 0.85 : math.pi * 0.4;
     final direction = turns.sign.toDouble();
     final start = facing - direction * span / 2;

@@ -2823,6 +2823,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get scanIssueEdges => '有些棱块在真实魔方上不可能存在。请检查标记的棱块贴纸。';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size 还原';
+  }
+
+  @override
+  String get resetView => '重置视角';
+
+  @override
+  String get holdTitle => '这样拿魔方';
+
+  @override
+  String get holdFlipBack => '你最后扫描的是底面。把顶部朝自己翻转一次，让最先扫描的那一面重新朝向你。';
+
+  @override
+  String get holdPromptScanned => '按扫描第一面时的方式拿魔方：那一面朝向你，同一面朝上。';
+
+  @override
+  String get holdReady => '准备好了，开始还原';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5657,4 +5677,24 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get scanIssueEdges => '有些邊塊在真實方塊上不可能存在。請檢查標記的邊塊貼紙。';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size 還原';
+  }
+
+  @override
+  String get resetView => '重設視角';
+
+  @override
+  String get holdTitle => '這樣拿魔術方塊';
+
+  @override
+  String get holdFlipBack => '你最後掃描的是底面。把頂部朝自己翻轉一次，讓最先掃描的那一面重新朝向你。';
+
+  @override
+  String get holdPromptScanned => '按掃描第一面時的方式拿魔術方塊：那一面朝向你，同一面朝上。';
+
+  @override
+  String get holdReady => '準備好了，開始還原';
 }

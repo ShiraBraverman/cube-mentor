@@ -27,9 +27,20 @@ import 'stage_header.dart';
 /// loaded until Exit in the playback dock. Celebrates once the cube is
 /// solved.
 class SolveBanner extends ConsumerStatefulWidget {
-  const SolveBanner({super.key, required this.size, this.guideDoneAction});
+  const SolveBanner({
+    super.key,
+    required this.size,
+    this.guideDoneAction,
+    this.onSolveAgain,
+    this.onHome,
+  });
 
   final int size;
+
+  /// "Solve again" and "Back to Home" on the "Solved!" card that ends a
+  /// solver solution (Guided or Fast); hidden when null.
+  final VoidCallback? onSolveAgain;
+  final VoidCallback? onHome;
 
   /// What to do next once a guide (pattern or scramble) is played through,
   /// e.g. "now solve it" buttons after the daily scramble guide.
@@ -94,16 +105,73 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
       // A solver solution (Guided or Fast) ends in a personal celebration;
       // patterns and scramble guides just say they are done.
       if (session.solvedWith != null) {
-        return KeyedSubtree(
-          key: const ValueKey('solve-complete'),
-          child: CelebrationCard(
-            compact: true,
-            message: l10n.celebrateCubeSolved,
-            icon: Icons.emoji_events_rounded,
-            // All three crowns finished.
-            trailing: guided ? const CrownTracker(active: kCrowns + 1) : null,
-            footer: summary,
+        final onSolveAgain = widget.onSolveAgain;
+        final onHome = widget.onHome;
+        final hasActions = onSolveAgain != null || onHome != null;
+        // Compact buttons: the dock sits under the cube on a small phone.
+        final buttonStyle = ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: AppSpace.xs),
           ),
+          textStyle: WidgetStatePropertyAll(
+            textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+          ),
+        );
+        Widget label(IconData icon, String text) => Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 18),
+            const SizedBox(width: 6),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(text, maxLines: 1),
+              ),
+            ),
+          ],
+        );
+        return Column(
+          key: const ValueKey('solve-complete'),
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            CelebrationCard(
+              compact: true,
+              message: l10n.celebrateCubeSolved,
+              icon: Icons.emoji_events_rounded,
+              // All three crowns finished.
+              trailing: guided ? const CrownTracker(active: kCrowns + 1) : null,
+              footer: summary,
+            ),
+            if (hasActions) ...[
+              const SizedBox(height: AppSpace.xs),
+              Row(
+                children: [
+                  if (onSolveAgain != null)
+                    Expanded(
+                      child: FilledButton(
+                        key: const ValueKey('solved-again'),
+                        style: buttonStyle,
+                        onPressed: session.isIdle ? onSolveAgain : null,
+                        child: label(Icons.replay_rounded, l10n.solveAgain),
+                      ),
+                    ),
+                  if (onSolveAgain != null && onHome != null)
+                    const SizedBox(width: AppSpace.xs),
+                  if (onHome != null)
+                    Expanded(
+                      child: OutlinedButton(
+                        key: const ValueKey('solved-home'),
+                        style: buttonStyle,
+                        onPressed: onHome,
+                        child: label(Icons.home_rounded, l10n.backToHome),
+                      ),
+                    ),
+                ],
+              ),
+            ],
+          ],
         );
       }
       return GlassCard(
@@ -336,17 +404,14 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
                 child: StepHintText(hint: session.stepHint!),
               ),
             if (_expanded && !fast)
-              // Long explanations scroll inside the dock, never over the cube.
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight:
-                      MediaQuery.sizeOf(context).height *
-                      (compact ? 0.12 : 0.16),
-                ),
-                child: SingleChildScrollView(
-                  padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
-                  child: details,
-                ),
+              // The details take the height they need; only a very long
+              // one (tall scripts, big cubes on short phones) scrolls,
+              // with a visible scrollbar, so no sentence is cut off
+              // without a cue.
+              _ScrollableDetails(
+                maxHeight:
+                    MediaQuery.sizeOf(context).height * (compact ? 0.24 : 0.3),
+                child: details,
               ),
             // Guided solves can still switch to Fast (2x2 and 3x3 only).
             if (_expanded && !fast && kFastSolveSizes.contains(size))
@@ -362,6 +427,43 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
       ),
     );
   }
+}
+
+/// The expanded step details, at their natural height up to [maxHeight];
+/// beyond it they scroll with an always-visible scrollbar.
+class _ScrollableDetails extends StatefulWidget {
+  const _ScrollableDetails({required this.maxHeight, required this.child});
+
+  final double maxHeight;
+  final Widget child;
+
+  @override
+  State<_ScrollableDetails> createState() => _ScrollableDetailsState();
+}
+
+class _ScrollableDetailsState extends State<_ScrollableDetails> {
+  final ScrollController _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxHeight: widget.maxHeight),
+    child: Scrollbar(
+      controller: _scroll,
+      thumbVisibility: true,
+      child: SingleChildScrollView(
+        key: const ValueKey('solve-details-scroll'),
+        controller: _scroll,
+        padding: const EdgeInsetsDirectional.only(end: AppSpace.sm),
+        child: widget.child,
+      ),
+    ),
+  );
 }
 
 /// "Step 10 / 30" (patterns, lessons) or "Move 3 / 15" (the daily scramble

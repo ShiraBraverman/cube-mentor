@@ -3019,4 +3019,26 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Beberapa kepingan tepi tidak mungkin ada pada kubus asli. Periksa stiker tepi yang ditandai.';
+
+  @override
+  String solveTitle(int size) {
+    return 'Selesaikan $size×$size';
+  }
+
+  @override
+  String get resetView => 'Atur ulang tampilan';
+
+  @override
+  String get holdTitle => 'Pegang kubus seperti ini';
+
+  @override
+  String get holdFlipBack =>
+      'Sisi terakhir yang kamu pindai adalah sisi bawah. Miringkan bagian atas ke arahmu sekali, agar sisi pertama yang kamu pindai menghadapmu lagi.';
+
+  @override
+  String get holdPromptScanned =>
+      'Pegang kubus seperti saat memindai sisi pertama: sisi itu menghadapmu, dan sisi yang sama di atas.';
+
+  @override
+  String get holdReady => 'Siap, ayo selesaikan';
 }

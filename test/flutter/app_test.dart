@@ -640,7 +640,15 @@ void main() {
       // The end of a guided solve: "Solved!" with Solve again / Home.
       expect(find.byKey(const ValueKey('guided-solved')), findsOneWidget);
       expect(find.text('Solved!'), findsOneWidget);
-      expect(find.text('Back to Home'), findsOneWidget);
+      final dialog = find.byKey(const ValueKey('guided-solved'));
+      expect(
+        find.descendant(of: dialog, matching: find.text('Back to Home')),
+        findsOneWidget,
+      );
+      // The "Solved!" card under the cube keeps both buttons once the
+      // dialog is gone.
+      expect(find.byKey(const ValueKey('solved-again')), findsOneWidget);
+      expect(find.byKey(const ValueKey('solved-home')), findsOneWidget);
       // Solve again: the same scramble, solved again from the first step.
       final solves = solver.calls.length;
       await tester.tap(find.byKey(const ValueKey('guided-solved-again')));

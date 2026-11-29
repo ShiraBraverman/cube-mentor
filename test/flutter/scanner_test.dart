@@ -384,6 +384,44 @@ void main() {
       expect(find.text('Move 1 / 1'), findsOneWidget);
       expect(find.byKey(const ValueKey('solve-explanation')), findsNothing);
       expect(find.byKey(const ValueKey('solve-mode')), findsNothing);
+
+      // A scanned cube is a solve, not the playground.
+      expect(find.text('3×3 Solve'), findsOneWidget);
+      expect(find.text('3×3 Playground'), findsNothing);
+
+      // Before Move 1: how to hold the cube, with the flip back from the
+      // bottom face (the last one shown to the camera).
+      final cube = viewport.read(cubeSessionProvider(3)).cube;
+      String center(IVec3 normal) => switch (cube.faceColors(normal)[4]) {
+        StickerColor.white => 'white',
+        StickerColor.yellow => 'yellow',
+        StickerColor.green => 'green',
+        StickerColor.blue => 'blue',
+        StickerColor.red => 'red',
+        StickerColor.orange => 'orange',
+      };
+      expect(find.byKey(const ValueKey('hold-cube')), findsOneWidget);
+      expect(find.byKey(const ValueKey('hold-cube-flip-cue')), findsOneWidget);
+      expect(
+        find.text(
+          'Hold the cube with the ${center(kNormalUp)} center on top and '
+          'the ${center(kNormalFront)} center facing you.',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.byKey(const ValueKey('hold-cube-ready')));
+      await advance(tester, 20);
+      expect(find.byKey(const ValueKey('hold-cube')), findsNothing);
+
+      // A visible Reset view button over the cube.
+      expect(find.byKey(const ValueKey('reset-view')), findsOneWidget);
+
+      // Back returns to the scanned net, not Home, with the scan kept.
+      await tester.pageBack();
+      await advance(tester, 20);
+      expect(find.byType(Solver3DScreen), findsNothing);
+      expect(find.byKey(const ValueKey('scan-rescan-$kFaceU')), findsOneWidget);
+      expect(container.read(scanSessionProvider(3)).phase, ScanPhase.review);
     });
 
     testWidgets('rescan a face from the review, then go back', (tester) async {

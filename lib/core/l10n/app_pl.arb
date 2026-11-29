@@ -823,5 +823,11 @@
   "scanReportCopied": "Skopiowano dane skanu",
   "scanReportFailed": "Nie udało się zapisać skanu.",
   "scanIssueInnerCenters": "Niektóre naklejki centrów wyglądają na błędne: każdy kolor potrzebuje tej samej liczby centrów.",
-  "scanIssueEdges": "Niektóre krawędzie nie mogą istnieć na prawdziwej kostce. Sprawdź zaznaczone naklejki krawędzi."
+  "scanIssueEdges": "Niektóre krawędzie nie mogą istnieć na prawdziwej kostce. Sprawdź zaznaczone naklejki krawędzi.",
+  "solveTitle": "Układanie {size}×{size}",
+  "resetView": "Resetuj widok",
+  "holdTitle": "Trzymaj kostkę tak",
+  "holdFlipBack": "Ostatnią zeskanowaną ścianą była dolna. Przechyl górę raz do siebie, aby pierwsza zeskanowana ściana znów była zwrócona do ciebie.",
+  "holdPromptScanned": "Trzymaj kostkę tak jak przy skanowaniu pierwszej ściany: ta ściana do ciebie, ta sama ściana na górze.",
+  "holdReady": "Gotowe, układamy"
 }

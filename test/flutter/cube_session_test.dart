@@ -1,11 +1,13 @@
 import 'dart:math';
 
 import 'package:cube_mentor/core/settings/app_settings.dart';
+import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/core/solver/cube_solver.dart';
 import 'package:cube_mentor/core/solver/solve_step.dart';
 import 'package:cube_mentor/features/solver_3d/model/cube_session.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_cube_solver.dart';
 
@@ -56,7 +58,7 @@ void main() {
 
   test('turns are queued, then committed one at a time', () {
     final sub = container.listen(cubeSessionProvider(3), (_, _) {});
-    // New cubes start at the calm default pace.
+    // New cubes start at the default pace.
     expect(read(3).speed, kDefaultAnimationSpeed);
     ctrl(3)
       ..setSpeed(1)
@@ -165,7 +167,7 @@ void main() {
 
   test('durations scale with speed and half turns', () {
     final sub = container.listen(cubeSessionProvider(3), (_, _) {});
-    // New cubes start at the calm default pace.
+    // New cubes start at the default pace.
     expect(read(3).speed, kDefaultAnimationSpeed);
     ctrl(3)
       ..setSpeed(1)
@@ -177,5 +179,23 @@ void main() {
     ctrl(3).setSpeed(2);
     expect(read(3).durationFor(s.queue[0]), CubeSession.baseQuarterTurn * 0.5);
     sub.close();
+  });
+
+  test('the keypad speed slider is saved like the Settings slider', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final saved = ProviderContainer(
+      overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    );
+    addTearDown(saved.dispose);
+    expect(kDefaultAnimationSpeed, 1.0);
+    expect(saved.read(cubeSessionProvider(3)).speed, 1.0);
+    saved.read(cubeSessionProvider(3).notifier).setSpeed(2.5);
+    await Future<void>.delayed(Duration.zero);
+    expect(saved.read(cubeSessionProvider(3)).speed, 2.5);
+    expect(saved.read(appSettingsProvider).animationSpeed, 2.5);
+    expect(prefs.getDouble('settings_animation_speed'), 2.5);
+    // The next cube (any size) starts at the saved speed.
+    expect(saved.read(cubeSessionProvider(5)).speed, 2.5);
   });
 }

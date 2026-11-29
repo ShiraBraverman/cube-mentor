@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -679,7 +680,13 @@ class CubeSessionController extends Notifier<CubeSession> {
 
   void pause() => state = state.copyWith(isPlaying: false);
 
-  void setSpeed(double speed) => state = state.copyWith(speed: speed);
+  /// Changes this session's speed and saves it as the app-wide default,
+  /// exactly like the Settings sheet slider.
+  void setSpeed(double speed) {
+    final value = speed.clamp(kMinAnimationSpeed, kMaxAnimationSpeed);
+    state = state.copyWith(speed: value);
+    unawaited(ref.read(appSettingsProvider.notifier).setAnimationSpeed(value));
+  }
 
   void toggleXray() => state = state.copyWith(xray: !state.xray);
 

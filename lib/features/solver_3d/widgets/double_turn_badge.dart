@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/cube/cube_move.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/l10n/move_words.dart' show kDoubleTurnMark;
 import '../../../core/theme/app_colors.dart';
 import '../model/cube_session.dart';
 
@@ -86,7 +87,7 @@ class _Pill extends StatelessWidget {
                 ),
                 // Notation-like: always reads left to right.
                 child: const Text(
-                  '×2',
+                  kDoubleTurnMark,
                   textDirection: TextDirection.ltr,
                   style: TextStyle(
                     color: AppColors.gold,

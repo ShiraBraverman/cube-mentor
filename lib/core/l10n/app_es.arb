@@ -823,5 +823,11 @@
   "scanReportCopied": "Datos del escaneo copiados",
   "scanReportFailed": "No se pudo guardar el escaneo.",
   "scanIssueInnerCenters": "Algunas pegatinas de centro parecen incorrectas: cada color necesita el mismo número de centros.",
-  "scanIssueEdges": "Algunas aristas no pueden existir en un cubo real. Revisa las pegatinas de arista marcadas."
+  "scanIssueEdges": "Algunas aristas no pueden existir en un cubo real. Revisa las pegatinas de arista marcadas.",
+  "solveTitle": "Resolver {size}×{size}",
+  "resetView": "Restablecer vista",
+  "holdTitle": "Sujeta el cubo así",
+  "holdFlipBack": "La última cara que escaneaste fue la inferior. Inclina la parte de arriba hacia ti una vez, para que la primera cara escaneada vuelva a mirarte.",
+  "holdPromptScanned": "Sujeta el cubo como al escanear la primera cara: esa cara hacia ti y la misma cara arriba.",
+  "holdReady": "Listo, a resolver"
 }

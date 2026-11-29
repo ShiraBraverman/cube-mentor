@@ -2868,4 +2868,26 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get scanIssueEdges => '실제 큐브에 있을 수 없는 엣지 조각이 있어요. 표시된 엣지 스티커를 확인하세요.';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size 풀이';
+  }
+
+  @override
+  String get resetView => '보기 초기화';
+
+  @override
+  String get holdTitle => '큐브를 이렇게 잡으세요';
+
+  @override
+  String get holdFlipBack =>
+      '마지막으로 스캔한 면은 아랫면이에요. 윗부분을 몸 쪽으로 한 번 기울여 처음 스캔한 면이 다시 나를 향하게 하세요.';
+
+  @override
+  String get holdPromptScanned =>
+      '첫 번째 면을 스캔할 때처럼 잡으세요: 그 면은 나를 향하고, 같은 면이 위로.';
+
+  @override
+  String get holdReady => '준비 완료, 풀어 봐요';
 }

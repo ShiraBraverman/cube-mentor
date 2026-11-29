@@ -3114,4 +3114,26 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Niektóre krawędzie nie mogą istnieć na prawdziwej kostce. Sprawdź zaznaczone naklejki krawędzi.';
+
+  @override
+  String solveTitle(int size) {
+    return 'Układanie $size×$size';
+  }
+
+  @override
+  String get resetView => 'Resetuj widok';
+
+  @override
+  String get holdTitle => 'Trzymaj kostkę tak';
+
+  @override
+  String get holdFlipBack =>
+      'Ostatnią zeskanowaną ścianą była dolna. Przechyl górę raz do siebie, aby pierwsza zeskanowana ściana znów była zwrócona do ciebie.';
+
+  @override
+  String get holdPromptScanned =>
+      'Trzymaj kostkę tak jak przy skanowaniu pierwszej ściany: ta ściana do ciebie, ta sama ściana na górze.';
+
+  @override
+  String get holdReady => 'Gotowe, układamy';
 }

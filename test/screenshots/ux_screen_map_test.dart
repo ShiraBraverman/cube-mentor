@@ -514,6 +514,20 @@ void main() {
       await _tap(t, 'intro-start', 20);
     }
   });
+  // Right after a camera scan, before Move 1: how to hold the cube.
+  shot('35_solver_hold', (t) async {
+    await _show(
+      t,
+      Solver3DScreen(
+        size: 3,
+        initialCube: scrambled,
+        autoSolve: SolveMethod.fast,
+        scanSource: ScanSource.camera,
+      ),
+      solver: _FastOrGuidedSolver(),
+    );
+    await _advance(t, 40);
+  });
   // The post-scan primary button: the clean Fast Solve card.
   shot('23_solver_fast', (t) async {
     await _show(

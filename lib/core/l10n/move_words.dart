@@ -99,6 +99,11 @@ String holdPrompt(
   colorName(l10n, front, scheme: scheme),
 );
 
+/// The one double-turn mark used everywhere a half turn is flagged (move
+/// card badge, 3D arrow, the pill above the cube). Notation: never
+/// translated or mirrored.
+const String kDoubleTurnMark = '×2';
+
 /// Arrow shown with a move instruction, as the move looks from the front.
 enum MoveArrow { up, down, left, right, clockwise, counterClockwise }
 
@@ -118,7 +123,8 @@ class MoveInstruction {
   /// Which way: "Up", "Clockwise", "Double turn (180°)"...
   final String direction;
 
-  /// Way the arrow points; for a half turn, either way works.
+  /// Way the arrow points; a half turn shows the named face's clockwise
+  /// way, as the 3D arrow and animation do.
   final MoveArrow arrow;
 
   /// A 180-degree turn.

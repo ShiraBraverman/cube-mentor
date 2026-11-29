@@ -5,7 +5,7 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/move_words.dart';
 import '../../../core/theme/app_colors.dart';
 
-/// A bold arrow in a glowing tile showing which way a move goes; a "2×"
+/// A bold arrow in a glowing tile showing which way a move goes; a "×2"
 /// badge marks a double (180°) turn.
 class MoveArrowBadge extends StatelessWidget {
   const MoveArrowBadge({
@@ -74,7 +74,7 @@ class MoveArrowBadge extends StatelessWidget {
                   color: AppColors.accentSecondary,
                 ),
                 child: const Text(
-                  '2×',
+                  kDoubleTurnMark,
                   textDirection: TextDirection.ltr,
                   style: TextStyle(
                     fontSize: 12,

@@ -3094,4 +3094,26 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Certaines arêtes ne peuvent pas exister sur un vrai cube. Vérifiez les autocollants d\'arête marqués.';
+
+  @override
+  String solveTitle(int size) {
+    return 'Résolution $size×$size';
+  }
+
+  @override
+  String get resetView => 'Réinitialiser la vue';
+
+  @override
+  String get holdTitle => 'Tiens ton cube comme ceci';
+
+  @override
+  String get holdFlipBack =>
+      'La dernière face scannée était celle du dessous. Bascule le haut vers toi une fois, pour que la première face scannée te fasse de nouveau face.';
+
+  @override
+  String get holdPromptScanned =>
+      'Tiens le cube comme pour scanner la première face : cette face vers toi, et la même face en haut.';
+
+  @override
+  String get holdReady => 'Prêt, on résout';
 }

@@ -3092,4 +3092,26 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Einige Kantensteine kann es auf einem echten Würfel nicht geben. Prüfe die markierten Kantenaufkleber.';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size lösen';
+  }
+
+  @override
+  String get resetView => 'Ansicht zurücksetzen';
+
+  @override
+  String get holdTitle => 'Halte deinen Würfel so';
+
+  @override
+  String get holdFlipBack =>
+      'Zuletzt hast du die Unterseite gescannt. Kippe die Oberseite einmal zu dir, damit die zuerst gescannte Seite wieder zu dir zeigt.';
+
+  @override
+  String get holdPromptScanned =>
+      'Halte den Würfel wie beim Scannen der ersten Seite: diese Seite zu dir und dieselbe Seite oben.';
+
+  @override
+  String get holdReady => 'Bereit, los geht\'s';
 }

@@ -2861,4 +2861,25 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       '実際のキューブにはありえないエッジがあります。印の付いたエッジのステッカーを確認してください。';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size 解法';
+  }
+
+  @override
+  String get resetView => '視点をリセット';
+
+  @override
+  String get holdTitle => 'キューブをこう持ちます';
+
+  @override
+  String get holdFlipBack =>
+      '最後にスキャンしたのは下面です。上面を一度手前に倒して、最初にスキャンした面がまた手前を向くようにします。';
+
+  @override
+  String get holdPromptScanned => '最初の面をスキャンしたときと同じ持ち方にします：その面を手前、同じ面を上に。';
+
+  @override
+  String get holdReady => '準備OK、解こう';
 }

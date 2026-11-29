@@ -3084,4 +3084,26 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Algunas aristas no pueden existir en un cubo real. Revisa las pegatinas de arista marcadas.';
+
+  @override
+  String solveTitle(int size) {
+    return 'Resolver $size×$size';
+  }
+
+  @override
+  String get resetView => 'Restablecer vista';
+
+  @override
+  String get holdTitle => 'Sujeta el cubo así';
+
+  @override
+  String get holdFlipBack =>
+      'La última cara que escaneaste fue la inferior. Inclina la parte de arriba hacia ti una vez, para que la primera cara escaneada vuelva a mirarte.';
+
+  @override
+  String get holdPromptScanned =>
+      'Sujeta el cubo como al escanear la primera cara: esa cara hacia ti y la misma cara arriba.';
+
+  @override
+  String get holdReady => 'Listo, a resolver';
 }

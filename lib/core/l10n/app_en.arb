@@ -2236,5 +2236,34 @@
   "scanIssueEdges": "Some edge pieces can't exist on a real cube. Check the marked edge stickers.",
   "@scanIssueEdges": {
     "description": "Scan check, 4x4-6x6: an edge piece (wing) that cannot exist or appears twice."
+  },
+  "solveTitle": "{size}×{size} Solve",
+  "@solveTitle": {
+    "description": "Solver screen title when the cube comes from a scan or manual color entry.",
+    "placeholders": {
+      "size": {
+        "type": "int"
+      }
+    }
+  },
+  "resetView": "Reset view",
+  "@resetView": {
+    "description": "Tooltip of the button that resets the 3D camera to the default view."
+  },
+  "holdTitle": "Hold your cube like this",
+  "@holdTitle": {
+    "description": "Title of the dialog shown after scanning, before the first move."
+  },
+  "holdFlipBack": "You scanned the bottom face last. Tip the top toward you once, so the first face you scanned looks at you again.",
+  "@holdFlipBack": {
+    "description": "After a camera scan (which ends with the bottom face toward the camera): how to turn the cube back."
+  },
+  "holdPromptScanned": "Hold the cube the way you scanned the first face: that face toward you, the same face on top.",
+  "@holdPromptScanned": {
+    "description": "How to hold an even cube (no fixed centers) after scanning."
+  },
+  "holdReady": "Ready, let's solve",
+  "@holdReady": {
+    "description": "Button closing the hold-the-cube dialog to start solving."
   }
 }

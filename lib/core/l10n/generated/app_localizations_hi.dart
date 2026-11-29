@@ -3048,4 +3048,26 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'कुछ एज टुकड़े असली क्यूब में हो ही नहीं सकते। चिह्नित एज स्टिकर जाँचें।';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size हल';
+  }
+
+  @override
+  String get resetView => 'व्यू रीसेट करें';
+
+  @override
+  String get holdTitle => 'क्यूब को ऐसे पकड़ें';
+
+  @override
+  String get holdFlipBack =>
+      'आपने आख़िर में नीचे वाला फ़ेस स्कैन किया था। ऊपर वाले हिस्से को एक बार अपनी ओर झुकाएँ, ताकि पहला स्कैन किया फ़ेस फिर से आपकी ओर हो।';
+
+  @override
+  String get holdPromptScanned =>
+      'क्यूब को वैसे पकड़ें जैसे पहला फ़ेस स्कैन करते समय पकड़ा था: वही फ़ेस आपकी ओर, और वही फ़ेस ऊपर।';
+
+  @override
+  String get holdReady => 'तैयार, चलिए हल करें';
 }

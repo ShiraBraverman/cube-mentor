@@ -3007,4 +3007,26 @@ class AppLocalizationsTt extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Кайбер кырый кисәкләре чын кубта була алмый. Билгеләнгән кырый стикерларын тикшерегез.';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size җыю';
+  }
+
+  @override
+  String get resetView => 'Күренешне ташлату';
+
+  @override
+  String get holdTitle => 'Кубны менә болай тотыгыз';
+
+  @override
+  String get holdFlipBack =>
+      'Иң соңыннан сез аскы якны сканерладыгыз. Өске якны бер тапкыр үзегезгә таба авыштырыгыз, беренче сканерланган як сезгә кабат карасын.';
+
+  @override
+  String get holdPromptScanned =>
+      'Кубны беренче якны сканерлаганда ничек тотсагыз, шулай тотыгыз: ул як сезгә таба, шул ук як өстә.';
+
+  @override
+  String get holdReady => 'Әзер, җыябыз';
 }

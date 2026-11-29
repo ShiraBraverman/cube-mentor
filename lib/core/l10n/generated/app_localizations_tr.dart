@@ -3017,4 +3017,26 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Bazı kenar parçaları gerçek bir küpte olamaz. İşaretli kenar etiketlerini kontrol et.';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size Çözüm';
+  }
+
+  @override
+  String get resetView => 'Görünümü sıfırla';
+
+  @override
+  String get holdTitle => 'Küpünü böyle tut';
+
+  @override
+  String get holdFlipBack =>
+      'En son alt yüzü taradın. Üst kısmı bir kez kendine doğru yatır; böylece ilk taradığın yüz yine sana baksın.';
+
+  @override
+  String get holdPromptScanned =>
+      'Küpü ilk yüzü tararken tuttuğun gibi tut: o yüz sana dönük, aynı yüz üstte.';
+
+  @override
+  String get holdReady => 'Hazırım, çözelim';
 }

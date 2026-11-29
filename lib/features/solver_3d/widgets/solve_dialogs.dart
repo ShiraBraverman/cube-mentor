@@ -1,11 +1,17 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/cube/cube_state.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/l10n/move_words.dart';
 import '../../../core/solver/solve_step.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/glass.dart';
+import '../../../core/theme/sticker_palette.dart';
 import '../../../core/theme/ui_kit.dart';
 import '../../../shared/widgets/cube_icons/cube_icons.dart';
+import '../../academy/widgets/hold_prompt.dart';
 
 /// Asks how to solve the playground cube, like the post-scan review: Fast
 /// Solve (the primary, highlighted choice) or the guided 3-crown solve.
@@ -211,6 +217,227 @@ class GuidedSolvedDialog extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "Hold your cube like this", shown once a scanned (or hand-entered) cube
+/// opens in the solver and before Move 1: which color goes on top and which
+/// faces the user. After a camera scan the bottom face was the last one
+/// shown to the camera, so [flipBack] adds an animated cue for tipping the
+/// cube back to the scanning front.
+///
+/// [top] and [front] are the logical center colors (odd cubes); even cubes
+/// have no fixed centers, so the prompt names the scanned faces instead.
+class HoldCubeDialog extends StatelessWidget {
+  const HoldCubeDialog({
+    super.key,
+    this.top,
+    this.front,
+    this.bottom,
+    this.flipBack = false,
+  });
+
+  final StickerColor? top;
+  final StickerColor? front;
+
+  /// Center color of the bottom face, shown first by the flip cue.
+  final StickerColor? bottom;
+  final bool flipBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final scheme = StickerPalette.schemeOf(context);
+    final top = this.top;
+    final front = this.front;
+    final named = top != null && front != null;
+    return Dialog(
+      key: const ValueKey('hold-cube'),
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.gutter,
+        vertical: AppSpace.lg,
+      ),
+      child: GlassCard(
+        blur: 28,
+        selected: true,
+        accent: AppColors.accentSecondary,
+        borderRadius: AppRadius.lg,
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpace.gutter,
+          AppSpace.lg,
+          AppSpace.gutter,
+          AppSpace.md,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.holdTitle,
+                key: const ValueKey('hold-cube-title'),
+                textAlign: TextAlign.center,
+                style: textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: AppSpace.md),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (flipBack) FlipBackCue(from: bottom, to: front),
+                  if (flipBack && named) const SizedBox(width: AppSpace.lg),
+                  if (named)
+                    SizedBox(
+                      width: 48,
+                      height: 56,
+                      child: FittedBox(
+                        child: HoldSwatch(top: top, front: front),
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSpace.md),
+              if (flipBack) ...[
+                Text(
+                  l10n.holdFlipBack,
+                  key: const ValueKey('hold-cube-flip'),
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: AppSpace.xs),
+              ],
+              Text(
+                named
+                    ? holdPrompt(l10n, top, front, scheme: scheme)
+                    : l10n.holdPromptScanned,
+                key: const ValueKey('hold-cube-prompt'),
+                textAlign: TextAlign.center,
+                style: textTheme.bodyLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: AppSpace.lg),
+              FilledButton.icon(
+                key: const ValueKey('hold-cube-ready'),
+                onPressed: () => Navigator.of(context).pop(),
+                icon: const Icon(Icons.check_rounded),
+                label: Text(l10n.holdReady, textAlign: TextAlign.center),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Looping cue for the return flip after a scan: a face in the bottom
+/// color tips away while the front color tips back in from the top, the
+/// way the cube turns in the hand.
+class FlipBackCue extends StatefulWidget {
+  const FlipBackCue({super.key, this.from, this.to, this.size = 56});
+
+  final StickerColor? from;
+  final StickerColor? to;
+  final double size;
+
+  @override
+  State<FlipBackCue> createState() => _FlipBackCueState();
+}
+
+class _FlipBackCueState extends State<FlipBackCue>
+    with SingleTickerProviderStateMixin {
+  /// The flip plays a few times, then rests on the front face.
+  static const int _plays = 3;
+  int _played = 0;
+
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  )..addStatusListener(_onStatus);
+
+  void _onStatus(AnimationStatus status) {
+    if (status != AnimationStatus.completed) return;
+    if (++_played < _plays) _controller.forward(from: 0);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = 1;
+    } else if (_played == 0 && !_controller.isAnimating) {
+      _controller.forward(from: 0);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = StickerPalette.of(context);
+    final size = widget.size;
+    final from = widget.from == null
+        ? AppColors.glassFillStrong
+        : palette[widget.from]!;
+    final to = widget.to == null ? AppColors.accent : palette[widget.to]!;
+    Widget face(Color color) => Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(size * 0.18),
+        border: Border.all(color: AppColors.cubeBody, width: 3),
+      ),
+    );
+    return SizedBox(
+      key: const ValueKey('hold-cube-flip-cue'),
+      width: size * 1.5,
+      height: size * 1.4,
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) {
+          // Rest on the bottom face, flip, then rest on the front face.
+          final t = Curves.easeInOutCubic.transform(
+            ((_controller.value - 0.15) / 0.5).clamp(0.0, 1.0),
+          );
+          final leaving = t < 0.5;
+          // The face tips away downward, the next one comes in from above.
+          final angle = leaving ? t * math.pi : (t - 1) * math.pi;
+          return Stack(
+            alignment: Alignment.center,
+            children: [
+              Transform(
+                alignment: Alignment.center,
+                transform: Matrix4.identity()
+                  ..setEntry(3, 2, 0.003)
+                  ..rotateX(angle),
+                child: face(leaving ? from : to),
+              ),
+              // Physical motion: never mirrored.
+              const Positioned(
+                top: 0,
+                right: 0,
+                child: Icon(
+                  Icons.rotate_left_rounded,
+                  color: AppColors.accentSecondary,
+                  size: 24,
+                ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }

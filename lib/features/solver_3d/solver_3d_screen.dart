@@ -29,6 +29,16 @@ import 'widgets/move_pad.dart';
 import 'widgets/solve_dialogs.dart';
 import 'widgets/solve_banner.dart';
 
+/// Where a solver screen's cube came from, when it was scanned or typed in
+/// on the scan review (not free play).
+enum ScanSource {
+  /// Camera scan: it ends with the bottom face toward the camera.
+  camera,
+
+  /// Colors entered by hand on the review net.
+  manual,
+}
+
 /// 3D playground: a full-bleed touch-driven cube under context-aware
 /// controls. Free play shows the Scramble / Solve / Undo / Reset bar; while
 /// a solution or guide is loaded only the step dock and a compact
@@ -47,6 +57,7 @@ class Solver3DScreen extends ConsumerStatefulWidget {
     this.onTimedSolve,
     this.guideDoneAction,
     this.practiceBanner,
+    this.scanSource,
   });
 
   final int size;
@@ -61,8 +72,14 @@ class Solver3DScreen extends ConsumerStatefulWidget {
   /// playback controls and arrows of a solution.
   final GuideScript? guide;
 
-  /// App bar title; defaults to the playground title.
+  /// App bar title; defaults to "N×N Solve" after a scan and to the
+  /// playground title otherwise.
   final String? title;
+
+  /// Set when [initialCube] comes from the scan review: the title says
+  /// Solve (not Playground) and "Hold your cube like this" opens before
+  /// Move 1.
+  final ScanSource? scanSource;
 
   /// Called once when the user turns [initialCube] into a solved cube,
   /// with the number of turns it took.
@@ -162,6 +179,46 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
     }
   }
 
+  /// "Hold your cube like this" is open: sub-step goal cards wait for it.
+  bool _holdOpen = false;
+
+  /// Shows how to hold the scanned cube before its first move.
+  Future<void> _showHoldPrompt(CubeState cube) async {
+    final n = cube.size;
+    // Odd cubes name their fixed centers; even cubes have none.
+    StickerColor? center(IVec3 normal) =>
+        n.isOdd ? cube.faceColors(normal)[n * n ~/ 2] : null;
+    _holdOpen = true;
+    await showDialog<void>(
+      context: context,
+      builder: (_) => HoldCubeDialog(
+        top: center(kNormalUp),
+        front: center(kNormalFront),
+        bottom: center(kNormalDown),
+        flipBack: widget.scanSource == ScanSource.camera,
+      ),
+    );
+    if (!mounted) return;
+    _holdOpen = false;
+    _onWaitingSubStep(
+      _waitingSubStep(ref.read(cubeSessionProvider(widget.size))),
+    );
+  }
+
+  /// Opens the goal card of a guided sub-step the first time it waits.
+  void _onWaitingSubStep(String? label) {
+    if (label == null || _holdOpen) return;
+    final current = ref.read(cubeSessionProvider(widget.size));
+    if (!identical(current.steps, _introSteps)) {
+      _introSteps = current.steps;
+      _introsShown.clear();
+    }
+    if (!_introsShown.add(label)) return;
+    if (!ref.read(subStepIntroAutoProvider)) return;
+    final step = current.currentStep!;
+    showSubStepIntro(context, crown: step.crown, subStep: step.subStep);
+  }
+
   /// Sub-steps of the loaded guided solution whose goal card was shown.
   final Set<String> _introsShown = {};
   List<SolveStep>? _introSteps;
@@ -192,6 +249,11 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
         final method = widget.autoSolve;
         if (method != null && !cube.isSolved) controller.solve(method);
       });
+      if (widget.scanSource != null && !cube.isSolved) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) _showHoldPrompt(cube);
+        });
+      }
     }
     final guide = widget.guide;
     if (guide != null) {
@@ -249,18 +311,10 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
     });
 
     // Each new sub-step of a guided solve opens with its goal card.
-    ref.listen(cubeSessionProvider(size).select(_waitingSubStep), (_, label) {
-      if (label == null) return;
-      final current = ref.read(cubeSessionProvider(size));
-      if (!identical(current.steps, _introSteps)) {
-        _introSteps = current.steps;
-        _introsShown.clear();
-      }
-      if (!_introsShown.add(label)) return;
-      if (!ref.read(subStepIntroAutoProvider)) return;
-      final step = current.currentStep!;
-      showSubStepIntro(context, crown: step.crown, subStep: step.subStep);
-    });
+    ref.listen(
+      cubeSessionProvider(size).select(_waitingSubStep),
+      (_, label) => _onWaitingSubStep(label),
+    );
 
     // A scrambled cube became solved (by hand or playback, not by Reset):
     // the warm success chime.
@@ -348,7 +402,12 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       child: GlassBackground(
         child: Scaffold(
           appBar: AppBar(
-            title: Text(widget.title ?? l10n.playgroundTitle(size)),
+            title: Text(
+              widget.title ??
+                  (widget.scanSource != null
+                      ? l10n.solveTitle(size)
+                      : l10n.playgroundTitle(size)),
+            ),
             actions: [
               if (widget.challenge)
                 _ChallengeClock(
@@ -392,7 +451,9 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                   child: Stack(
                     children: [
                       const Positioned.fill(child: CubeStage(intensity: 0.8)),
-                      Positioned.fill(child: CubeViewport(size: size)),
+                      Positioned.fill(
+                        child: CubeViewport(size: size, showResetView: true),
+                      ),
                       if (session.steps.isEmpty)
                         PositionedDirectional(
                           bottom: AppSpace.xs,
@@ -474,6 +535,13 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                                 child: SolveBanner(
                                   size: size,
                                   guideDoneAction: widget.guideDoneAction,
+                                  onSolveAgain: () {
+                                    _leaveFinishedSolve();
+                                    controller.solveAgain();
+                                  },
+                                  onHome: () =>
+                                      Navigator.of(context)
+                                          .popUntil((route) => route.isFirst),
                                 ),
                               ),
                             _GuideDock(

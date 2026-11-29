@@ -823,5 +823,11 @@
   "scanReportCopied": "Dados da digitalização copiados",
   "scanReportFailed": "Não foi possível guardar a digitalização.",
   "scanIssueInnerCenters": "Alguns autocolantes de centro parecem errados: cada cor precisa do mesmo número de centros.",
-  "scanIssueEdges": "Algumas arestas não podem existir num cubo verdadeiro. Verifique os autocolantes de aresta assinalados."
+  "scanIssueEdges": "Algumas arestas não podem existir num cubo verdadeiro. Verifique os autocolantes de aresta assinalados.",
+  "solveTitle": "Resolver {size}×{size}",
+  "resetView": "Repor vista",
+  "holdTitle": "Segura o cubo assim",
+  "holdFlipBack": "A última face que digitalizaste foi a de baixo. Inclina o topo na tua direção uma vez, para que a primeira face digitalizada volte a ficar virada para ti.",
+  "holdPromptScanned": "Segura o cubo como quando digitalizaste a primeira face: essa face virada para ti e a mesma face em cima.",
+  "holdReady": "Pronto, vamos resolver"
 }

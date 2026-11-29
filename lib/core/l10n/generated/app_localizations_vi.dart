@@ -3011,4 +3011,26 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Một số viên cạnh không thể có trên khối thật. Hãy kiểm tra các miếng dán cạnh được đánh dấu.';
+
+  @override
+  String solveTitle(int size) {
+    return 'Giải $size×$size';
+  }
+
+  @override
+  String get resetView => 'Đặt lại góc nhìn';
+
+  @override
+  String get holdTitle => 'Cầm khối như thế này';
+
+  @override
+  String get holdFlipBack =>
+      'Mặt bạn quét cuối cùng là mặt dưới. Nghiêng phần trên về phía bạn một lần để mặt quét đầu tiên lại hướng về bạn.';
+
+  @override
+  String get holdPromptScanned =>
+      'Cầm khối như khi quét mặt đầu tiên: mặt đó hướng về bạn, cùng mặt đó ở trên.';
+
+  @override
+  String get holdReady => 'Sẵn sàng, giải thôi';
 }

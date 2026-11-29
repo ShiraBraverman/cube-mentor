@@ -3084,6 +3084,28 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'Algumas arestas não podem existir num cubo verdadeiro. Verifique os autocolantes de aresta assinalados.';
+
+  @override
+  String solveTitle(int size) {
+    return 'Resolver $size×$size';
+  }
+
+  @override
+  String get resetView => 'Repor vista';
+
+  @override
+  String get holdTitle => 'Segura o cubo assim';
+
+  @override
+  String get holdFlipBack =>
+      'A última face que digitalizaste foi a de baixo. Inclina o topo na tua direção uma vez, para que a primeira face digitalizada volte a ficar virada para ti.';
+
+  @override
+  String get holdPromptScanned =>
+      'Segura o cubo como quando digitalizaste a primeira face: essa face virada para ti e a mesma face em cima.';
+
+  @override
+  String get holdReady => 'Pronto, vamos resolver';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -6159,4 +6181,26 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get scanIssueEdges =>
       'Algumas arestas não podem existir em um cubo de verdade. Confira os adesivos de aresta marcados.';
+
+  @override
+  String solveTitle(int size) {
+    return 'Resolver $size×$size';
+  }
+
+  @override
+  String get resetView => 'Redefinir visão';
+
+  @override
+  String get holdTitle => 'Segure o cubo assim';
+
+  @override
+  String get holdFlipBack =>
+      'A última face que você escaneou foi a de baixo. Incline o topo na sua direção uma vez, para que a primeira face escaneada fique de frente para você de novo.';
+
+  @override
+  String get holdPromptScanned =>
+      'Segure o cubo como quando escaneou a primeira face: essa face de frente para você e a mesma face em cima.';
+
+  @override
+  String get holdReady => 'Pronto, vamos resolver';
 }

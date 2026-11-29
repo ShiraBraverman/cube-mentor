@@ -68,6 +68,29 @@ class CubeMove {
   /// animator so a prime move visibly turns the "short way".
   int get signedQuarterTurns => quarterTurns == 3 ? -1 : quarterTurns;
 
+  /// Signed quarter turns as shown to the user on a cube of [size]: like
+  /// [signedQuarterTurns], except that a half turn goes the clockwise way
+  /// of the face the move is named after (`R2` turns like `R` twice, `L2`
+  /// like `L` twice), matching the arrow and words of the move card.
+  /// Middle slices follow L (`M`), D (`E`) and F (`S`); whole-cube turns
+  /// follow R, U and F.
+  int displayQuarterTurns(int size) {
+    if (!isHalfTurn) return signedQuarterTurns;
+    final wholeCube = fromLayer == 0 && toLayer == size - 1;
+    final middle =
+        !wholeCube &&
+        size.isOdd &&
+        fromLayer == size ~/ 2 &&
+        toLayer == size ~/ 2;
+    final positive = wholeCube
+        ? true
+        : middle
+        ? axis == 2
+        : fromLayer + toLayer >= size - 1;
+    // Clockwise seen from the +axis face is a negative turn around +axis.
+    return positive ? -2 : 2;
+  }
+
   /// Whether a cubie at [layerIndex] along [axis] participates in the move.
   bool affectsLayer(int layerIndex) =>
       layerIndex >= fromLayer && layerIndex <= toLayer;

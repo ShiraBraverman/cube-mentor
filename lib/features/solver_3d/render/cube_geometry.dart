@@ -98,13 +98,22 @@ class LayerTurn {
     required this.angle,
   });
 
-  /// Partially animated [move] at eased [progress] in `[0, 1]`.
-  factory LayerTurn.ofMove(CubeMove move, double progress) => LayerTurn(
-    axis: move.axis,
-    fromLayer: move.fromLayer,
-    toLayer: move.toLayer,
-    angle: move.signedQuarterTurns * math.pi / 2 * progress,
-  );
+  /// Partially animated [move] at eased [progress] in `[0, 1]`. With the
+  /// cube [size], a half turn spins the way its arrow points (see
+  /// [CubeMove.displayQuarterTurns]).
+  factory LayerTurn.ofMove(CubeMove move, double progress, {int? size}) =>
+      LayerTurn(
+        axis: move.axis,
+        fromLayer: move.fromLayer,
+        toLayer: move.toLayer,
+        angle:
+            (size == null
+                ? move.signedQuarterTurns
+                : move.displayQuarterTurns(size)) *
+            math.pi /
+            2 *
+            progress,
+      );
 
   final int axis;
   final int fromLayer;

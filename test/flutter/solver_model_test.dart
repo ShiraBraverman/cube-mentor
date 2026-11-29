@@ -69,6 +69,53 @@ void main() {
               .reduce((a, b) => a + b);
       expect(length(arrow('U2')), greaterThan(length(arrow('U')) * 1.5));
     });
+
+    test(
+      'a half turn points the way of the move card (its face clockwise)',
+      () {
+        // Same way along the arc as the quarter turn the card's arrow shows.
+        double along(List<Offset> a, List<Offset> b) {
+          final da = a.last - a.first;
+          final db = b.last - b.first;
+          return da.dx * db.dx + da.dy * db.dy;
+        }
+
+        List<Offset> on(int n, String move) => MoveArrow.path(
+          CubeFrame(cube: CubeState.solved(n), orbit: CubeOrientation.initial),
+          size,
+          MoveNotation.parse(move, n),
+        );
+        for (final (n, half, quarter) in [
+          (3, 'R2', 'R'),
+          (3, 'L2', 'L'),
+          (3, 'U2', 'U'),
+          (3, 'D2', 'D'),
+          (3, 'F2', 'F'),
+          (3, 'M2', 'M'),
+          (3, 'x2', 'x'),
+          (4, 'Rw2', 'Rw'),
+          (5, '3Rw2', '3Rw'),
+          (5, 'Lw2', 'Lw'),
+        ]) {
+          final h = on(n, half);
+          expect(along(h, on(n, quarter)), greaterThan(0), reason: half);
+          expect(along(h, on(n, "$quarter'")), lessThan(0), reason: half);
+          // The animation turns the same way the arrow points.
+          final move = MoveNotation.parse(half, n);
+          final q = MoveNotation.parse(quarter, n);
+          expect(
+            move.displayQuarterTurns(n).sign,
+            q.signedQuarterTurns.sign,
+            reason: half,
+          );
+          expect(
+            LayerTurn.ofMove(move, 1, size: n).angle.sign,
+            q.signedQuarterTurns.sign,
+            reason: half,
+          );
+        }
+      },
+    );
   });
 
   group('SolvePlan JSON', () {

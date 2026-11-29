@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/cube/cube_move.dart';
 import '../../../core/feedback/feedback_service.dart';
+import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/sticker_palette.dart';
 import '../interaction/layer_drag.dart';
 import '../model/cube_session.dart';
@@ -18,7 +21,8 @@ bool isBigCube(int size) => size >= 4;
 
 /// Interactive 3D viewport bound to a [cubeSessionProvider] session.
 ///
-/// * Drag on the background to orbit (with inertia); double-tap to reset.
+/// * Drag on the background to orbit (with inertia); the Reset view button
+///   ([showResetView]) or a double-tap brings back the default view.
 /// * Drag a sticker along a row or column to turn that layer under the
 ///   finger; on release it snaps to the nearest quarter turn with a haptic
 ///   tick.
@@ -28,9 +32,17 @@ bool isBigCube(int size) => size >= 4;
 ///   A hand turn matching it advances the solution (with a firmer haptic);
 ///   any other turn springs back with a shake and is not applied.
 class CubeViewport extends ConsumerStatefulWidget {
-  const CubeViewport({super.key, required this.size});
+  const CubeViewport({
+    super.key,
+    required this.size,
+    this.showResetView = false,
+  });
 
   final int size;
+
+  /// Shows a visible "Reset view" button in the top corner (double-tap
+  /// keeps working either way).
+  final bool showResetView;
 
   @override
   ConsumerState<CubeViewport> createState() => _CubeViewportState();
@@ -376,7 +388,7 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
     final session = ref.watch(cubeSessionProvider(widget.size));
     final guide = session.guideMove;
 
-    return GestureDetector(
+    final viewport = GestureDetector(
       behavior: HitTestBehavior.opaque,
       // Report the touch-down point so the grabbed sticker is the one under
       // the finger, not where the drag slop was exceeded.
@@ -401,7 +413,11 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
                 _dragTurn.value ??
                 (active == null
                     ? null
-                    : LayerTurn.ofMove(active, _eased.value));
+                    : LayerTurn.ofMove(
+                        active,
+                        _eased.value,
+                        size: widget.size,
+                      ));
             // Damped side-to-side wobble after a rejected move.
             final t = _shake.value;
             final wobble = _shake.isAnimating
@@ -428,6 +444,56 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
           },
         ),
       ),
+    );
+    if (!widget.showResetView) return viewport;
+    return Stack(
+      children: [
+        Positioned.fill(child: viewport),
+        PositionedDirectional(
+          top: 2,
+          end: 2,
+          child: _ResetViewButton(orbit: _orbit, onPressed: _resetView),
+        ),
+      ],
+    );
+  }
+}
+
+/// Round "Reset view" button over the viewport's top corner; it dims while
+/// the cube already shows the default view.
+class _ResetViewButton extends StatelessWidget {
+  const _ResetViewButton({required this.orbit, required this.onPressed});
+
+  final ValueListenable<CubeOrientation> orbit;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return ValueListenableBuilder<CubeOrientation>(
+      valueListenable: orbit,
+      builder: (context, value, _) {
+        final moved = value.angleTo(CubeOrientation.initial) > 0.02;
+        return AnimatedOpacity(
+          duration: const Duration(milliseconds: 200),
+          opacity: moved ? 1 : 0.55,
+          child: IconButton(
+            key: const ValueKey('reset-view'),
+            tooltip: l10n.resetView,
+            onPressed: onPressed,
+            style: IconButton.styleFrom(
+              backgroundColor: AppColors.surfaceRaised.withValues(alpha: 0.7),
+              foregroundColor: AppColors.textPrimary,
+              side: BorderSide(
+                color: moved
+                    ? AppColors.accentSecondary.withValues(alpha: 0.7)
+                    : AppColors.glassBorder,
+              ),
+            ),
+            icon: const Icon(Icons.center_focus_strong_rounded),
+          ),
+        );
+      },
     );
   }
 }

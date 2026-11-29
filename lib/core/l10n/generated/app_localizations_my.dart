@@ -3037,4 +3037,26 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'တကယ့်ကုဗတွင် မရှိနိုင်သော အစွန်းအပိုင်းအချို့ ရှိနေသည်။ အမှတ်အသားပြထားသော အစွန်းစတစ်ကာများကို စစ်ဆေးပါ။';
+
+  @override
+  String solveTitle(int size) {
+    return '$size×$size ဖြေရှင်းမှု';
+  }
+
+  @override
+  String get resetView => 'မြင်ကွင်း ပြန်စ';
+
+  @override
+  String get holdTitle => 'ကုဗကို ဤသို့ ကိုင်ပါ';
+
+  @override
+  String get holdFlipBack =>
+      'နောက်ဆုံး စကင်ဖတ်ခဲ့သည်မှာ အောက်မျက်နှာ ဖြစ်သည်။ ပထမဆုံး စကင်ဖတ်ခဲ့သော မျက်နှာ သင့်ဘက်သို့ ပြန်မူလာစေရန် အပေါ်ပိုင်းကို သင့်ဘက်သို့ တစ်ကြိမ် ငဲ့ပါ။';
+
+  @override
+  String get holdPromptScanned =>
+      'ပထမမျက်နှာကို စကင်ဖတ်စဉ်က အတိုင်း ကိုင်ပါ- ထိုမျက်နှာ သင့်ဘက်သို့၊ တူညီသော မျက်နှာ အပေါ်တွင်။';
+
+  @override
+  String get holdReady => 'အသင့်ပါ၊ ဖြေရှင်းကြစို့';
 }

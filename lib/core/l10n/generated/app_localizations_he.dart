@@ -3050,4 +3050,26 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get scanIssueEdges =>
       'חלק מחלקי הקצה לא יכולים להתקיים בקובייה אמיתית. בדקו את מדבקות הקצה המסומנות.';
+
+  @override
+  String solveTitle(int size) {
+    return 'פתרון $size×$size';
+  }
+
+  @override
+  String get resetView => 'איפוס תצוגה';
+
+  @override
+  String get holdTitle => 'החזיקו את הקובייה כך';
+
+  @override
+  String get holdFlipBack =>
+      'הפאה האחרונה שסרקתם הייתה התחתונה. הטו את החלק העליון אליכם פעם אחת, כך שהפאה הראשונה שסרקתם תפנה אליכם שוב.';
+
+  @override
+  String get holdPromptScanned =>
+      'החזיקו את הקובייה כמו שסרקתם את הפאה הראשונה: אותה פאה מולכם, ואותה פאה למעלה.';
+
+  @override
+  String get holdReady => 'מוכנים, בואו נפתור';
 }

@@ -9,9 +9,9 @@ import 'preferences.dart';
 const double kMinAnimationSpeed = 0.25;
 const double kMaxAnimationSpeed = 3;
 
-/// Speed a fresh install starts with: a calm pace that is easy to follow
-/// while learning.
-const double kDefaultAnimationSpeed = 0.75;
+/// Speed a fresh install starts with: the base pace, crisp enough that a
+/// fast solve feels snappy and still easy to follow.
+const double kDefaultAnimationSpeed = 1.0;
 
 /// App-wide preferences edited in the Settings sheet.
 @immutable
@@ -25,8 +25,8 @@ class AppSettings {
   /// Clicks and vibrations on cube turns and the timer.
   final bool soundHaptics;
 
-  /// Speed every new 3D cube starts with (the solver's slider still
-  /// changes it per session).
+  /// Speed every new 3D cube starts with; the solver's keypad slider and
+  /// the Settings sheet both change (and save) it.
   final double animationSpeed;
 
   /// Color layout of the user's physical cube: drives sticker colors on

@@ -823,5 +823,11 @@
   "scanReportCopied": "已複製掃描資料",
   "scanReportFailed": "無法儲存掃描。",
   "scanIssueInnerCenters": "部分中心貼紙看起來不對：每種顏色的中心塊數量應該相同。",
-  "scanIssueEdges": "有些邊塊在真實方塊上不可能存在。請檢查標記的邊塊貼紙。"
+  "scanIssueEdges": "有些邊塊在真實方塊上不可能存在。請檢查標記的邊塊貼紙。",
+  "solveTitle": "{size}×{size} 還原",
+  "resetView": "重設視角",
+  "holdTitle": "這樣拿魔術方塊",
+  "holdFlipBack": "你最後掃描的是底面。把頂部朝自己翻轉一次，讓最先掃描的那一面重新朝向你。",
+  "holdPromptScanned": "按掃描第一面時的方式拿魔術方塊：那一面朝向你，同一面朝上。",
+  "holdReady": "準備好了，開始還原"
 }

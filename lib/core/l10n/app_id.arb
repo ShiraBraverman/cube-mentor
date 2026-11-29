@@ -823,5 +823,11 @@
   "scanReportCopied": "Data pemindaian disalin",
   "scanReportFailed": "Pemindaian tidak bisa disimpan.",
   "scanIssueInnerCenters": "Beberapa stiker tengah tampak salah: setiap warna butuh jumlah tengah yang sama.",
-  "scanIssueEdges": "Beberapa kepingan tepi tidak mungkin ada pada kubus asli. Periksa stiker tepi yang ditandai."
+  "scanIssueEdges": "Beberapa kepingan tepi tidak mungkin ada pada kubus asli. Periksa stiker tepi yang ditandai.",
+  "solveTitle": "Selesaikan {size}×{size}",
+  "resetView": "Atur ulang tampilan",
+  "holdTitle": "Pegang kubus seperti ini",
+  "holdFlipBack": "Sisi terakhir yang kamu pindai adalah sisi bawah. Miringkan bagian atas ke arahmu sekali, agar sisi pertama yang kamu pindai menghadapmu lagi.",
+  "holdPromptScanned": "Pegang kubus seperti saat memindai sisi pertama: sisi itu menghadapmu, dan sisi yang sama di atas.",
+  "holdReady": "Siap, ayo selesaikan"
 }

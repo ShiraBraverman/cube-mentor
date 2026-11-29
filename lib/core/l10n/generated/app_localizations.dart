@@ -5079,6 +5079,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some edge pieces can\'t exist on a real cube. Check the marked edge stickers.'**
   String get scanIssueEdges;
+
+  /// Solver screen title when the cube comes from a scan or manual color entry.
+  ///
+  /// In en, this message translates to:
+  /// **'{size}×{size} Solve'**
+  String solveTitle(int size);
+
+  /// Tooltip of the button that resets the 3D camera to the default view.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset view'**
+  String get resetView;
+
+  /// Title of the dialog shown after scanning, before the first move.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold your cube like this'**
+  String get holdTitle;
+
+  /// After a camera scan (which ends with the bottom face toward the camera): how to turn the cube back.
+  ///
+  /// In en, this message translates to:
+  /// **'You scanned the bottom face last. Tip the top toward you once, so the first face you scanned looks at you again.'**
+  String get holdFlipBack;
+
+  /// How to hold an even cube (no fixed centers) after scanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the cube the way you scanned the first face: that face toward you, the same face on top.'**
+  String get holdPromptScanned;
+
+  /// Button closing the hold-the-cube dialog to start solving.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready, let\'s solve'**
+  String get holdReady;
 }
 
 class _AppLocalizationsDelegate
