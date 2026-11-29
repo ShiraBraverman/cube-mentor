@@ -3052,4 +3052,53 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'সব কিনারা উল্টানো';
+
+  @override
+  String get settingsDailyReminder => 'দৈনিক রিমাইন্ডার';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'আজকের চ্যালেঞ্জ বাকি থাকলে $time-এ মনে করিয়ে দেবে';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'প্রতিদিন $time-এর জন্য রিমাইন্ডার সেট হয়েছে';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'নোটিফিকেশন ব্লক করা আছে। রিমাইন্ডার পেতে ফোনের সেটিংসে CubeMentor-এর জন্য সেগুলো চালু করুন।';
+
+  @override
+  String get reminderChannelName => 'দৈনিক চ্যালেঞ্জ রিমাইন্ডার';
+
+  @override
+  String get reminderNotificationTitle => 'আপনার দৈনিক চ্যালেঞ্জ অপেক্ষা করছে';
+
+  @override
+  String get reminderNotificationBody =>
+      'নতুন স্ক্র্যাম্বল তৈরি। কয়েক মিনিটেই আপনার ধারা বজায় থাকবে!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'আগামীকালের চ্যালেঞ্জের জন্য $time-এ রিমাইন্ডার চান?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'মনে করিয়ে দিন';
+
+  @override
+  String get privacyRemindersTitle => 'রিমাইন্ডার';
+
+  @override
+  String get privacyRemindersBody =>
+      'আপনি চালু না করলে দৈনিক রিমাইন্ডার বন্ধ থাকে। সিস্টেম এটি আপনার ডিভাইসেই নির্ধারণ করে; আমাদের বা অন্য কাউকে কিছুই পাঠানো হয় না। সেটিংসে যেকোনো সময় এটি বন্ধ করতে পারেন।';
+
+  @override
+  String get privacyDiagnosticsTitle => 'ক্র্যাশ রিপোর্ট';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'অ্যাপটির নিজস্ব কোনো ক্র্যাশ রিপোর্টিং পরিষেবা নেই। আপনি যদি ফোনকে Google-এর সঙ্গে ব্যবহার ও ডায়াগনস্টিক ডেটা শেয়ার করার অনুমতি দিয়ে থাকেন, তবে Google Play নিজস্ব নীতি অনুযায়ী ক্র্যাশ ও পারফরম্যান্স রিপোর্ট পেতে পারে; আমরা সেগুলো শুধু সম্মিলিত পরিসংখ্যান হিসেবে দেখি।';
 }

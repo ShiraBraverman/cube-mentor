@@ -23,6 +23,7 @@ import 'package:cube_mentor/core/ads/ad_service.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
 import 'package:cube_mentor/core/l10n/generated/app_localizations.dart';
+import 'package:cube_mentor/core/notifications/daily_reminder.dart';
 import 'package:cube_mentor/core/scramble/scrambler.dart';
 import 'package:cube_mentor/core/settings/clock.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
@@ -58,6 +59,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../flutter/fake_ad_service.dart';
 import '../flutter/fake_cube_solver.dart';
+import '../flutter/fake_reminder_scheduler.dart';
 import '../flutter/fake_scan_analyzer.dart';
 import '../flutter/fake_scrambler.dart';
 import '../flutter/scanner_test.dart' show faceSamples, scrambledFacelets;
@@ -289,6 +291,8 @@ Future<void> _show(
           cubeSolverProvider.overrideWithValue(solver ?? _guidedSolver),
           clockProvider.overrideWithValue(() => DateTime.utc(2026, 11, 24, 9)),
           scanAnalyzerProvider.overrideWithValue(FakeScanAnalyzer()),
+          // Android: the opt-in daily reminder row is in Settings.
+          reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
           ...adsOnOverrides(_ShotAdService()),
         ],
         child: _app(screen, root: root),

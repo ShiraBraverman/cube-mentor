@@ -6,6 +6,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/ads/ad_service.dart';
 import '../../core/cube/color_scheme.dart';
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/notifications/daily_reminder.dart';
+import '../../core/notifications/reminder_ui.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/settings/locale_controller.dart';
 import '../../core/settings/nickname.dart';
@@ -71,8 +73,8 @@ Future<void> showSettingsSheet(BuildContext context) =>
     );
 
 /// Nickname, language, cube color scheme, sound & haptics, default animation
-/// speed, progress reset,
-/// feedback and (where required) privacy & ad consent.
+/// speed, the opt-in daily reminder, progress reset, feedback, the privacy
+/// policy and (where required) privacy & ad consent.
 class SettingsSheet extends ConsumerWidget {
   const SettingsSheet({super.key});
 
@@ -242,6 +244,8 @@ class SettingsSheet extends ConsumerWidget {
                       onChanged: controller.setAnimationSpeed,
                     ),
                   ),
+                  if (ref.read(dailyReminderProvider.notifier).supported)
+                    const _ReminderRow(),
                   _SettingsRow(
                     key: const ValueKey('settings-reset'),
                     icon: Icons.restart_alt_rounded,
@@ -341,6 +345,58 @@ class SettingsSheet extends ConsumerWidget {
     if (!context.mounted) return;
     ScaffoldMessenger.maybeOf(context)
         ?.showSnackBar(SnackBar(content: Text(l10n.resetProgressDone)));
+  }
+}
+
+/// The opt-in Daily Challenge reminder: a switch (asking for the
+/// notification permission on Android 13+) and, while on, its time.
+class _ReminderRow extends ConsumerWidget {
+  const _ReminderRow();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final reminder = ref.watch(dailyReminderProvider);
+    final time = formatReminderTime(context, reminder);
+    Future<void> toggle(bool on) async {
+      if (on) {
+        await enableReminderWithFeedback(context, ref);
+      } else {
+        await ref.read(dailyReminderProvider.notifier).disable();
+      }
+    }
+
+    return _SettingsRow(
+      key: const ValueKey('settings-reminder'),
+      icon: Icons.notifications_active_outlined,
+      accent: AppColors.accentWarm,
+      title: l10n.settingsDailyReminder,
+      subtitle: Text(
+        l10n.settingsDailyReminderDesc(time),
+        style: textTheme.bodySmall,
+      ),
+      trailing: Switch(
+        key: const ValueKey('settings-reminder-switch'),
+        value: reminder.enabled,
+        onChanged: toggle,
+      ),
+      onTap: () => toggle(!reminder.enabled),
+      below: reminder.enabled
+          ? Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(top: 8),
+                child: OutlinedButton.icon(
+                  key: const ValueKey('settings-reminder-time'),
+                  onPressed: () => pickReminderTime(context, ref),
+                  icon: const Icon(Icons.schedule_rounded, size: 18),
+                  label: Text(time),
+                ),
+              ),
+            )
+          : null,
+    );
   }
 }
 

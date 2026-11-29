@@ -2910,4 +2910,53 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => '모든 엣지가 뒤집힘';
+
+  @override
+  String get settingsDailyReminder => '매일 알림';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return '오늘의 도전을 아직 안 했다면 $time에 알려 드려요';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return '매일 $time에 알림이 설정되었어요';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      '알림이 차단되어 있어요. 알림을 받으려면 휴대폰 설정에서 CubeMentor 알림을 허용하세요.';
+
+  @override
+  String get reminderChannelName => '오늘의 도전 알림';
+
+  @override
+  String get reminderNotificationTitle => '오늘의 도전이 기다리고 있어요';
+
+  @override
+  String get reminderNotificationBody =>
+      '새 섞기가 준비됐어요. 몇 분이면 연속 기록을 이어 갈 수 있어요!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return '내일 도전을 $time에 알려 드릴까요?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => '알려 주세요';
+
+  @override
+  String get privacyRemindersTitle => '알림';
+
+  @override
+  String get privacyRemindersBody =>
+      '매일 알림은 직접 켜기 전까지 꺼져 있어요. 알림은 기기에서 시스템이 예약하며, 저희나 다른 누구에게도 아무것도 전송되지 않아요. 설정에서 언제든지 끌 수 있어요.';
+
+  @override
+  String get privacyDiagnosticsTitle => '오류 보고서';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      '이 앱에는 자체 오류 보고 서비스가 없어요. 휴대폰에서 사용 및 진단 정보를 Google과 공유하도록 허용했다면 Google Play가 자체 정책에 따라 비정상 종료 및 성능 보고서를 받을 수 있으며, 저희는 이를 집계된 통계로만 봐요.';
 }

@@ -3082,4 +3082,54 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Nakabaligtad ang lahat ng edge';
+
+  @override
+  String get settingsDailyReminder => 'Araw-araw na paalala';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Paalala nang $time kung bukas pa ang hamon ngayong araw';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Naka-set ang paalala nang $time araw-araw';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Naka-block ang mga notification. Payagan ang mga ito para sa CubeMentor sa settings ng phone para matanggap ang paalala.';
+
+  @override
+  String get reminderChannelName => 'Paalala sa pang-araw-araw na hamon';
+
+  @override
+  String get reminderNotificationTitle =>
+      'Naghihintay na ang pang-araw-araw mong hamon';
+
+  @override
+  String get reminderNotificationBody =>
+      'May bagong scramble na. Ilang minuto lang para tuloy ang streak mo!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Gusto mo ng paalala nang $time para sa hamon bukas?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Paalalahanan ako';
+
+  @override
+  String get privacyRemindersTitle => 'Mga paalala';
+
+  @override
+  String get privacyRemindersBody =>
+      'Naka-off ang araw-araw na paalala maliban kung i-on mo ito. Ang system ang nag-iiskedyul nito sa device mo; walang ipinapadala sa amin o sa iba. Puwede mo itong i-off sa Settings anumang oras.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Mga crash report';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'Walang sariling crash-reporting service ang app. Kung pinayagan mo ang phone na magbahagi ng usage at diagnostics sa Google, maaaring makatanggap ang Google Play ng mga crash at performance report ayon sa sarili nitong patakaran; nakikita lang namin ang mga ito bilang pinagsama-samang istatistika.';
 }

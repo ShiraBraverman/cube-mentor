@@ -3128,4 +3128,53 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Todas las aristas volteadas';
+
+  @override
+  String get settingsDailyReminder => 'Recordatorio diario';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Un aviso a las $time si el reto de hoy sigue pendiente';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Recordatorio programado a las $time cada día';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Las notificaciones están bloqueadas. Permítelas para CubeMentor en los ajustes del teléfono para recibir el recordatorio.';
+
+  @override
+  String get reminderChannelName => 'Recordatorio del reto diario';
+
+  @override
+  String get reminderNotificationTitle => 'Tu reto diario te espera';
+
+  @override
+  String get reminderNotificationBody =>
+      'Hay una mezcla nueva lista. ¡Unos minutos mantienen viva tu racha!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return '¿Quieres un recordatorio a las $time para el reto de mañana?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Recuérdamelo';
+
+  @override
+  String get privacyRemindersTitle => 'Recordatorios';
+
+  @override
+  String get privacyRemindersBody =>
+      'El recordatorio diario está desactivado salvo que lo actives. Lo programa el sistema en tu dispositivo; no se nos envía nada a nosotros ni a nadie más. Puedes desactivarlo en Ajustes cuando quieras.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Informes de fallos';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'La app no incluye ningún servicio propio de informes de fallos. Si permitiste que tu teléfono comparta datos de uso y diagnóstico con Google, Google Play puede recibir informes de fallos y rendimiento según su propia política; nosotros solo los vemos como estadísticas agregadas.';
 }

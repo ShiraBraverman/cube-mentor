@@ -835,5 +835,18 @@
   "glossaryDaisy": "Gänseblümchen = die gelbe Mitte mit den vier weißen Kanten drumherum, wie eine Blume.",
   "glossaryPetal": "Blütenblatt = eine dieser weißen Kanten, ihr weißer Sticker zeigt nach oben.",
   "lessonMoveOf": "Zug {current} von {total}",
-  "patternSuperflipSub": "Alle Kanten gekippt"
+  "patternSuperflipSub": "Alle Kanten gekippt",
+  "settingsDailyReminder": "Tägliche Erinnerung",
+  "settingsDailyReminderDesc": "Ein Hinweis um {time}, wenn die heutige Herausforderung noch offen ist",
+  "reminderEnabled": "Erinnerung täglich um {time} eingestellt",
+  "reminderPermissionDenied": "Benachrichtigungen sind blockiert. Erlaube sie in den Telefoneinstellungen für CubeMentor, um die Erinnerung zu erhalten.",
+  "reminderChannelName": "Erinnerung an die tägliche Herausforderung",
+  "reminderNotificationTitle": "Deine tägliche Herausforderung wartet",
+  "reminderNotificationBody": "Ein neues Verdrehmuster ist bereit. Ein paar Minuten halten deine Serie am Leben!",
+  "dailyReminderOffer": "Möchtest du um {time} an die Herausforderung von morgen erinnert werden?",
+  "dailyReminderOfferAction": "Erinnere mich",
+  "privacyRemindersTitle": "Erinnerungen",
+  "privacyRemindersBody": "Die tägliche Erinnerung ist aus, bis du sie einschaltest. Sie wird vom System auf deinem Gerät geplant; nichts wird an uns oder andere gesendet. Du kannst sie jederzeit in den Einstellungen ausschalten.",
+  "privacyDiagnosticsTitle": "Absturzberichte",
+  "privacyDiagnosticsBody": "Die App hat keinen eigenen Dienst für Absturzberichte. Wenn du deinem Telefon erlaubt hast, Nutzungs- und Diagnosedaten mit Google zu teilen, kann Google Play nach seinen eigenen Richtlinien Absturz- und Leistungsberichte erhalten; wir sehen sie nur als zusammengefasste Statistiken."
 }

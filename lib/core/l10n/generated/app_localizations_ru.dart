@@ -3159,4 +3159,53 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Все рёбра перевёрнуты';
+
+  @override
+  String get settingsDailyReminder => 'Ежедневное напоминание';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Напомнить в $time, если задание дня ещё не выполнено';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Напоминание установлено на $time каждый день';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Уведомления заблокированы. Разрешите их для CubeMentor в настройках телефона, чтобы получать напоминание.';
+
+  @override
+  String get reminderChannelName => 'Напоминание о задании дня';
+
+  @override
+  String get reminderNotificationTitle => 'Задание дня ждёт вас';
+
+  @override
+  String get reminderNotificationBody =>
+      'Новая запутка готова. Пара минут — и серия продолжается!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Напомнить в $time о завтрашнем задании?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Напомнить';
+
+  @override
+  String get privacyRemindersTitle => 'Напоминания';
+
+  @override
+  String get privacyRemindersBody =>
+      'Ежедневное напоминание выключено, пока вы его не включите. Его планирует система на вашем устройстве; ничего не отправляется ни нам, ни кому-либо ещё. Выключить его можно в настройках в любой момент.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Отчёты о сбоях';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'В приложении нет собственного сервиса отчётов о сбоях. Если вы разрешили телефону передавать Google данные об использовании и диагностике, Google Play может получать отчёты о сбоях и производительности по своим правилам; мы видим их только в виде обобщённой статистики.';
 }

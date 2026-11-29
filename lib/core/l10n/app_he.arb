@@ -835,5 +835,18 @@
   "glossaryDaisy": "חרצית = המרכז הצהוב עם ארבעת הקצוות הלבנים סביבו, כמו פרח.",
   "glossaryPetal": "עלה כותרת = אחד מהקצוות הלבנים האלה, כשהמדבקה הלבנה פונה למעלה.",
   "lessonMoveOf": "מהלך {current} מתוך {total}",
-  "patternSuperflipSub": "כל הקצוות הפוכים"
+  "patternSuperflipSub": "כל הקצוות הפוכים",
+  "settingsDailyReminder": "תזכורת יומית",
+  "settingsDailyReminderDesc": "תזכורת בשעה {time} כשהאתגר של היום עדיין פתוח",
+  "reminderEnabled": "התזכורת נקבעה לשעה {time} בכל יום",
+  "reminderPermissionDenied": "ההתראות חסומות. אפשרו אותן ל-CubeMentor בהגדרות הטלפון כדי לקבל את התזכורת.",
+  "reminderChannelName": "תזכורת לאתגר היומי",
+  "reminderNotificationTitle": "האתגר היומי מחכה לכם",
+  "reminderNotificationBody": "ערבוב חדש מוכן. כמה דקות ישמרו על הרצף שלכם!",
+  "dailyReminderOffer": "רוצים תזכורת בשעה {time} לאתגר של מחר?",
+  "dailyReminderOfferAction": "הזכירו לי",
+  "privacyRemindersTitle": "תזכורות",
+  "privacyRemindersBody": "התזכורת היומית כבויה אלא אם תפעילו אותה. המערכת מתזמנת אותה במכשיר שלכם; שום דבר לא נשלח אלינו או לאף אחד אחר. אפשר לכבות אותה בהגדרות בכל עת.",
+  "privacyDiagnosticsTitle": "דוחות קריסה",
+  "privacyDiagnosticsBody": "באפליקציה אין שירות דיווח קריסות משלה. אם אישרתם לטלפון לשתף נתוני שימוש ואבחון עם Google, ‏Google Play עשויה לקבל דוחות קריסה וביצועים לפי המדיניות שלה; אנחנו רואים אותם רק כסטטיסטיקה מצטברת."
 }

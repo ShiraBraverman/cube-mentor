@@ -3094,4 +3094,53 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'כל הקצוות הפוכים';
+
+  @override
+  String get settingsDailyReminder => 'תזכורת יומית';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'תזכורת בשעה $time כשהאתגר של היום עדיין פתוח';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'התזכורת נקבעה לשעה $time בכל יום';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'ההתראות חסומות. אפשרו אותן ל-CubeMentor בהגדרות הטלפון כדי לקבל את התזכורת.';
+
+  @override
+  String get reminderChannelName => 'תזכורת לאתגר היומי';
+
+  @override
+  String get reminderNotificationTitle => 'האתגר היומי מחכה לכם';
+
+  @override
+  String get reminderNotificationBody =>
+      'ערבוב חדש מוכן. כמה דקות ישמרו על הרצף שלכם!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'רוצים תזכורת בשעה $time לאתגר של מחר?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'הזכירו לי';
+
+  @override
+  String get privacyRemindersTitle => 'תזכורות';
+
+  @override
+  String get privacyRemindersBody =>
+      'התזכורת היומית כבויה אלא אם תפעילו אותה. המערכת מתזמנת אותה במכשיר שלכם; שום דבר לא נשלח אלינו או לאף אחד אחר. אפשר לכבות אותה בהגדרות בכל עת.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'דוחות קריסה';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'באפליקציה אין שירות דיווח קריסות משלה. אם אישרתם לטלפון לשתף נתוני שימוש ואבחון עם Google, ‏Google Play עשויה לקבל דוחות קריסה וביצועים לפי המדיניות שלה; אנחנו רואים אותם רק כסטטיסטיקה מצטברת.';
 }

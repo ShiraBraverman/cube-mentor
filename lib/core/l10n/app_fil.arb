@@ -835,5 +835,18 @@
   "glossaryDaisy": "Daisy = ang dilaw na center na may apat na puting edge sa paligid, parang bulaklak.",
   "glossaryPetal": "Talulot = isa sa mga puting edge na iyon, nakataas ang puting sticker.",
   "lessonMoveOf": "Galaw {current} / {total}",
-  "patternSuperflipSub": "Nakabaligtad ang lahat ng edge"
+  "patternSuperflipSub": "Nakabaligtad ang lahat ng edge",
+  "settingsDailyReminder": "Araw-araw na paalala",
+  "settingsDailyReminderDesc": "Paalala nang {time} kung bukas pa ang hamon ngayong araw",
+  "reminderEnabled": "Naka-set ang paalala nang {time} araw-araw",
+  "reminderPermissionDenied": "Naka-block ang mga notification. Payagan ang mga ito para sa CubeMentor sa settings ng phone para matanggap ang paalala.",
+  "reminderChannelName": "Paalala sa pang-araw-araw na hamon",
+  "reminderNotificationTitle": "Naghihintay na ang pang-araw-araw mong hamon",
+  "reminderNotificationBody": "May bagong scramble na. Ilang minuto lang para tuloy ang streak mo!",
+  "dailyReminderOffer": "Gusto mo ng paalala nang {time} para sa hamon bukas?",
+  "dailyReminderOfferAction": "Paalalahanan ako",
+  "privacyRemindersTitle": "Mga paalala",
+  "privacyRemindersBody": "Naka-off ang araw-araw na paalala maliban kung i-on mo ito. Ang system ang nag-iiskedyul nito sa device mo; walang ipinapadala sa amin o sa iba. Puwede mo itong i-off sa Settings anumang oras.",
+  "privacyDiagnosticsTitle": "Mga crash report",
+  "privacyDiagnosticsBody": "Walang sariling crash-reporting service ang app. Kung pinayagan mo ang phone na magbahagi ng usage at diagnostics sa Google, maaaring makatanggap ang Google Play ng mga crash at performance report ayon sa sarili nitong patakaran; nakikita lang namin ang mga ito bilang pinagsama-samang istatistika."
 }

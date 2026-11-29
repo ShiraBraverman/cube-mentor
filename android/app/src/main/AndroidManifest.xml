@@ -1,5 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.CAMERA" />
+    <!-- Opt-in Daily Challenge reminder (flutter_local_notifications):
+         POST_NOTIFICATIONS is requested at runtime on Android 13+ only when
+         the user turns the reminder on; BOOT_COMPLETED reschedules pending
+         reminders after a reboot. Reminders are inexact alarms, so no
+         SCHEDULE_EXACT_ALARM / USE_EXACT_ALARM permission is needed. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <application
         android:label="CubeMentor"
@@ -27,6 +34,20 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- Show and reschedule the local Daily Challenge reminders. -->
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationReceiver" />
+        <receiver
+            android:exported="false"
+            android:name="com.dexterous.flutterlocalnotifications.ScheduledNotificationBootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
         <!-- Production AdMob app ID (also AdConfig.androidAppId in
              lib/core/ads/ad_config.dart). -->
         <meta-data

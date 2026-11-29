@@ -835,5 +835,18 @@
   "glossaryDaisy": "小花 = 黃色中心塊和它周圍的四個白色邊塊，像一朵花。",
   "glossaryPetal": "花瓣 = 其中一個白色邊塊，白色貼紙朝上。",
   "lessonMoveOf": "第 {current} 步，共 {total} 步",
-  "patternSuperflipSub": "所有邊塊都翻轉"
+  "patternSuperflipSub": "所有邊塊都翻轉",
+  "settingsDailyReminder": "每日提醒",
+  "settingsDailyReminderDesc": "若今天的挑戰尚未完成，於 {time} 提醒你",
+  "reminderEnabled": "已設定每天 {time} 提醒",
+  "reminderPermissionDenied": "通知已遭封鎖。請在手機設定中允許 CubeMentor 傳送通知，才能收到提醒。",
+  "reminderChannelName": "每日挑戰提醒",
+  "reminderNotificationTitle": "你的每日挑戰正在等你",
+  "reminderNotificationBody": "新的打亂已準備好。花幾分鐘就能維持連續紀錄！",
+  "dailyReminderOffer": "要在 {time} 提醒你明天的挑戰嗎？",
+  "dailyReminderOfferAction": "提醒我",
+  "privacyRemindersTitle": "提醒",
+  "privacyRemindersBody": "每日提醒預設為關閉，只有在你開啟後才會生效。提醒由系統在你的裝置上排定，不會傳送任何內容給我們或其他人。你可以隨時在設定中關閉。",
+  "privacyDiagnosticsTitle": "當機報告",
+  "privacyDiagnosticsBody": "本應用程式沒有自己的當機回報服務。如果你允許手機與 Google 分享使用情形和診斷資料，Google Play 可能會依其自身政策接收當機與效能報告；我們只會看到彙總的統計資料。"
 }

@@ -835,5 +835,18 @@
   "glossaryDaisy": "Papatya = sarı merkez ve çevresindeki dört beyaz kenar, bir çiçek gibi.",
   "glossaryPetal": "Yaprak = o beyaz kenarlardan biri, beyaz etiketi yukarı bakar.",
   "lessonMoveOf": "Hamle {current}/{total}",
-  "patternSuperflipSub": "Tüm kenarlar ters"
+  "patternSuperflipSub": "Tüm kenarlar ters",
+  "settingsDailyReminder": "Günlük hatırlatıcı",
+  "settingsDailyReminderDesc": "Bugünün meydan okuması hâlâ açıksa saat {time} hatırlatma",
+  "reminderEnabled": "Hatırlatıcı her gün saat {time} için ayarlandı",
+  "reminderPermissionDenied": "Bildirimler engellendi. Hatırlatıcıyı almak için telefon ayarlarından CubeMentor bildirimlerine izin verin.",
+  "reminderChannelName": "Günlük meydan okuma hatırlatıcısı",
+  "reminderNotificationTitle": "Günlük meydan okuman seni bekliyor",
+  "reminderNotificationBody": "Yeni bir karıştırma hazır. Birkaç dakika serini sürdürür!",
+  "dailyReminderOffer": "Yarınki meydan okuma için saat {time} hatırlatıcı ister misin?",
+  "dailyReminderOfferAction": "Hatırlat",
+  "privacyRemindersTitle": "Hatırlatıcılar",
+  "privacyRemindersBody": "Günlük hatırlatıcı siz açmadıkça kapalıdır. Sistem tarafından cihazınızda planlanır; bize ya da başka birine hiçbir şey gönderilmez. Ayarlar'dan istediğiniz zaman kapatabilirsiniz.",
+  "privacyDiagnosticsTitle": "Çökme raporları",
+  "privacyDiagnosticsBody": "Uygulamanın kendine ait bir çökme raporlama hizmeti yoktur. Telefonunuzun kullanım ve teşhis verilerini Google ile paylaşmasına izin verdiyseniz Google Play kendi politikasına göre çökme ve performans raporları alabilir; biz bunları yalnızca toplu istatistik olarak görürüz."
 }

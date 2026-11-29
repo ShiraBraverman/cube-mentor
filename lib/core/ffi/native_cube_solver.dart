@@ -1,6 +1,7 @@
 import 'dart:isolate';
 
 import '../cube/cube_state.dart';
+import '../diagnostics/error_reporter.dart';
 import '../cube/facelets.dart';
 import '../solver/cube_solver.dart';
 import '../solver/solve_step.dart';
@@ -22,6 +23,9 @@ class NativeCubeSolver implements CubeSolver {
       await Isolate.run(() => CubeMentorBindings.instance.prepare(size));
     } on ArgumentError {
       // Missing library: reported by solve().
+    } catch (error, stack) {
+      // Warm-up only: a failure here must never reach the UI.
+      reportError(error, stack, context: 'native prepare($size)');
     }
   }
 
@@ -40,7 +44,20 @@ class NativeCubeSolver implements CubeSolver {
       );
     } on ArgumentError {
       throw const SolveException('unavailable');
+    } catch (error, stack) {
+      // Any other failure crossing the FFI / isolate boundary becomes a
+      // regular solve error the screens already handle.
+      reportError(error, stack, context: 'native solve($size)');
+      throw const SolveException('unavailable');
     }
-    return SolvePlan.fromJson(json);
+    try {
+      return SolvePlan.fromJson(json);
+    } on SolveException {
+      rethrow;
+    } catch (error, stack) {
+      // Malformed native output (FormatException, TypeError).
+      reportError(error, stack, context: 'native solve result($size)');
+      throw const SolveException('unavailable');
+    }
   }
 }

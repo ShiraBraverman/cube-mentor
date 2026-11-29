@@ -3112,4 +3112,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Every edge flipped';
+
+  @override
+  String get settingsDailyReminder => 'Daily reminder';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'A nudge at $time when today\'s challenge is still open';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Reminder set for $time every day';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Notifications are blocked. Allow them for CubeMentor in your phone settings to get the reminder.';
+
+  @override
+  String get reminderChannelName => 'Daily challenge reminder';
+
+  @override
+  String get reminderNotificationTitle => 'Your daily challenge is waiting';
+
+  @override
+  String get reminderNotificationBody =>
+      'A fresh scramble is ready. A few minutes keeps your streak going!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Want a reminder at $time for tomorrow\'s challenge?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Remind me';
+
+  @override
+  String get privacyRemindersTitle => 'Reminders';
+
+  @override
+  String get privacyRemindersBody =>
+      'The daily reminder is off unless you turn it on. It is scheduled on your device by the system; nothing is sent to us or anyone else. You can turn it off in Settings at any time.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Crash reports';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'The app has no crash-reporting service of its own. If you allowed your phone to share usage and diagnostics with Google, Google Play may receive crash and performance reports under its own policy; we only see them as aggregated statistics.';
 }

@@ -3081,4 +3081,54 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'အနားအားလုံး လှန်ထားသည်';
+
+  @override
+  String get settingsDailyReminder => 'နေ့စဉ် သတိပေးချက်';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'ယနေ့ စိန်ခေါ်မှု မပြီးသေးလျှင် $time တွင် သတိပေးမည်';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'နေ့တိုင်း $time တွင် သတိပေးရန် သတ်မှတ်ပြီးပါပြီ';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'အသိပေးချက်များကို ပိတ်ထားသည်။ သတိပေးချက် ရရှိရန် ဖုန်း ဆက်တင်တွင် CubeMentor အတွက် ခွင့်ပြုပါ။';
+
+  @override
+  String get reminderChannelName => 'နေ့စဉ် စိန်ခေါ်မှု သတိပေးချက်';
+
+  @override
+  String get reminderNotificationTitle =>
+      'သင့် နေ့စဉ် စိန်ခေါ်မှု စောင့်နေပါသည်';
+
+  @override
+  String get reminderNotificationBody =>
+      'ရောမွှေမှု အသစ် အဆင်သင့်ဖြစ်ပြီ။ မိနစ်အနည်းငယ်ဖြင့် ဆက်တိုက်ရက်ကို ထိန်းထားနိုင်သည်!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'မနက်ဖြန် စိန်ခေါ်မှုအတွက် $time တွင် သတိပေးစေလိုပါသလား?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'သတိပေးပါ';
+
+  @override
+  String get privacyRemindersTitle => 'သတိပေးချက်များ';
+
+  @override
+  String get privacyRemindersBody =>
+      'နေ့စဉ် သတိပေးချက်ကို သင် မဖွင့်မချင်း ပိတ်ထားသည်။ ၎င်းကို သင့်စက်ပေါ်တွင် စနစ်က အချိန်ဇယားဆွဲပေးပြီး ကျွန်ုပ်တို့ထံ သို့မဟုတ် အခြားမည်သူ့ထံမျှ မပို့ပါ။ ဆက်တင်တွင် အချိန်မရွေး ပိတ်နိုင်သည်။';
+
+  @override
+  String get privacyDiagnosticsTitle => 'ပျက်ကျမှု အစီရင်ခံစာများ';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'ဤအက်ပ်တွင် ကိုယ်ပိုင် ပျက်ကျမှု အစီရင်ခံသည့် ဝန်ဆောင်မှု မရှိပါ။ အသုံးပြုမှုနှင့် ချို့ယွင်းချက်ရှာဖွေမှု ဒေတာကို Google နှင့် မျှဝေရန် ဖုန်းကို ခွင့်ပြုထားလျှင် Google Play သည် ၎င်း၏ ကိုယ်ပိုင်မူဝါဒအတိုင်း ပျက်ကျမှုနှင့် စွမ်းဆောင်ရည် အစီရင်ခံစာများကို ရရှိနိုင်သည်။ ကျွန်ုပ်တို့သည် ၎င်းတို့ကို စုစုပေါင်း စာရင်းအင်းအဖြစ်သာ မြင်ရပါသည်။';
 }

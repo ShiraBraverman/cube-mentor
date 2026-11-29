@@ -3136,4 +3136,55 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Alle Kanten gekippt';
+
+  @override
+  String get settingsDailyReminder => 'Tägliche Erinnerung';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Ein Hinweis um $time, wenn die heutige Herausforderung noch offen ist';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Erinnerung täglich um $time eingestellt';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Benachrichtigungen sind blockiert. Erlaube sie in den Telefoneinstellungen für CubeMentor, um die Erinnerung zu erhalten.';
+
+  @override
+  String get reminderChannelName =>
+      'Erinnerung an die tägliche Herausforderung';
+
+  @override
+  String get reminderNotificationTitle =>
+      'Deine tägliche Herausforderung wartet';
+
+  @override
+  String get reminderNotificationBody =>
+      'Ein neues Verdrehmuster ist bereit. Ein paar Minuten halten deine Serie am Leben!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Möchtest du um $time an die Herausforderung von morgen erinnert werden?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Erinnere mich';
+
+  @override
+  String get privacyRemindersTitle => 'Erinnerungen';
+
+  @override
+  String get privacyRemindersBody =>
+      'Die tägliche Erinnerung ist aus, bis du sie einschaltest. Sie wird vom System auf deinem Gerät geplant; nichts wird an uns oder andere gesendet. Du kannst sie jederzeit in den Einstellungen ausschalten.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Absturzberichte';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'Die App hat keinen eigenen Dienst für Absturzberichte. Wenn du deinem Telefon erlaubt hast, Nutzungs- und Diagnosedaten mit Google zu teilen, kann Google Play nach seinen eigenen Richtlinien Absturz- und Leistungsberichte erhalten; wir sehen sie nur als zusammengefasste Statistiken.';
 }

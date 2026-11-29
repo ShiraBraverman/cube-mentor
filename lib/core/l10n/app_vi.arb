@@ -835,5 +835,18 @@
   "glossaryDaisy": "Bông hoa = tâm vàng cùng bốn cạnh trắng xung quanh, giống một bông hoa.",
   "glossaryPetal": "Cánh hoa = một trong các cạnh trắng đó, nhãn trắng hướng lên.",
   "lessonMoveOf": "Bước {current}/{total}",
-  "patternSuperflipSub": "Mọi cạnh đều bị lật"
+  "patternSuperflipSub": "Mọi cạnh đều bị lật",
+  "settingsDailyReminder": "Nhắc nhở hằng ngày",
+  "settingsDailyReminderDesc": "Nhắc lúc {time} nếu thử thách hôm nay vẫn chưa xong",
+  "reminderEnabled": "Đã đặt nhắc nhở lúc {time} mỗi ngày",
+  "reminderPermissionDenied": "Thông báo đang bị chặn. Hãy cho phép CubeMentor gửi thông báo trong cài đặt điện thoại để nhận nhắc nhở.",
+  "reminderChannelName": "Nhắc nhở thử thách hằng ngày",
+  "reminderNotificationTitle": "Thử thách hằng ngày đang chờ bạn",
+  "reminderNotificationBody": "Một lượt xáo trộn mới đã sẵn sàng. Vài phút là giữ được chuỗi của bạn!",
+  "dailyReminderOffer": "Bạn muốn được nhắc lúc {time} cho thử thách ngày mai không?",
+  "dailyReminderOfferAction": "Nhắc tôi",
+  "privacyRemindersTitle": "Nhắc nhở",
+  "privacyRemindersBody": "Nhắc nhở hằng ngày luôn tắt trừ khi bạn bật nó. Hệ thống lên lịch nhắc nhở ngay trên thiết bị của bạn; không có gì được gửi cho chúng tôi hay bất kỳ ai. Bạn có thể tắt trong Cài đặt bất cứ lúc nào.",
+  "privacyDiagnosticsTitle": "Báo cáo sự cố",
+  "privacyDiagnosticsBody": "Ứng dụng không có dịch vụ báo cáo sự cố riêng. Nếu bạn cho phép điện thoại chia sẻ dữ liệu sử dụng và chẩn đoán với Google, Google Play có thể nhận báo cáo sự cố và hiệu năng theo chính sách riêng của họ; chúng tôi chỉ thấy chúng dưới dạng thống kê tổng hợp."
 }

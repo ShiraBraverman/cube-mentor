@@ -18,6 +18,7 @@ import 'package:cube_mentor/features/academy/lesson_screen.dart';
 import 'package:cube_mentor/features/academy/model/lesson.dart';
 import 'package:cube_mentor/features/academy/model/lesson_catalog.dart';
 import 'package:cube_mentor/features/daily/daily_screen.dart';
+import 'package:cube_mentor/core/notifications/daily_reminder.dart';
 import 'package:cube_mentor/features/home/home_screen.dart';
 import 'package:cube_mentor/features/home/nickname_prompt.dart';
 import 'package:cube_mentor/features/home/onboarding_screen.dart';
@@ -44,6 +45,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'fake_ad_service.dart';
 import 'fake_cube_solver.dart';
+import 'fake_reminder_scheduler.dart';
 import 'fake_scan_analyzer.dart';
 import 'fake_scrambler.dart';
 import 'scanner_test.dart' show faceSamples, scrambledFacelets;
@@ -373,6 +375,10 @@ void main() {
                 () => DateTime.utc(2026, 11, 16, 8),
               ),
               scanAnalyzerProvider.overrideWithValue(FakeScanAnalyzer()),
+              // The opt-in reminder row and offer are shown.
+              reminderSchedulerProvider.overrideWithValue(
+                FakeReminderScheduler(),
+              ),
               // Banners, "Watch ad" badges and the privacy entry on.
               ...adsOnOverrides(),
             ],
@@ -722,6 +728,14 @@ void main() {
       }
       // Settings, with the feedback card, on a small phone.
       await show(const Scaffold(body: SettingsSheet()));
+      // ... and with the daily reminder on (its time button below).
+      await prefs.setBool('reminder.enabled', true);
+      await show(const Scaffold(body: SettingsSheet()));
+      expect(
+        find.byKey(const ValueKey('settings-reminder-time')),
+        findsOneWidget,
+      );
+      await prefs.remove('reminder.enabled');
 
       // The scanner while capturing: guide, two-step turn prompt, pills.
       await show(const ScannerScreen(size: 3, cameraOverride: false));

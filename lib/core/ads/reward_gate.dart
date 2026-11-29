@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../diagnostics/error_reporter.dart';
 import '../settings/clock.dart';
 import '../settings/preferences.dart';
 import 'ad_config.dart';
@@ -202,7 +203,15 @@ class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
   @override
   Future<UnlockResult> unlock(RewardFeature feature, {String? item}) async {
     if (isUnlocked(feature, item: item)) return UnlockResult.alreadyUnlocked;
-    final outcome = await ref.read(adServiceProvider).showRewarded();
+    RewardOutcome outcome;
+    try {
+      outcome = await ref.read(adServiceProvider).showRewarded();
+    } catch (error, stack) {
+      // An ad SDK failure counts as "no ad": the user gets the free pass
+      // (and its snack bar) instead of a stuck or silent button.
+      reportError(error, stack, context: 'rewarded ad');
+      outcome = RewardOutcome.unavailable;
+    }
     if (!ref.mounted) return UnlockResult.declined;
     switch (outcome) {
       case RewardOutcome.earned:

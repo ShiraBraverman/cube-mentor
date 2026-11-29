@@ -3155,4 +3155,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'كل الحواف مقلوبة';
+
+  @override
+  String get settingsDailyReminder => 'تذكير يومي';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'تنبيه في الساعة $time إذا كان تحدي اليوم لا يزال مفتوحًا';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'تم ضبط التذكير على الساعة $time كل يوم';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'الإشعارات محظورة. اسمح بها لتطبيق CubeMentor من إعدادات هاتفك لتلقي التذكير.';
+
+  @override
+  String get reminderChannelName => 'تذكير التحدي اليومي';
+
+  @override
+  String get reminderNotificationTitle => 'تحديك اليومي في انتظارك';
+
+  @override
+  String get reminderNotificationBody =>
+      'خلط جديد جاهز. بضع دقائق تحافظ على سلسلتك!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'هل تريد تذكيرًا في الساعة $time لتحدي الغد؟';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'ذكّرني';
+
+  @override
+  String get privacyRemindersTitle => 'التذكيرات';
+
+  @override
+  String get privacyRemindersBody =>
+      'التذكير اليومي متوقف ما لم تفعّله. يجدوله النظام على جهازك، ولا يُرسَل أي شيء إلينا أو إلى أي جهة أخرى. يمكنك إيقافه من الإعدادات في أي وقت.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'تقارير الأعطال';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'لا يحتوي التطبيق على خدمة خاصة به للإبلاغ عن الأعطال. إذا سمحت لهاتفك بمشاركة بيانات الاستخدام والتشخيص مع Google، فقد يتلقى Google Play تقارير الأعطال والأداء وفق سياسته الخاصة؛ ونحن لا نراها إلا كإحصاءات مجمّعة.';
 }

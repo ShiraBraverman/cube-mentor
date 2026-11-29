@@ -835,5 +835,18 @@
   "glossaryDaisy": "Margarida = o centro amarelo com as quatro arestas brancas à volta, como uma flor.",
   "glossaryPetal": "Pétala = uma dessas arestas brancas, com o autocolante branco virado para cima.",
   "lessonMoveOf": "Movimento {current} de {total}",
-  "patternSuperflipSub": "Todas as arestas viradas"
+  "patternSuperflipSub": "Todas as arestas viradas",
+  "settingsDailyReminder": "Lembrete diário",
+  "settingsDailyReminderDesc": "Um aviso às {time} se o desafio de hoje ainda estiver por fazer",
+  "reminderEnabled": "Lembrete definido para as {time} todos os dias",
+  "reminderPermissionDenied": "As notificações estão bloqueadas. Permita-as para o CubeMentor nas definições do telemóvel para receber o lembrete.",
+  "reminderChannelName": "Lembrete do desafio diário",
+  "reminderNotificationTitle": "O seu desafio diário está à espera",
+  "reminderNotificationBody": "Há uma nova baralhação pronta. Uns minutos mantêm a sua série viva!",
+  "dailyReminderOffer": "Quer um lembrete às {time} para o desafio de amanhã?",
+  "dailyReminderOfferAction": "Lembrar-me",
+  "privacyRemindersTitle": "Lembretes",
+  "privacyRemindersBody": "O lembrete diário está desligado, a menos que o ative. É agendado pelo sistema no seu dispositivo; nada é enviado para nós nem para mais ninguém. Pode desligá-lo nas Definições a qualquer momento.",
+  "privacyDiagnosticsTitle": "Relatórios de falhas",
+  "privacyDiagnosticsBody": "A app não tem nenhum serviço próprio de relatórios de falhas. Se permitiu que o telemóvel partilhe dados de utilização e diagnóstico com a Google, o Google Play pode receber relatórios de falhas e desempenho segundo a sua própria política; nós só os vemos como estatísticas agregadas."
 }

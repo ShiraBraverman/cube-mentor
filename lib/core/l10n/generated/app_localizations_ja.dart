@@ -2902,4 +2902,52 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'すべてのエッジが反転';
+
+  @override
+  String get settingsDailyReminder => '毎日のリマインダー';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return '今日のチャレンジが未完了なら$timeにお知らせ';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return '毎日$timeにリマインダーを設定しました';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      '通知がブロックされています。リマインダーを受け取るには、端末の設定で CubeMentor の通知を許可してください。';
+
+  @override
+  String get reminderChannelName => 'デイリーチャレンジのリマインダー';
+
+  @override
+  String get reminderNotificationTitle => 'デイリーチャレンジが待っています';
+
+  @override
+  String get reminderNotificationBody => '新しいスクランブルの準備ができました。数分で連続記録をキープ!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return '明日のチャレンジを$timeにお知らせしますか?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'お知らせする';
+
+  @override
+  String get privacyRemindersTitle => 'リマインダー';
+
+  @override
+  String get privacyRemindersBody =>
+      '毎日のリマインダーは、オンにしない限りオフのままです。通知は端末上でシステムが予約し、私たちや他の誰にも何も送信されません。設定からいつでもオフにできます。';
+
+  @override
+  String get privacyDiagnosticsTitle => 'クラッシュレポート';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'このアプリには独自のクラッシュレポート機能はありません。使用状況と診断情報を Google と共有することを端末で許可している場合、Google Play が独自のポリシーに基づいてクラッシュやパフォーマンスのレポートを受け取ることがあります。私たちが見るのは集計された統計のみです。';
 }

@@ -3063,4 +3063,53 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Semua rusuk terbalik';
+
+  @override
+  String get settingsDailyReminder => 'Pengingat harian';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Pengingat pukul $time jika tantangan hari ini belum selesai';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Pengingat disetel pukul $time setiap hari';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Notifikasi diblokir. Izinkan untuk CubeMentor di pengaturan ponsel agar pengingat bisa muncul.';
+
+  @override
+  String get reminderChannelName => 'Pengingat tantangan harian';
+
+  @override
+  String get reminderNotificationTitle => 'Tantangan harianmu sudah menunggu';
+
+  @override
+  String get reminderNotificationBody =>
+      'Acakan baru sudah siap. Beberapa menit saja menjaga runtutanmu!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Mau diingatkan pukul $time untuk tantangan besok?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Ingatkan saya';
+
+  @override
+  String get privacyRemindersTitle => 'Pengingat';
+
+  @override
+  String get privacyRemindersBody =>
+      'Pengingat harian nonaktif kecuali kamu menyalakannya. Pengingat dijadwalkan oleh sistem di perangkatmu; tidak ada yang dikirim ke kami atau pihak lain. Kamu bisa mematikannya kapan saja di Pengaturan.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Laporan error';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'Aplikasi ini tidak punya layanan pelaporan error sendiri. Jika kamu mengizinkan ponsel berbagi data penggunaan dan diagnostik dengan Google, Google Play dapat menerima laporan error dan kinerja sesuai kebijakannya sendiri; kami hanya melihatnya sebagai statistik gabungan.';
 }

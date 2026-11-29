@@ -3092,4 +3092,53 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'हर एज पलटा हुआ';
+
+  @override
+  String get settingsDailyReminder => 'दैनिक रिमाइंडर';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'आज का चैलेंज बाकी हो तो $time बजे याद दिलाएँ';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'रिमाइंडर हर दिन $time बजे के लिए सेट है';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'नोटिफ़िकेशन ब्लॉक हैं। रिमाइंडर पाने के लिए फ़ोन की सेटिंग्स में CubeMentor के लिए उन्हें चालू करें।';
+
+  @override
+  String get reminderChannelName => 'डेली चैलेंज रिमाइंडर';
+
+  @override
+  String get reminderNotificationTitle => 'आपका डेली चैलेंज इंतज़ार कर रहा है';
+
+  @override
+  String get reminderNotificationBody =>
+      'नया स्क्रैम्बल तैयार है। कुछ मिनट आपकी स्ट्रीक बनाए रखेंगे!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'कल के चैलेंज के लिए $time बजे रिमाइंडर चाहिए?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'याद दिलाएँ';
+
+  @override
+  String get privacyRemindersTitle => 'रिमाइंडर';
+
+  @override
+  String get privacyRemindersBody =>
+      'दैनिक रिमाइंडर तब तक बंद रहता है जब तक आप उसे चालू न करें। सिस्टम उसे आपके डिवाइस पर ही शेड्यूल करता है; हमें या किसी और को कुछ नहीं भेजा जाता। आप उसे कभी भी सेटिंग्स में बंद कर सकते हैं।';
+
+  @override
+  String get privacyDiagnosticsTitle => 'क्रैश रिपोर्ट';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'ऐप में क्रैश रिपोर्ट करने की अपनी कोई सेवा नहीं है। अगर आपने फ़ोन को Google के साथ उपयोग और डायग्नोस्टिक डेटा साझा करने की अनुमति दी है, तो Google Play अपनी नीति के अनुसार क्रैश और परफ़ॉर्मेंस रिपोर्ट पा सकता है; हम उन्हें केवल कुल आँकड़ों के रूप में देखते हैं।';
 }

@@ -3128,6 +3128,55 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Todas as arestas viradas';
+
+  @override
+  String get settingsDailyReminder => 'Lembrete diário';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Um aviso às $time se o desafio de hoje ainda estiver por fazer';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Lembrete definido para as $time todos os dias';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'As notificações estão bloqueadas. Permita-as para o CubeMentor nas definições do telemóvel para receber o lembrete.';
+
+  @override
+  String get reminderChannelName => 'Lembrete do desafio diário';
+
+  @override
+  String get reminderNotificationTitle => 'O seu desafio diário está à espera';
+
+  @override
+  String get reminderNotificationBody =>
+      'Há uma nova baralhação pronta. Uns minutos mantêm a sua série viva!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Quer um lembrete às $time para o desafio de amanhã?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Lembrar-me';
+
+  @override
+  String get privacyRemindersTitle => 'Lembretes';
+
+  @override
+  String get privacyRemindersBody =>
+      'O lembrete diário está desligado, a menos que o ative. É agendado pelo sistema no seu dispositivo; nada é enviado para nós nem para mais ninguém. Pode desligá-lo nas Definições a qualquer momento.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Relatórios de falhas';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'A app não tem nenhum serviço próprio de relatórios de falhas. Se permitiu que o telemóvel partilhe dados de utilização e diagnóstico com a Google, o Google Play pode receber relatórios de falhas e desempenho segundo a sua própria política; nós só os vemos como estatísticas agregadas.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -6247,4 +6296,53 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get patternSuperflipSub => 'Todos os meios virados';
+
+  @override
+  String get settingsDailyReminder => 'Lembrete diário';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Um aviso às $time se o desafio de hoje ainda estiver pendente';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Lembrete definido para $time todos os dias';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'As notificações estão bloqueadas. Permita-as para o CubeMentor nas configurações do celular para receber o lembrete.';
+
+  @override
+  String get reminderChannelName => 'Lembrete do desafio diário';
+
+  @override
+  String get reminderNotificationTitle => 'Seu desafio diário está esperando';
+
+  @override
+  String get reminderNotificationBody =>
+      'Um novo embaralhamento está pronto. Alguns minutos mantêm sua sequência!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Quer um lembrete às $time para o desafio de amanhã?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Me lembre';
+
+  @override
+  String get privacyRemindersTitle => 'Lembretes';
+
+  @override
+  String get privacyRemindersBody =>
+      'O lembrete diário fica desligado, a menos que você o ative. Ele é agendado pelo sistema no seu aparelho; nada é enviado para nós nem para ninguém. Você pode desligá-lo nas Configurações a qualquer momento.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Relatórios de falhas';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'O app não tem nenhum serviço próprio de relatórios de falhas. Se você permitiu que o celular compartilhe dados de uso e diagnóstico com o Google, o Google Play pode receber relatórios de falhas e desempenho conforme a política dele; nós só os vemos como estatísticas agregadas.';
 }

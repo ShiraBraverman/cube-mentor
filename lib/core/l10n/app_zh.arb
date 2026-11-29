@@ -835,5 +835,18 @@
   "glossaryDaisy": "小花 = 黄色中心块和它周围的四个白色棱块，像一朵花。",
   "glossaryPetal": "花瓣 = 其中一个白色棱块，白色贴纸朝上。",
   "lessonMoveOf": "第 {current} 步，共 {total} 步",
-  "patternSuperflipSub": "所有棱块都翻转"
+  "patternSuperflipSub": "所有棱块都翻转",
+  "settingsDailyReminder": "每日提醒",
+  "settingsDailyReminderDesc": "若今天的挑战还未完成，在 {time} 提醒你",
+  "reminderEnabled": "已设置每天 {time} 提醒",
+  "reminderPermissionDenied": "通知已被屏蔽。请在手机设置中允许 CubeMentor 发送通知，以便接收提醒。",
+  "reminderChannelName": "每日挑战提醒",
+  "reminderNotificationTitle": "你的每日挑战在等你",
+  "reminderNotificationBody": "新的打乱已就绪。花几分钟就能保持连续记录！",
+  "dailyReminderOffer": "要在 {time} 提醒你明天的挑战吗？",
+  "dailyReminderOfferAction": "提醒我",
+  "privacyRemindersTitle": "提醒",
+  "privacyRemindersBody": "每日提醒默认关闭，只有你开启后才会生效。提醒由系统在你的设备上安排，不会向我们或任何人发送任何内容。你可以随时在设置中关闭。",
+  "privacyDiagnosticsTitle": "崩溃报告",
+  "privacyDiagnosticsBody": "本应用没有自己的崩溃报告服务。如果你允许手机与 Google 共享使用情况和诊断数据，Google Play 可能会按其自身政策接收崩溃和性能报告；我们只能看到汇总的统计数据。"
 }

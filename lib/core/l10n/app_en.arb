@@ -2297,5 +2297,75 @@
   "patternSuperflipSub": "Every edge flipped",
   "@patternSuperflipSub": {
     "description": "Plain-language subtitle under the \"Superflip\" pattern name in the Pattern Library."
+  },
+  "settingsDailyReminder": "Daily reminder",
+  "@settingsDailyReminder": {
+    "description": "Settings row title: the opt-in local notification reminding the user of the Daily Challenge."
+  },
+  "settingsDailyReminderDesc": "A nudge at {time} when today's challenge is still open",
+  "@settingsDailyReminderDesc": {
+    "description": "Settings row subtitle of the daily reminder. {time} is the local reminder time, formatted for the device (e.g. \"6:00 PM\").",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "6:00 PM"
+      }
+    }
+  },
+  "reminderEnabled": "Reminder set for {time} every day",
+  "@reminderEnabled": {
+    "description": "Snack bar after turning the daily reminder on. {time} is the local reminder time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "6:00 PM"
+      }
+    }
+  },
+  "reminderPermissionDenied": "Notifications are blocked. Allow them for CubeMentor in your phone settings to get the reminder.",
+  "@reminderPermissionDenied": {
+    "description": "Snack bar when the user refused (or blocked) notifications while turning the daily reminder on."
+  },
+  "reminderChannelName": "Daily challenge reminder",
+  "@reminderChannelName": {
+    "description": "Android notification channel name of the daily reminder, shown in the system notification settings."
+  },
+  "reminderNotificationTitle": "Your daily challenge is waiting",
+  "@reminderNotificationTitle": {
+    "description": "Title of the local daily reminder notification."
+  },
+  "reminderNotificationBody": "A fresh scramble is ready. A few minutes keeps your streak going!",
+  "@reminderNotificationBody": {
+    "description": "Body of the local daily reminder notification."
+  },
+  "dailyReminderOffer": "Want a reminder at {time} for tomorrow's challenge?",
+  "@dailyReminderOffer": {
+    "description": "One-time offer on the Daily Challenge completion page. {time} is the local reminder time.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "6:00 PM"
+      }
+    }
+  },
+  "dailyReminderOfferAction": "Remind me",
+  "@dailyReminderOfferAction": {
+    "description": "Button accepting the daily reminder offer."
+  },
+  "privacyRemindersTitle": "Reminders",
+  "@privacyRemindersTitle": {
+    "description": "Privacy policy section title: the optional daily reminder."
+  },
+  "privacyRemindersBody": "The daily reminder is off unless you turn it on. It is scheduled on your device by the system; nothing is sent to us or anyone else. You can turn it off in Settings at any time.",
+  "@privacyRemindersBody": {
+    "description": "Privacy policy section: the reminder is opt-in, scheduled locally, nothing leaves the device."
+  },
+  "privacyDiagnosticsTitle": "Crash reports",
+  "@privacyDiagnosticsTitle": {
+    "description": "Privacy policy section title: crash reports."
+  },
+  "privacyDiagnosticsBody": "The app has no crash-reporting service of its own. If you allowed your phone to share usage and diagnostics with Google, Google Play may receive crash and performance reports under its own policy; we only see them as aggregated statistics.",
+  "@privacyDiagnosticsBody": {
+    "description": "Privacy policy section: no crash SDK; Google Play (Android Vitals) may collect crash data if the user opted in to share diagnostics with Google."
   }
 }

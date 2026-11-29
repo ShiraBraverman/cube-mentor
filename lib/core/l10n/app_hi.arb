@@ -835,5 +835,18 @@
   "glossaryDaisy": "डेज़ी = पीला केंद्र और उसके चारों ओर चार सफ़ेद एज, एक फूल जैसा।",
   "glossaryPetal": "पंखुड़ी = उनमें से एक सफ़ेद एज, जिसका सफ़ेद स्टिकर ऊपर की ओर हो।",
   "lessonMoveOf": "चाल {current} / {total}",
-  "patternSuperflipSub": "हर एज पलटा हुआ"
+  "patternSuperflipSub": "हर एज पलटा हुआ",
+  "settingsDailyReminder": "दैनिक रिमाइंडर",
+  "settingsDailyReminderDesc": "आज का चैलेंज बाकी हो तो {time} बजे याद दिलाएँ",
+  "reminderEnabled": "रिमाइंडर हर दिन {time} बजे के लिए सेट है",
+  "reminderPermissionDenied": "नोटिफ़िकेशन ब्लॉक हैं। रिमाइंडर पाने के लिए फ़ोन की सेटिंग्स में CubeMentor के लिए उन्हें चालू करें।",
+  "reminderChannelName": "डेली चैलेंज रिमाइंडर",
+  "reminderNotificationTitle": "आपका डेली चैलेंज इंतज़ार कर रहा है",
+  "reminderNotificationBody": "नया स्क्रैम्बल तैयार है। कुछ मिनट आपकी स्ट्रीक बनाए रखेंगे!",
+  "dailyReminderOffer": "कल के चैलेंज के लिए {time} बजे रिमाइंडर चाहिए?",
+  "dailyReminderOfferAction": "याद दिलाएँ",
+  "privacyRemindersTitle": "रिमाइंडर",
+  "privacyRemindersBody": "दैनिक रिमाइंडर तब तक बंद रहता है जब तक आप उसे चालू न करें। सिस्टम उसे आपके डिवाइस पर ही शेड्यूल करता है; हमें या किसी और को कुछ नहीं भेजा जाता। आप उसे कभी भी सेटिंग्स में बंद कर सकते हैं।",
+  "privacyDiagnosticsTitle": "क्रैश रिपोर्ट",
+  "privacyDiagnosticsBody": "ऐप में क्रैश रिपोर्ट करने की अपनी कोई सेवा नहीं है। अगर आपने फ़ोन को Google के साथ उपयोग और डायग्नोस्टिक डेटा साझा करने की अनुमति दी है, तो Google Play अपनी नीति के अनुसार क्रैश और परफ़ॉर्मेंस रिपोर्ट पा सकता है; हम उन्हें केवल कुल आँकड़ों के रूप में देखते हैं।"
 }

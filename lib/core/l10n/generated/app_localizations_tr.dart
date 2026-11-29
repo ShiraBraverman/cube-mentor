@@ -3061,4 +3061,53 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Tüm kenarlar ters';
+
+  @override
+  String get settingsDailyReminder => 'Günlük hatırlatıcı';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Bugünün meydan okuması hâlâ açıksa saat $time hatırlatma';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Hatırlatıcı her gün saat $time için ayarlandı';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Bildirimler engellendi. Hatırlatıcıyı almak için telefon ayarlarından CubeMentor bildirimlerine izin verin.';
+
+  @override
+  String get reminderChannelName => 'Günlük meydan okuma hatırlatıcısı';
+
+  @override
+  String get reminderNotificationTitle => 'Günlük meydan okuman seni bekliyor';
+
+  @override
+  String get reminderNotificationBody =>
+      'Yeni bir karıştırma hazır. Birkaç dakika serini sürdürür!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Yarınki meydan okuma için saat $time hatırlatıcı ister misin?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Hatırlat';
+
+  @override
+  String get privacyRemindersTitle => 'Hatırlatıcılar';
+
+  @override
+  String get privacyRemindersBody =>
+      'Günlük hatırlatıcı siz açmadıkça kapalıdır. Sistem tarafından cihazınızda planlanır; bize ya da başka birine hiçbir şey gönderilmez. Ayarlar\'dan istediğiniz zaman kapatabilirsiniz.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Çökme raporları';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'Uygulamanın kendine ait bir çökme raporlama hizmeti yoktur. Telefonunuzun kullanım ve teşhis verilerini Google ile paylaşmasına izin verdiyseniz Google Play kendi politikasına göre çökme ve performans raporları alabilir; biz bunları yalnızca toplu istatistik olarak görürüz.';
 }

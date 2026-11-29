@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon of the Daily Challenge reminder: a white cube outline
+     (Android tints it; notification icons must be single-color). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12,1.8L2.6,7.1v9.8l9.4,5.3l9.4,-5.3V7.1L12,1.8zM12,4.1l6.9,3.9L12,11.9L5.1,8L12,4.1zM4.6,9.7l6.4,3.6v6.6l-6.4,-3.6V9.7zM13,19.9v-6.6l6.4,-3.6v6.6L13,19.9z" />
+</vector>

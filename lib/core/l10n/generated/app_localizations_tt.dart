@@ -3051,4 +3051,53 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Барлык кырлар әйләндерелгән';
+
+  @override
+  String get settingsDailyReminder => 'Көндәлек искәртү';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Бүгенге бурыч үтәлмәгән булса, $time искәртү';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Искәртү көн саен $time куелды';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Белдерүләр тыелган. Искәртү алу өчен телефон көйләүләрендә CubeMentor өчен аларны рөхсәт итегез.';
+
+  @override
+  String get reminderChannelName => 'Көндәлек бурыч искәртүе';
+
+  @override
+  String get reminderNotificationTitle => 'Көндәлек бурычыгыз көтә';
+
+  @override
+  String get reminderNotificationBody =>
+      'Яңа бутау әзер. Берничә минут — һәм серия дәвам итә!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Иртәгәге бурыч турында $time искәртергәме?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Искәрт';
+
+  @override
+  String get privacyRemindersTitle => 'Искәртүләр';
+
+  @override
+  String get privacyRemindersBody =>
+      'Көндәлек искәртү сез аны кабызмыйча сүнгән килеш кала. Аны җайланмагызда система планлаштыра; безгә дә, башка беркемгә дә бернәрсә дә җибәрелми. Аны көйләүләрдә теләсә кайчан сүндерә аласыз.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Өзелү хисаплары';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'Кушымтаның үз өзелү хисаплары хезмәте юк. Телефонга Google белән куллану һәм диагностика мәгълүматларын уртаклашырга рөхсәт иткән булсагыз, Google Play үз кагыйдәләре буенча өзелү һәм җитештерүчәнлек хисапларын ала ала; без аларны гомумиләштерелгән статистика буларак кына күрәбез.';
 }

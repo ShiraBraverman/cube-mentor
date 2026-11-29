@@ -3055,4 +3055,53 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Mọi cạnh đều bị lật';
+
+  @override
+  String get settingsDailyReminder => 'Nhắc nhở hằng ngày';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Nhắc lúc $time nếu thử thách hôm nay vẫn chưa xong';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Đã đặt nhắc nhở lúc $time mỗi ngày';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Thông báo đang bị chặn. Hãy cho phép CubeMentor gửi thông báo trong cài đặt điện thoại để nhận nhắc nhở.';
+
+  @override
+  String get reminderChannelName => 'Nhắc nhở thử thách hằng ngày';
+
+  @override
+  String get reminderNotificationTitle => 'Thử thách hằng ngày đang chờ bạn';
+
+  @override
+  String get reminderNotificationBody =>
+      'Một lượt xáo trộn mới đã sẵn sàng. Vài phút là giữ được chuỗi của bạn!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Bạn muốn được nhắc lúc $time cho thử thách ngày mai không?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Nhắc tôi';
+
+  @override
+  String get privacyRemindersTitle => 'Nhắc nhở';
+
+  @override
+  String get privacyRemindersBody =>
+      'Nhắc nhở hằng ngày luôn tắt trừ khi bạn bật nó. Hệ thống lên lịch nhắc nhở ngay trên thiết bị của bạn; không có gì được gửi cho chúng tôi hay bất kỳ ai. Bạn có thể tắt trong Cài đặt bất cứ lúc nào.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Báo cáo sự cố';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'Ứng dụng không có dịch vụ báo cáo sự cố riêng. Nếu bạn cho phép điện thoại chia sẻ dữ liệu sử dụng và chẩn đoán với Google, Google Play có thể nhận báo cáo sự cố và hiệu năng theo chính sách riêng của họ; chúng tôi chỉ thấy chúng dưới dạng thống kê tổng hợp.';
 }

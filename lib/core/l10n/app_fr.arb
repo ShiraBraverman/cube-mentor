@@ -835,5 +835,18 @@
   "glossaryDaisy": "Marguerite = le centre jaune avec les quatre arêtes blanches autour, comme une fleur.",
   "glossaryPetal": "Pétale = une de ces arêtes blanches, son autocollant blanc vers le haut.",
   "lessonMoveOf": "Mouvement {current} sur {total}",
-  "patternSuperflipSub": "Toutes les arêtes retournées"
+  "patternSuperflipSub": "Toutes les arêtes retournées",
+  "settingsDailyReminder": "Rappel quotidien",
+  "settingsDailyReminderDesc": "Un rappel à {time} si le défi du jour n'est pas encore fait",
+  "reminderEnabled": "Rappel programmé à {time} chaque jour",
+  "reminderPermissionDenied": "Les notifications sont bloquées. Autorisez-les pour CubeMentor dans les réglages du téléphone pour recevoir le rappel.",
+  "reminderChannelName": "Rappel du défi du jour",
+  "reminderNotificationTitle": "Votre défi du jour vous attend",
+  "reminderNotificationBody": "Un nouveau mélange est prêt. Quelques minutes suffisent pour garder votre série !",
+  "dailyReminderOffer": "Un rappel à {time} pour le défi de demain ?",
+  "dailyReminderOfferAction": "Me le rappeler",
+  "privacyRemindersTitle": "Rappels",
+  "privacyRemindersBody": "Le rappel quotidien est désactivé sauf si vous l'activez. Il est programmé par le système sur votre appareil ; rien ne nous est envoyé, ni à personne d'autre. Vous pouvez le désactiver à tout moment dans les Réglages.",
+  "privacyDiagnosticsTitle": "Rapports de plantage",
+  "privacyDiagnosticsBody": "L'application n'a aucun service de rapport de plantage à elle. Si vous avez autorisé votre téléphone à partager les données d'utilisation et de diagnostic avec Google, Google Play peut recevoir des rapports de plantage et de performances selon sa propre politique ; nous ne les voyons que sous forme de statistiques agrégées."
 }

@@ -835,5 +835,18 @@
   "glossaryDaisy": "Bunga = pusat kuning dengan empat rusuk putih di sekelilingnya, seperti bunga sungguhan.",
   "glossaryPetal": "Kelopak = salah satu rusuk putih itu, stiker putihnya menghadap atas.",
   "lessonMoveOf": "Gerakan {current} / {total}",
-  "patternSuperflipSub": "Semua rusuk terbalik"
+  "patternSuperflipSub": "Semua rusuk terbalik",
+  "settingsDailyReminder": "Pengingat harian",
+  "settingsDailyReminderDesc": "Pengingat pukul {time} jika tantangan hari ini belum selesai",
+  "reminderEnabled": "Pengingat disetel pukul {time} setiap hari",
+  "reminderPermissionDenied": "Notifikasi diblokir. Izinkan untuk CubeMentor di pengaturan ponsel agar pengingat bisa muncul.",
+  "reminderChannelName": "Pengingat tantangan harian",
+  "reminderNotificationTitle": "Tantangan harianmu sudah menunggu",
+  "reminderNotificationBody": "Acakan baru sudah siap. Beberapa menit saja menjaga runtutanmu!",
+  "dailyReminderOffer": "Mau diingatkan pukul {time} untuk tantangan besok?",
+  "dailyReminderOfferAction": "Ingatkan saya",
+  "privacyRemindersTitle": "Pengingat",
+  "privacyRemindersBody": "Pengingat harian nonaktif kecuali kamu menyalakannya. Pengingat dijadwalkan oleh sistem di perangkatmu; tidak ada yang dikirim ke kami atau pihak lain. Kamu bisa mematikannya kapan saja di Pengaturan.",
+  "privacyDiagnosticsTitle": "Laporan error",
+  "privacyDiagnosticsBody": "Aplikasi ini tidak punya layanan pelaporan error sendiri. Jika kamu mengizinkan ponsel berbagi data penggunaan dan diagnostik dengan Google, Google Play dapat menerima laporan error dan kinerja sesuai kebijakannya sendiri; kami hanya melihatnya sebagai statistik gabungan."
 }

@@ -35,6 +35,9 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications (daily reminder) uses java.time on
+        // every supported API level.
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -99,6 +102,14 @@ android {
             }
             isMinifyEnabled = true
             isShrinkResources = true
+            // Android Vitals: bundle full native debug symbols (libcubementor
+            // and plugin .so files) in the AAB so Play Console symbolicates
+            // native crashes and ANRs. The R8 mapping.txt is bundled by AGP
+            // automatically for Java/Kotlin deobfuscation. Dart stack traces
+            // need `--split-debug-info` (see android/README.md).
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -115,4 +126,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

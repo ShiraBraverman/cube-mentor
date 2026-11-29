@@ -3158,4 +3158,53 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Wszystkie krawędzie odwrócone';
+
+  @override
+  String get settingsDailyReminder => 'Codzienne przypomnienie';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Przypomnienie o $time, jeśli dzisiejsze wyzwanie jest jeszcze otwarte';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Przypomnienie ustawione na $time codziennie';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Powiadomienia są zablokowane. Zezwól na nie dla CubeMentor w ustawieniach telefonu, aby dostawać przypomnienie.';
+
+  @override
+  String get reminderChannelName => 'Przypomnienie o wyzwaniu dnia';
+
+  @override
+  String get reminderNotificationTitle => 'Twoje wyzwanie dnia czeka';
+
+  @override
+  String get reminderNotificationBody =>
+      'Nowy scramble jest gotowy. Kilka minut i seria trwa dalej!';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Przypomnieć o $time o jutrzejszym wyzwaniu?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Przypomnij mi';
+
+  @override
+  String get privacyRemindersTitle => 'Przypomnienia';
+
+  @override
+  String get privacyRemindersBody =>
+      'Codzienne przypomnienie jest wyłączone, dopóki go nie włączysz. Planuje je system na Twoim urządzeniu; nic nie jest wysyłane do nas ani nikogo innego. Możesz je wyłączyć w Ustawieniach w każdej chwili.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Raporty o awariach';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'Aplikacja nie ma własnej usługi raportowania awarii. Jeśli zezwolisz telefonowi na udostępnianie Google danych o użytkowaniu i diagnostyce, Google Play może otrzymywać raporty o awariach i wydajności zgodnie z własną polityką; my widzimy je tylko jako zbiorcze statystyki.';
 }

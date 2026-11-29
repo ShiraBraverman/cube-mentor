@@ -835,5 +835,18 @@
   "glossaryDaisy": "Margarita = el centro amarillo con las cuatro aristas blancas alrededor, como una flor.",
   "glossaryPetal": "Pétalo = una de esas aristas blancas, con su pegatina blanca hacia arriba.",
   "lessonMoveOf": "Movimiento {current} de {total}",
-  "patternSuperflipSub": "Todas las aristas volteadas"
+  "patternSuperflipSub": "Todas las aristas volteadas",
+  "settingsDailyReminder": "Recordatorio diario",
+  "settingsDailyReminderDesc": "Un aviso a las {time} si el reto de hoy sigue pendiente",
+  "reminderEnabled": "Recordatorio programado a las {time} cada día",
+  "reminderPermissionDenied": "Las notificaciones están bloqueadas. Permítelas para CubeMentor en los ajustes del teléfono para recibir el recordatorio.",
+  "reminderChannelName": "Recordatorio del reto diario",
+  "reminderNotificationTitle": "Tu reto diario te espera",
+  "reminderNotificationBody": "Hay una mezcla nueva lista. ¡Unos minutos mantienen viva tu racha!",
+  "dailyReminderOffer": "¿Quieres un recordatorio a las {time} para el reto de mañana?",
+  "dailyReminderOfferAction": "Recuérdamelo",
+  "privacyRemindersTitle": "Recordatorios",
+  "privacyRemindersBody": "El recordatorio diario está desactivado salvo que lo actives. Lo programa el sistema en tu dispositivo; no se nos envía nada a nosotros ni a nadie más. Puedes desactivarlo en Ajustes cuando quieras.",
+  "privacyDiagnosticsTitle": "Informes de fallos",
+  "privacyDiagnosticsBody": "La app no incluye ningún servicio propio de informes de fallos. Si permitiste que tu teléfono comparta datos de uso y diagnóstico con Google, Google Play puede recibir informes de fallos y rendimiento según su propia política; nosotros solo los vemos como estadísticas agregadas."
 }

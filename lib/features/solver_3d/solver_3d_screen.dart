@@ -10,6 +10,7 @@ import '../../core/ads/reward_prompt.dart';
 import '../../core/cube/cube_state.dart';
 import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/review/review_service.dart';
 import '../../core/settings/clock.dart';
 import '../../core/settings/intro_preference.dart';
 import '../../core/settings/solve_preference.dart';
@@ -352,13 +353,16 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       },
     );
 
-    // A quick (2x2 / 3x3) solver solution played to the end counts toward
-    // the next interstitial.
+    // A solver solution played to the end: a genuine success that may ask
+    // for a store review (rate limited); quick (2x2 / 3x3) ones also count
+    // toward the next interstitial.
     ref.listen(
       cubeSessionProvider(size)
           .select((s) => s.isComplete && s.solvedWith != null),
       (previous, next) {
-        if (size > 3 || previous != false || !next) return;
+        if (previous != false || !next) return;
+        unawaited(ref.read(reviewProvider).recordSuccess(ReviewMoment.solve));
+        if (size > 3) return;
         _quickSolveFinished = true;
         unawaited(ref.read(interstitialPacerProvider.notifier).recordSolve());
       },

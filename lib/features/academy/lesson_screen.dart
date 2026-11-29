@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,6 +9,7 @@ import '../../core/cube/cube_state.dart';
 import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/l10n/move_words.dart';
+import '../../core/review/review_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/sticker_palette.dart';
@@ -198,6 +201,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   Future<void> _complete() async {
     ref.read(feedbackProvider).success();
     await ref.read(academyProgressProvider.notifier).complete(_lesson.id);
+    if (!mounted) return;
+    // A finished lesson is a genuine success (the review is rate limited).
+    unawaited(ref.read(reviewProvider).recordSuccess(ReviewMoment.lesson));
   }
 
   /// [action] preceded by the soft step-complete tick.

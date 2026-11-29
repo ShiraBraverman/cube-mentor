@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../diagnostics/error_reporter.dart';
 import '../ffi/cubementor_bindings.dart';
 
 /// Produces offline scrambles: random-state for 2x2 and 3x3 (a random
@@ -32,6 +33,9 @@ class NativeScrambler implements Scrambler {
       if (text.isNotEmpty) return text;
     } on ArgumentError {
       // Missing library (e.g. a desktop build without it): Dart fallback.
+    } catch (error, stack) {
+      // Any other native failure: the Dart scramble is just as valid.
+      reportError(error, stack, context: 'native scramble($size)');
     }
     return randomMoveScramble(size, Random(s));
   }

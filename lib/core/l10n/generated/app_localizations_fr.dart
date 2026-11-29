@@ -3138,4 +3138,53 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get patternSuperflipSub => 'Toutes les arêtes retournées';
+
+  @override
+  String get settingsDailyReminder => 'Rappel quotidien';
+
+  @override
+  String settingsDailyReminderDesc(String time) {
+    return 'Un rappel à $time si le défi du jour n\'est pas encore fait';
+  }
+
+  @override
+  String reminderEnabled(String time) {
+    return 'Rappel programmé à $time chaque jour';
+  }
+
+  @override
+  String get reminderPermissionDenied =>
+      'Les notifications sont bloquées. Autorisez-les pour CubeMentor dans les réglages du téléphone pour recevoir le rappel.';
+
+  @override
+  String get reminderChannelName => 'Rappel du défi du jour';
+
+  @override
+  String get reminderNotificationTitle => 'Votre défi du jour vous attend';
+
+  @override
+  String get reminderNotificationBody =>
+      'Un nouveau mélange est prêt. Quelques minutes suffisent pour garder votre série !';
+
+  @override
+  String dailyReminderOffer(String time) {
+    return 'Un rappel à $time pour le défi de demain ?';
+  }
+
+  @override
+  String get dailyReminderOfferAction => 'Me le rappeler';
+
+  @override
+  String get privacyRemindersTitle => 'Rappels';
+
+  @override
+  String get privacyRemindersBody =>
+      'Le rappel quotidien est désactivé sauf si vous l\'activez. Il est programmé par le système sur votre appareil ; rien ne nous est envoyé, ni à personne d\'autre. Vous pouvez le désactiver à tout moment dans les Réglages.';
+
+  @override
+  String get privacyDiagnosticsTitle => 'Rapports de plantage';
+
+  @override
+  String get privacyDiagnosticsBody =>
+      'L\'application n\'a aucun service de rapport de plantage à elle. Si vous avez autorisé votre téléphone à partager les données d\'utilisation et de diagnostic avec Google, Google Play peut recevoir des rapports de plantage et de performances selon sa propre politique ; nous ne les voyons que sous forme de statistiques agrégées.';
 }

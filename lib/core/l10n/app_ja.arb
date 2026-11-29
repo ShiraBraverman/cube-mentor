@@ -835,5 +835,18 @@
   "glossaryDaisy": "デイジー＝黄色のセンターと、そのまわりの4つの白いエッジ。花のような形です。",
   "glossaryPetal": "花びら＝その白いエッジのひとつ。白いシールが上を向いています。",
   "lessonMoveOf": "{total}手中 {current}手目",
-  "patternSuperflipSub": "すべてのエッジが反転"
+  "patternSuperflipSub": "すべてのエッジが反転",
+  "settingsDailyReminder": "毎日のリマインダー",
+  "settingsDailyReminderDesc": "今日のチャレンジが未完了なら{time}にお知らせ",
+  "reminderEnabled": "毎日{time}にリマインダーを設定しました",
+  "reminderPermissionDenied": "通知がブロックされています。リマインダーを受け取るには、端末の設定で CubeMentor の通知を許可してください。",
+  "reminderChannelName": "デイリーチャレンジのリマインダー",
+  "reminderNotificationTitle": "デイリーチャレンジが待っています",
+  "reminderNotificationBody": "新しいスクランブルの準備ができました。数分で連続記録をキープ！",
+  "dailyReminderOffer": "明日のチャレンジを{time}にお知らせしますか？",
+  "dailyReminderOfferAction": "お知らせする",
+  "privacyRemindersTitle": "リマインダー",
+  "privacyRemindersBody": "毎日のリマインダーは、オンにしない限りオフのままです。通知は端末上でシステムが予約し、私たちや他の誰にも何も送信されません。設定からいつでもオフにできます。",
+  "privacyDiagnosticsTitle": "クラッシュレポート",
+  "privacyDiagnosticsBody": "このアプリには独自のクラッシュレポート機能はありません。使用状況と診断情報を Google と共有することを端末で許可している場合、Google Play が独自のポリシーに基づいてクラッシュやパフォーマンスのレポートを受け取ることがあります。私たちが見るのは集計された統計のみです。"
 }

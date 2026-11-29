@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../diagnostics/error_reporter.dart';
 import '../ffi/cubementor_bindings.dart';
 import 'color_science.dart';
 
@@ -113,16 +114,33 @@ class NativeScanAnalyzer implements ScanAnalyzer {
       bytes[3 * i + 1] = stickers[i].g;
       bytes[3 * i + 2] = stickers[i].b;
     }
-    return ScanAnalysis.fromJson(bindings.scanClassifyJson(size, bytes));
+    return _guarded(
+      'classify($size)',
+      () => ScanAnalysis.fromJson(bindings.scanClassifyJson(size, bytes)),
+    );
   }
 
   @override
   ScanAnalysis validate(int size, String facelets, {List<double>? confidence}) {
     final bindings = _bindings();
     if (bindings == null) return ScanAnalysis.unavailable;
-    return ScanAnalysis.fromJson(
-      bindings.scanValidateJson(size, facelets, confidence),
+    return _guarded(
+      'validate($size)',
+      () => ScanAnalysis.fromJson(
+        bindings.scanValidateJson(size, facelets, confidence),
+      ),
     );
+  }
+
+  /// Malformed native output never escapes as an exception: the scanner
+  /// shows its regular "could not read" state instead.
+  static ScanAnalysis _guarded(String what, ScanAnalysis Function() run) {
+    try {
+      return run();
+    } catch (error, stack) {
+      reportError(error, stack, context: 'native scan $what');
+      return ScanAnalysis.unavailable;
+    }
   }
 }
 

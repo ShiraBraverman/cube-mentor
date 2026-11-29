@@ -5151,6 +5151,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every edge flipped'**
   String get patternSuperflipSub;
+
+  /// Settings row title: the opt-in local notification reminding the user of the Daily Challenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get settingsDailyReminder;
+
+  /// Settings row subtitle of the daily reminder. {time} is the local reminder time, formatted for the device (e.g. "6:00 PM").
+  ///
+  /// In en, this message translates to:
+  /// **'A nudge at {time} when today\'s challenge is still open'**
+  String settingsDailyReminderDesc(String time);
+
+  /// Snack bar after turning the daily reminder on. {time} is the local reminder time.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder set for {time} every day'**
+  String reminderEnabled(String time);
+
+  /// Snack bar when the user refused (or blocked) notifications while turning the daily reminder on.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are blocked. Allow them for CubeMentor in your phone settings to get the reminder.'**
+  String get reminderPermissionDenied;
+
+  /// Android notification channel name of the daily reminder, shown in the system notification settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily challenge reminder'**
+  String get reminderChannelName;
+
+  /// Title of the local daily reminder notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Your daily challenge is waiting'**
+  String get reminderNotificationTitle;
+
+  /// Body of the local daily reminder notification.
+  ///
+  /// In en, this message translates to:
+  /// **'A fresh scramble is ready. A few minutes keeps your streak going!'**
+  String get reminderNotificationBody;
+
+  /// One-time offer on the Daily Challenge completion page. {time} is the local reminder time.
+  ///
+  /// In en, this message translates to:
+  /// **'Want a reminder at {time} for tomorrow\'s challenge?'**
+  String dailyReminderOffer(String time);
+
+  /// Button accepting the daily reminder offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get dailyReminderOfferAction;
+
+  /// Privacy policy section title: the optional daily reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get privacyRemindersTitle;
+
+  /// Privacy policy section: the reminder is opt-in, scheduled locally, nothing leaves the device.
+  ///
+  /// In en, this message translates to:
+  /// **'The daily reminder is off unless you turn it on. It is scheduled on your device by the system; nothing is sent to us or anyone else. You can turn it off in Settings at any time.'**
+  String get privacyRemindersBody;
+
+  /// Privacy policy section title: crash reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports'**
+  String get privacyDiagnosticsTitle;
+
+  /// Privacy policy section: no crash SDK; Google Play (Android Vitals) may collect crash data if the user opted in to share diagnostics with Google.
+  ///
+  /// In en, this message translates to:
+  /// **'The app has no crash-reporting service of its own. If you allowed your phone to share usage and diagnostics with Google, Google Play may receive crash and performance reports under its own policy; we only see them as aggregated statistics.'**
+  String get privacyDiagnosticsBody;
 }
 
 class _AppLocalizationsDelegate

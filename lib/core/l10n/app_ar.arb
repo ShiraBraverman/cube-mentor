@@ -835,5 +835,18 @@
   "glossaryDaisy": "زهرة الأقحوان = المركز الأصفر وحوله الحواف البيضاء الأربع، مثل زهرة.",
   "glossaryPetal": "البتلة = واحدة من تلك الحواف البيضاء، وملصقها الأبيض للأعلى.",
   "lessonMoveOf": "الحركة {current} من {total}",
-  "patternSuperflipSub": "كل الحواف مقلوبة"
+  "patternSuperflipSub": "كل الحواف مقلوبة",
+  "settingsDailyReminder": "تذكير يومي",
+  "settingsDailyReminderDesc": "تنبيه في الساعة {time} إذا كان تحدي اليوم لا يزال مفتوحًا",
+  "reminderEnabled": "تم ضبط التذكير على الساعة {time} كل يوم",
+  "reminderPermissionDenied": "الإشعارات محظورة. اسمح بها لتطبيق CubeMentor من إعدادات هاتفك لتلقي التذكير.",
+  "reminderChannelName": "تذكير التحدي اليومي",
+  "reminderNotificationTitle": "تحديك اليومي في انتظارك",
+  "reminderNotificationBody": "خلط جديد جاهز. بضع دقائق تحافظ على سلسلتك!",
+  "dailyReminderOffer": "هل تريد تذكيرًا في الساعة {time} لتحدي الغد؟",
+  "dailyReminderOfferAction": "ذكّرني",
+  "privacyRemindersTitle": "التذكيرات",
+  "privacyRemindersBody": "التذكير اليومي متوقف ما لم تفعّله. يجدوله النظام على جهازك، ولا يُرسَل أي شيء إلينا أو إلى أي جهة أخرى. يمكنك إيقافه من الإعدادات في أي وقت.",
+  "privacyDiagnosticsTitle": "تقارير الأعطال",
+  "privacyDiagnosticsBody": "لا يحتوي التطبيق على خدمة خاصة به للإبلاغ عن الأعطال. إذا سمحت لهاتفك بمشاركة بيانات الاستخدام والتشخيص مع Google، فقد يتلقى Google Play تقارير الأعطال والأداء وفق سياسته الخاصة؛ ونحن لا نراها إلا كإحصاءات مجمّعة."
 }

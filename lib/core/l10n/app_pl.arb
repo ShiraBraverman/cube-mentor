@@ -835,5 +835,18 @@
   "glossaryDaisy": "Stokrotka = żółty środek z czterema białymi krawędziami wokół, jak kwiatek.",
   "glossaryPetal": "Płatek = jedna z tych białych krawędzi, białą naklejką do góry.",
   "lessonMoveOf": "Ruch {current} z {total}",
-  "patternSuperflipSub": "Wszystkie krawędzie odwrócone"
+  "patternSuperflipSub": "Wszystkie krawędzie odwrócone",
+  "settingsDailyReminder": "Codzienne przypomnienie",
+  "settingsDailyReminderDesc": "Przypomnienie o {time}, jeśli dzisiejsze wyzwanie jest jeszcze otwarte",
+  "reminderEnabled": "Przypomnienie ustawione na {time} codziennie",
+  "reminderPermissionDenied": "Powiadomienia są zablokowane. Zezwól na nie dla CubeMentor w ustawieniach telefonu, aby dostawać przypomnienie.",
+  "reminderChannelName": "Przypomnienie o wyzwaniu dnia",
+  "reminderNotificationTitle": "Twoje wyzwanie dnia czeka",
+  "reminderNotificationBody": "Nowy scramble jest gotowy. Kilka minut i seria trwa dalej!",
+  "dailyReminderOffer": "Przypomnieć o {time} o jutrzejszym wyzwaniu?",
+  "dailyReminderOfferAction": "Przypomnij mi",
+  "privacyRemindersTitle": "Przypomnienia",
+  "privacyRemindersBody": "Codzienne przypomnienie jest wyłączone, dopóki go nie włączysz. Planuje je system na Twoim urządzeniu; nic nie jest wysyłane do nas ani nikogo innego. Możesz je wyłączyć w Ustawieniach w każdej chwili.",
+  "privacyDiagnosticsTitle": "Raporty o awariach",
+  "privacyDiagnosticsBody": "Aplikacja nie ma własnej usługi raportowania awarii. Jeśli zezwolisz telefonowi na udostępnianie Google danych o użytkowaniu i diagnostyce, Google Play może otrzymywać raporty o awariach i wydajności zgodnie z własną polityką; my widzimy je tylko jako zbiorcze statystyki."
 }

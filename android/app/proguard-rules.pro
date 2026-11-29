@@ -37,3 +37,13 @@
 
 # Flutter engine references Play Core (deferred components) optionally.
 -dontwarn com.google.android.play.core.**
+
+# flutter_local_notifications stores scheduled reminders as GSON JSON and
+# reads them back reflectively (also after a reboot): keep its models and
+# GSON's generic type information.
+-keep class com.dexterous.flutterlocalnotifications.** { *; }
+-keepattributes Signature
+-keepattributes *Annotation*
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-dontwarn com.google.gson.**

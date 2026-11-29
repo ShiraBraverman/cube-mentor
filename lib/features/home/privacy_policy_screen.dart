@@ -7,7 +7,8 @@ import '../../core/theme/ui_kit.dart';
 import 'settings_sheet.dart' show kFeedbackEmail;
 
 /// The in-app privacy policy, readable offline: what stays on the device,
-/// how the camera is used, what the ads do, and how to reach us.
+/// how the camera is used, what the ads do, the optional reminder, crash
+/// diagnostics, and how to reach us.
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
@@ -27,6 +28,16 @@ class PrivacyPolicyScreen extends StatelessWidget {
         l10n.privacyCameraBody,
       ),
       (Icons.campaign_rounded, l10n.privacyAdsTitle, l10n.privacyAdsBody),
+      (
+        Icons.notifications_active_outlined,
+        l10n.privacyRemindersTitle,
+        l10n.privacyRemindersBody,
+      ),
+      (
+        Icons.bug_report_outlined,
+        l10n.privacyDiagnosticsTitle,
+        l10n.privacyDiagnosticsBody,
+      ),
       (
         Icons.mail_outline_rounded,
         l10n.privacyContactTitle,
