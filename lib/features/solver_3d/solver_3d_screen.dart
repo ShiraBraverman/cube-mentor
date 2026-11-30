@@ -25,6 +25,7 @@ import '../timer/model/timer_stats.dart';
 import 'model/cube_session.dart';
 import 'model/guide_script.dart';
 import 'widgets/cube_viewport.dart';
+import 'widgets/solve_countdown.dart';
 import 'widgets/double_turn_badge.dart';
 import 'widgets/move_pad.dart';
 import 'widgets/solve_dialogs.dart';
@@ -137,6 +138,51 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
   /// Short message floating under the app bar (e.g. "already solved"),
   /// never over the controls; null while hidden.
   String? _notice;
+
+  /// Bumped when a Fast Solve lands: the viewport's 360 degree victory spin.
+  int _victorySpins = 0;
+
+  /// Moves of the Fast Solve whose "3, 2, 1" countdown is showing.
+  int? _countdownMoves;
+
+  /// The solution the countdown already played for (once per solution).
+  List<SolveStep>? _countedDown;
+
+  /// What the user pressed (Play or Next) when the countdown began.
+  VoidCallback? _afterCountdown;
+
+  /// Runs the first Play / Next of a fresh Fast Solve after a short
+  /// "3, 2, 1 / Solved in X moves!" beat; anything else runs at once.
+  void _beforeTurning(VoidCallback action) {
+    final session = ref.read(cubeSessionProvider(widget.size));
+    final fresh =
+        !widget.challenge &&
+        session.solvedWith == SolveMethod.fast &&
+        session.playbackIndex == 0 &&
+        !identical(_countedDown, session.steps);
+    if (!fresh) {
+      action();
+      return;
+    }
+    if (_countdownMoves != null) return;
+    _countedDown = session.steps;
+    _afterCountdown = action;
+    setState(() => _countdownMoves = session.steps.length);
+  }
+
+  void _endCountdown() {
+    if (!mounted) return;
+    final action = _afterCountdown;
+    _afterCountdown = null;
+    setState(() => _countdownMoves = null);
+    action?.call();
+  }
+
+  /// The victory spin is over: "Solved in X moves!" with sticker confetti.
+  void _onVictorySpinDone() {
+    if (mounted) _celebrate(pattern: false);
+  }
+
   Timer? _noticeTimer;
 
   void _showNotice(String message) {
@@ -428,14 +474,15 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       },
     );
 
-    // The last turn of a Fast Solve has landed: "Solved in X moves!".
+    // The last turn of a Fast Solve has landed: a 360 degree victory spin,
+    // then "Solved in X moves!" with sticker confetti.
     ref.listen(
       cubeSessionProvider(size).select(
         (s) => s.isComplete && s.isIdle && s.solvedWith == SolveMethod.fast,
       ),
       (previous, next) {
         if (widget.challenge || previous != false || !next) return;
-        _celebrate(pattern: false);
+        setState(() => _victorySpins++);
       },
     );
 
@@ -523,8 +570,23 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                     children: [
                       const Positioned.fill(child: CubeStage(intensity: 0.8)),
                       Positioned.fill(
-                        child: CubeViewport(size: size, showResetView: true),
+                        child: CubeViewport(
+                          size: size,
+                          showResetView: true,
+                          victorySpin: _victorySpins,
+                          onVictorySpinDone: _onVictorySpinDone,
+                        ),
                       ),
+                      if (_countdownMoves case final moves?)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: SolveCountdown(
+                              key: ValueKey('solve-countdown-$moves'),
+                              moves: moves,
+                              onDone: _endCountdown,
+                            ),
+                          ),
+                        ),
                       if (session.steps.isEmpty)
                         PositionedDirectional(
                           bottom: AppSpace.xs,
@@ -628,6 +690,7 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                               ),
                             _GuideDock(
                               size: size,
+                              beforeTurning: _beforeTurning,
                               // Pattern and scramble guides were opened for
                               // the guide alone: exiting leaves the screen.
                               onExit: widget.guide != null
@@ -686,10 +749,17 @@ class _RescueButton extends StatelessWidget {
 /// Guide-only controls: Previous, Play / Pause, Next and Exit. Progress is
 /// shown once, by stage, in the step dock above (never a move count).
 class _GuideDock extends ConsumerWidget {
-  const _GuideDock({required this.size, required this.onExit});
+  const _GuideDock({
+    required this.size,
+    required this.onExit,
+    required this.beforeTurning,
+  });
 
   final int size;
   final VoidCallback onExit;
+
+  /// Wraps Play and Next: a fresh Fast Solve counts down first.
+  final void Function(VoidCallback action) beforeTurning;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -748,7 +818,7 @@ class _GuideDock extends ConsumerWidget {
                 : (free && session.canStepForward
                       ? () {
                           ref.read(feedbackProvider).tap();
-                          controller.play();
+                          beforeTurning(controller.play);
                         }
                       : null),
             icon: Icon(
@@ -770,7 +840,7 @@ class _GuideDock extends ConsumerWidget {
                 onPressed: free && session.canStepForward
                     ? () {
                         ref.read(feedbackProvider).step();
-                        controller.stepForward();
+                        beforeTurning(controller.stepForward);
                       }
                     : null,
               ),

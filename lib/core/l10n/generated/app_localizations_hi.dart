@@ -472,7 +472,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'सामने वाले फ़ेस से, निचले हिस्से को अपनी ओर झुकाएँ ताकि वह कैमरे की ओर हो।';
 
   @override
-  String get scanAlignHint => 'ग्रिड को फ़ेस से भरें, फिर शटर दबाएँ।';
+  String get scanAlignHint => 'ग्रिड भरें, फिर कैप्चर करें';
 
   @override
   String get scanCapture => 'फ़ेस कैप्चर करें';
@@ -533,16 +533,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'ये स्टिकर ऐसे टुकड़े बनाते हैं जो असली क्यूब में होते ही नहीं।';
+      'टिमटिमाते स्टिकर जाँचें: उनके रंग आपस में मेल नहीं खाते।';
 
   @override
-  String get scanIssueTwist => 'एक कोना मुड़ा हुआ है। कोनों के स्टिकर जाँचें।';
+  String get scanIssueTwist =>
+      'टिमटिमाते स्टिकर जाँचें: एक कोना मुड़ा हुआ लगता है।';
 
   @override
-  String get scanIssueFlip => 'एक एज उलटा है। एज के स्टिकर जाँचें।';
+  String get scanIssueFlip =>
+      'टिमटिमाते स्टिकर जाँचें: एक किनारा उलटा लगता है।';
 
   @override
-  String get scanIssueParity => 'लगता है दो टुकड़े आपस में बदल गए हैं।';
+  String get scanIssueParity =>
+      'टिमटिमाते स्टिकर जाँचें: दो टुकड़े आपस में बदले हुए लगते हैं।';
 
   @override
   String get scanIssueUnavailable => 'इस डिवाइस पर रंग जाँच उपलब्ध नहीं है।';
@@ -2440,56 +2443,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: '$hours घंटे बाकी',
-      one: '1 घंटा बाकी',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes मिनट बाकी',
-      one: '1 मिनट बाकी',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get lockedLabel => 'लॉक है';
 
   @override
   String get unlockedLabel => 'अनलॉक है';
-
-  @override
-  String patternUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'यह पैटर्न और इसकी स्टेप-बाय-स्टेप गाइड $hours घंटे के लिए अनलॉक करने हेतु 1 छोटा वीडियो देखें।',
-      one: 'यह पैटर्न और इसकी स्टेप-बाय-स्टेप गाइड 1 घंटे के लिए अनलॉक करने हेतु 1 छोटा वीडियो देखें।',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'यह पाठ अगले $hours घंटों तक जितनी बार चाहें खोलने के लिए 1 छोटा वीडियो देखें।',
-      one: 'यह पाठ अगले 1 घंटे तक जितनी बार चाहें खोलने के लिए 1 छोटा वीडियो देखें।',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'बड़े क्यूब हल करें';
@@ -2861,14 +2818,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get onboardingStart => 'शुरू करें';
 
   @override
-  String get onboardingWhatTitle => 'आपका क्यूब साथी';
+  String get onboardingWhatTitle => 'आपका क्यूब, सेकंडों में हल।';
 
   @override
   String get onboardingWhatBody =>
       '2×2 से 6×6 तक हर क्यूब हल करें, सीखें और खेलें।';
 
   @override
-  String get onboardingScanTitle => 'सेकंडों में स्कैन करें और हल करें';
+  String get onboardingScanTitle => 'कैमरा दिखाओ, स्कैन करो, हो गया!';
 
   @override
   String get onboardingScanBody => 'कैमरा दिखाएँ और 3D हल को फ़ॉलो करें।';
@@ -2894,15 +2851,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scanEditManually => 'रंग ख़ुद ठीक करें';
 
   @override
-  String get scanLightingHint =>
-      'फलक को ग्रिड के बीच में रखें। तेज़, समान रोशनी इस्तेमाल करें और चमक से बचें।';
-
-  @override
   String get crownExplain =>
       'परत क्यूब की एक क्षैतिज पट्टी है: पहली परत नीचे की सफ़ेद परत है, दूसरी बीच की परत और तीसरी ऊपर की पीली परत।';
 
   @override
-  String get lessonObjectiveHeading => 'सीखने का लक्ष्य';
+  String get lessonObjectiveHeading => 'आपका मिशन';
 
   @override
   String get dirRowTop => 'सामने के फलक की ऊपरी पंक्ति';
@@ -3047,7 +3000,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'कुछ एज टुकड़े असली क्यूब में हो ही नहीं सकते। चिह्नित एज स्टिकर जाँचें।';
+      'टिमटिमाते किनारे के स्टिकर जाँचें: उनके रंग मेल नहीं खाते।';
 
   @override
   String solveTitle(int size) {
@@ -3143,41 +3096,11 @@ class AppLocalizationsHi extends AppLocalizations {
       'ऐप में क्रैश रिपोर्ट करने की अपनी कोई सेवा नहीं है। अगर आपने फ़ोन को Google के साथ उपयोग और डायग्नोस्टिक डेटा साझा करने की अनुमति दी है, तो Google Play अपनी नीति के अनुसार क्रैश और परफ़ॉर्मेंस रिपोर्ट पा सकता है; हम उन्हें केवल कुल आँकड़ों के रूप में देखते हैं।';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'यह पैटर्न $hours घंटे के लिए अनलॉक करने को एक छोटा वीडियो देखें',
-      one: 'यह पैटर्न 1 घंटे के लिए अनलॉक करने को एक छोटा वीडियो देखें',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'टिप: वीडियो देखते समय अपना हल किया हुआ क्यूब सफ़ेद ऊपर रखकर पकड़ें';
-
-  @override
   String get patternPlaySteps => 'स्टेप-बाय-स्टेप चलाएँ';
 
   @override
   String get patternPreviewHint =>
       'पैटर्न घुमाने और हर तरफ़ से देखने के लिए खींचें';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'यह पाठ $hours घंटे के लिए अनलॉक करने को एक छोटा वीडियो देखें',
-      one: 'यह पाठ 1 घंटे के लिए अनलॉक करने को एक छोटा वीडियो देखें',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'टिप: साथ-साथ अभ्यास के लिए अपना क्यूब पास रखें';
 
   @override
   String get scanPaintHint =>
@@ -3266,6 +3189,23 @@ class AppLocalizationsHi extends AppLocalizations {
       locale: localeName,
       other: '$count सितारे',
       one: '1 सितारा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlay3d => '3D में खेलें';
+
+  @override
+  String get infoMore => 'और बताओ';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count और मुफ़्त पाठ और पैटर्न खुल रहे हैं…',
+      one: '1 और मुफ़्त पाठ या पैटर्न खुल रहा है…',
     );
     return '$_temp0';
   }

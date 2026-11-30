@@ -80,7 +80,7 @@ void main() {
     await tester.pumpWidget(_scope(prefs, testApp(const OnboardingScreen())));
     await _advance(tester);
     expect(find.byKey(const ValueKey('onboarding-page-0')), findsOneWidget);
-    expect(find.text('Your cube companion'), findsOneWidget);
+    expect(find.text('Your cube, solved in seconds.'), findsOneWidget);
     for (final (size, _) in kOnboardingPatterns) {
       expect(find.byKey(ValueKey('onboarding-pattern-$size')), findsOneWidget);
     }

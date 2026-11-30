@@ -1,29 +1,32 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/ads/reward_gate.dart';
-import '../../core/ads/reward_prompt.dart';
+import '../../core/ads/free_entries.dart';
 import '../../core/l10n/crown_words.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/cube_icons/cube_icons.dart';
+import '../../shared/widgets/game_glyphs.dart';
+import '../../shared/widgets/info_button.dart';
 import '../solver_3d/widgets/crown_tracker.dart';
 import 'lesson_screen.dart';
 import 'model/academy_progress.dart';
 import 'model/lesson.dart';
 import 'model/lesson_catalog.dart';
 
-/// Opens [lesson]. Every lesson opens for free on its intro (the goal and
-/// the 3D morph); past the free first lessons, the step into the demo and
-/// practice asks for one short video ([LessonScreen]).
+/// Opens [lesson], fully: no padlocks and no unlock prompts. The entry goes
+/// through the shared silent free-entry cycle ([passFreeEntry]), which may
+/// play a short interstitial first.
 Future<void> openLesson(
   BuildContext context,
   WidgetRef ref,
   Lesson lesson, {
   bool replace = false,
 }) async {
+  if (!context.mounted) return;
+  await passFreeEntry(context, ref);
   if (!context.mounted) return;
   final route = MaterialPageRoute<void>(
     builder: (_) => LessonScreen(lesson: lesson),
@@ -59,6 +62,9 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
   late int? _size = _sizes.contains(widget.initialSize)
       ? widget.initialSize
       : null;
+
+  /// The "what is a layer" explanation is open (behind the "?").
+  bool _layerInfo = false;
 
   @override
   Widget build(BuildContext context) {
@@ -112,9 +118,21 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
                 ),
                 for (final track in LessonTrack.values)
                   if (lessons.any((l) => l.track == track)) ...[
-                    SectionHeader(title: trackTitle(l10n, track)),
-                    // Where crowns are first met: what a crown is.
-                    if (track == LessonTrack.beginner)
+                    SectionHeader(
+                      title: trackTitle(l10n, track),
+                      // Where layers are first met: what a layer is, one
+                      // tap away behind the "?".
+                      trailing: track == LessonTrack.beginner
+                          ? InfoToggleButton(
+                              key: const ValueKey('academy-crown-info'),
+                              open: _layerInfo,
+                              color: AppColors.gold,
+                              onTap: () =>
+                                  setState(() => _layerInfo = !_layerInfo),
+                            )
+                          : null,
+                    ),
+                    if (track == LessonTrack.beginner && _layerInfo)
                       Padding(
                         key: const ValueKey('academy-crown-explain'),
                         padding: const EdgeInsetsDirectional.only(
@@ -263,7 +281,7 @@ class _ProgressHero extends StatelessWidget {
           Row(
             children: [
               const AccentIcon(
-                icon: Icons.emoji_events_rounded,
+                glyph: Glyph.trophy,
                 color: AppColors.gold,
                 size: 56,
                 glow: true,
@@ -306,13 +324,6 @@ class _LessonTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    // Rebuild when a rewarded ad unlocks this lesson.
-    ref.watch(rewardGateProvider);
-    final gate = ref.read(rewardGateProvider.notifier);
-    final gated = lessonNeedsUnlock(lesson.id);
-    final timeLeft = gated
-        ? gate.timeLeft(RewardFeature.lesson, item: lesson.id)
-        : null;
     final accent = done
         ? AppColors.accentSecondary
         : (next ? AppColors.accent : AppColors.textTertiary);
@@ -379,15 +390,6 @@ class _LessonTile extends ConsumerWidget {
                       AppPill(
                         label: l10n.lessonAdvanced,
                         color: AppColors.accentWarm,
-                      ),
-                    // No padlocks: every lesson looks open. A running
-                    // 24-hour unlock shows the time it has left.
-                    if (timeLeft != null)
-                      AppPill(
-                        key: ValueKey('lesson-${lesson.id}-open'),
-                        label: unlockTimeLeftLabel(l10n, timeLeft),
-                        icon: Icons.timer_outlined,
-                        color: AppColors.accentSecondary,
                       ),
                   ],
                 ),

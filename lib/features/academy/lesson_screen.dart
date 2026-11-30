@@ -3,9 +3,6 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/ads/ad_config.dart';
-import '../../core/ads/reward_gate.dart';
-import '../../core/ads/reward_prompt.dart';
 import '../../core/celebration/celebration.dart';
 import '../../core/cube/cube_move.dart';
 import '../../core/cube/cube_state.dart';
@@ -18,6 +15,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/sticker_palette.dart';
 import '../../core/theme/ui_kit.dart';
+import '../../shared/widgets/game_glyphs.dart';
 import '../solver_3d/model/cube_session.dart';
 import '../solver_3d/solver_3d_screen.dart';
 import '../solver_3d/widgets/cube_viewport.dart';
@@ -188,32 +186,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     }
   }
 
-  /// The demo and practice still need this lesson's 24-hour video unlock
-  /// (the intro is always free).
-  bool get _locked =>
-      lessonNeedsUnlock(_lesson.id) &&
-      !ref
-          .read(rewardGateProvider.notifier)
-          .isUnlocked(RewardFeature.lesson, item: _lesson.id);
-
-  /// Runs the video unlock, then continues to the first demo page.
-  Future<void> _unlockAndStart() async {
-    final granted = await unlockWithFeedback(
-      context,
-      ref,
-      RewardFeature.lesson,
-      item: _lesson.id,
-    );
-    if (granted && mounted) _goTo(1);
-  }
-
   void _goTo(int index) {
     if (index == _page) return;
-    // Past the intro of a locked lesson: the intro's video offer first.
-    if (index > 0 && _locked) {
-      if (_page != 0) setState(() => _page = 0);
-      return;
-    }
     setState(() => _page = index);
     final page = _pages[index];
     _load(page);
@@ -281,25 +255,12 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final beats = _beatsOf(_page);
     final beat = _beatAt(beats, session);
 
-    // Rebuild once a rewarded video opens the lesson.
-    ref.watch(rewardGateProvider);
     final Widget body;
     if (page.isIntro) {
       body = LessonIntroCard(
         lesson: _lesson,
         objective: true,
         onStart: _ticked(() => _goTo(1)),
-        startOffer: _locked
-            ? RewardOfferCard(
-                key: const ValueKey('lesson-unlock-offer'),
-                prompt: l10n.lessonUnlockPrompt(
-                  AdConfig.itemUnlockDuration.inHours,
-                ),
-                tip: l10n.lessonUnlockTip,
-                buttonKey: const ValueKey('lesson-unlock-watch'),
-                onWatch: _unlockAndStart,
-              )
-            : null,
       );
     } else if (page.isDone) {
       body = _NextStage(lesson: _lesson);
@@ -1091,10 +1052,7 @@ class _NextStage extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          CelebrationCard(
-            message: l10n.lessonComplete,
-            icon: Icons.school_rounded,
-          ),
+          CelebrationCard(message: l10n.lessonComplete, glyph: Glyph.trophy),
           const SizedBox(height: 8),
           Text(
             lessonTitle(l10n, lesson.id),

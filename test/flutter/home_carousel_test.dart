@@ -6,6 +6,7 @@ import 'package:cube_mentor/core/theme/ui_kit.dart';
 import 'package:cube_mentor/features/home/cube_carousel.dart';
 import 'package:cube_mentor/features/home/home_controller.dart';
 import 'package:cube_mentor/features/solver_3d/solver_3d_screen.dart';
+import 'package:cube_mentor/shared/widgets/game_glyphs.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -105,8 +106,8 @@ void main() {
     tester,
   ) async {
     await _pumpHome(tester);
-    expect(find.byKey(const ValueKey('carousel-play-hint')), findsOneWidget);
-    expect(find.text('Tap the cube to play in 3D'), findsOneWidget);
+    expect(find.byKey(const ValueKey('carousel-play')), findsOneWidget);
+    expect(find.text('Play in 3D'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('size-4')));
     await _advance(tester);
     await tester.tap(find.byKey(const ValueKey('cube-carousel')));
@@ -115,17 +116,42 @@ void main() {
     expect(screen.size, 4);
   });
 
-  testWidgets('the wheel runs to the screen edges and fades its neighbours', (
+  testWidgets('the "Play in 3D" button opens the 3D Playground too', (
+    tester,
+  ) async {
+    await _pumpHome(tester);
+    await tester.tap(find.byKey(const ValueKey('carousel-play')));
+    await _advance(tester, 12);
+    expect(tester.widget<Solver3DScreen>(find.byType(Solver3DScreen)).size, 3);
+  });
+
+  testWidgets('a one-time coach mark shows a hand tapping the cube', (
+    tester,
+  ) async {
+    final container = await _pumpHome(tester, values: const {});
+    expect(find.byKey(const ValueKey('home-coach-hand')), findsOneWidget);
+    // Any touch on the cube dismisses it for good.
+    await tester.tap(find.byKey(const ValueKey('size-4')));
+    await tester.drag(
+      find.byKey(const ValueKey('cube-carousel')),
+      const Offset(0, 40),
+    );
+    await _advance(tester);
+    expect(find.byKey(const ValueKey('home-coach-hand')), findsNothing);
+    expect(container.read(homeCoachSeenProvider), isTrue);
+  });
+
+  testWidgets('one cube at rest; a swipe fades it out at the edge', (
     tester,
   ) async {
     await _pumpHome(tester);
     final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
-    final wheel = tester.getRect(find.byType(PageView));
+    final pages = tester.getRect(find.byType(PageView));
     // Edge to edge, past the page gutters.
-    expect(wheel.left, lessThanOrEqualTo(0.5));
-    expect(wheel.right, greaterThanOrEqualTo(screen.width - 0.5));
+    expect(pages.left, lessThanOrEqualTo(0.5));
+    expect(pages.right, greaterThanOrEqualTo(screen.width - 0.5));
     final view = tester.widget<PageView>(find.byType(PageView));
-    expect(view.controller!.viewportFraction, kCarouselViewportFraction);
+    expect(view.controller!.viewportFraction, 1.0);
 
     double opacityOf(int size) => tester
         .widget<Opacity>(
@@ -137,24 +163,30 @@ void main() {
               .first,
         )
         .opacity;
-    // The centered 3x3 is solid; its neighbours peek in, translucent.
+    // Only the centered 3x3 is on screen, solid; no neighbours peek in.
     expect(opacityOf(3), closeTo(1, 0.01));
     for (final size in [2, 4]) {
-      expect(find.byKey(ValueKey('carousel-cube-$size')), findsOneWidget);
-      expect(opacityOf(size), inInclusiveRange(0.25, 0.35));
+      expect(find.byKey(ValueKey('carousel-cube-$size')), findsNothing);
     }
-    // Mid-swipe the opacity follows the distance smoothly.
+    // Mid-swipe the outgoing cube fades as it slides, the incoming one
+    // fades in from the other edge.
     final gesture = await tester.startGesture(
       tester.getCenter(find.byType(PageView)),
     );
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 6; i++) {
       await gesture.moveBy(const Offset(-20, 0));
       await tester.pump();
     }
-    expect(opacityOf(3), inExclusiveRange(0.3, 1));
-    expect(opacityOf(4), inExclusiveRange(0.3, 1));
+    expect(opacityOf(3), inExclusiveRange(0, 1));
+    expect(opacityOf(4), inInclusiveRange(0, 0.2));
     await gesture.up();
     await _advance(tester);
+
+    // Fully transparent by the time its center reaches the screen edge.
+    expect(carouselOpacity(0), 1);
+    expect(carouselOpacity(0.3), inExclusiveRange(0, 1));
+    expect(carouselOpacity(kCarouselFadeOut), 0);
+    expect(carouselOpacity(-1), 0);
   });
 
   testWidgets('the daily card shows the streak', (tester) async {
@@ -167,13 +199,18 @@ void main() {
       find.descendant(of: card, matching: find.text('4 days')),
       findsOneWidget,
     );
+    // The flame is a painted glyph, never an emoji.
     expect(
       find.descendant(
         of: card,
-        matching: find.byIcon(Icons.local_fire_department_rounded),
+        matching: find.byWidgetPredicate(
+          (w) => w is GameGlyph && w.glyph == Glyph.flame,
+        ),
       ),
       findsOneWidget,
     );
+    // The daily challenge is always a 3x3.
+    expect(find.descendant(of: card, matching: find.text('3×3')), findsOneWidget);
   });
 
   testWidgets('a sideways swipe anywhere on the hero switches cubes', (

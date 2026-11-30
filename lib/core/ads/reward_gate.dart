@@ -13,21 +13,9 @@ enum RewardFeature {
   /// them for [AdConfig.itemUnlockDuration].
   bigCubeSolver,
 
-  /// One Academy lesson (item = lesson id) past the free ones, unlocked
-  /// for [AdConfig.itemUnlockDuration] per ad.
-  lesson,
-
   /// Hints for the daily challenge (unlocked for the rest of the day).
   dailyHint,
-
-  /// One Pattern Library pattern (item = [patternItem]) past the free first
-  /// one of its size, unlocked for [AdConfig.itemUnlockDuration] per ad.
-  pattern,
 }
-
-/// The reward-gate item of the pattern [id] on the [size] page: every size
-/// unlocks on its own.
-String patternItem(int size, String id) => '$size:$id';
 
 /// How an unlock request ended.
 enum UnlockResult {
@@ -62,21 +50,11 @@ abstract interface class RewardGate {
 @immutable
 class RewardUnlocks {
   const RewardUnlocks({
-    this.itemsUntil = const {},
-    this.legacyLessons = const {},
     this.bigCubeUntil,
     this.bigCubeFreeUsed = false,
     this.hintDay,
     this.sessionPasses = const {},
   });
-
-  /// When each timed per-item unlock (lessons, patterns) expires, keyed by
-  /// `feature:item`.
-  final Map<String, DateTime> itemsUntil;
-
-  /// Lessons unlocked for good by an older version of the app (before
-  /// lessons switched to 24-hour unlocks); they stay open.
-  final Set<String> legacyLessons;
 
   /// When the 4x4-6x6 solver unlock expires.
   final DateTime? bigCubeUntil;
@@ -91,14 +69,11 @@ class RewardUnlocks {
   final Set<String> sessionPasses;
 
   RewardUnlocks copyWith({
-    Map<String, DateTime>? itemsUntil,
     DateTime? bigCubeUntil,
     bool? bigCubeFreeUsed,
     String? hintDay,
     Set<String>? sessionPasses,
   }) => RewardUnlocks(
-    itemsUntil: itemsUntil ?? this.itemsUntil,
-    legacyLessons: legacyLessons,
     bigCubeUntil: bigCubeUntil ?? this.bigCubeUntil,
     bigCubeFreeUsed: bigCubeFreeUsed ?? this.bigCubeFreeUsed,
     hintDay: hintDay ?? this.hintDay,
@@ -110,11 +85,6 @@ class RewardUnlocks {
 /// [adServiceProvider]). Unlocks persist in shared preferences with their
 /// expiry; where the platform has no ads (desktop) everything is open.
 class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
-  /// Timed item unlocks, stored as `feature:item|expiryMillis` entries.
-  static const _itemsKey = 'reward.itemsUntil';
-
-  /// Permanent lesson unlocks from older versions (read only).
-  static const _legacyLessonsKey = 'reward.lessons';
   static const _bigCubeKey = 'reward.bigCubeUntil';
   static const _bigCubeFreeKey = 'reward.bigCubeFreeUsed';
   static const _hintDayKey = 'reward.hintDay';
@@ -123,21 +93,7 @@ class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
   RewardUnlocks build() {
     final prefs = ref.watch(sharedPreferencesProvider);
     final until = prefs.getInt(_bigCubeKey);
-    final now = _now;
-    final items = <String, DateTime>{};
-    for (final entry in prefs.getStringList(_itemsKey) ?? const <String>[]) {
-      final split = entry.lastIndexOf('|');
-      if (split <= 0) continue;
-      final millis = int.tryParse(entry.substring(split + 1));
-      if (millis == null) continue;
-      final expiry = DateTime.fromMillisecondsSinceEpoch(millis);
-      // Expired unlocks are dropped on the next write.
-      if (expiry.isAfter(now)) items[entry.substring(0, split)] = expiry;
-    }
     return RewardUnlocks(
-      itemsUntil: items,
-      legacyLessons: (prefs.getStringList(_legacyLessonsKey) ?? const [])
-          .toSet(),
       bigCubeUntil: until == null
           ? null
           : DateTime.fromMillisecondsSinceEpoch(until),
@@ -160,8 +116,6 @@ class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
   /// features that are not timed or were never unlocked.
   DateTime? _until(RewardFeature feature, String? item) => switch (feature) {
     RewardFeature.bigCubeSolver => state.bigCubeUntil,
-    RewardFeature.lesson ||
-    RewardFeature.pattern => state.itemsUntil[_key(feature, item)],
     RewardFeature.dailyHint => null,
   };
 
@@ -170,9 +124,6 @@ class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
     if (ref.read(adsTestingBypassProvider)) return true;
     if (!ref.read(adServiceProvider).supported) return true;
     if (state.sessionPasses.contains(_key(feature, item))) return true;
-    if (feature == RewardFeature.lesson && state.legacyLessons.contains(item)) {
-      return true;
-    }
     if (feature == RewardFeature.dailyHint) {
       return state.hintDay == _day(_now);
     }
@@ -234,20 +185,6 @@ class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
     final prefs = ref.read(sharedPreferencesProvider);
     final until = _now.add(AdConfig.itemUnlockDuration);
     switch (feature) {
-      case RewardFeature.lesson:
-      case RewardFeature.pattern:
-        if (item == null) return;
-        final now = _now;
-        final items = {
-          for (final MapEntry(:key, :value) in state.itemsUntil.entries)
-            if (value.isAfter(now)) key: value,
-          _key(feature, item): until,
-        };
-        state = state.copyWith(itemsUntil: items);
-        await prefs.setStringList(_itemsKey, [
-          for (final MapEntry(:key, :value) in items.entries)
-            '$key|${value.millisecondsSinceEpoch}',
-        ]);
       case RewardFeature.bigCubeSolver:
         state = state.copyWith(bigCubeUntil: until);
         await prefs.setInt(_bigCubeKey, until.millisecondsSinceEpoch);

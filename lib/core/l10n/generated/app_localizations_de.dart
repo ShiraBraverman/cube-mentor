@@ -477,8 +477,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kippe von vorne aus die Unterseite zu dir, sodass sie zur Kamera zeigt.';
 
   @override
-  String get scanAlignHint =>
-      'Fülle das Raster mit der Seite aus und tippe dann auf den Auslöser.';
+  String get scanAlignHint => 'Raster füllen, dann aufnehmen';
 
   @override
   String get scanCapture => 'Seite aufnehmen';
@@ -540,18 +539,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'Diese Aufkleber ergeben Steine, die es auf einem echten Würfel nicht gibt.';
+      'Prüfe die blinkenden Aufkleber: Ihre Farben passen nicht zusammen.';
 
   @override
   String get scanIssueTwist =>
-      'Eine Ecke ist verdreht. Prüfe die Eckaufkleber.';
+      'Prüfe die blinkenden Aufkleber: Eine Ecke sieht verdreht aus.';
 
   @override
   String get scanIssueFlip =>
-      'Eine Kante ist gekippt. Prüfe die Kantenaufkleber.';
+      'Prüfe die blinkenden Aufkleber: Eine Kante sieht gekippt aus.';
 
   @override
-  String get scanIssueParity => 'Zwei Steine scheinen vertauscht zu sein.';
+  String get scanIssueParity =>
+      'Prüfe die blinkenden Aufkleber: Zwei Steine sehen vertauscht aus.';
 
   @override
   String get scanIssueUnavailable =>
@@ -2479,56 +2479,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'Noch $hours Stunden',
-      one: 'Noch 1 Stunde',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: 'Noch $minutes Minuten',
-      one: 'Noch 1 Minute',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get lockedLabel => 'Gesperrt';
 
   @override
   String get unlockedLabel => 'Freigeschaltet';
-
-  @override
-  String patternUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Sieh dir 1 kurzes Video an, um dieses Muster samt Schritt-für-Schritt-Anleitung $hours Stunden lang freizuschalten.',
-      one: 'Sieh dir 1 kurzes Video an, um dieses Muster samt Schritt-für-Schritt-Anleitung 1 Stunde lang freizuschalten.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Sieh dir 1 kurzes Video an, um diese Lektion in den nächsten $hours Stunden so oft zu öffnen, wie du willst.',
-      one: 'Sieh dir 1 kurzes Video an, um diese Lektion in der nächsten Stunde so oft zu öffnen, wie du willst.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'Große Würfel lösen';
@@ -2902,14 +2856,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get onboardingStart => 'Los geht’s';
 
   @override
-  String get onboardingWhatTitle => 'Dein Würfel-Begleiter';
+  String get onboardingWhatTitle => 'Dein Würfel, in Sekunden gelöst.';
 
   @override
   String get onboardingWhatBody =>
       'Löse, lerne und spiele jeden Würfel von 2×2 bis 6×6.';
 
   @override
-  String get onboardingScanTitle => 'Scannen und lösen in Sekunden';
+  String get onboardingScanTitle => 'Zielen, scannen, fertig!';
 
   @override
   String get onboardingScanBody =>
@@ -2936,15 +2890,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanEditManually => 'Farben von Hand korrigieren';
 
   @override
-  String get scanLightingHint =>
-      'Richte die Seite mittig im Raster aus. Nutze helles, gleichmäßiges Licht und vermeide Spiegelungen.';
-
-  @override
   String get crownExplain =>
       'Eine Ebene ist eine waagerechte Schicht des Würfels: Die erste Ebene ist die weiße unten, die zweite die mittlere und die dritte die gelbe oben.';
 
   @override
-  String get lessonObjectiveHeading => 'Lernziel';
+  String get lessonObjectiveHeading => 'Deine Mission';
 
   @override
   String get dirRowTop => 'Obere Reihe der Vorderseite';
@@ -3091,7 +3041,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'Einige Kantensteine kann es auf einem echten Würfel nicht geben. Prüfe die markierten Kantenaufkleber.';
+      'Prüfe die blinkenden Kantenaufkleber: Ihre Farben passen nicht.';
 
   @override
   String solveTitle(int size) {
@@ -3189,43 +3139,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die App hat keinen eigenen Dienst für Absturzberichte. Wenn du deinem Telefon erlaubt hast, Nutzungs- und Diagnosedaten mit Google zu teilen, kann Google Play nach seinen eigenen Richtlinien Absturz- und Leistungsberichte erhalten; wir sehen sie nur als zusammengefasste Statistiken.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Sieh dir ein kurzes Video an, um dieses Muster $hours Stunden lang freizuschalten',
-      one: 'Sieh dir ein kurzes Video an, um dieses Muster 1 Stunde lang freizuschalten',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'Tipp: Halte deinen gelösten Würfel währenddessen mit Weiß oben';
-
-  @override
   String get patternPlaySteps => 'Schritt für Schritt abspielen';
 
   @override
   String get patternPreviewHint =>
       'Ziehen, um das Muster zu drehen und von allen Seiten zu sehen';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Sieh dir ein kurzes Video an, um diese Lektion $hours Stunden lang freizuschalten',
-      one: 'Sieh dir ein kurzes Video an, um diese Lektion 1 Stunde lang freizuschalten',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'Tipp: Leg deinen Würfel bereit, damit du gleich mitmachen kannst';
 
   @override
   String get scanPaintHint =>
@@ -3315,6 +3233,23 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: '$count Sterne',
       one: '1 Stern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlay3d => 'In 3D spielen';
+
+  @override
+  String get infoMore => 'Mehr erfahren';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weitere Gratis-Lektionen & Muster werden freigeschaltet…',
+      one: '1 weitere Gratis-Lektion oder 1 Muster wird freigeschaltet…',
     );
     return '$_temp0';
   }

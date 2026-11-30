@@ -25,14 +25,6 @@ class CubePattern {
       CubeState.solved(size).applyAll(movesFor(size));
 }
 
-/// Starter patterns of each size page that are always open (the first,
-/// most striking ones), so every size can be tried right away.
-const int kFreePatterns = 2;
-
-/// Whether the pattern at [index] of the [size] page needs its own 24-hour
-/// rewarded unlock (every size, the 2x2 and 3x3 included).
-bool patternNeedsUnlock(int size, int index) => index >= kFreePatterns;
-
 const String _cubeInCube = "F L F U' R U F2 L2 U' L' B D' B' L2 U";
 const String _cubeInCubeWide =
     "Fw Lw Fw Uw' Rw Uw Fw2 Lw2 Uw' Lw' Bw Dw' Bw' Lw2 Uw";

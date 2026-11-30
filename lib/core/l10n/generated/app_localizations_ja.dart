@@ -443,7 +443,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanHintDown => '前面の状態から、下面を手前に起こしてカメラに向けます。';
 
   @override
-  String get scanAlignHint => 'グリッドに面を合わせて、シャッターをタップしてください。';
+  String get scanAlignHint => 'グリッドに合わせて撮影';
 
   @override
   String get scanCapture => '面を撮影';
@@ -499,16 +499,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanIssueCenters => '2つのセンターが同じ色になっています。';
 
   @override
-  String get scanIssuePieces => 'このステッカーの組み合わせは、実際のキューブには存在しないパーツになります。';
+  String get scanIssuePieces => '点滅しているステッカーを確認しよう：色の組み合わせが合わないよ。';
 
   @override
-  String get scanIssueTwist => 'コーナーが1つねじれています。コーナーのステッカーを確認してください。';
+  String get scanIssueTwist => '点滅しているステッカーを確認しよう：コーナーが1つねじれているみたい。';
 
   @override
-  String get scanIssueFlip => 'エッジが1つ反転しています。エッジのステッカーを確認してください。';
+  String get scanIssueFlip => '点滅しているステッカーを確認しよう：エッジが1つ反転しているみたい。';
 
   @override
-  String get scanIssueParity => '2つのパーツが入れ替わっているようです。';
+  String get scanIssueParity => '点滅しているステッカーを確認しよう：2つのパーツが入れ替わっているみたい。';
 
   @override
   String get scanIssueUnavailable => 'このデバイスでは色のチェックを利用できません。';
@@ -2299,30 +2299,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return '残り$hours時間';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return '残り$minutes分';
-  }
-
-  @override
   String get lockedLabel => 'ロック中';
 
   @override
   String get unlockedLabel => '解放済み';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return '短い動画を1本見ると、この模様とステップごとのガイドが$hours時間解放されます。';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return '短い動画を1本見ると、これから$hours時間、このレッスンを何度でも開けます。';
-  }
 
   @override
   String get bigCubeUnlockTitle => '大型キューブを解く';
@@ -2683,13 +2663,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingStart => 'はじめる';
 
   @override
-  String get onboardingWhatTitle => 'キューブの頼れる相棒';
+  String get onboardingWhatTitle => 'キューブが数秒でそろう。';
 
   @override
   String get onboardingWhatBody => '2×2から6×6まで、解いて、学んで、遊ぼう。';
 
   @override
-  String get onboardingScanTitle => '数秒でスキャンして解く';
+  String get onboardingScanTitle => 'かざして、スキャンして、完成！';
 
   @override
   String get onboardingScanBody => 'カメラを向けて、3Dの解法に従うだけ。';
@@ -2713,13 +2693,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanEditManually => '色を手動で直す';
 
   @override
-  String get scanLightingHint => '面をグリッドの中央に合わせ、明るく均一な光で反射を避けてください。';
-
-  @override
   String get crownExplain => '段とはキューブの横一層のことです。1段目は下の白い段、2段目は中段、3段目は上の黄色い段です。';
 
   @override
-  String get lessonObjectiveHeading => '学習の目標';
+  String get lessonObjectiveHeading => 'きみのミッション';
 
   @override
   String get dirRowTop => '前面のいちばん上の列';
@@ -2859,8 +2836,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'センターのステッカーに誤りがあるようです：各色のセンターは同じ数になるはずです。';
 
   @override
-  String get scanIssueEdges =>
-      '実際のキューブにはありえないエッジがあります。印の付いたエッジのステッカーを確認してください。';
+  String get scanIssueEdges => '点滅しているエッジのステッカーを確認しよう：色が合わないよ。';
 
   @override
   String solveTitle(int size) {
@@ -2952,26 +2928,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'このアプリには独自のクラッシュレポート機能はありません。使用状況と診断情報を Google と共有することを端末で許可している場合、Google Play が独自のポリシーに基づいてクラッシュやパフォーマンスのレポートを受け取ることがあります。私たちが見るのは集計された統計のみです。';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return '短い動画を見ると、この模様が$hours時間解放されます';
-  }
-
-  @override
-  String get patternUnlockTip => 'ヒント：見ている間、完成したキューブを白を上にして持っておきましょう';
-
-  @override
   String get patternPlaySteps => 'ステップごとに再生';
 
   @override
   String get patternPreviewHint => 'ドラッグして模様を回し、すべての面を見てみよう';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return '短い動画を見ると、このレッスンが$hours時間解放されます';
-  }
-
-  @override
-  String get lessonUnlockTip => 'ヒント：すぐに練習できるよう、キューブを手元に用意しましょう';
 
   @override
   String get scanPaintHint => '下で色を選び、ステッカーをタップして塗ります・面を長押しすると大きく編集できます';
@@ -3037,5 +2997,21 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String rateStars(int count) {
     return '星$countつ';
+  }
+
+  @override
+  String get homePlay3d => '3Dで遊ぶ';
+
+  @override
+  String get infoMore => 'くわしく';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '無料のレッスンと模様をあと$countつ開いています…',
+    );
+    return '$_temp0';
   }
 }

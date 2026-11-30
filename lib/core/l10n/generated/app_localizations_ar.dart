@@ -474,7 +474,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'من الوجه الأمامي، أمِل الجزء السفلي نحوك ليواجه الكاميرا.';
 
   @override
-  String get scanAlignHint => 'املأ الشبكة بالوجه، ثم اضغط زر الالتقاط.';
+  String get scanAlignHint => 'املأ الشبكة، ثم التقط';
 
   @override
   String get scanCapture => 'التقاط الوجه';
@@ -537,16 +537,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'هذه الملصقات تكوّن قطعًا غير موجودة في مكعب حقيقي.';
+      'تحقق من الملصقات الوامضة: ألوانها لا تتناسب معًا.';
 
   @override
-  String get scanIssueTwist => 'إحدى الزوايا ملتوية. تحقق من ملصقات الزوايا.';
+  String get scanIssueTwist =>
+      'تحقق من الملصقات الوامضة: تبدو إحدى الزوايا ملتوية.';
 
   @override
-  String get scanIssueFlip => 'إحدى الحواف مقلوبة. تحقق من ملصقات الحواف.';
+  String get scanIssueFlip =>
+      'تحقق من الملصقات الوامضة: تبدو إحدى الحواف مقلوبة.';
 
   @override
-  String get scanIssueParity => 'يبدو أن قطعتين متبادلتان.';
+  String get scanIssueParity =>
+      'تحقق من الملصقات الوامضة: تبدو قطعتان متبادلتين.';
 
   @override
   String get scanIssueUnavailable => 'فحص الألوان غير متاح على هذا الجهاز.';
@@ -2474,78 +2477,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'تبقّت $hours ساعة',
-      many: 'تبقّت $hours ساعة',
-      few: 'تبقّت $hours ساعات',
-      two: 'تبقّت ساعتان',
-      one: 'تبقّت ساعة واحدة',
-      zero: 'تبقّت $hours ساعة',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: 'تبقّت $minutes دقيقة',
-      many: 'تبقّت $minutes دقيقة',
-      few: 'تبقّت $minutes دقائق',
-      two: 'تبقّت دقيقتان',
-      one: 'تبقّت دقيقة واحدة',
-      zero: 'تبقّت $minutes دقيقة',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get lockedLabel => 'مقفل';
 
   @override
   String get unlockedLabel => 'مفتوح';
-
-  @override
-  String patternUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'شاهد فيديو قصيرًا واحدًا لفتح هذا النمط ودليله خطوة بخطوة لمدة $hours ساعة.',
-      many:
-          'شاهد فيديو قصيرًا واحدًا لفتح هذا النمط ودليله خطوة بخطوة لمدة $hours ساعة.',
-      few:
-          'شاهد فيديو قصيرًا واحدًا لفتح هذا النمط ودليله خطوة بخطوة لمدة $hours ساعات.',
-      two: 'شاهد فيديو قصيرًا واحدًا لفتح هذا النمط ودليله خطوة بخطوة لمدة ساعتين.',
-      one: 'شاهد فيديو قصيرًا واحدًا لفتح هذا النمط ودليله خطوة بخطوة لمدة ساعة واحدة.',
-      zero:
-          'شاهد فيديو قصيرًا واحدًا لفتح هذا النمط ودليله خطوة بخطوة لمدة $hours ساعة.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'شاهد فيديو قصيرًا واحدًا لفتح هذا الدرس متى شئت خلال الـ$hours ساعة القادمة.',
-      many:
-          'شاهد فيديو قصيرًا واحدًا لفتح هذا الدرس متى شئت خلال الـ$hours ساعة القادمة.',
-      few:
-          'شاهد فيديو قصيرًا واحدًا لفتح هذا الدرس متى شئت خلال الـ$hours ساعات القادمة.',
-      two: 'شاهد فيديو قصيرًا واحدًا لفتح هذا الدرس متى شئت خلال الساعتين القادمتين.',
-      one: 'شاهد فيديو قصيرًا واحدًا لفتح هذا الدرس متى شئت خلال الساعة القادمة.',
-      zero:
-          'شاهد فيديو قصيرًا واحدًا لفتح هذا الدرس متى شئت خلال الـ$hours ساعة القادمة.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'حلّ المكعبات الكبيرة';
@@ -2928,13 +2863,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingStart => 'لنبدأ';
 
   @override
-  String get onboardingWhatTitle => 'رفيقك في المكعبات';
+  String get onboardingWhatTitle => 'مكعبك، محلول في ثوانٍ.';
 
   @override
   String get onboardingWhatBody => 'حُلّ وتعلّم والعب بكل مكعب من 2×2 إلى 6×6.';
 
   @override
-  String get onboardingScanTitle => 'امسح وحُلّ في ثوانٍ';
+  String get onboardingScanTitle => 'وجّه، امسح، وانتهى!';
 
   @override
   String get onboardingScanBody => 'وجّه الكاميرا واتبع الحل ثلاثي الأبعاد.';
@@ -2958,15 +2893,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanEditManually => 'تصحيح الألوان يدويًا';
 
   @override
-  String get scanLightingHint =>
-      'ضع الوجه في منتصف الشبكة. استخدم إضاءة قوية ومتساوية وتجنّب الوهج.';
-
-  @override
   String get crownExplain =>
       'الطبقة شريحة أفقية واحدة من المكعب: الطبقة الأولى هي الطبقة البيضاء في الأسفل، والثانية هي الطبقة الوسطى، والثالثة هي الطبقة الصفراء في الأعلى.';
 
   @override
-  String get lessonObjectiveHeading => 'هدف التعلّم';
+  String get lessonObjectiveHeading => 'مهمتك';
 
   @override
   String get dirRowTop => 'الصف العلوي من الوجه الأمامي';
@@ -3110,7 +3041,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'بعض قطع الحواف لا يمكن أن توجد في مكعب حقيقي. تحقق من ملصقات الحواف المحددة.';
+      'تحقق من ملصقات الحواف الوامضة: ألوانها لا تتناسب.';
 
   @override
   String solveTitle(int size) {
@@ -3206,47 +3137,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'لا يحتوي التطبيق على خدمة خاصة به للإبلاغ عن الأعطال. إذا سمحت لهاتفك بمشاركة بيانات الاستخدام والتشخيص مع Google، فقد يتلقى Google Play تقارير الأعطال والأداء وفق سياسته الخاصة؛ ونحن لا نراها إلا كإحصاءات مجمّعة.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'شاهد فيديو قصيرًا لفتح هذا النمط لمدة $hours ساعة',
-      many: 'شاهد فيديو قصيرًا لفتح هذا النمط لمدة $hours ساعة',
-      few: 'شاهد فيديو قصيرًا لفتح هذا النمط لمدة $hours ساعات',
-      two: 'شاهد فيديو قصيرًا لفتح هذا النمط لمدة ساعتين',
-      one: 'شاهد فيديو قصيرًا لفتح هذا النمط لمدة ساعة واحدة',
-      zero: 'شاهد فيديو قصيرًا لفتح هذا النمط لمدة $hours ساعة',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'نصيحة: أثناء المشاهدة، أمسك مكعبك المحلول والأبيض في الأعلى';
-
-  @override
   String get patternPlaySteps => 'تشغيل خطوة بخطوة';
 
   @override
   String get patternPreviewHint => 'اسحب لتدوير النمط ورؤيته من كل الجهات';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'شاهد فيديو قصيرًا لفتح هذا الدرس لمدة $hours ساعة',
-      many: 'شاهد فيديو قصيرًا لفتح هذا الدرس لمدة $hours ساعة',
-      few: 'شاهد فيديو قصيرًا لفتح هذا الدرس لمدة $hours ساعات',
-      two: 'شاهد فيديو قصيرًا لفتح هذا الدرس لمدة ساعتين',
-      one: 'شاهد فيديو قصيرًا لفتح هذا الدرس لمدة ساعة واحدة',
-      zero: 'شاهد فيديو قصيرًا لفتح هذا الدرس لمدة $hours ساعة',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lessonUnlockTip => 'نصيحة: أبقِ مكعبك قريبًا لتتدرب معنا فورًا';
 
   @override
   String get scanPaintHint =>
@@ -3345,6 +3239,26 @@ class AppLocalizationsAr extends AppLocalizations {
       two: 'نجمتان',
       one: 'نجمة واحدة',
       zero: '$count نجمة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlay3d => 'العب بالأبعاد الثلاثية';
+
+  @override
+  String get infoMore => 'أخبرني المزيد';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'جارٍ فتح $count درس ونمط مجاني آخر…',
+      many: 'جارٍ فتح $count درسًا ونمطًا مجانيًا آخر…',
+      few: 'جارٍ فتح $count دروس وأنماط مجانية أخرى…',
+      two: 'جارٍ فتح درسين أو نمطين مجانيين آخرين…',
+      one: 'جارٍ فتح درس أو نمط مجاني آخر…',
     );
     return '$_temp0';
   }

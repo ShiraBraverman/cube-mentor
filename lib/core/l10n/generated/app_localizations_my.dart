@@ -474,8 +474,7 @@ class AppLocalizationsMy extends AppLocalizations {
       'ရှေ့မျက်နှာမှစ၍ အောက်မျက်နှာ ကင်မရာဘက် မူလာစေရန် သင့်ဘက်သို့ ငဲ့ပါ။';
 
   @override
-  String get scanAlignHint =>
-      'ဇယားကွက်ကို မျက်နှာဖြင့် ပြည့်အောင်ထားပြီး ရိုက်ခလုတ်ကို နှိပ်ပါ။';
+  String get scanAlignHint => 'ဇယားကွက်ကို ဖြည့်ပြီး ရိုက်ပါ';
 
   @override
   String get scanCapture => 'မျက်နှာကို ရိုက်ယူ';
@@ -535,18 +534,19 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'ဤစတစ်ကာများသည် တကယ့်ကုဗတွင် မရှိသော အပိုင်းများကို ဖြစ်စေသည်။';
+      'မှိတ်တုတ်မှိတ်တုတ် စတစ်ကာများကို စစ်ပါ- အရောင်များ မကိုက်ညီပါ။';
 
   @override
   String get scanIssueTwist =>
-      'ထောင့်တစ်ခု လှည့်နေသည်။ ထောင့်စတစ်ကာများကို စစ်ပါ။';
+      'မှိတ်တုတ်မှိတ်တုတ် စတစ်ကာများကို စစ်ပါ- ထောင့်တစ်ခု လှည့်နေပုံရသည်။';
 
   @override
   String get scanIssueFlip =>
-      'အနားတစ်ခု ပြောင်းပြန်ဖြစ်နေသည်။ အနားစတစ်ကာများကို စစ်ပါ။';
+      'မှိတ်တုတ်မှိတ်တုတ် စတစ်ကာများကို စစ်ပါ- အစွန်းတစ်ခု ပြောင်းပြန်ဖြစ်နေပုံရသည်။';
 
   @override
-  String get scanIssueParity => 'အပိုင်းနှစ်ခု နေရာလဲနေပုံရသည်။';
+  String get scanIssueParity =>
+      'မှိတ်တုတ်မှိတ်တုတ် စတစ်ကာများကို စစ်ပါ- အပိုင်းနှစ်ခု နေရာလဲနေပုံရသည်။';
 
   @override
   String get scanIssueUnavailable => 'ဤစက်တွင် အရောင်စစ်ဆေးခြင်း မရနိုင်ပါ။';
@@ -2460,30 +2460,10 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return '$hours နာရီ ကျန်သည်';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return '$minutes မိနစ် ကျန်သည်';
-  }
-
-  @override
   String get lockedLabel => 'သော့ခတ်ထားသည်';
 
   @override
   String get unlockedLabel => 'သော့ဖွင့်ထားသည်';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return 'ဤပုံစံနှင့် အဆင့်လိုက် လမ်းညွှန်ကို $hours နာရီ ဖွင့်ရန် ဗီဒီယိုတို ၁ ခု ကြည့်ပါ';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return 'ဤသင်ခန်းစာကို နောက် $hours နာရီအတွင်း ကြိုက်သလောက် ဖွင့်ရန် ဗီဒီယိုတို ၁ ခု ကြည့်ပါ';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'ကုဗကြီးများ ဖြေရှင်းရန်';
@@ -2849,13 +2829,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get onboardingStart => 'စတင်မည်';
 
   @override
-  String get onboardingWhatTitle => 'သင့်ကုဗ အဖော်';
+  String get onboardingWhatTitle => 'သင့်ကုဗ စက္ကန့်ပိုင်းအတွင်း ပြေလည်။';
 
   @override
   String get onboardingWhatBody => '2×2 မှ 6×6 အထိ ဖြေရှင်း၊ လေ့လာ၊ ကစားပါ။';
 
   @override
-  String get onboardingScanTitle => 'စက္ကန့်ပိုင်းအတွင်း စကင်ဖတ်ပြီး ဖြေရှင်း';
+  String get onboardingScanTitle => 'ချိန်၊ စကင်ဖတ်၊ ပြီးပြီ!';
 
   @override
   String get onboardingScanBody =>
@@ -2882,15 +2862,11 @@ class AppLocalizationsMy extends AppLocalizations {
   String get scanEditManually => 'အရောင်များကို လက်ဖြင့် ပြင်ရန်';
 
   @override
-  String get scanLightingHint =>
-      'မျက်နှာကို ဇယားကွက်အလယ်တွင် ထားပါ။ တောက်ပပြီး ညီညာသော အလင်းကို သုံးကာ အလင်းပြန်ခြင်းကို ရှောင်ပါ။';
-
-  @override
   String get crownExplain =>
       'အလွှာဆိုသည်မှာ ကုဗ၏ အလျားလိုက်အပိုင်းတစ်ခုဖြစ်သည်- ပထမအလွှာမှာ အောက်ခြေရှိ အဖြူအလွှာ၊ ဒုတိယမှာ အလယ်အလွှာ၊ တတိယမှာ အပေါ်ရှိ အဝါအလွှာ ဖြစ်သည်။';
 
   @override
-  String get lessonObjectiveHeading => 'သင်ယူမှု ရည်မှန်းချက်';
+  String get lessonObjectiveHeading => 'သင့်ရဲ့ မစ်ရှင်';
 
   @override
   String get dirRowTop => 'ရှေ့မျက်နှာ၏ အပေါ်တန်း';
@@ -3036,7 +3012,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'တကယ့်ကုဗတွင် မရှိနိုင်သော အစွန်းအပိုင်းအချို့ ရှိနေသည်။ အမှတ်အသားပြထားသော အစွန်းစတစ်ကာများကို စစ်ဆေးပါ။';
+      'မှိတ်တုတ်မှိတ်တုတ် အစွန်းစတစ်ကာများကို စစ်ပါ- အရောင် မကိုက်ညီပါ။';
 
   @override
   String solveTitle(int size) {
@@ -3133,29 +3109,11 @@ class AppLocalizationsMy extends AppLocalizations {
       'ဤအက်ပ်တွင် ကိုယ်ပိုင် ပျက်ကျမှု အစီရင်ခံသည့် ဝန်ဆောင်မှု မရှိပါ။ အသုံးပြုမှုနှင့် ချို့ယွင်းချက်ရှာဖွေမှု ဒေတာကို Google နှင့် မျှဝေရန် ဖုန်းကို ခွင့်ပြုထားလျှင် Google Play သည် ၎င်း၏ ကိုယ်ပိုင်မူဝါဒအတိုင်း ပျက်ကျမှုနှင့် စွမ်းဆောင်ရည် အစီရင်ခံစာများကို ရရှိနိုင်သည်။ ကျွန်ုပ်တို့သည် ၎င်းတို့ကို စုစုပေါင်း စာရင်းအင်းအဖြစ်သာ မြင်ရပါသည်။';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return 'ဤပုံစံကို $hours နာရီ ဖွင့်ရန် ဗီဒီယိုတိုတစ်ခု ကြည့်ပါ';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'အကြံပြုချက် − ကြည့်နေစဉ် ဖြေရှင်းပြီး ကုဗကို အဖြူရောင် အပေါ်ထားပြီး ကိုင်ထားပါ';
-
-  @override
   String get patternPlaySteps => 'အဆင့်လိုက် ဖွင့်ပြရန်';
 
   @override
   String get patternPreviewHint =>
       'ပုံစံကို လှည့်ပြီး ဘက်တိုင်းမှ ကြည့်ရန် ဆွဲပါ';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return 'ဤသင်ခန်းစာကို $hours နာရီ ဖွင့်ရန် ဗီဒီယိုတိုတစ်ခု ကြည့်ပါ';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'အကြံပြုချက် − လိုက်လုပ်နိုင်ရန် ကုဗကို အနားတွင် ထားပါ';
 
   @override
   String get scanPaintHint =>
@@ -3230,5 +3188,21 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String rateStars(int count) {
     return 'ကြယ် $count ပွင့်';
+  }
+
+  @override
+  String get homePlay3d => '3D ဖြင့် ကစားမယ်';
+
+  @override
+  String get infoMore => 'ထပ်သိချင်တယ်';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'အခမဲ့ သင်ခန်းစာနဲ့ ပုံစံ $count ခု ထပ်ဖွင့်နေသည်…',
+    );
+    return '$_temp0';
   }
 }

@@ -10,6 +10,7 @@ import '../../core/settings/clock.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
+import '../../shared/widgets/game_glyphs.dart';
 import '../home/home_controller.dart';
 import 'model/solve_record.dart';
 import 'model/timer_controller.dart';
@@ -27,7 +28,12 @@ class TimerScreen extends ConsumerStatefulWidget {
     required this.size,
     this.scramble,
     this.onSolved,
+    this.switcher,
   });
+
+  /// The Daily Challenge / Speed Timer switch under the title when hosted
+  /// in the Timer & Daily Challenge hub.
+  final PreferredSizeWidget? switcher;
 
   final int size;
 
@@ -135,7 +141,7 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
         showCelebration(
           context,
           message: AppLocalizations.of(context).timerNewPb,
-          icon: Icons.emoji_events_rounded,
+          glyph: Glyph.trophy,
           accent: AppColors.gold,
         );
       } else {
@@ -182,7 +188,10 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
         appBar: busy
             ? null
             : AppBar(
-                title: Text(l10n.timerTitle),
+                title: Text(
+                  widget.switcher == null ? l10n.timerTitle : l10n.homePractice,
+                ),
+                bottom: widget.switcher,
                 actions: [
                   IconButton(
                     key: const ValueKey('timer-inspection'),
@@ -254,8 +263,12 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
                       ),
                     ),
                     if (!busy) ...[
-                      _StatsRow(history: state.history),
-                      const SizedBox(height: AppSpace.sm),
+                      // Cubing jargon (ao5, PB, +2, DNF) waits until the
+                      // first timed solve is done.
+                      if (state.history.isNotEmpty) ...[
+                        _StatsRow(history: state.history),
+                        const SizedBox(height: AppSpace.sm),
+                      ],
                       if (state.last != null)
                         _LastSolveActions(size: _size, state: state),
                     ],
@@ -435,7 +448,7 @@ class _TimeDisplay extends StatelessWidget {
             key: const ValueKey('timer-new-pb'),
             label: l10n.timerNewPb,
             color: AppColors.gold,
-            icon: Icons.emoji_events_rounded,
+            glyph: Glyph.trophy,
           ),
         // The inspection ran out: the clock started on its own with +2.
         if (plus2)

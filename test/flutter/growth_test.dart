@@ -373,8 +373,7 @@ void main() {
     final granted = unlockWithFeedback(
       buildContext,
       widgetRef,
-      RewardFeature.pattern,
-      item: patternItem(3, 'cross'),
+      RewardFeature.bigCubeSolver,
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));

@@ -907,7 +907,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanAlignHint.
   ///
   /// In en, this message translates to:
-  /// **'Fill the grid with the face, then tap the shutter.'**
+  /// **'Fill the grid, then capture'**
   String get scanAlignHint;
 
   /// No description provided for @scanCapture.
@@ -997,25 +997,25 @@ abstract class AppLocalizations {
   /// No description provided for @scanIssuePieces.
   ///
   /// In en, this message translates to:
-  /// **'These stickers form pieces that don\'t exist on a real cube.'**
+  /// **'Check the blinking stickers: their colors don’t fit together.'**
   String get scanIssuePieces;
 
   /// No description provided for @scanIssueTwist.
   ///
   /// In en, this message translates to:
-  /// **'One corner is twisted. Check the corner stickers.'**
+  /// **'Check the blinking stickers: one corner looks twisted.'**
   String get scanIssueTwist;
 
   /// No description provided for @scanIssueFlip.
   ///
   /// In en, this message translates to:
-  /// **'One edge is flipped. Check the edge stickers.'**
+  /// **'Check the blinking stickers: one edge looks flipped.'**
   String get scanIssueFlip;
 
   /// No description provided for @scanIssueParity.
   ///
   /// In en, this message translates to:
-  /// **'Two pieces look swapped.'**
+  /// **'Check the blinking stickers: two pieces look swapped.'**
   String get scanIssueParity;
 
   /// No description provided for @scanIssueUnavailable.
@@ -4198,18 +4198,6 @@ abstract class AppLocalizations {
   /// **'{size} • {count, plural, =1{1 pattern} other{{count} patterns}}'**
   String patternsSizeChip(String size, int count);
 
-  /// Time left on a 24-hour rewarded unlock (a pattern or a lesson), in whole hours rounded up.
-  ///
-  /// In en, this message translates to:
-  /// **'{hours, plural, =1{1 hour left} other{{hours} hours left}}'**
-  String unlockHoursLeft(int hours);
-
-  /// Time left on a rewarded unlock during its last hour, in whole minutes rounded up.
-  ///
-  /// In en, this message translates to:
-  /// **'{minutes, plural, =1{1 minute left} other{{minutes} minutes left}}'**
-  String unlockMinutesLeft(int minutes);
-
   /// Screen-reader label of the closed padlock on content that needs a rewarded video.
   ///
   /// In en, this message translates to:
@@ -4221,18 +4209,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unlocked'**
   String get unlockedLabel;
-
-  /// Sheet text under a locked pattern preview: one rewarded video unlocks this one pattern.
-  ///
-  /// In en, this message translates to:
-  /// **'{hours, plural, =1{Watch 1 short video to unlock this pattern and its step-by-step guide for 1 hour.} other{Watch 1 short video to unlock this pattern and its step-by-step guide for {hours} hours.}}'**
-  String patternUnlockBody(int hours);
-
-  /// Sheet text before a locked Academy lesson: one rewarded video unlocks this one lesson.
-  ///
-  /// In en, this message translates to:
-  /// **'{hours, plural, =1{Watch 1 short video to open this lesson as often as you like for the next hour.} other{Watch 1 short video to open this lesson as often as you like for the next {hours} hours.}}'**
-  String lessonUnlockBody(int hours);
 
   /// Title of the sheet offering a rewarded video to unlock 4x4-6x6 solving.
   ///
@@ -4741,7 +4717,7 @@ abstract class AppLocalizations {
   /// First-launch intro, page 1 title: what CubeMentor is.
   ///
   /// In en, this message translates to:
-  /// **'Your cube companion'**
+  /// **'Your cube, solved in seconds.'**
   String get onboardingWhatTitle;
 
   /// First-launch intro, page 1 text.
@@ -4753,7 +4729,7 @@ abstract class AppLocalizations {
   /// First-launch intro, page 2 title: scanning and solving.
   ///
   /// In en, this message translates to:
-  /// **'Scan & solve in seconds'**
+  /// **'Point, scan, done!'**
   String get onboardingScanTitle;
 
   /// First-launch intro, page 2 text.
@@ -4798,12 +4774,6 @@ abstract class AppLocalizations {
   /// **'Fix colors by hand'**
   String get scanEditManually;
 
-  /// Always-visible capture advice over the camera view.
-  ///
-  /// In en, this message translates to:
-  /// **'Center the face in the grid. Use bright, even light and avoid glare.'**
-  String get scanLightingHint;
-
   /// Academy: one-sentence explanation of a crown (a horizontal layer) where crowns are first introduced.
   ///
   /// In en, this message translates to:
@@ -4813,7 +4783,7 @@ abstract class AppLocalizations {
   /// Heading of the learning-objective card at the start of an Academy lesson.
   ///
   /// In en, this message translates to:
-  /// **'Learning objective'**
+  /// **'Your Goal'**
   String get lessonObjectiveHeading;
 
   /// Move instruction: the U layer as seen on the front face.
@@ -5077,7 +5047,7 @@ abstract class AppLocalizations {
   /// Scan check, 4x4-6x6: an edge piece (wing) that cannot exist or appears twice.
   ///
   /// In en, this message translates to:
-  /// **'Some edge pieces can\'t exist on a real cube. Check the marked edge stickers.'**
+  /// **'Check the blinking edge stickers: their colors don’t fit.'**
   String get scanIssueEdges;
 
   /// Solver screen title when the cube comes from a scan or manual color entry.
@@ -5230,18 +5200,6 @@ abstract class AppLocalizations {
   /// **'The app has no crash-reporting service of its own. If you allowed your phone to share usage and diagnostics with Google, Google Play may receive crash and performance reports under its own policy; we only see them as aggregated statistics.'**
   String get privacyDiagnosticsBody;
 
-  /// Friendly offer on a pattern preview past the free starter patterns: one rewarded video unlocks it.
-  ///
-  /// In en, this message translates to:
-  /// **'{hours, plural, =1{Watch a short video to unlock this pattern for 1 hour} other{Watch a short video to unlock this pattern for {hours} hours}}'**
-  String patternUnlockPrompt(int hours);
-
-  /// Practical tip under the pattern unlock offer.
-  ///
-  /// In en, this message translates to:
-  /// **'Tip: Hold your solved cube with White on top while watching'**
-  String get patternUnlockTip;
-
   /// Button on a pattern preview opening its step-by-step guide.
   ///
   /// In en, this message translates to:
@@ -5253,18 +5211,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drag to turn the pattern and see every side'**
   String get patternPreviewHint;
-
-  /// Friendly offer on a lesson intro before the demo and practice: one rewarded video unlocks the lesson.
-  ///
-  /// In en, this message translates to:
-  /// **'{hours, plural, =1{Watch a short video to unlock this lesson for 1 hour} other{Watch a short video to unlock this lesson for {hours} hours}}'**
-  String lessonUnlockPrompt(int hours);
-
-  /// Practical tip under the lesson unlock offer.
-  ///
-  /// In en, this message translates to:
-  /// **'Tip: Keep your cube nearby so you can follow along'**
-  String get lessonUnlockTip;
 
   /// Hint under the scanned cube net: pick a palette color and tap stickers; long-press a face to zoom.
   ///
@@ -5385,6 +5331,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 star} other{{count} stars}}'**
   String rateStars(int count);
+
+  /// Prominent button under the home 3D cube that opens the 3D playground.
+  ///
+  /// In en, this message translates to:
+  /// **'Play in 3D'**
+  String get homePlay3d;
+
+  /// Tooltip / label of the round "?" button that shows a longer explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me more'**
+  String get infoMore;
+
+  /// Short toast while an ad plays before the next free Academy lessons and Pattern Library patterns open.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Unlocking 1 more free lesson or pattern…} other{Unlocking {count} more free lessons & patterns…}}'**
+  String freeEntriesUnlocking(int count);
 }
 
 class _AppLocalizationsDelegate

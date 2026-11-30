@@ -469,7 +469,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Từ mặt trước, nghiêng mặt dưới về phía bạn để nó hướng vào camera.';
 
   @override
-  String get scanAlignHint => 'Đặt mặt khối lấp đầy lưới, rồi chạm nút chụp.';
+  String get scanAlignHint => 'Lấp đầy lưới rồi chụp';
 
   @override
   String get scanCapture => 'Chụp mặt';
@@ -527,18 +527,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'Các miếng dán này tạo thành những viên không có trên khối thật.';
+      'Kiểm tra các miếng dán nhấp nháy: màu của chúng không khớp nhau.';
 
   @override
   String get scanIssueTwist =>
-      'Một góc bị xoắn. Hãy kiểm tra các miếng dán ở góc.';
+      'Kiểm tra các miếng dán nhấp nháy: một góc có vẻ bị xoắn.';
 
   @override
   String get scanIssueFlip =>
-      'Một cạnh bị lật. Hãy kiểm tra các miếng dán ở cạnh.';
+      'Kiểm tra các miếng dán nhấp nháy: một cạnh có vẻ bị lật.';
 
   @override
-  String get scanIssueParity => 'Hai viên có vẻ bị đổi chỗ.';
+  String get scanIssueParity =>
+      'Kiểm tra các miếng dán nhấp nháy: hai viên có vẻ bị đổi chỗ.';
 
   @override
   String get scanIssueUnavailable =>
@@ -2437,30 +2438,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return 'Còn $hours giờ';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return 'Còn $minutes phút';
-  }
-
-  @override
   String get lockedLabel => 'Đã khóa';
 
   @override
   String get unlockedLabel => 'Đã mở khóa';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return 'Xem 1 video ngắn để mở khóa hoa văn này và hướng dẫn từng bước trong $hours giờ.';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return 'Xem 1 video ngắn để mở bài học này bao nhiêu lần tùy thích trong $hours giờ tới.';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'Giải khối lớn';
@@ -2826,13 +2807,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingStart => 'Bắt đầu';
 
   @override
-  String get onboardingWhatTitle => 'Người bạn đồng hành với khối lập phương';
+  String get onboardingWhatTitle => 'Khối của bạn, giải xong trong vài giây.';
 
   @override
   String get onboardingWhatBody => 'Giải, học và chơi mọi khối từ 2×2 đến 6×6.';
 
   @override
-  String get onboardingScanTitle => 'Quét và giải trong vài giây';
+  String get onboardingScanTitle => 'Hướng camera, quét, xong!';
 
   @override
   String get onboardingScanBody => 'Hướng camera, làm theo lời giải 3D.';
@@ -2858,15 +2839,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanEditManually => 'Sửa màu thủ công';
 
   @override
-  String get scanLightingHint =>
-      'Đặt mặt khối vào giữa lưới. Dùng ánh sáng mạnh, đều và tránh lóa.';
-
-  @override
   String get crownExplain =>
       'Tầng là một lát nằm ngang của khối: tầng 1 là tầng trắng ở dưới, tầng 2 là tầng giữa và tầng 3 là tầng vàng ở trên.';
 
   @override
-  String get lessonObjectiveHeading => 'Mục tiêu bài học';
+  String get lessonObjectiveHeading => 'Nhiệm vụ của bạn';
 
   @override
   String get dirRowTop => 'Hàng trên của mặt trước';
@@ -3010,7 +2987,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'Một số viên cạnh không thể có trên khối thật. Hãy kiểm tra các miếng dán cạnh được đánh dấu.';
+      'Kiểm tra các miếng dán cạnh nhấp nháy: màu không khớp.';
 
   @override
   String solveTitle(int size) {
@@ -3106,28 +3083,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Ứng dụng không có dịch vụ báo cáo sự cố riêng. Nếu bạn cho phép điện thoại chia sẻ dữ liệu sử dụng và chẩn đoán với Google, Google Play có thể nhận báo cáo sự cố và hiệu năng theo chính sách riêng của họ; chúng tôi chỉ thấy chúng dưới dạng thống kê tổng hợp.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return 'Xem một video ngắn để mở khóa hoa văn này trong $hours giờ';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'Mẹo: Trong lúc xem, hãy cầm khối đã giải với mặt trắng ở trên';
-
-  @override
   String get patternPlaySteps => 'Phát từng bước';
 
   @override
   String get patternPreviewHint => 'Kéo để xoay hoa văn và ngắm mọi mặt';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return 'Xem một video ngắn để mở khóa bài học này trong $hours giờ';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'Mẹo: Để khối lập phương gần bên để luyện theo ngay';
 
   @override
   String get scanPaintHint =>
@@ -3200,5 +3159,21 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String rateStars(int count) {
     return '$count sao';
+  }
+
+  @override
+  String get homePlay3d => 'Chơi 3D';
+
+  @override
+  String get infoMore => 'Tìm hiểu thêm';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đang mở thêm $count bài học và hoa văn miễn phí…',
+    );
+    return '$_temp0';
   }
 }

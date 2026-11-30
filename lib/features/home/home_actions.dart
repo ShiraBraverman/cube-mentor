@@ -6,11 +6,13 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/cube_icons/cube_icons.dart';
+import '../../shared/widgets/game_glyphs.dart';
 import '../academy/academy_screen.dart';
 import '../academy/model/academy_progress.dart';
 import '../academy/model/lesson_catalog.dart';
 import '../daily/daily_controller.dart';
 import '../patterns/patterns_screen.dart';
+import '../scanner/camera/camera_scan_view.dart';
 import '../scanner/scanner_screen.dart';
 import '../train/train_screen.dart';
 import 'home_controller.dart';
@@ -62,7 +64,7 @@ class HomeActionGrid extends ConsumerWidget {
               accent: AppColors.accent,
               // The hero action: accent border, tint and glow draw the eye.
               primary: true,
-              onTap: () => showScanSolveSheet(context, size),
+              onTap: () => openScanSolve(context, size),
             ),
             HomeActionCard(
               key: const ValueKey('home-academy'),
@@ -101,11 +103,9 @@ class HomeActionGrid extends ConsumerWidget {
                   : l10n.homeDailyAwaits,
               subtitleKey: const ValueKey('home-daily-streak'),
               subtitleColor: AppColors.danger,
-              // The streak reads "🔥 4 days"; the flame is an icon so it
-              // renders the same on every device.
-              subtitleIcon: streak > 0
-                  ? Icons.local_fire_department_rounded
-                  : null,
+              // The streak reads "<flame> 4 days"; the flame is a painted
+              // glyph so it renders the same on every device.
+              subtitleGlyph: streak > 0 ? Glyph.flame : null,
               badge: l10n.cubeSizeLabel(kDailySize),
               accent: AppColors.danger,
               onTap: () => open(TrainScreen(size: size)),
@@ -130,7 +130,7 @@ class HomeActionCard extends StatelessWidget {
     this.subtitle,
     this.subtitleKey,
     this.subtitleColor,
-    this.subtitleIcon,
+    this.subtitleGlyph,
     this.badge,
     this.badgeKey,
     this.semanticBadge,
@@ -147,8 +147,8 @@ class HomeActionCard extends StatelessWidget {
   /// Color of [subtitle]; secondary text by default.
   final Color? subtitleColor;
 
-  /// Small icon before [subtitle], e.g. the streak flame.
-  final IconData? subtitleIcon;
+  /// Small painted emblem before [subtitle], e.g. the streak flame.
+  final Glyph? subtitleGlyph;
 
   /// A small pill beside the icon, e.g. "3×3" or the lesson count.
   final String? badge;
@@ -225,8 +225,8 @@ class HomeActionCard extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (subtitleIcon case final glyph?) ...[
-                      Icon(
+                    if (subtitleGlyph case final glyph?) ...[
+                      GameGlyph(
                         glyph,
                         size: 16,
                         color: subtitleColor ?? AppColors.textSecondary,
@@ -285,6 +285,19 @@ class _SizeBadge extends StatelessWidget {
             ?.copyWith(color: color, fontWeight: FontWeight.w800),
       ),
     );
+  }
+}
+
+/// Scan & Solve from the home screen: straight into the camera scanner
+/// (manual color entry is one tap away inside it). Only a device without a
+/// usable camera gets the [showScanSolveSheet] picker instead.
+void openScanSolve(BuildContext context, int size) {
+  if (CameraScanView.supported) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => ScannerScreen(size: size)));
+  } else {
+    showScanSolveSheet(context, size);
   }
 }
 

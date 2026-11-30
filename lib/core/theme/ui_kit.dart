@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../cube/cube_state.dart';
+import '../../shared/widgets/game_glyphs.dart';
 import 'app_colors.dart';
 
 /// Shared building blocks so every screen uses the same header, badge,
@@ -83,13 +84,17 @@ class SectionHeader extends StatelessWidget {
 class AccentIcon extends StatelessWidget {
   const AccentIcon({
     super.key,
-    required this.icon,
+    this.icon,
+    this.glyph,
     required this.color,
     this.size = 52,
     this.glow = false,
-  });
+  }) : assert(icon != null || glyph != null);
 
-  final IconData icon;
+  final IconData? icon;
+
+  /// A custom-painted emblem, drawn in place of [icon].
+  final Glyph? glyph;
   final Color color;
   final double size;
   final bool glow;
@@ -120,7 +125,11 @@ class AccentIcon extends StatelessWidget {
               ]
             : null,
       ),
-      child: Icon(icon, color: color, size: size * 0.48),
+      child: glyph != null
+          ? Center(
+              child: GameGlyph(glyph!, color: color, size: size * 0.56),
+            )
+          : Icon(icon, color: color, size: size * 0.48),
     );
   }
 }
@@ -132,12 +141,16 @@ class AppPill extends StatelessWidget {
     required this.label,
     this.color = AppColors.textSecondary,
     this.icon,
+    this.glyph,
     this.filled = false,
   });
 
   final String label;
   final Color color;
   final IconData? icon;
+
+  /// A custom-painted emblem before the label, in place of [icon].
+  final Glyph? glyph;
   final bool filled;
 
   @override
@@ -164,7 +177,10 @@ class AppPill extends StatelessWidget {
           return Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[
+              if (glyph case final g?) ...[
+                GameGlyph(g, size: 15, color: ink),
+                const SizedBox(width: 4),
+              ] else if (icon != null) ...[
                 Icon(icon, size: 14, color: ink),
                 const SizedBox(width: 4),
               ],

@@ -680,13 +680,10 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('pattern-kilt')));
       await _advance(tester, 8);
-      expect(
-        find.byKey(const ValueKey('pattern-unlock-offer')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('pattern-play')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'pattern preview');
-      // The big-cube and lesson unlock sheets (longest bodies).
-      for (final big in [true, false]) {
+      // The big-cube unlock sheet (the longest body).
+      for (final big in [true]) {
         await show(
           Scaffold(
             body: Align(
@@ -698,9 +695,7 @@ void main() {
                     title: big
                         ? l10n.bigCubeUnlockTitle
                         : lessonTitle(l10n, 'yellowCorners'),
-                    body: big
-                        ? l10n.bigCubeUnlockBody(24)
-                        : l10n.lessonUnlockBody(24),
+                    body: l10n.bigCubeUnlockBody(24),
                   );
                 },
               ),

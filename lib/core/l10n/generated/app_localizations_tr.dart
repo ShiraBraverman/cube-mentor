@@ -472,7 +472,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ön yüzden başlayarak alt yüzü kameraya bakacak şekilde kendine doğru eğ.';
 
   @override
-  String get scanAlignHint => 'Izgarayı yüzle doldur, sonra deklanşöre dokun.';
+  String get scanAlignHint => 'Izgarayı doldur, sonra çek';
 
   @override
   String get scanCapture => 'Yüzü yakala';
@@ -532,16 +532,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'Bu etiketler gerçek bir küpte bulunmayan parçalar oluşturuyor.';
+      'Yanıp sönen etiketleri kontrol et: renkleri birbirine uymuyor.';
 
   @override
-  String get scanIssueTwist => 'Bir köşe dönük. Köşe etiketlerini kontrol et.';
+  String get scanIssueTwist =>
+      'Yanıp sönen etiketleri kontrol et: bir köşe dönük görünüyor.';
 
   @override
-  String get scanIssueFlip => 'Bir kenar ters. Kenar etiketlerini kontrol et.';
+  String get scanIssueFlip =>
+      'Yanıp sönen etiketleri kontrol et: bir kenar ters görünüyor.';
 
   @override
-  String get scanIssueParity => 'İki parça yer değiştirmiş görünüyor.';
+  String get scanIssueParity =>
+      'Yanıp sönen etiketleri kontrol et: iki parça yer değiştirmiş gibi.';
 
   @override
   String get scanIssueUnavailable => 'Renk kontrolü bu cihazda kullanılamıyor.';
@@ -2442,30 +2445,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return '$hours saat kaldı';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return '$minutes dakika kaldı';
-  }
-
-  @override
   String get lockedLabel => 'Kilitli';
 
   @override
   String get unlockedLabel => 'Kilidi açık';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return 'Bu desenin ve adım adım rehberinin kilidini $hours saatliğine açmak için 1 kısa video izle.';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return 'Bu dersi önümüzdeki $hours saat boyunca istediğin kadar açmak için 1 kısa video izle.';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'Büyük küpleri çöz';
@@ -2831,14 +2814,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingStart => 'Başlayalım';
 
   @override
-  String get onboardingWhatTitle => 'Küp arkadaşın';
+  String get onboardingWhatTitle => 'Küpün saniyeler içinde çözülür.';
 
   @override
   String get onboardingWhatBody =>
       '2×2’den 6×6’ya her küpü çöz, öğren ve oyna.';
 
   @override
-  String get onboardingScanTitle => 'Saniyeler içinde tara ve çöz';
+  String get onboardingScanTitle => 'Doğrult, tara, bitti!';
 
   @override
   String get onboardingScanBody => 'Kamerayı tut, 3D çözümü takip et.';
@@ -2863,15 +2846,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanEditManually => 'Renkleri elle düzelt';
 
   @override
-  String get scanLightingHint =>
-      'Yüzü ızgaranın ortasına getir. Parlak ve eşit ışık kullan, parlamadan kaçın.';
-
-  @override
   String get crownExplain =>
       'Katman, küpün yatay bir dilimidir: birinci katman alttaki beyaz katman, ikincisi orta katman, üçüncüsü üstteki sarı katmandır.';
 
   @override
-  String get lessonObjectiveHeading => 'Öğrenme hedefi';
+  String get lessonObjectiveHeading => 'Görevin';
 
   @override
   String get dirRowTop => 'Ön yüzün üst sırası';
@@ -3016,7 +2995,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'Bazı kenar parçaları gerçek bir küpte olamaz. İşaretli kenar etiketlerini kontrol et.';
+      'Yanıp sönen kenar etiketlerini kontrol et: renkleri uymuyor.';
 
   @override
   String solveTitle(int size) {
@@ -3112,29 +3091,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Uygulamanın kendine ait bir çökme raporlama hizmeti yoktur. Telefonunuzun kullanım ve teşhis verilerini Google ile paylaşmasına izin verdiyseniz Google Play kendi politikasına göre çökme ve performans raporları alabilir; biz bunları yalnızca toplu istatistik olarak görürüz.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return 'Bu desenin kilidini $hours saatliğine açmak için kısa bir video izle';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'İpucu: İzlerken çözülmüş küpünü beyaz üstte olacak şekilde tut';
-
-  @override
   String get patternPlaySteps => 'Adım adım oynat';
 
   @override
   String get patternPreviewHint =>
       'Deseni döndürüp her yüzünü görmek için sürükle';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return 'Bu dersin kilidini $hours saatliğine açmak için kısa bir video izle';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'İpucu: Hemen eşlik edebilmek için küpünü yakınında tut';
 
   @override
   String get scanPaintHint =>
@@ -3207,5 +3168,21 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String rateStars(int count) {
     return '$count yıldız';
+  }
+
+  @override
+  String get homePlay3d => '3D oyna';
+
+  @override
+  String get infoMore => 'Daha fazlası';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ücretsiz ders ve desen daha açılıyor…',
+    );
+    return '$_temp0';
   }
 }

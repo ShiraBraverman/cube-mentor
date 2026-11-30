@@ -7,6 +7,8 @@ import '../../../core/settings/intro_preference.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/glass.dart';
 import '../../../core/theme/sticker_palette.dart';
+import '../../../shared/widgets/game_glyphs.dart';
+import '../../../shared/widgets/info_button.dart';
 import '../../solver_3d/interaction/eager_pan.dart';
 import '../../solver_3d/render/cube_painter.dart';
 import '../model/lesson.dart';
@@ -235,19 +237,14 @@ class LessonIntroCard extends StatefulWidget {
     required this.onStart,
     this.previewHeight = 200,
     this.objective = false,
-    this.startOffer,
   });
 
   final Lesson lesson;
   final VoidCallback onStart;
   final double previewHeight;
 
-  /// Shown in place of the start button while the step into the demo and
-  /// practice still needs a short video (e.g. a RewardOfferCard).
-  final Widget? startOffer;
-
-  /// Inside an Academy lesson: the goal reads as a gold "Learning
-  /// objective" (what you will learn), unlike the solver's "What's the
+  /// Inside an Academy lesson: the goal reads as a gold "Your Goal" with a
+  /// target (what you will do), unlike the solver's "What's the
   /// goal?" card for the step being solved.
   final bool objective;
 
@@ -350,14 +347,29 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _Heading(
-                        icon: widget.objective
-                            ? Icons.school_rounded
-                            : Icons.flag_rounded,
-                        text: widget.objective
-                            ? l10n.lessonObjectiveHeading
-                            : l10n.introGoalHeading,
-                        color: widget.objective ? AppColors.gold : null,
+                      // "Your Goal" with a target, and a "?" that opens the
+                      // hold / how / why details.
+                      Row(
+                        children: [
+                          Expanded(
+                            child: _Heading(
+                              glyph: widget.objective ? Glyph.target : null,
+                              icon: Icons.flag_rounded,
+                              text: widget.objective
+                                  ? l10n.lessonObjectiveHeading
+                                  : l10n.introGoalHeading,
+                              color: widget.objective ? AppColors.gold : null,
+                            ),
+                          ),
+                          InfoToggleButton(
+                            key: const ValueKey('intro-details-toggle'),
+                            open: _details,
+                            color: widget.objective
+                                ? AppColors.gold
+                                : AppColors.accent,
+                            onTap: () => setState(() => _details = !_details),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -367,11 +379,6 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
                       ),
                       // Cubing words in plain language (e.g. the daisy).
                       GlossaryNote(lessonId: id),
-                      const SizedBox(height: 4),
-                      _DetailsToggle(
-                        open: _details,
-                        onTap: () => setState(() => _details = !_details),
-                      ),
                       AnimatedSize(
                         duration: const Duration(milliseconds: 200),
                         curve: Curves.easeOutCubic,
@@ -448,77 +455,30 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
           ),
         ),
         const SizedBox(height: 12),
-        if (widget.startOffer case final offer?)
-          offer
-        else
-          FilledButton.icon(
-            key: const ValueKey('intro-start'),
-            style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
-            onPressed: widget.onStart,
-            icon: const Icon(Icons.play_arrow_rounded),
-            label: Text(l10n.introStart, textAlign: TextAlign.center),
-          ),
+        FilledButton.icon(
+          key: const ValueKey('intro-start'),
+          style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
+          onPressed: widget.onStart,
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: Text(l10n.introStart, textAlign: TextAlign.center),
+        ),
       ],
     );
   }
 }
 
-/// The "How and why" toggle opening the intro's details.
-class _DetailsToggle extends StatelessWidget {
-  const _DetailsToggle({required this.open, required this.onTap});
-
-  final bool open;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Semantics(
-      button: true,
-      expanded: open,
-      child: InkWell(
-        key: const ValueKey('intro-details-toggle'),
-        borderRadius: BorderRadius.circular(8),
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 44),
-          child: Row(
-            children: [
-              const Icon(
-                Icons.lightbulb_rounded,
-                size: 18,
-                color: AppColors.accent,
-              ),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  l10n.introDetailsToggle,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    color: AppColors.accent,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ),
-              AnimatedRotation(
-                turns: open ? 0.5 : 0,
-                duration: const Duration(milliseconds: 200),
-                child: const Icon(
-                  Icons.keyboard_arrow_down_rounded,
-                  color: AppColors.accent,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class _Heading extends StatelessWidget {
-  const _Heading({required this.icon, required this.text, this.color});
+  const _Heading({
+    required this.icon,
+    required this.text,
+    this.color,
+    this.glyph,
+  });
 
   final IconData icon;
+
+  /// A painted emblem drawn in place of [icon].
+  final Glyph? glyph;
   final String text;
 
   /// Defaults to the accent.
@@ -528,7 +488,10 @@ class _Heading extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: color ?? AppColors.accent),
+        if (glyph case final g?)
+          GameGlyph(g, size: 22, color: color ?? AppColors.accent)
+        else
+          Icon(icon, size: 18, color: color ?? AppColors.accent),
         const SizedBox(width: 6),
         Expanded(
           child: Text(

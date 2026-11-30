@@ -10,6 +10,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/glass.dart';
 import '../../../core/theme/sticker_palette.dart';
 import '../../../core/theme/ui_kit.dart';
+import '../../../shared/widgets/game_glyphs.dart';
+import '../../../shared/widgets/sticker_burst.dart';
 import '../../../shared/widgets/cube_icons/cube_icons.dart';
 import '../../academy/widgets/hold_prompt.dart';
 
@@ -179,12 +181,16 @@ class GuidedSolvedDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Cube-sticker confetti bursts out of the badge.
               const Center(
-                child: CubeIconTile(
-                  accent: AppColors.gold,
-                  size: 84,
-                  glow: true,
-                  child: AnimatedSolveCubeIcon(),
+                child: StickerBurst(
+                  spread: 2.2,
+                  child: CubeIconTile(
+                    accent: AppColors.gold,
+                    size: 84,
+                    glow: true,
+                    child: AnimatedSolveCubeIcon(),
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpace.md),
@@ -301,7 +307,11 @@ class SolvedCelebrationDialog extends StatelessWidget {
                   minimumSize: const Size.fromHeight(50),
                 ),
                 onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.celebration_rounded),
+                icon: const GameGlyph(
+                  Glyph.burst,
+                  size: 22,
+                  color: AppColors.onAccent,
+                ),
                 label: Text(
                   l10n.celebrationContinue,
                   textAlign: TextAlign.center,

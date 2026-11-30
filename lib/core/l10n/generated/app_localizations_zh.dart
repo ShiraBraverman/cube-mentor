@@ -441,7 +441,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanHintDown => '从前面开始，把底面朝你翻转，让它对准相机。';
 
   @override
-  String get scanAlignHint => '让这一面填满网格，然后点按快门。';
+  String get scanAlignHint => '填满网格，然后拍摄';
 
   @override
   String get scanCapture => '拍摄此面';
@@ -495,16 +495,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanIssueCenters => '有两个中心块颜色相同。';
 
   @override
-  String get scanIssuePieces => '这些贴纸组成了真实魔方上不存在的块。';
+  String get scanIssuePieces => '检查闪烁的贴纸：它们的颜色对不上。';
 
   @override
-  String get scanIssueTwist => '有一个角块被扭转了。请检查角块贴纸。';
+  String get scanIssueTwist => '检查闪烁的贴纸：有一个角块好像被扭转了。';
 
   @override
-  String get scanIssueFlip => '有一个棱块被翻转了。请检查棱块贴纸。';
+  String get scanIssueFlip => '检查闪烁的贴纸：有一个棱块好像翻转了。';
 
   @override
-  String get scanIssueParity => '似乎有两个块被互换了。';
+  String get scanIssueParity => '检查闪烁的贴纸：好像有两个块互换了。';
 
   @override
   String get scanIssueUnavailable => '此设备无法进行颜色检查。';
@@ -2266,30 +2266,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return '剩余 $hours 小时';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return '剩余 $minutes 分钟';
-  }
-
-  @override
   String get lockedLabel => '已锁定';
 
   @override
   String get unlockedLabel => '已解锁';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return '观看 1 个短视频，即可解锁此图案及其分步指南 $hours 小时。';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return '观看 1 个短视频，即可在接下来的 $hours 小时内随时打开本课。';
-  }
 
   @override
   String get bigCubeUnlockTitle => '还原高阶魔方';
@@ -2648,13 +2628,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingStart => '开始使用';
 
   @override
-  String get onboardingWhatTitle => '你的魔方好帮手';
+  String get onboardingWhatTitle => '你的魔方，几秒还原。';
 
   @override
   String get onboardingWhatBody => '从 2×2 到 6×6，还原、学习、畅玩。';
 
   @override
-  String get onboardingScanTitle => '几秒钟扫描并还原';
+  String get onboardingScanTitle => '对准，扫描，搞定！';
 
   @override
   String get onboardingScanBody => '对准相机，跟着 3D 解法走。';
@@ -2678,13 +2658,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanEditManually => '手动修正颜色';
 
   @override
-  String get scanLightingHint => '让这个面位于网格中央。使用明亮均匀的光线，避免反光。';
-
-  @override
   String get crownExplain => '层就是魔方的一个水平层：第一层是底部的白色层，第二层是中间层，第三层是顶部的黄色层。';
 
   @override
-  String get lessonObjectiveHeading => '学习目标';
+  String get lessonObjectiveHeading => '你的任务';
 
   @override
   String get dirRowTop => '前面的顶行';
@@ -2822,7 +2799,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanIssueInnerCenters => '部分中心贴纸看起来不对：每种颜色的中心块数量应相同。';
 
   @override
-  String get scanIssueEdges => '有些棱块在真实魔方上不可能存在。请检查标记的棱块贴纸。';
+  String get scanIssueEdges => '检查闪烁的棱块贴纸：颜色对不上。';
 
   @override
   String solveTitle(int size) {
@@ -2913,26 +2890,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '本应用没有自己的崩溃报告服务。如果你允许手机与 Google 共享使用情况和诊断数据，Google Play 可能会按其自身政策接收崩溃和性能报告；我们只能看到汇总的统计数据。';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return '观看一个短视频，即可解锁此图案 $hours 小时';
-  }
-
-  @override
-  String get patternUnlockTip => '小贴士：观看时，把还原好的魔方白色朝上拿好';
-
-  @override
   String get patternPlaySteps => '分步播放';
 
   @override
   String get patternPreviewHint => '拖动可旋转图案，从各个角度欣赏';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return '观看一个短视频，即可解锁本课 $hours 小时';
-  }
-
-  @override
-  String get lessonUnlockTip => '小贴士：把魔方放在手边，随时跟着练习';
 
   @override
   String get scanPaintHint => '在下方选一种颜色，再点按色块涂色 · 长按一个面可放大编辑';
@@ -2998,6 +2959,22 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String rateStars(int count) {
     return '$count 颗星';
+  }
+
+  @override
+  String get homePlay3d => '3D 畅玩';
+
+  @override
+  String get infoMore => '了解更多';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '正在再解锁 $count 个免费课程和图案…',
+    );
+    return '$_temp0';
   }
 }
 
@@ -3437,7 +3414,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get scanHintDown => '從前面開始，把底面朝你傾斜，讓它面向相機。';
 
   @override
-  String get scanAlignHint => '讓這一面填滿格線，然後點快門。';
+  String get scanAlignHint => '填滿格線，然後拍攝';
 
   @override
   String get scanCapture => '拍下這一面';
@@ -3491,16 +3468,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get scanIssueCenters => '有兩個中心塊顏色相同。';
 
   @override
-  String get scanIssuePieces => '這些貼紙組成了真實方塊上不存在的塊。';
+  String get scanIssuePieces => '檢查閃爍的貼紙：它們的顏色對不上。';
 
   @override
-  String get scanIssueTwist => '有一個角塊被轉歪了。請檢查角塊貼紙。';
+  String get scanIssueTwist => '檢查閃爍的貼紙：有一個角塊好像轉歪了。';
 
   @override
-  String get scanIssueFlip => '有一個邊塊被翻轉了。請檢查邊塊貼紙。';
+  String get scanIssueFlip => '檢查閃爍的貼紙：有一個邊塊好像翻轉了。';
 
   @override
-  String get scanIssueParity => '有兩個塊似乎互換了。';
+  String get scanIssueParity => '檢查閃爍的貼紙：好像有兩個塊互換了。';
 
   @override
   String get scanIssueUnavailable => '此裝置無法檢查顏色。';
@@ -5276,30 +5253,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return '剩餘 $hours 小時';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return '剩餘 $minutes 分鐘';
-  }
-
-  @override
   String get lockedLabel => '已鎖定';
 
   @override
   String get unlockedLabel => '已解鎖';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return '觀看 1 支短片，即可解鎖此花式及其逐步教學 $hours 小時。';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return '觀看 1 支短片，即可在接下來的 $hours 小時內隨時開啟本課。';
-  }
 
   @override
   String get bigCubeUnlockTitle => '解開高階方塊';
@@ -5658,13 +5615,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get onboardingStart => '開始使用';
 
   @override
-  String get onboardingWhatTitle => '你的魔術方塊好幫手';
+  String get onboardingWhatTitle => '你的方塊，幾秒還原。';
 
   @override
   String get onboardingWhatBody => '從 2×2 到 6×6，解開、學習、盡情玩。';
 
   @override
-  String get onboardingScanTitle => '幾秒鐘掃描並解開';
+  String get onboardingScanTitle => '對準、掃描、搞定！';
 
   @override
   String get onboardingScanBody => '對準相機，跟著 3D 解法走。';
@@ -5688,13 +5645,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get scanEditManually => '手動修正顏色';
 
   @override
-  String get scanLightingHint => '讓這一面位於格線中央。使用明亮均勻的光線，避免反光。';
-
-  @override
   String get crownExplain => '層就是方塊的一個水平層：第一層是底部的白色層，第二層是中間層，第三層是頂部的黃色層。';
 
   @override
-  String get lessonObjectiveHeading => '學習目標';
+  String get lessonObjectiveHeading => '你的任務';
 
   @override
   String get dirRowTop => '前面的頂排';
@@ -5832,7 +5786,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get scanIssueInnerCenters => '部分中心貼紙看起來不對：每種顏色的中心塊數量應該相同。';
 
   @override
-  String get scanIssueEdges => '有些邊塊在真實方塊上不可能存在。請檢查標記的邊塊貼紙。';
+  String get scanIssueEdges => '檢查閃爍的邊塊貼紙：顏色對不上。';
 
   @override
   String solveTitle(int size) {
@@ -5923,26 +5877,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '本應用程式沒有自己的當機回報服務。如果你允許手機與 Google 分享使用情形和診斷資料，Google Play 可能會依其自身政策接收當機與效能報告；我們只會看到彙總的統計資料。';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return '觀看一支短片，即可解鎖此花式 $hours 小時';
-  }
-
-  @override
-  String get patternUnlockTip => '小提示：觀看時，把解開的方塊白色朝上拿好';
-
-  @override
   String get patternPlaySteps => '逐步播放';
 
   @override
   String get patternPreviewHint => '拖曳即可旋轉花式，從每個角度欣賞';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return '觀看一支短片，即可解鎖本課 $hours 小時';
-  }
-
-  @override
-  String get lessonUnlockTip => '小提示：把方塊放在手邊，隨時跟著練習';
 
   @override
   String get scanPaintHint => '在下方選一種顏色，再點按貼紙上色 · 長按一個面可放大編輯';
@@ -6008,5 +5946,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String rateStars(int count) {
     return '$count 顆星';
+  }
+
+  @override
+  String get homePlay3d => '3D 暢玩';
+
+  @override
+  String get infoMore => '了解更多';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '正在再解鎖 $count 個免費課程與圖案…',
+    );
+    return '$_temp0';
   }
 }

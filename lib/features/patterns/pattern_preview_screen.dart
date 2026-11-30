@@ -1,9 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/ads/ad_config.dart';
-import '../../core/ads/reward_gate.dart';
-import '../../core/ads/reward_prompt.dart';
 import '../../core/cube/cube_state.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
@@ -35,9 +32,8 @@ void openPatternGuide(BuildContext context, CubePattern pattern, int size) {
 }
 
 /// The large 3D preview of one pattern, open to everyone: drag to turn the
-/// finished pattern and look at every side. The step-by-step guide sits in
-/// the action area below; past the free starter patterns it asks, in a
-/// friendly way, for one short video that opens the pattern for 24 hours.
+/// finished pattern and look at every side. The step-by-step guide button
+/// sits below, always open.
 class PatternPreviewScreen extends ConsumerStatefulWidget {
   const PatternPreviewScreen({
     super.key,
@@ -49,7 +45,7 @@ class PatternPreviewScreen extends ConsumerStatefulWidget {
   final CubePattern pattern;
   final int size;
 
-  /// Position of the pattern on its size page (the first ones are free).
+  /// Position of the pattern on its size page.
   final int index;
 
   @override
@@ -70,33 +66,10 @@ class _PatternPreviewScreenState extends ConsumerState<PatternPreviewScreen> {
     super.dispose();
   }
 
-  String get _item => patternItem(widget.size, widget.pattern.id);
-
-  Future<void> _unlockAndPlay() async {
-    final granted = await unlockWithFeedback(
-      context,
-      ref,
-      RewardFeature.pattern,
-      item: _item,
-    );
-    if (granted && mounted) {
-      openPatternGuide(context, widget.pattern, widget.size);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    // Rebuild once the pattern gets unlocked.
-    ref.watch(rewardGateProvider);
-    final gate = ref.read(rewardGateProvider.notifier);
-    final gated = patternNeedsUnlock(widget.size, widget.index);
-    final locked =
-        gated && !gate.isUnlocked(RewardFeature.pattern, item: _item);
-    final timeLeft = gated
-        ? gate.timeLeft(RewardFeature.pattern, item: _item)
-        : null;
     final pattern = widget.pattern;
     final subtitle = patternSubtitle(l10n, pattern.id);
     final moves = pattern.movesFor(widget.size).length;
@@ -166,42 +139,27 @@ class _PatternPreviewScreenState extends ConsumerState<PatternPreviewScreen> {
                         ),
                       ),
                     Text(
-                      timeLeft == null
-                          ? l10n.solveSummary(moves)
-                          : unlockTimeLeftLabel(l10n, timeLeft),
+                      l10n.solveSummary(moves),
                       key: const ValueKey('pattern-preview-summary'),
                       textAlign: TextAlign.center,
                       style: textTheme.bodyMedium?.copyWith(
-                        color: timeLeft == null
-                            ? AppColors.textSecondary
-                            : AppColors.accentSecondary,
+                        color: AppColors.textSecondary,
                       ),
                     ),
                     const SizedBox(height: AppSpace.sm),
-                    if (locked)
-                      RewardOfferCard(
-                        key: const ValueKey('pattern-unlock-offer'),
-                        prompt: l10n.patternUnlockPrompt(
-                          AdConfig.itemUnlockDuration.inHours,
-                        ),
-                        tip: l10n.patternUnlockTip,
-                        buttonKey: const ValueKey('pattern-unlock-watch'),
-                        onWatch: _unlockAndPlay,
-                      )
-                    else
-                      FilledButton.icon(
-                        key: const ValueKey('pattern-play'),
-                        style: FilledButton.styleFrom(
-                          minimumSize: const Size.fromHeight(52),
-                        ),
-                        onPressed: () =>
-                            openPatternGuide(context, pattern, widget.size),
-                        icon: const Icon(Icons.play_arrow_rounded),
-                        label: Text(
-                          l10n.patternPlaySteps,
-                          textAlign: TextAlign.center,
-                        ),
+                    FilledButton.icon(
+                      key: const ValueKey('pattern-play'),
+                      style: FilledButton.styleFrom(
+                        minimumSize: const Size.fromHeight(52),
                       ),
+                      onPressed: () =>
+                          openPatternGuide(context, pattern, widget.size),
+                      icon: const Icon(Icons.play_arrow_rounded),
+                      label: Text(
+                        l10n.patternPlaySteps,
+                        textAlign: TextAlign.center,
+                      ),
+                    ),
                   ],
                 ),
               ),

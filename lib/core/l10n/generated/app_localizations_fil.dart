@@ -478,8 +478,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Mula sa harap, ikiling ang ibaba papunta sa iyo para humarap ito sa camera.';
 
   @override
-  String get scanAlignHint =>
-      'Punuin ang grid ng mukha ng cube, saka i-tap ang shutter.';
+  String get scanAlignHint => 'Punuin ang grid, saka kunan';
 
   @override
   String get scanCapture => 'Kunan ang mukha';
@@ -539,18 +538,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'Bumubuo ang mga sticker na ito ng mga pirasong wala sa totoong cube.';
+      'Suriin ang mga kumikislap na sticker: hindi bagay ang mga kulay nila.';
 
   @override
   String get scanIssueTwist =>
-      'May isang kantong napihit. Suriin ang mga sticker ng kanto.';
+      'Suriin ang mga kumikislap na sticker: mukhang napihit ang isang kanto.';
 
   @override
   String get scanIssueFlip =>
-      'May isang edge na baligtad. Suriin ang mga sticker ng edge.';
+      'Suriin ang mga kumikislap na sticker: mukhang baligtad ang isang gilid.';
 
   @override
-  String get scanIssueParity => 'Mukhang nagkapalit ang dalawang piraso.';
+  String get scanIssueParity =>
+      'Suriin ang mga kumikislap na sticker: mukhang nagkapalit ang dalawang piraso.';
 
   @override
   String get scanIssueUnavailable =>
@@ -2457,30 +2457,10 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return '$hours oras na lang';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return '$minutes minuto na lang';
-  }
-
-  @override
   String get lockedLabel => 'Naka-lock';
 
   @override
   String get unlockedLabel => 'Naka-unlock';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return 'Manood ng 1 maikling video para ma-unlock ang pattern na ito at ang step-by-step na gabay nito sa loob ng $hours oras.';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return 'Manood ng 1 maikling video para mabuksan ang araling ito nang paulit-ulit sa susunod na $hours oras.';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'Lutasin ang malalaking cube';
@@ -2847,15 +2827,14 @@ class AppLocalizationsFil extends AppLocalizations {
   String get onboardingStart => 'Magsimula';
 
   @override
-  String get onboardingWhatTitle => 'Ang iyong kasama sa cube';
+  String get onboardingWhatTitle => 'Ang cube mo, solved sa ilang segundo.';
 
   @override
   String get onboardingWhatBody =>
       'Lutasin, pag-aralan at laruin ang bawat cube mula 2×2 hanggang 6×6.';
 
   @override
-  String get onboardingScanTitle =>
-      'Mag-scan at lumutas sa loob ng ilang segundo';
+  String get onboardingScanTitle => 'Itutok, i-scan, tapos!';
 
   @override
   String get onboardingScanBody =>
@@ -2882,15 +2861,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get scanEditManually => 'Ayusin ang mga kulay nang mano-mano';
 
   @override
-  String get scanLightingHint =>
-      'Igitna ang mukha sa grid. Gumamit ng maliwanag at pantay na ilaw at iwasan ang silaw.';
-
-  @override
   String get crownExplain =>
       'Ang layer ay isang pahalang na hiwa ng cube: ang unang layer ay ang puting layer sa ibaba, ang ikalawa ay ang gitnang layer at ang ikatlo ay ang dilaw na layer sa itaas.';
 
   @override
-  String get lessonObjectiveHeading => 'Layunin ng pag-aaral';
+  String get lessonObjectiveHeading => 'Ang misyon mo';
 
   @override
   String get dirRowTop => 'Itaas na hanay ng harapang mukha';
@@ -3037,7 +3012,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'May mga edge na piraso na hindi puwedeng umiral sa totoong cube. Tingnan ang mga minarkahang edge sticker.';
+      'Suriin ang mga kumikislap na sticker sa gilid: hindi bagay ang mga kulay.';
 
   @override
   String solveTitle(int size) {
@@ -3134,29 +3109,11 @@ class AppLocalizationsFil extends AppLocalizations {
       'Walang sariling crash-reporting service ang app. Kung pinayagan mo ang phone na magbahagi ng usage at diagnostics sa Google, maaaring makatanggap ang Google Play ng mga crash at performance report ayon sa sarili nitong patakaran; nakikita lang namin ang mga ito bilang pinagsama-samang istatistika.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return 'Manood ng maikling video para ma-unlock ang pattern na ito sa loob ng $hours oras';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'Tip: Habang nanonood, hawakan ang nalutas mong cube na puti ang nasa itaas';
-
-  @override
   String get patternPlaySteps => 'I-play nang step by step';
 
   @override
   String get patternPreviewHint =>
       'I-drag para paikutin ang pattern at makita ang bawat gilid';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return 'Manood ng maikling video para ma-unlock ang lesson na ito sa loob ng $hours oras';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'Tip: Ilapit ang cube mo para makasabay ka agad';
 
   @override
   String get scanPaintHint =>
@@ -3230,5 +3187,22 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String rateStars(int count) {
     return '$count bituin';
+  }
+
+  @override
+  String get homePlay3d => 'Maglaro sa 3D';
+
+  @override
+  String get infoMore => 'Alamin pa';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nagbubukas ng $count pang libreng aralin at pattern…',
+      one: 'Nagbubukas ng 1 pang libreng aralin o pattern…',
+    );
+    return '$_temp0';
   }
 }

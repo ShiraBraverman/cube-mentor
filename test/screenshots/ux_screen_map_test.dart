@@ -414,16 +414,9 @@ Future<void> _longPress(
   await _advance(tester, frames);
 }
 
-/// Leaves a lesson's intro: straight on for free (or open) lessons, else
-/// through its video offer (the fake ad rewards).
-Future<void> _startLesson(WidgetTester tester, [int frames = 12]) async {
-  final start = find.byKey(const ValueKey('intro-start'));
-  await _tap(
-    tester,
-    start.evaluate().isNotEmpty ? 'intro-start' : 'lesson-unlock-watch',
-    frames,
-  );
-}
+/// Leaves a lesson's intro (every lesson is open).
+Future<void> _startLesson(WidgetTester tester, [int frames = 12]) =>
+    _tap(tester, 'intro-start', frames);
 
 void main() {
   // Only when asked to write screenshots (--update-goldens).
@@ -598,8 +591,24 @@ void main() {
       solver: _FastOrGuidedSolver(),
     );
     await _advance(t, 20);
-    await _tap(t, 'playback-next', 20);
+    // The first turn waits for the "3, 2, 1" beat.
+    await _tap(t, 'playback-next', 60);
     await _tap(t, 'solve-rescue', 16);
+  });
+  // The first Play / Next of a Fast Solve: a short "3, 2, 1" beat with
+  // "Solved in X moves!" before the cube starts turning.
+  shot('43_solve_countdown', (t) async {
+    await _show(
+      t,
+      Solver3DScreen(
+        size: 3,
+        initialCube: scrambled,
+        autoSolve: SolveMethod.fast,
+      ),
+      solver: _FastOrGuidedSolver(),
+    );
+    await _advance(t, 20);
+    await _tap(t, 'playback-play', 5);
   });
   // The last Fast Solve move lands: "Solved in X moves!".
   shot('41_solved_celebration', (t) async {
@@ -622,7 +631,8 @@ void main() {
       controller.stepForward();
       await _advance(t, 16);
     }
-    await _advance(t, 24);
+    // The 360 degree victory spin, then the dialog and its confetti.
+    await _advance(t, 40);
   });
   // After a celebration, when due: the in-app star rating.
   shot(
@@ -718,18 +728,6 @@ void main() {
     }
     await _advance(t, 20);
   });
-  shot('15_lesson_unlock', (t) async {
-    await _show(t, const AcademyScreen(initialSize: 3));
-    final locked = find.byKey(const ValueKey('lesson-yellowCorners'));
-    await t.scrollUntilVisible(
-      locked,
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await t.pump();
-    await t.tap(locked);
-    await _advance(t, 12);
-  });
 
   // Patterns.
   shot('16_patterns', (t) => _show(t, const PatternsScreen(initialSize: 3)));
@@ -755,9 +753,8 @@ void main() {
     );
     await _tap(t, 'playback-next', 20);
   });
-  // Every pattern opens its large 3D preview; past the free starters the
-  // play area offers one short video (with a tip) for 24 hours.
-  shot('18_pattern_unlock', (t) async {
+  // Every pattern opens its large 3D preview with its play button.
+  shot('18_pattern_preview', (t) async {
     await _show(t, const PatternsScreen(initialSize: 4));
     await _tap(t, 'pattern-kilt', 20);
   });
@@ -773,6 +770,12 @@ void main() {
     await _prefs.setBool('timer_inspection', true);
   }
 
+  // The hub opens on the daily challenge; scrolled to its two steps.
+  shot('22_daily', (t) async {
+    await _show(t, const TrainScreen());
+    await t.drag(find.byType(Scrollable).last, const Offset(0, -420));
+    await _advance(t, 12);
+  });
   shot('20_timer', (t) async {
     await withHistory();
     await _show(t, const TimerScreen(size: 3));
@@ -783,7 +786,6 @@ void main() {
     await t.tap(find.byKey(const ValueKey('timer-pad')));
     await t.pump(const Duration(milliseconds: 1200));
   });
-  shot('22_daily', (t) => _show(t, const DailyScreen()));
   // Finishing today's challenge: the completion summary.
   shot(
     '31_daily_complete',

@@ -470,7 +470,7 @@ class AppLocalizationsHe extends AppLocalizations {
       'מהמצב הקדמי, הטו את החלק התחתון אליכם כך שיפנה למצלמה.';
 
   @override
-  String get scanAlignHint => 'מלאו את הרשת בפאה ולחצו על כפתור הצילום.';
+  String get scanAlignHint => 'מלאו את הרשת, ואז צלמו';
 
   @override
   String get scanCapture => 'צילום הפאה';
@@ -529,16 +529,18 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'המדבקות האלה יוצרות חלקים שלא קיימים בקובייה אמיתית.';
+      'בדקו את המדבקות המהבהבות: הצבעים שלהן לא מתאימים זה לזה.';
 
   @override
-  String get scanIssueTwist => 'פינה אחת מסובבת. בדקו את מדבקות הפינות.';
+  String get scanIssueTwist =>
+      'בדקו את המדבקות המהבהבות: פינה אחת נראית מסובבת.';
 
   @override
-  String get scanIssueFlip => 'שפה אחת הפוכה. בדקו את מדבקות השפות.';
+  String get scanIssueFlip => 'בדקו את המדבקות המהבהבות: שפה אחת נראית הפוכה.';
 
   @override
-  String get scanIssueParity => 'נראה ששני חלקים הוחלפו.';
+  String get scanIssueParity =>
+      'בדקו את המדבקות המהבהבות: נראה ששני חלקים הוחלפו.';
 
   @override
   String get scanIssueUnavailable => 'בדיקת הצבעים אינה זמינה במכשיר הזה.';
@@ -2437,60 +2439,10 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'נותרו $hours שעות',
-      two: 'נותרו שעתיים',
-      one: 'נותרה שעה אחת',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: 'נותרו $minutes דקות',
-      two: 'נותרו שתי דקות',
-      one: 'נותרה דקה אחת',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get lockedLabel => 'נעול';
 
   @override
   String get unlockedLabel => 'פתוח';
-
-  @override
-  String patternUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'צפו בסרטון קצר אחד כדי לפתוח את הדוגמה הזו ואת המדריך שלב אחר שלב ל־$hours שעות.',
-      two: 'צפו בסרטון קצר אחד כדי לפתוח את הדוגמה הזו ואת המדריך שלב אחר שלב לשעתיים.',
-      one: 'צפו בסרטון קצר אחד כדי לפתוח את הדוגמה הזו ואת המדריך שלב אחר שלב לשעה אחת.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'צפו בסרטון קצר אחד כדי לפתוח את השיעור הזה כמה פעמים שתרצו ב־$hours השעות הקרובות.',
-      two: 'צפו בסרטון קצר אחד כדי לפתוח את השיעור הזה כמה פעמים שתרצו בשעתיים הקרובות.',
-      one: 'צפו בסרטון קצר אחד כדי לפתוח את השיעור הזה כמה פעמים שתרצו בשעה הקרובה.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'פתרון קוביות גדולות';
@@ -2865,14 +2817,14 @@ class AppLocalizationsHe extends AppLocalizations {
   String get onboardingStart => 'בואו נתחיל';
 
   @override
-  String get onboardingWhatTitle => 'המלווה שלכם לקובייה';
+  String get onboardingWhatTitle => 'הקובייה שלך נפתרת. תוך שניות.';
 
   @override
   String get onboardingWhatBody =>
       'פותרים, לומדים ומשחקים בכל קובייה מ־2×2 ועד 6×6.';
 
   @override
-  String get onboardingScanTitle => 'סורקים ופותרים בשניות';
+  String get onboardingScanTitle => 'מכוונים, סורקים, וזהו!';
 
   @override
   String get onboardingScanBody =>
@@ -2898,15 +2850,11 @@ class AppLocalizationsHe extends AppLocalizations {
   String get scanEditManually => 'תיקון צבעים ידני';
 
   @override
-  String get scanLightingHint =>
-      'מרכזו את הפאה ברשת. השתמשו באור חזק ואחיד והימנעו מסנוור.';
-
-  @override
   String get crownExplain =>
       'שכבה היא פרוסה אופקית אחת של הקובייה: השכבה הראשונה היא השכבה הלבנה למטה, השנייה היא השכבה האמצעית והשלישית היא השכבה הצהובה למעלה.';
 
   @override
-  String get lessonObjectiveHeading => 'מטרת הלמידה';
+  String get lessonObjectiveHeading => 'המשימה שלך';
 
   @override
   String get dirRowTop => 'השורה העליונה של הפאה הקדמית';
@@ -3049,7 +2997,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'חלק מחלקי הקצה לא יכולים להתקיים בקובייה אמיתית. בדקו את מדבקות הקצה המסומנות.';
+      'בדקו את מדבקות הקצה המהבהבות: הצבעים שלהן לא מתאימים.';
 
   @override
   String solveTitle(int size) {
@@ -3145,42 +3093,11 @@ class AppLocalizationsHe extends AppLocalizations {
       'באפליקציה אין שירות דיווח קריסות משלה. אם אישרתם לטלפון לשתף נתוני שימוש ואבחון עם Google, ‏Google Play עשויה לקבל דוחות קריסה וביצועים לפי המדיניות שלה; אנחנו רואים אותם רק כסטטיסטיקה מצטברת.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'צפו בסרטון קצר שיפתח לכם את הדוגמה ל־$hours שעות',
-      two: 'צפו בסרטון קצר שיפתח לכם את הדוגמה לשעתיים',
-      one: 'צפו בסרטון קצר שיפתח לכם את הדוגמה לשעה אחת',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'טיפ: החזיקו בינתיים את הקובייה הפתורה עם הלבן למעלה';
-
-  @override
   String get patternPlaySteps => 'הפעלה שלב אחר שלב';
 
   @override
   String get patternPreviewHint =>
       'גררו כדי לסובב את הדוגמה ולראות אותה מכל צד';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'צפו בסרטון קצר שיפתח לכם את השיעור ל־$hours שעות',
-      two: 'צפו בסרטון קצר שיפתח לכם את השיעור לשעתיים',
-      one: 'צפו בסרטון קצר שיפתח לכם את השיעור לשעה אחת',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lessonUnlockTip => 'טיפ: הכינו את הקובייה לידכם לתרגול מיידי';
 
   @override
   String get scanPaintHint =>
@@ -3266,6 +3183,23 @@ class AppLocalizationsHe extends AppLocalizations {
       locale: localeName,
       other: '$count כוכבים',
       one: 'כוכב אחד',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlay3d => 'שחקו בתלת־ממד';
+
+  @override
+  String get infoMore => 'ספרו לי עוד';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'פותח עוד $count שיעורים ודוגמאות בחינם…',
+      one: 'פותח עוד שיעור או דוגמה בחינם…',
     );
     return '$_temp0';
   }

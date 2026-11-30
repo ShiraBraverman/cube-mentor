@@ -278,8 +278,8 @@ void main() {
       );
     });
 
-    testWidgets('Timer & Daily Challenge holds the timer (on the selected '
-        'size) and the daily challenge with its streak', (tester) async {
+    testWidgets('Timer & Daily Challenge opens on the daily challenge, with '
+        'a switch to the timer (on the selected size)', (tester) async {
       await _pumpApp(
         tester,
         await _prefs({'daily_last_day': '2026-11-15', 'daily_streak': 4}),
@@ -288,19 +288,18 @@ void main() {
       await _advance(tester, 12);
       await _openCard(tester, 'practice');
       expect(find.byType(TrainScreen), findsOneWidget);
+      // Straight into the daily challenge (the streak).
+      expect(find.byType(DailyScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('train-switch')), findsOneWidget);
       expect(find.text('Daily challenge'), findsOneWidget);
       expect(find.text('Speed timer'), findsOneWidget);
-      expect(find.byKey(const ValueKey('streak-badge')), findsOneWidget);
-      expect(find.text('4-day streak'), findsOneWidget);
 
-      await tester.tap(find.byKey(const ValueKey('train-timer')));
+      await tester.tap(find.text('Speed timer'));
       await _advance(tester, 12);
       expect(tester.widget<TimerScreen>(find.byType(TimerScreen)).size, 4);
-      await tester.pageBack();
-      await _advance(tester, 12);
-      expect(find.byType(TrainScreen), findsOneWidget);
+      expect(find.byType(DailyScreen), findsNothing);
 
-      await tester.tap(find.byKey(const ValueKey('train-daily')));
+      await tester.tap(find.text('Daily challenge'));
       await _advance(tester, 12);
       expect(find.byType(DailyScreen), findsOneWidget);
     });

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../settings/first_launch.dart';
 import '../settings/preferences.dart';
 import 'ad_config.dart';
 import 'ad_service.dart';
@@ -11,6 +12,8 @@ import 'ad_service.dart';
 /// cube) [maybeShow] plays an interstitial at most once every
 /// [AdConfig.solvesPerInterstitial] solves. The state is the number of
 /// solves finished since the last interstitial; it survives restarts.
+/// No interstitial plays during the ad-free first day after install
+/// ([kAdFreeFirstDay]).
 class InterstitialPacer extends Notifier<int> {
   static const _key = 'ads.solvesSinceInterstitial';
 
@@ -29,6 +32,7 @@ class InterstitialPacer extends Notifier<int> {
   Future<bool> maybeShow() async {
     if (ref.read(adsTestingBypassProvider)) return false;
     if (state < AdConfig.solvesPerInterstitial) return false;
+    if (ref.read(firstLaunchProvider.notifier).inGracePeriod) return false;
     final ads = ref.read(adServiceProvider);
     if (!ads.supported) return false;
     final shown = await ads.showInterstitial();

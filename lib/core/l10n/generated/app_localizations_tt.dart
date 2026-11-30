@@ -472,8 +472,7 @@ class AppLocalizationsTt extends AppLocalizations {
       'Алгы яктан аскы якны үзегезгә таба авыштырыгыз, ул камерага карасын.';
 
   @override
-  String get scanAlignHint =>
-      'Челтәрне як белән тутырыгыз, аннары затворга басыгыз.';
+  String get scanAlignHint => 'Челтәрне тутырыгыз, аннары төшерегез';
 
   @override
   String get scanCapture => 'Якны төшерү';
@@ -534,17 +533,19 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'Бу стикерлар чын кубта булмаган кисәкләр барлыкка китерә.';
+      'Җемелдәүче стикерларны тикшерегез: аларның төсләре туры килми.';
 
   @override
   String get scanIssueTwist =>
-      'Бер почмак борылган. Почмак стикерларын тикшерегез.';
+      'Җемелдәүче стикерларны тикшерегез: бер почмак борылган кебек.';
 
   @override
-  String get scanIssueFlip => 'Бер кыр әйләнгән. Кыр стикерларын тикшерегез.';
+  String get scanIssueFlip =>
+      'Җемелдәүче стикерларны тикшерегез: бер кырый әйләнгән кебек.';
 
   @override
-  String get scanIssueParity => 'Ике кисәк урыннары белән алышынган кебек.';
+  String get scanIssueParity =>
+      'Җемелдәүче стикерларны тикшерегез: ике кисәк урыннарын алышкан кебек.';
 
   @override
   String get scanIssueUnavailable => 'Бу җайланмада төсләрне тикшереп булмый.';
@@ -2433,30 +2434,10 @@ class AppLocalizationsTt extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return '$hours сәгать калды';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return '$minutes минут калды';
-  }
-
-  @override
   String get lockedLabel => 'Йозакланган';
 
   @override
   String get unlockedLabel => 'Ачык';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return 'Бу үрнәкне һәм аның адымлап күрсәтмәсен $hours сәгатькә ачу өчен 1 кыска видео карагыз.';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return 'Бу дәресне киләсе $hours сәгать эчендә теләсә ничә тапкыр ачу өчен 1 кыска видео карагыз.';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'Зур кубларны җыю';
@@ -2822,14 +2803,14 @@ class AppLocalizationsTt extends AppLocalizations {
   String get onboardingStart => 'Башлау';
 
   @override
-  String get onboardingWhatTitle => 'Кубик буенча ярдәмчең';
+  String get onboardingWhatTitle => 'Кубигыз берничә секундта җыела.';
 
   @override
   String get onboardingWhatBody =>
       '2×2 дән 6×6 га кадәр һәр кубикны җый, өйрән, уйна.';
 
   @override
-  String get onboardingScanTitle => 'Берничә секундта сканерла һәм җый';
+  String get onboardingScanTitle => 'Юнәлт, сканла, әзер!';
 
   @override
   String get onboardingScanBody => 'Камераны юнәлт тә 3D чишелешкә иярүче бул.';
@@ -2854,15 +2835,11 @@ class AppLocalizationsTt extends AppLocalizations {
   String get scanEditManually => 'Төсләрне кулдан төзәтү';
 
   @override
-  String get scanLightingHint =>
-      'Якны челтәр уртасына куй. Якты, тигез яктылык кулла һәм ялтыраудан саклан.';
-
-  @override
   String get crownExplain =>
       'Катлам — кубикның бер горизонталь кисәге: беренче катлам — астагы ак катлам, икенчесе — урта катлам, өченчесе — өстәге сары катлам.';
 
   @override
-  String get lessonObjectiveHeading => 'Дәрес максаты';
+  String get lessonObjectiveHeading => 'Синең максат';
 
   @override
   String get dirRowTop => 'Алгы якның өске рәте';
@@ -3006,7 +2983,7 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'Кайбер кырый кисәкләре чын кубта була алмый. Билгеләнгән кырый стикерларын тикшерегез.';
+      'Җемелдәүче кырый стикерларын тикшерегез: төсләре туры килми.';
 
   @override
   String solveTitle(int size) {
@@ -3102,29 +3079,11 @@ class AppLocalizationsTt extends AppLocalizations {
       'Кушымтаның үз өзелү хисаплары хезмәте юк. Телефонга Google белән куллану һәм диагностика мәгълүматларын уртаклашырга рөхсәт иткән булсагыз, Google Play үз кагыйдәләре буенча өзелү һәм җитештерүчәнлек хисапларын ала ала; без аларны гомумиләштерелгән статистика буларак кына күрәбез.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return 'Бу үрнәкне $hours сәгатькә ачу өчен кыска видео карагыз';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'Киңәш: карап торганда, җыелган кубикны ак ягы белән өскә тотыгыз';
-
-  @override
   String get patternPlaySteps => 'Адымлап уйнату';
 
   @override
   String get patternPreviewHint =>
       'Үрнәкне әйләндереп, һәр ягын күрү өчен тартыгыз';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return 'Бу дәресне $hours сәгатькә ачу өчен кыска видео карагыз';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'Киңәш: шунда ук кабатлар өчен кубигыгызны янәшәдә тотыгыз';
 
   @override
   String get scanPaintHint =>
@@ -3197,5 +3156,21 @@ class AppLocalizationsTt extends AppLocalizations {
   @override
   String rateStars(int count) {
     return '$count йолдыз';
+  }
+
+  @override
+  String get homePlay3d => '3D уйнау';
+
+  @override
+  String get infoMore => 'Тулырак';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Тагын $count бушлай дәрес һәм үрнәк ачыла…',
+    );
+    return '$_temp0';
   }
 }

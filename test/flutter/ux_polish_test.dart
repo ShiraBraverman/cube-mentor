@@ -161,8 +161,15 @@ void main() {
     testWidgets('the last move lands: "Solved in X moves!"', (tester) async {
       await _fastSolveFromScan(tester);
       await tester.tap(find.byKey(const ValueKey('playback-next')));
-      await _advance(tester, 20);
+      await _advance(tester, 4);
+      // A short "3, 2, 1" beat with the move count before the first turn.
+      expect(find.byKey(const ValueKey('solve-countdown')), findsOneWidget);
+      expect(find.text('3'), findsOneWidget);
+      // Then the move, a 360 degree victory spin and the celebration.
+      await _advance(tester, 100);
+      expect(find.byKey(const ValueKey('solve-countdown')), findsNothing);
       expect(find.byKey(const ValueKey('solved-celebration')), findsOneWidget);
+      expect(find.byKey(const ValueKey('sticker-burst')), findsWidgets);
       expect(find.text('Solved in 1 move!'), findsOneWidget);
       // No rescue once the solve is done.
       expect(find.byKey(const ValueKey('solve-rescue')), findsNothing);

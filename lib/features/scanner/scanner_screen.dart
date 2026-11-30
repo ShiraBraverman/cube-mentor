@@ -359,48 +359,30 @@ class ScanCaptureHeader extends StatelessWidget {
                                 number: turns.length > 1 ? i + 1 : null,
                               )
                           else ...[
-                            Text(
-                              faceHint(l10n, session.face),
-                              style: textTheme.bodySmall?.copyWith(
-                                color: Colors.white,
-                              ),
-                            ),
-                            const SizedBox(height: 2),
+                            // One big, clear line. The "hold the cube"
+                            // advice shows on the first face only (the
+                            // others get the turn arrows), and lighting
+                            // tips only when glare or dim light is seen.
                             Text(
                               session.samples.isEmpty
                                   ? l10n.scanAlignHint
                                   : l10n.scanTapToRescan,
-                              style: textTheme.labelSmall?.copyWith(
-                                color: Colors.white70,
+                              key: const ValueKey('scan-main-hint'),
+                              style: textTheme.titleSmall?.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.w800,
                               ),
                             ),
-                            // Always-on capture advice; live glare and dim
-                            // warnings appear under the grid as well.
-                            Row(
-                              key: const ValueKey('scan-light-hint'),
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                const Padding(
-                                  padding: EdgeInsetsDirectional.only(
-                                    top: 1,
-                                    end: 4,
-                                  ),
-                                  child: Icon(
-                                    Icons.wb_sunny_outlined,
-                                    size: 12,
-                                    color: AppColors.accentWarm,
-                                  ),
+                            if (session.captureStep == 1) ...[
+                              const SizedBox(height: 2),
+                              Text(
+                                faceHint(l10n, session.face),
+                                key: const ValueKey('scan-face-hint'),
+                                style: textTheme.labelSmall?.copyWith(
+                                  color: Colors.white70,
                                 ),
-                                Expanded(
-                                  child: Text(
-                                    l10n.scanLightingHint,
-                                    style: textTheme.labelSmall?.copyWith(
-                                      color: Colors.white70,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ],
                         ],
                       ),

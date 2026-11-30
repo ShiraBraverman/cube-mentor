@@ -12,6 +12,7 @@ import '../../../core/solver/solve_step.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/glass.dart';
 import '../../../core/theme/sticker_palette.dart';
+import '../../../shared/widgets/game_glyphs.dart';
 import '../model/cube_session.dart';
 import '../../../core/l10n/crown_words.dart';
 import '../../academy/widgets/lesson_intro.dart';
@@ -139,7 +140,7 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
             CelebrationCard(
               compact: true,
               message: l10n.celebrateCubeSolved,
-              icon: Icons.emoji_events_rounded,
+              glyph: Glyph.trophy,
               // All three crowns finished.
               trailing: guided ? const CrownTracker(active: kCrowns + 1) : null,
               footer: summary,
@@ -191,12 +192,16 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
           children: [
             Row(
               children: [
-                Icon(
-                  scrambleGuide
-                      ? Icons.shuffle_on_rounded
-                      : Icons.celebration_rounded,
-                  color: AppColors.accentSecondary,
-                ),
+                if (scrambleGuide)
+                  const Icon(
+                    Icons.shuffle_on_rounded,
+                    color: AppColors.accentSecondary,
+                  )
+                else
+                  const GameGlyph(
+                    Glyph.burst,
+                    color: AppColors.accentSecondary,
+                  ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(

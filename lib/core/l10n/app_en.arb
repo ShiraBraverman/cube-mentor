@@ -274,7 +274,7 @@
   "scanHintLeft": "From the front, turn the whole cube right once.",
   "scanHintUp": "From the front, tip the top toward you so it faces the camera.",
   "scanHintDown": "From the front, tip the bottom toward you so it faces the camera.",
-  "scanAlignHint": "Fill the grid with the face, then tap the shutter.",
+  "scanAlignHint": "Fill the grid, then capture",
   "scanCapture": "Capture face",
   "scanGlareTip": "Glare detected: tilt the cube slightly, or hold your phone over it to block the overhead light.",
   "scanDimTip": "Too dim: move to brighter light or turn on the flashlight.",
@@ -303,10 +303,10 @@
     }
   },
   "scanIssueCenters": "Two centers have the same color.",
-  "scanIssuePieces": "These stickers form pieces that don't exist on a real cube.",
-  "scanIssueTwist": "One corner is twisted. Check the corner stickers.",
-  "scanIssueFlip": "One edge is flipped. Check the edge stickers.",
-  "scanIssueParity": "Two pieces look swapped.",
+  "scanIssuePieces": "Check the blinking stickers: their colors don’t fit together.",
+  "scanIssueTwist": "Check the blinking stickers: one corner looks twisted.",
+  "scanIssueFlip": "Check the blinking stickers: one edge looks flipped.",
+  "scanIssueParity": "Check the blinking stickers: two pieces look swapped.",
   "scanIssueUnavailable": "Color checking isn't available on this device.",
   "scanUncertain": "{count, plural, =1{1 sticker was hard to read: give it a quick look.} other{{count} stickers were hard to read: give them a quick look.}}",
   "@scanUncertain": {
@@ -1387,24 +1387,6 @@
       }
     }
   },
-  "unlockHoursLeft": "{hours, plural, =1{1 hour left} other{{hours} hours left}}",
-  "@unlockHoursLeft": {
-    "description": "Time left on a 24-hour rewarded unlock (a pattern or a lesson), in whole hours rounded up.",
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
-  "unlockMinutesLeft": "{minutes, plural, =1{1 minute left} other{{minutes} minutes left}}",
-  "@unlockMinutesLeft": {
-    "description": "Time left on a rewarded unlock during its last hour, in whole minutes rounded up.",
-    "placeholders": {
-      "minutes": {
-        "type": "int"
-      }
-    }
-  },
   "lockedLabel": "Locked",
   "@lockedLabel": {
     "description": "Screen-reader label of the closed padlock on content that needs a rewarded video."
@@ -1412,24 +1394,6 @@
   "unlockedLabel": "Unlocked",
   "@unlockedLabel": {
     "description": "Screen-reader label of the green open padlock on open content."
-  },
-  "patternUnlockBody": "{hours, plural, =1{Watch 1 short video to unlock this pattern and its step-by-step guide for 1 hour.} other{Watch 1 short video to unlock this pattern and its step-by-step guide for {hours} hours.}}",
-  "@patternUnlockBody": {
-    "description": "Sheet text under a locked pattern preview: one rewarded video unlocks this one pattern.",
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
-  "lessonUnlockBody": "{hours, plural, =1{Watch 1 short video to open this lesson as often as you like for the next hour.} other{Watch 1 short video to open this lesson as often as you like for the next {hours} hours.}}",
-  "@lessonUnlockBody": {
-    "description": "Sheet text before a locked Academy lesson: one rewarded video unlocks this one lesson.",
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
   },
   "bigCubeUnlockTitle": "Solve big cubes",
   "@bigCubeUnlockTitle": {
@@ -2003,7 +1967,7 @@
   "@onboardingStart": {
     "description": "First-launch intro: last page button that opens the app."
   },
-  "onboardingWhatTitle": "Your cube companion",
+  "onboardingWhatTitle": "Your cube, solved in seconds.",
   "@onboardingWhatTitle": {
     "description": "First-launch intro, page 1 title: what CubeMentor is."
   },
@@ -2011,7 +1975,7 @@
   "@onboardingWhatBody": {
     "description": "First-launch intro, page 1 text."
   },
-  "onboardingScanTitle": "Scan & solve in seconds",
+  "onboardingScanTitle": "Point, scan, done!",
   "@onboardingScanTitle": {
     "description": "First-launch intro, page 2 title: scanning and solving."
   },
@@ -2043,15 +2007,11 @@
   "@scanEditManually": {
     "description": "Scan review: keep the scanned colors and fix them by tapping stickers."
   },
-  "scanLightingHint": "Center the face in the grid. Use bright, even light and avoid glare.",
-  "@scanLightingHint": {
-    "description": "Always-visible capture advice over the camera view."
-  },
   "crownExplain": "A layer is one horizontal slice of the cube: the first layer is the white layer at the bottom, the second is the middle layer and the third is the yellow layer on top.",
   "@crownExplain": {
     "description": "Academy: one-sentence explanation of a crown (a horizontal layer) where crowns are first introduced."
   },
-  "lessonObjectiveHeading": "Learning objective",
+  "lessonObjectiveHeading": "Your Goal",
   "@lessonObjectiveHeading": {
     "description": "Heading of the learning-objective card at the start of an Academy lesson."
   },
@@ -2233,7 +2193,7 @@
   "@scanIssueInnerCenters": {
     "description": "Scan check, 4x4-6x6: only the inner center stickers have wrong color counts."
   },
-  "scanIssueEdges": "Some edge pieces can't exist on a real cube. Check the marked edge stickers.",
+  "scanIssueEdges": "Check the blinking edge stickers: their colors don’t fit.",
   "@scanIssueEdges": {
     "description": "Scan check, 4x4-6x6: an edge piece (wing) that cannot exist or appears twice."
   },
@@ -2368,19 +2328,6 @@
   "@privacyDiagnosticsBody": {
     "description": "Privacy policy section: no crash SDK; Google Play (Android Vitals) may collect crash data if the user opted in to share diagnostics with Google."
   },
-  "patternUnlockPrompt": "{hours, plural, =1{Watch a short video to unlock this pattern for 1 hour} other{Watch a short video to unlock this pattern for {hours} hours}}",
-  "@patternUnlockPrompt": {
-    "description": "Friendly offer on a pattern preview past the free starter patterns: one rewarded video unlocks it.",
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
-  "patternUnlockTip": "Tip: Hold your solved cube with White on top while watching",
-  "@patternUnlockTip": {
-    "description": "Practical tip under the pattern unlock offer."
-  },
   "patternPlaySteps": "Play step by step",
   "@patternPlaySteps": {
     "description": "Button on a pattern preview opening its step-by-step guide."
@@ -2388,19 +2335,6 @@
   "patternPreviewHint": "Drag to turn the pattern and see every side",
   "@patternPreviewHint": {
     "description": "Hint under the large 3D pattern preview."
-  },
-  "lessonUnlockPrompt": "{hours, plural, =1{Watch a short video to unlock this lesson for 1 hour} other{Watch a short video to unlock this lesson for {hours} hours}}",
-  "@lessonUnlockPrompt": {
-    "description": "Friendly offer on a lesson intro before the demo and practice: one rewarded video unlocks the lesson.",
-    "placeholders": {
-      "hours": {
-        "type": "int"
-      }
-    }
-  },
-  "lessonUnlockTip": "Tip: Keep your cube nearby so you can follow along",
-  "@lessonUnlockTip": {
-    "description": "Practical tip under the lesson unlock offer."
   },
   "scanPaintHint": "Pick a color below, then tap stickers to paint them · Long-press a face to edit it up close",
   "@scanPaintHint": {
@@ -2491,6 +2425,23 @@
   "rateStars": "{count, plural, =1{1 star} other{{count} stars}}",
   "@rateStars": {
     "description": "Tooltip / screen reader label of a rating star.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "homePlay3d": "Play in 3D",
+  "@homePlay3d": {
+    "description": "Prominent button under the home 3D cube that opens the 3D playground."
+  },
+  "infoMore": "Tell me more",
+  "@infoMore": {
+    "description": "Tooltip / label of the round \"?\" button that shows a longer explanation."
+  },
+  "freeEntriesUnlocking": "{count, plural, =1{Unlocking 1 more free lesson or pattern…} other{Unlocking {count} more free lessons & patterns…}}",
+  "@freeEntriesUnlocking": {
+    "description": "Short toast while an ad plays before the next free Academy lessons and Pattern Library patterns open.",
     "placeholders": {
       "count": {
         "type": "int"

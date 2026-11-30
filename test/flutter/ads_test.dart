@@ -1,10 +1,10 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:cube_mentor/app.dart';
 import 'package:cube_mentor/core/ads/ad_config.dart';
 import 'package:cube_mentor/core/ads/ad_service.dart';
 import 'package:cube_mentor/core/ads/app_banner_ad.dart';
+import 'package:cube_mentor/core/ads/free_entries.dart';
 import 'package:cube_mentor/core/ads/interstitial_pacer.dart';
 import 'package:cube_mentor/core/ads/reward_gate.dart';
 import 'package:cube_mentor/features/solver_3d/solver_3d_screen.dart';
@@ -12,6 +12,7 @@ import 'package:cube_mentor/core/solver/solve_step.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
 import 'package:cube_mentor/core/settings/clock.dart';
+import 'package:cube_mentor/core/settings/first_launch.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/core/solver/cube_solver.dart';
 import 'package:cube_mentor/core/theme/app_theme.dart';
@@ -33,7 +34,12 @@ import 'fake_scan_analyzer.dart';
 import 'test_app.dart';
 
 Future<SharedPreferences> _prefs([Map<String, Object> values = const {}]) {
-  SharedPreferences.setMockInitialValues({'onboarding_done': true, ...values});
+  SharedPreferences.setMockInitialValues({
+    'onboarding_done': true,
+    // An established install: past the ad-free first day.
+    FirstLaunch.key: DateTime(2026).millisecondsSinceEpoch,
+    ...values,
+  });
   return SharedPreferences.getInstance();
 }
 
@@ -206,102 +212,50 @@ void main() {
   });
 
   group('AdMobRewardGate', () {
-    test('an earned reward unlocks one lesson for 24 hours', () async {
+    test('an earned reward unlocks big-cube solving for 24 hours', () async {
       final prefs = await _prefs();
       final ads = FakeAdService();
       var now = DateTime(2026, 11, 20, 9);
       final c = _container(prefs, ads, clock: () => now);
       final gate = c.read(rewardGateProvider.notifier);
 
-      expect(gate.isUnlocked(RewardFeature.lesson, item: 'oll'), false);
-      final result = await gate.unlock(RewardFeature.lesson, item: 'oll');
+      expect(gate.isUnlocked(RewardFeature.bigCubeSolver), false);
+      final result = await gate.unlock(RewardFeature.bigCubeSolver);
       expect(result, UnlockResult.rewarded);
       expect(ads.rewardedShown, 1);
-      expect(gate.isUnlocked(RewardFeature.lesson, item: 'oll'), true);
       expect(
-        gate.timeLeft(RewardFeature.lesson, item: 'oll'),
+        gate.timeLeft(RewardFeature.bigCubeSolver),
         const Duration(hours: 24),
       );
-      // Other lessons stay locked.
-      expect(gate.isUnlocked(RewardFeature.lesson, item: 'pll'), false);
-
       // Already unlocked: no second ad.
       expect(
-        await gate.unlock(RewardFeature.lesson, item: 'oll'),
+        await gate.unlock(RewardFeature.bigCubeSolver),
         UnlockResult.alreadyUnlocked,
       );
       expect(ads.rewardedShown, 1);
-
-      // A new launch remembers it, until the 24 hours are up.
-      final again = _container(
-        prefs,
-        ads,
-        clock: () => now,
-      ).read(rewardGateProvider.notifier);
-      now = DateTime(2026, 11, 21, 8, 59);
-      expect(again.isUnlocked(RewardFeature.lesson, item: 'oll'), true);
-      expect(
-        again.timeLeft(RewardFeature.lesson, item: 'oll'),
-        const Duration(minutes: 1),
-      );
-      now = DateTime(2026, 11, 21, 9);
-      expect(again.isUnlocked(RewardFeature.lesson, item: 'oll'), false);
-      expect(again.timeLeft(RewardFeature.lesson, item: 'oll'), isNull);
     });
 
-    test('patterns unlock one by one, per size', () async {
-      final prefs = await _prefs();
-      final ads = FakeAdService();
-      final gate = _container(prefs, ads).read(rewardGateProvider.notifier);
-      final item = patternItem(4, 'cubeInCube');
-      await gate.unlock(RewardFeature.pattern, item: item);
-      expect(gate.isUnlocked(RewardFeature.pattern, item: item), isTrue);
-      expect(
-        gate.isUnlocked(
-          RewardFeature.pattern,
-          item: patternItem(3, 'cubeInCube'),
-        ),
-        isFalse,
-      );
-      // A lesson with the same id is a different item.
-      expect(gate.isUnlocked(RewardFeature.lesson, item: item), isFalse);
-    });
-
-    test('lessons unlocked for good by older versions stay open', () async {
-      final prefs = await _prefs({
-        'reward.lessons': ['oll'],
-      });
-      final gate = _container(
-        prefs,
-        FakeAdService(),
-      ).read(rewardGateProvider.notifier);
-      expect(gate.isUnlocked(RewardFeature.lesson, item: 'oll'), isTrue);
-      expect(gate.isUnlocked(RewardFeature.lesson, item: 'pll'), isFalse);
-    });
-
-    test('closing the video early keeps the lesson locked', () async {
+    test('closing the video early keeps big cubes locked', () async {
       final prefs = await _prefs();
       final ads = FakeAdService(outcome: RewardOutcome.dismissed);
       final gate = _container(prefs, ads).read(rewardGateProvider.notifier);
-      final result = await gate.unlock(RewardFeature.lesson, item: 'f2l');
+      final result = await gate.unlock(RewardFeature.bigCubeSolver);
       expect(result, UnlockResult.declined);
       expect(result.granted, isFalse);
-      expect(gate.isUnlocked(RewardFeature.lesson, item: 'f2l'), false);
-      expect(prefs.getStringList('reward.itemsUntil'), isNull);
+      expect(gate.isUnlocked(RewardFeature.bigCubeSolver), false);
     });
 
     test('no ad available (offline) unlocks for this session only', () async {
       final prefs = await _prefs();
       final ads = FakeAdService(outcome: RewardOutcome.unavailable);
       final gate = _container(prefs, ads).read(rewardGateProvider.notifier);
-      final result = await gate.unlock(RewardFeature.lesson, item: 'pll');
+      final result = await gate.unlock(RewardFeature.bigCubeSolver);
       expect(result, UnlockResult.freePass);
       expect(result.granted, isTrue);
-      expect(gate.isUnlocked(RewardFeature.lesson, item: 'pll'), true);
+      expect(gate.isUnlocked(RewardFeature.bigCubeSolver), true);
       // Not persisted: the next launch offers the ad again.
-      expect(prefs.getStringList('reward.itemsUntil'), isNull);
       final next = _container(prefs, ads).read(rewardGateProvider.notifier);
-      expect(next.isUnlocked(RewardFeature.lesson, item: 'pll'), false);
+      expect(next.isUnlocked(RewardFeature.bigCubeSolver), false);
     });
 
     test('the first big-cube solve is free, once', () async {
@@ -369,6 +323,65 @@ void main() {
 
       now = DateTime(2026, 11, 21, 9, 1);
       expect(gate.isUnlocked(RewardFeature.bigCubeSolver), isFalse);
+    });
+  });
+
+  group('free entries (Academy & Patterns)', () {
+    test('the first 24 hours are completely free', () async {
+      var now = DateTime(2026, 11, 20, 9);
+      final prefs = await _prefs({
+        FirstLaunch.key: DateTime(2026, 11, 20, 8).millisecondsSinceEpoch,
+      });
+      final ads = FakeAdService();
+      final c = _container(prefs, ads, clock: () => now);
+      final entries = c.read(freeEntriesProvider.notifier);
+      for (var i = 0; i < 12; i++) {
+        expect(await entries.take(), isFalse);
+      }
+      // Not even counted.
+      expect(c.read(freeEntriesProvider), kFreeEntriesPerCycle);
+      expect(prefs.getInt(FreeEntries.key), isNull);
+
+      // No interstitial after solves either.
+      final pacer = c.read(interstitialPacerProvider.notifier);
+      for (var i = 0; i < 3; i++) {
+        await pacer.recordSolve();
+      }
+      expect(await pacer.maybeShow(), isFalse);
+      expect(ads.interstitialsShown, 0);
+
+      // Day 2: the solve interstitial is back.
+      now = DateTime(2026, 11, 21, 8, 1);
+      expect(await pacer.maybeShow(), isTrue);
+    });
+
+    test('after day one: 4 free entries, then 1 ad, then 4 more', () async {
+      final prefs = await _prefs();
+      final c = _container(prefs, FakeAdService());
+      final entries = c.read(freeEntriesProvider.notifier);
+      final ads = <bool>[for (var i = 0; i < 10; i++) await entries.take()];
+      expect(ads, [
+        false, false, false, false, true, //
+        false, false, false, false, true,
+      ]);
+      expect(c.read(freeEntriesProvider), kFreeEntriesPerCycle);
+      // Survives a restart.
+      await entries.take();
+      expect(prefs.getInt(FreeEntries.key), kFreeEntriesPerCycle - 1);
+      expect(
+        _container(prefs, FakeAdService()).read(freeEntriesProvider),
+        kFreeEntriesPerCycle - 1,
+      );
+    });
+
+    test('desktop (no ads) never counts', () async {
+      final prefs = await _prefs();
+      final c = _container(prefs, const NoAdService());
+      final entries = c.read(freeEntriesProvider.notifier);
+      for (var i = 0; i < 6; i++) {
+        expect(await entries.take(), isFalse);
+      }
+      expect(prefs.getInt(FreeEntries.key), isNull);
     });
   });
 
@@ -512,16 +525,17 @@ void main() {
     });
   });
 
-  group('Academy rewarded lessons', () {
+  group('Academy free entries', () {
     Future<FakeAdService> pumpAcademy(
       WidgetTester tester,
-      FakeAdService ads,
-    ) async {
+      FakeAdService ads, {
+      Map<String, Object> prefs = const {},
+    }) async {
       _phone(tester);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
-            sharedPreferencesProvider.overrideWithValue(await _prefs()),
+            sharedPreferencesProvider.overrideWithValue(await _prefs(prefs)),
             cubeSolverProvider.overrideWithValue(FakeCubeSolver()),
             ...adsOnOverrides(ads),
           ],
@@ -542,109 +556,62 @@ void main() {
       await tester.pump();
     }
 
-    /// Opens a lesson (always free on its intro) and taps the video offer
-    /// that stands in for "start step by step".
-    Future<void> tapLesson(WidgetTester tester, String id) async {
+    /// Opens a lesson and comes back to the list.
+    Future<void> openAndBack(WidgetTester tester, String id) async {
       final tile = find.byKey(ValueKey('lesson-$id'));
       await reveal(tester, tile);
       await tester.tap(tile);
       await _advance(tester, 8);
       expect(find.byType(LessonScreen), findsOneWidget);
-      expect(find.byKey(const ValueKey('lesson-unlock-offer')), findsOneWidget);
-      final watch = find.byKey(const ValueKey('lesson-unlock-watch'));
-      await tester.ensureVisible(watch);
-      await tester.tap(watch);
-      await _advance(tester, 8);
+      await tester.pageBack();
+      await _advance(tester, 16);
     }
 
-    testWidgets('no padlocks; the first four lessons play without a video', (
+    testWidgets('no padlocks, counters or offers; every lesson plays', (
       tester,
     ) async {
       final ads = await pumpAcademy(tester, FakeAdService());
-      // A foundational lesson goes straight from its intro to the demo.
-      final middle = find.byKey(const ValueKey('lesson-middle'));
-      await reveal(tester, middle);
-      await tester.tap(middle);
+      final tile = find.byKey(const ValueKey('lesson-oll'));
+      await reveal(tester, tile);
+      expect(find.byIcon(Icons.lock_rounded), findsNothing);
+      expect(find.byIcon(Icons.lock_open_rounded), findsNothing);
+      await tester.tap(tile);
       await _advance(tester, 8);
-      expect(find.byKey(const ValueKey('lesson-unlock-offer')), findsNothing);
       final start = find.byKey(const ValueKey('intro-start'));
       await tester.ensureVisible(start);
       await tester.tap(start);
       await _advance(tester, 8);
       expect(find.byKey(const ValueKey('lesson-part')), findsOneWidget);
       expect(ads.rewardedShown, 0);
-
-      await tester.pageBack();
-      await _advance(tester, 8);
-      for (final id in ['f2l', 'oll']) {
-        await reveal(tester, find.byKey(ValueKey('lesson-$id')));
-        expect(find.byIcon(Icons.lock_rounded), findsNothing);
-        expect(find.byIcon(Icons.lock_open_rounded), findsNothing);
-        expect(find.text('Watch ad'), findsNothing);
-      }
+      expect(ads.interstitialsShown, 0);
     });
 
-    testWidgets('a later lesson opens free on its goal and morph', (
-      tester,
-    ) async {
+    testWidgets('the 5th entry plays an interstitial with a toast, then '
+        'opens the lesson', (tester) async {
       final ads = await pumpAcademy(tester, FakeAdService());
-      final tile = find.byKey(const ValueKey('lesson-oll'));
-      await reveal(tester, tile);
-      await tester.tap(tile);
-      await _advance(tester, 8);
-      expect(find.byKey(const ValueKey('lesson-intro')), findsOneWidget);
-      expect(find.byKey(const ValueKey('intro-preview')), findsOneWidget);
-      expect(find.byKey(const ValueKey('reward-offer-tip')), findsOneWidget);
+      for (final id in ['cross', 'corners', 'middle', 'f2l']) {
+        await openAndBack(tester, id);
+      }
+      expect(ads.interstitialsShown, 0);
+      await openAndBack(tester, 'oll');
+      expect(ads.interstitialsShown, 1);
+      expect(find.byKey(const ValueKey('free-entries-toast')), findsOneWidget);
       expect(
-        find.text('Tip: Keep your cube nearby so you can follow along'),
+        find.text('Unlocking 4 more free lessons & patterns…'),
         findsOneWidget,
       );
-      // The stage pills cannot skip the offer either.
-      await tester.tap(find.byKey(const ValueKey('lesson-stage-2')));
-      await _advance(tester, 8);
-      expect(find.byKey(const ValueKey('lesson-intro')), findsOneWidget);
-      expect(ads.rewardedShown, 0);
+      // The next four are free again.
+      await openAndBack(tester, 'pll');
+      expect(ads.interstitialsShown, 1);
     });
 
-    testWidgets('watching the ad continues to the demo for 24 hours', (
+    testWidgets('no ad ready: the lesson still opens right away', (
       tester,
     ) async {
-      final ads = await pumpAcademy(tester, FakeAdService());
-      await tapLesson(tester, 'oll');
-      expect(ads.rewardedShown, 1);
-      expect(find.byKey(const ValueKey('lesson-part')), findsOneWidget);
-
-      await tester.pageBack();
-      await _advance(tester, 8);
-      // Open for 24 hours, with the time left.
-      expect(find.text('24 hours left', skipOffstage: false), findsOneWidget);
-    });
-
-    testWidgets('closing the ad early stays on the intro', (tester) async {
-      final ads = await pumpAcademy(
-        tester,
-        FakeAdService(outcome: RewardOutcome.dismissed),
-      );
-      await tapLesson(tester, 'pll');
-      expect(ads.rewardedShown, 1);
-      expect(find.byKey(const ValueKey('lesson-intro')), findsOneWidget);
-      expect(find.byKey(const ValueKey('reward-declined')), findsOneWidget);
-    });
-
-    testWidgets('a slow ad shows a loading dialog; offline unlocks free', (
-      tester,
-    ) async {
-      final ads = FakeAdService(rewardedReady: false)
-        ..pendingReward = Completer<RewardOutcome>();
-      await pumpAcademy(tester, ads);
-      await tapLesson(tester, 'f2l');
-      expect(find.byKey(const ValueKey('reward-loading')), findsOneWidget);
-
-      ads.pendingReward!.complete(RewardOutcome.unavailable);
-      await _advance(tester, 8);
-      expect(find.byKey(const ValueKey('reward-loading')), findsNothing);
-      expect(find.byKey(const ValueKey('lesson-part')), findsOneWidget);
-      expect(find.byKey(const ValueKey('reward-free-pass')), findsWidgets);
+      final ads = FakeAdService()..interstitialReady = false;
+      await pumpAcademy(tester, ads, prefs: {FreeEntries.key: 0});
+      await openAndBack(tester, 'oll');
+      expect(ads.interstitialsShown, 0);
     });
   });
 

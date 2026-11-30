@@ -478,8 +478,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Depuis l\'avant, basculez le bas vers vous pour qu\'il fasse face à l\'appareil photo.';
 
   @override
-  String get scanAlignHint =>
-      'Remplissez la grille avec la face, puis touchez le déclencheur.';
+  String get scanAlignHint => 'Remplis la grille, puis capture';
 
   @override
   String get scanCapture => 'Capturer la face';
@@ -541,18 +540,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'Ces autocollants forment des pièces qui n\'existent pas sur un vrai cube.';
+      'Vérifie les autocollants qui clignotent : leurs couleurs ne vont pas ensemble.';
 
   @override
   String get scanIssueTwist =>
-      'Un coin est tourné. Vérifiez les autocollants des coins.';
+      'Vérifie les autocollants qui clignotent : un coin semble tourné.';
 
   @override
   String get scanIssueFlip =>
-      'Une arête est retournée. Vérifiez les autocollants des arêtes.';
+      'Vérifie les autocollants qui clignotent : une arête semble retournée.';
 
   @override
-  String get scanIssueParity => 'Deux pièces semblent inversées.';
+  String get scanIssueParity =>
+      'Vérifie les autocollants qui clignotent : deux pièces semblent inversées.';
 
   @override
   String get scanIssueUnavailable =>
@@ -2479,57 +2479,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: '$hours heures restantes',
-      one: '$hours heure restante',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes minutes restantes',
-      one: '$minutes minute restante',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get lockedLabel => 'Verrouillé';
 
   @override
   String get unlockedLabel => 'Déverrouillé';
-
-  @override
-  String patternUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Regardez 1 courte vidéo pour débloquer ce motif et son guide pas à pas pendant $hours heures.',
-      one:
-          'Regardez 1 courte vidéo pour débloquer ce motif et son guide pas à pas pendant $hours heure.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Regardez 1 courte vidéo pour ouvrir cette leçon autant de fois que vous voulez pendant les $hours prochaines heures.',
-      one: 'Regardez 1 courte vidéo pour ouvrir cette leçon autant de fois que vous voulez pendant l’heure qui vient.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'Résoudre les grands cubes';
@@ -2903,14 +2856,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get onboardingStart => 'Commencer';
 
   @override
-  String get onboardingWhatTitle => 'Votre compagnon de cube';
+  String get onboardingWhatTitle => 'Ton cube, résolu en quelques secondes.';
 
   @override
   String get onboardingWhatBody =>
       'Résolvez, apprenez et jouez avec tous les cubes du 2×2 au 6×6.';
 
   @override
-  String get onboardingScanTitle => 'Scannez et résolvez en quelques secondes';
+  String get onboardingScanTitle => 'Vise, scanne, c’est fait !';
 
   @override
   String get onboardingScanBody =>
@@ -2937,15 +2890,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanEditManually => 'Corriger les couleurs à la main';
 
   @override
-  String get scanLightingHint =>
-      'Centrez la face dans la grille. Utilisez une lumière vive et uniforme et évitez les reflets.';
-
-  @override
   String get crownExplain =>
       'Une couronne est une couche horizontale du cube : la première couronne est la couche blanche en bas, la deuxième est la couche du milieu et la troisième est la couche jaune en haut.';
 
   @override
-  String get lessonObjectiveHeading => 'Objectif d’apprentissage';
+  String get lessonObjectiveHeading => 'Ta mission';
 
   @override
   String get dirRowTop => 'Rangée du haut de la face avant';
@@ -3093,7 +3042,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'Certaines arêtes ne peuvent pas exister sur un vrai cube. Vérifiez les autocollants d\'arête marqués.';
+      'Vérifie les autocollants d’arête qui clignotent : leurs couleurs ne vont pas.';
 
   @override
   String solveTitle(int size) {
@@ -3189,45 +3138,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'L\'application n\'a aucun service de rapport de plantage à elle. Si vous avez autorisé votre téléphone à partager les données d\'utilisation et de diagnostic avec Google, Google Play peut recevoir des rapports de plantage et de performances selon sa propre politique ; nous ne les voyons que sous forme de statistiques agrégées.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Regardez une courte vidéo pour débloquer ce motif pendant $hours heures',
-      one:
-          'Regardez une courte vidéo pour débloquer ce motif pendant $hours heure',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'Astuce : pendant ce temps, tenez votre cube résolu avec le blanc en haut';
-
-  @override
   String get patternPlaySteps => 'Lire pas à pas';
 
   @override
   String get patternPreviewHint =>
       'Faites glisser pour tourner le motif et le voir sous tous les angles';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Regardez une courte vidéo pour débloquer cette leçon pendant $hours heures',
-      one:
-          'Regardez une courte vidéo pour débloquer cette leçon pendant $hours heure',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'Astuce : gardez votre cube à portée de main pour suivre';
 
   @override
   String get scanPaintHint =>
@@ -3316,6 +3231,23 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: '$count étoiles',
       one: '$count étoile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlay3d => 'Jouer en 3D';
+
+  @override
+  String get infoMore => 'En savoir plus';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Déblocage de $count leçons et motifs gratuits en plus…',
+      one: 'Déblocage de $count leçon ou motif gratuit en plus…',
     );
     return '$_temp0';
   }

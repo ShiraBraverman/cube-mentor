@@ -476,8 +476,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Dari depan, miringkan bagian bawah ke arahmu agar menghadap kamera.';
 
   @override
-  String get scanAlignHint =>
-      'Penuhi kisi dengan sisi kubus, lalu ketuk tombol rana.';
+  String get scanAlignHint => 'Penuhi kisi, lalu ambil';
 
   @override
   String get scanCapture => 'Ambil sisi';
@@ -537,16 +536,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'Stiker-stiker ini membentuk kepingan yang tidak ada pada kubus asli.';
+      'Periksa stiker yang berkedip: warnanya tidak cocok.';
 
   @override
-  String get scanIssueTwist => 'Satu sudut terpelintir. Periksa stiker sudut.';
+  String get scanIssueTwist =>
+      'Periksa stiker yang berkedip: satu sudut tampak terpelintir.';
 
   @override
-  String get scanIssueFlip => 'Satu rusuk terbalik. Periksa stiker rusuk.';
+  String get scanIssueFlip =>
+      'Periksa stiker yang berkedip: satu sisi tepi tampak terbalik.';
 
   @override
-  String get scanIssueParity => 'Dua kepingan tampaknya tertukar.';
+  String get scanIssueParity =>
+      'Periksa stiker yang berkedip: dua kepingan tampak tertukar.';
 
   @override
   String get scanIssueUnavailable =>
@@ -2441,30 +2443,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return 'Sisa $hours jam';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return 'Sisa $minutes menit';
-  }
-
-  @override
   String get lockedLabel => 'Terkunci';
 
   @override
   String get unlockedLabel => 'Terbuka';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return 'Tonton 1 video singkat untuk membuka pola ini beserta panduan langkah demi langkahnya selama $hours jam.';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return 'Tonton 1 video singkat untuk membuka pelajaran ini sesering yang diinginkan selama $hours jam ke depan.';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'Selesaikan kubus besar';
@@ -2830,14 +2812,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get onboardingStart => 'Mulai';
 
   @override
-  String get onboardingWhatTitle => 'Teman kubus Anda';
+  String get onboardingWhatTitle => 'Kubusmu, beres dalam hitungan detik.';
 
   @override
   String get onboardingWhatBody =>
       'Selesaikan, pelajari, dan mainkan kubus 2×2 hingga 6×6.';
 
   @override
-  String get onboardingScanTitle => 'Pindai & selesaikan dalam hitungan detik';
+  String get onboardingScanTitle => 'Arahkan, pindai, beres!';
 
   @override
   String get onboardingScanBody => 'Arahkan kamera, ikuti solusi 3D-nya.';
@@ -2863,15 +2845,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanEditManually => 'Perbaiki warna secara manual';
 
   @override
-  String get scanLightingHint =>
-      'Letakkan sisi di tengah kisi. Gunakan cahaya terang dan merata, hindari silau.';
-
-  @override
   String get crownExplain =>
       'Lapisan (layer) adalah satu irisan mendatar kubus: lapisan pertama adalah lapisan putih di bawah, yang kedua lapisan tengah, dan yang ketiga lapisan kuning di atas.';
 
   @override
-  String get lessonObjectiveHeading => 'Tujuan pembelajaran';
+  String get lessonObjectiveHeading => 'Misimu';
 
   @override
   String get dirRowTop => 'Baris atas sisi depan';
@@ -3018,7 +2996,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'Beberapa kepingan tepi tidak mungkin ada pada kubus asli. Periksa stiker tepi yang ditandai.';
+      'Periksa stiker tepi yang berkedip: warnanya tidak cocok.';
 
   @override
   String solveTitle(int size) {
@@ -3114,29 +3092,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Aplikasi ini tidak punya layanan pelaporan error sendiri. Jika kamu mengizinkan ponsel berbagi data penggunaan dan diagnostik dengan Google, Google Play dapat menerima laporan error dan kinerja sesuai kebijakannya sendiri; kami hanya melihatnya sebagai statistik gabungan.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return 'Tonton video singkat untuk membuka pola ini selama $hours jam';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'Tips: sambil menonton, pegang kubus yang sudah selesai dengan putih di atas';
-
-  @override
   String get patternPlaySteps => 'Putar langkah demi langkah';
 
   @override
   String get patternPreviewHint =>
       'Geser untuk memutar pola dan melihat semua sisinya';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return 'Tonton video singkat untuk membuka pelajaran ini selama $hours jam';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'Tips: siapkan kubusmu di dekatmu agar bisa langsung ikut berlatih';
 
   @override
   String get scanPaintHint =>
@@ -3210,5 +3170,21 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String rateStars(int count) {
     return '$count bintang';
+  }
+
+  @override
+  String get homePlay3d => 'Main 3D';
+
+  @override
+  String get infoMore => 'Info lengkap';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Membuka $count pelajaran & pola gratis lagi…',
+    );
+    return '$_temp0';
   }
 }

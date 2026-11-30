@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/settings/preferences.dart';
 import '../../core/theme/ui_kit.dart';
 import '../solver_3d/interaction/eager_pan.dart';
 import '../solver_3d/render/cube_painter.dart';
@@ -30,9 +31,11 @@ int carouselSize(int item) => kCubeSizes[item];
 /// for the rest of that touch. A tap opens the 3D Playground on the shown
 /// size. Chevrons and the dots below switch with one tap.
 ///
-/// The cubes ride a wheel that runs out to both screen edges: the
-/// neighbours of the centered cube peek in from the sides, shrinking,
-/// turning away and fading into soft translucency (never a hard clip).
+/// Only one large cube shows at rest. A swipe slides it toward the screen
+/// edge, shrinking a little and fading out completely as it gets there,
+/// while the next cube grows and fades in from the other edge. A pulsing
+/// "Play in 3D" button sits under it, the cube gives a little wiggle every
+/// few seconds, and a one-time coach mark shows a hand tapping it.
 class CubeCarousel extends ConsumerStatefulWidget {
   const CubeCarousel({super.key, this.height = 280});
 
@@ -62,6 +65,16 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
   Duration _lastTick = Duration.zero;
   Offset _inertia = Offset.zero;
 
+  /// The periodic wiggle of the centered cube (-1 to 1), showing that it
+  /// can be played with.
+  final ValueNotifier<double> _nudge = ValueNotifier(0);
+
+  /// Seconds since the last touch; the wiggle plays at the end of every
+  /// [_nudgePeriod].
+  double _idle = 0;
+  static const double _nudgePeriod = 5;
+  static const double _nudgeLength = 0.8;
+
   _DragMode _mode = _DragMode.undecided;
   Offset _dragTotal = Offset.zero;
   int _dragStartPage = 0;
@@ -89,6 +102,7 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
     _ticker.dispose();
     _pages.dispose();
     _orbit.dispose();
+    _nudge.dispose();
     super.dispose();
   }
 
@@ -96,6 +110,7 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
   void _onTick(Duration elapsed) {
     final dt = ((elapsed - _lastTick).inMicroseconds / 1e6).clamp(0.0, 0.05);
     _lastTick = elapsed;
+    _tickNudge(dt);
     if (_mode == _DragMode.orbit) return;
     _orbit.value = _orbit.value.rotatedOnScreen(
       _spinSpeed * dt + _inertia.dx * dt,
@@ -103,6 +118,19 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
     );
     _inertia *= math.pow(0.04, dt).toDouble();
     if (_inertia.distance < 0.01) _inertia = Offset.zero;
+  }
+
+  void _tickNudge(double dt) {
+    final busy = _mode != _DragMode.undecided || _targetPage != null;
+    _idle = busy ? 0 : _idle + dt;
+    final phase = _idle % _nudgePeriod;
+    final start = _nudgePeriod - _nudgeLength;
+    if (phase < start) {
+      if (_nudge.value != 0) _nudge.value = 0;
+      return;
+    }
+    final x = (phase - start) / _nudgeLength;
+    _nudge.value = math.sin(x * 3 * math.pi) * (1 - x);
   }
 
   void _onPageChanged(int page) {
@@ -133,6 +161,7 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
   /// A tap on the hero opens the free 3D Playground on the selected size
   /// (the cube shown, or the one the carousel is sliding to).
   void _openPlayground() {
+    _dismissCoach();
     final size = ref.read(selectedCubeSizeProvider);
     Navigator.of(
       context,
@@ -172,7 +201,10 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
   double _forward(double dx) =>
       Directionality.of(context) == TextDirection.rtl ? dx : -dx;
 
+  void _dismissCoach() => ref.read(homeCoachSeenProvider.notifier).markSeen();
+
   void _onDragStart(DragStartDetails details) {
+    _dismissCoach();
     _targetPage = null;
     _mode = _DragMode.undecided;
     _dragTotal = Offset.zero;
@@ -284,8 +316,8 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
                               ..onCancel = _onDragCancel;
                           }),
                     },
-                    // The wheel bleeds past the page gutters to the screen
-                    // edges; only the hint lane under it stays free.
+                    // The pages run past the page gutters to the screen
+                    // edges; only the button lane under them stays free.
                     child: Stack(
                       clipBehavior: Clip.none,
                       children: [
@@ -293,7 +325,7 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
                           left: -AppSpace.gutter,
                           right: -AppSpace.gutter,
                           top: 0,
-                          bottom: _kHintLane,
+                          bottom: _kPlayLane,
                           child: PageView.builder(
                             controller: _pages,
                             // Every drag goes through the recognizer above.
@@ -302,14 +334,23 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
                             itemBuilder: (context, page) {
                               final size = carouselSize(page % kCarouselItems);
                               return AnimatedBuilder(
-                                animation: _pages,
-                                builder: (context, child) => _WheelItem(
-                                  offset: _offsetOf(page),
-                                  rtl:
-                                      Directionality.of(context) ==
-                                      TextDirection.rtl,
-                                  child: child!,
-                                ),
+                                animation: Listenable.merge([_pages, _nudge]),
+                                builder: (context, child) {
+                                  final offset = _offsetOf(page);
+                                  final nudge = offset.abs() < 0.01
+                                      ? _nudge.value
+                                      : 0.0;
+                                  return _FadeItem(
+                                    offset: offset,
+                                    child: Transform.rotate(
+                                      angle: nudge * 0.07,
+                                      child: Transform.scale(
+                                        scale: 1 + 0.05 * nudge.abs(),
+                                        child: child,
+                                      ),
+                                    ),
+                                  );
+                                },
                                 child: CubePreview(
                                   key: ValueKey('carousel-cube-$size'),
                                   size: size,
@@ -324,14 +365,21 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
                   ),
                 ),
               ),
-              const PositionedDirectional(
-                // Below the chevrons, so the hint may use the full width.
+              PositionedDirectional(
+                // Below the chevrons, so the button may use the full width.
                 start: 0,
                 end: 0,
-                bottom: AppSpace.xxs,
-                // Taps on the hint fall through to the hero's tap.
-                child: IgnorePointer(child: Center(child: _PlayHint())),
+                bottom: 0,
+                child: Center(child: _PlayButton(onTap: _openPlayground)),
               ),
+              if (!ref.watch(homeCoachSeenProvider))
+                Positioned.fill(
+                  top: AppSpace.xl,
+                  bottom: _kPlayLane,
+                  child: IgnorePointer(
+                    child: Center(child: _CoachHand(onDone: _dismissCoach)),
+                  ),
+                ),
               PositionedDirectional(
                 top: 0,
                 start: 0,
@@ -382,115 +430,257 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
 /// Diameter of the carousel chevrons.
 const double _kChevronSize = 48;
 
-/// Share of the screen width one cube takes on the wheel: the neighbours
-/// show on both sides out to the screen edges.
-const double kCarouselViewportFraction = 0.5;
+/// One cube per page: only the centered cube shows at rest.
+const double kCarouselViewportFraction = 1.0;
 
-/// How much wider than its slot a cube may draw (the centered cube stays
-/// as large as before the wheel).
-const double kCarouselCubeOverflow = 1.35;
+/// Share of the page width the cube may take.
+const double kCarouselCubeWidth = 0.7;
 
-/// How far (in slots) a neighbour leans in toward the center.
-const double kCarouselNeighborPull = 0.28;
+/// Page offset at which a sliding cube has fully faded out: about where
+/// its center crosses the screen edge.
+const double kCarouselFadeOut = 0.6;
 
-/// Opacity of a neighbouring cube once it reaches the screen edge.
-const double kCarouselEdgeOpacity = 0.3;
+/// Smallest scale of a cube sliding out (or in) at the screen edge.
+const double kCarouselEdgeScale = 0.78;
 
-/// A cube on the wheel, shaped by its distance from the center: full size
-/// and opacity in the middle, then smaller, turned away and fading toward
-/// [kCarouselEdgeOpacity] at the screen edge.
-class _WheelItem extends StatelessWidget {
-  const _WheelItem({
-    required this.offset,
-    required this.rtl,
-    required this.child,
-  });
+/// Opacity of the carousel cube at [offset] pages from the center: 1 in
+/// the middle, 0 from [kCarouselFadeOut] on.
+double carouselOpacity(double offset) =>
+    1 - Curves.easeIn.transform((offset.abs() / kCarouselFadeOut).clamp(0, 1));
+
+/// A cube on the carousel, shaped by its distance from the center: full
+/// size and opacity in the middle; while it slides toward a screen edge it
+/// shrinks a little and fades out completely right as it reaches the edge
+/// (the incoming one does the reverse from the other edge).
+class _FadeItem extends StatelessWidget {
+  const _FadeItem({required this.offset, required this.child});
 
   /// Signed distance from the center in pages.
   final double offset;
-  final bool rtl;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final distance = offset.abs().clamp(0.0, 1.5);
-    final t = Curves.easeOutCubic.transform(distance.clamp(0.0, 1.0));
-    final opacity = 1 - (1 - kCarouselEdgeOpacity) * t;
-    final scale = 1 - 0.3 * t;
-    // On screen, positive is to the right.
-    final screen = (rtl ? -offset : offset).clamp(-1.5, 1.5);
-    final turn = screen.clamp(-1.0, 1.0) * -0.5;
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final slot = constraints.maxWidth;
-        return Opacity(
-          opacity: opacity.clamp(0.0, 1.0),
-          child: Transform(
-            alignment: Alignment.center,
-            transform: Matrix4.identity()
-              // Neighbours lean in from the screen edges, so a good part of
-              // them shows before the edge fades them out.
-              ..translateByDouble(
-                -screen * slot * kCarouselNeighborPull,
-                0,
-                0,
-                1,
-              )
-              ..setEntry(3, 2, 0.0012)
-              ..rotateY(turn)
-              ..scaleByDouble(scale, scale, 1, 1),
-            // The cube may be wider than its slot: the centered one stays
-            // large while its neighbours still peek in on both sides.
-            child: OverflowBox(
-              maxWidth: slot * kCarouselCubeOverflow,
-              child: child,
-            ),
-          ),
-        );
-      },
+    final t = (offset.abs() / kCarouselFadeOut).clamp(0.0, 1.0);
+    final opacity = carouselOpacity(offset);
+    final scale = 1 - (1 - kCarouselEdgeScale) * Curves.easeOut.transform(t);
+    return Opacity(
+      opacity: opacity,
+      child: Transform.scale(
+        scale: scale,
+        child: FractionallySizedBox(
+          widthFactor: kCarouselCubeWidth,
+          child: child,
+        ),
+      ),
     );
   }
 }
 
-/// Height kept free under the cubes for the "tap to play" hint.
-const double _kHintLane = 30;
+/// Height kept free under the cube for the "Play in 3D" button.
+const double _kPlayLane = 44;
 
-/// Subtle affordance under the cube: tapping the cube opens the 3D
-/// Playground.
-class _PlayHint extends StatelessWidget {
-  const _PlayHint();
+/// The prominent "Play in 3D" button under the cube, gently breathing so
+/// it reads as the way in.
+class _PlayButton extends StatefulWidget {
+  const _PlayButton({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  State<_PlayButton> createState() => _PlayButtonState();
+}
+
+class _PlayButtonState extends State<_PlayButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1300),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _pulse.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final style = Theme.of(context).textTheme.labelMedium
-        ?.copyWith(color: AppColors.textSecondary, fontWeight: FontWeight.w600);
-    return Container(
-      key: const ValueKey('carousel-play-hint'),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        color: AppColors.glassFill,
-        border: Border.all(color: AppColors.glassBorder),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(
-            Icons.touch_app_rounded,
-            size: 16,
-            color: AppColors.accentSecondary,
+    final style = Theme.of(context).textTheme.titleSmall
+        ?.copyWith(color: AppColors.onAccent, fontWeight: FontWeight.w800);
+    return AnimatedBuilder(
+      animation: _pulse,
+      builder: (context, child) {
+        final t = Curves.easeInOut.transform(_pulse.value);
+        return Transform.scale(
+          scale: 1 + 0.045 * t,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.accentSecondary.withValues(
+                    alpha: 0.25 + 0.3 * t,
+                  ),
+                  blurRadius: 10 + 10 * t,
+                  spreadRadius: -2,
+                ),
+              ],
+            ),
+            child: child,
           ),
-          const SizedBox(width: AppSpace.xxs),
-          Flexible(
-            child: Text(
-              l10n.homeTapToPlay,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: style,
+        );
+      },
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          key: const ValueKey('carousel-play'),
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          onTap: widget.onTap,
+          child: Ink(
+            height: 40,
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 18, 0),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              gradient: const LinearGradient(
+                colors: [AppColors.accentSecondary, AppColors.accent],
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.play_arrow_rounded,
+                  size: 24,
+                  color: AppColors.onAccent,
+                ),
+                const SizedBox(width: AppSpace.xxs),
+                Flexible(
+                  child: Text(
+                    l10n.homePlay3d,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: style,
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Whether the one-time "tap the cube" coach mark was already shown.
+class HomeCoachSeen extends Notifier<bool> {
+  static const key = 'home.coachTapSeen';
+
+  @override
+  bool build() => ref.watch(sharedPreferencesProvider).getBool(key) ?? false;
+
+  Future<void> markSeen() async {
+    if (state) return;
+    state = true;
+    await ref.read(sharedPreferencesProvider).setBool(key, true);
+  }
+}
+
+final homeCoachSeenProvider = NotifierProvider<HomeCoachSeen, bool>(
+  HomeCoachSeen.new,
+);
+
+/// The first-launch coach mark: a hand tapping the cube with a ripple, a
+/// few times, then gone for good ([homeCoachSeenProvider]).
+class _CoachHand extends StatefulWidget {
+  const _CoachHand({required this.onDone});
+
+  final VoidCallback onDone;
+
+  @override
+  State<_CoachHand> createState() => _CoachHandState();
+}
+
+class _CoachHandState extends State<_CoachHand>
+    with SingleTickerProviderStateMixin {
+  /// Number of taps shown, 1.4 s each.
+  static const int _taps = 4;
+
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1400 * _taps),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.forward().whenComplete(() {
+      if (mounted) widget.onDone();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Semantics(
+      label: l10n.homeTapToPlay,
+      child: AnimatedBuilder(
+        key: const ValueKey('home-coach-hand'),
+        animation: _controller,
+        builder: (context, _) {
+          final total = _controller.value;
+          // Fades in at the start and out at the end.
+          final visible = (math.min(total, 1 - total) * 12).clamp(0.0, 1.0);
+          final cycle = (total * _taps) % 1;
+          // Presses down, then lifts, once per cycle.
+          final press = math.sin(cycle * math.pi).clamp(0.0, 1.0);
+          return Opacity(
+            opacity: visible,
+            child: SizedBox(
+              width: 96,
+              height: 96,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    width: 20 + 60 * cycle,
+                    height: 20 + 60 * cycle,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.textPrimary.withValues(
+                          alpha: 0.7 * (1 - cycle),
+                        ),
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                  Transform.translate(
+                    offset: Offset(14, 22 - 8 * press),
+                    child: Transform.scale(
+                      scale: 1 - 0.12 * press,
+                      child: const Icon(
+                        Icons.touch_app_rounded,
+                        size: 44,
+                        color: AppColors.textPrimary,
+                        shadows: [
+                          Shadow(color: Colors.black54, blurRadius: 10),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }

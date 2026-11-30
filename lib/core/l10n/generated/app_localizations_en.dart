@@ -473,8 +473,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'From the front, tip the bottom toward you so it faces the camera.';
 
   @override
-  String get scanAlignHint =>
-      'Fill the grid with the face, then tap the shutter.';
+  String get scanAlignHint => 'Fill the grid, then capture';
 
   @override
   String get scanCapture => 'Capture face';
@@ -534,17 +533,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'These stickers form pieces that don\'t exist on a real cube.';
+      'Check the blinking stickers: their colors don’t fit together.';
 
   @override
   String get scanIssueTwist =>
-      'One corner is twisted. Check the corner stickers.';
+      'Check the blinking stickers: one corner looks twisted.';
 
   @override
-  String get scanIssueFlip => 'One edge is flipped. Check the edge stickers.';
+  String get scanIssueFlip =>
+      'Check the blinking stickers: one edge looks flipped.';
 
   @override
-  String get scanIssueParity => 'Two pieces look swapped.';
+  String get scanIssueParity =>
+      'Check the blinking stickers: two pieces look swapped.';
 
   @override
   String get scanIssueUnavailable =>
@@ -2458,56 +2459,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: '$hours hours left',
-      one: '1 hour left',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: '$minutes minutes left',
-      one: '1 minute left',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get lockedLabel => 'Locked';
 
   @override
   String get unlockedLabel => 'Unlocked';
-
-  @override
-  String patternUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Watch 1 short video to unlock this pattern and its step-by-step guide for $hours hours.',
-      one: 'Watch 1 short video to unlock this pattern and its step-by-step guide for 1 hour.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Watch 1 short video to open this lesson as often as you like for the next $hours hours.',
-      one: 'Watch 1 short video to open this lesson as often as you like for the next hour.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'Solve big cubes';
@@ -2881,14 +2836,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingStart => 'Get started';
 
   @override
-  String get onboardingWhatTitle => 'Your cube companion';
+  String get onboardingWhatTitle => 'Your cube, solved in seconds.';
 
   @override
   String get onboardingWhatBody =>
       'Solve, learn and play every cube from 2×2 to 6×6.';
 
   @override
-  String get onboardingScanTitle => 'Scan & solve in seconds';
+  String get onboardingScanTitle => 'Point, scan, done!';
 
   @override
   String get onboardingScanBody => 'Point the camera, follow the 3D solution.';
@@ -2914,15 +2869,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanEditManually => 'Fix colors by hand';
 
   @override
-  String get scanLightingHint =>
-      'Center the face in the grid. Use bright, even light and avoid glare.';
-
-  @override
   String get crownExplain =>
       'A layer is one horizontal slice of the cube: the first layer is the white layer at the bottom, the second is the middle layer and the third is the yellow layer on top.';
 
   @override
-  String get lessonObjectiveHeading => 'Learning objective';
+  String get lessonObjectiveHeading => 'Your Goal';
 
   @override
   String get dirRowTop => 'Top row of the front face';
@@ -3067,7 +3018,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'Some edge pieces can\'t exist on a real cube. Check the marked edge stickers.';
+      'Check the blinking edge stickers: their colors don’t fit.';
 
   @override
   String solveTitle(int size) {
@@ -3163,41 +3114,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'The app has no crash-reporting service of its own. If you allowed your phone to share usage and diagnostics with Google, Google Play may receive crash and performance reports under its own policy; we only see them as aggregated statistics.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'Watch a short video to unlock this pattern for $hours hours',
-      one: 'Watch a short video to unlock this pattern for 1 hour',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'Tip: Hold your solved cube with White on top while watching';
-
-  @override
   String get patternPlaySteps => 'Play step by step';
 
   @override
   String get patternPreviewHint =>
       'Drag to turn the pattern and see every side';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'Watch a short video to unlock this lesson for $hours hours',
-      one: 'Watch a short video to unlock this lesson for 1 hour',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'Tip: Keep your cube nearby so you can follow along';
 
   @override
   String get scanPaintHint =>
@@ -3287,6 +3208,23 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: '$count stars',
       one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlay3d => 'Play in 3D';
+
+  @override
+  String get infoMore => 'Tell me more';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Unlocking $count more free lessons & patterns…',
+      one: 'Unlocking 1 more free lesson or pattern…',
     );
     return '$_temp0';
   }

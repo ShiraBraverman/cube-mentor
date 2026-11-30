@@ -478,8 +478,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Z pozycji przodem przechyl spód do siebie, aby był zwrócony do aparatu.';
 
   @override
-  String get scanAlignHint =>
-      'Wypełnij siatkę ścianą kostki, a potem stuknij migawkę.';
+  String get scanAlignHint => 'Wypełnij siatkę i zrób zdjęcie';
 
   @override
   String get scanCapture => 'Zrób zdjęcie ściany';
@@ -542,18 +541,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'Te naklejki tworzą elementy, które nie istnieją na prawdziwej kostce.';
+      'Sprawdź migające naklejki: ich kolory do siebie nie pasują.';
 
   @override
   String get scanIssueTwist =>
-      'Jeden róg jest skręcony. Sprawdź naklejki na rogach.';
+      'Sprawdź migające naklejki: jeden róg wygląda na skręcony.';
 
   @override
   String get scanIssueFlip =>
-      'Jedna krawędź jest odwrócona. Sprawdź naklejki na krawędziach.';
+      'Sprawdź migające naklejki: jedna krawędź wygląda na odwróconą.';
 
   @override
-  String get scanIssueParity => 'Dwa elementy wyglądają na zamienione.';
+  String get scanIssueParity =>
+      'Sprawdź migające naklejki: dwa elementy wyglądają na zamienione.';
 
   @override
   String get scanIssueUnavailable =>
@@ -2484,68 +2484,10 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'Zostało $hours godziny',
-      many: 'Zostało $hours godzin',
-      few: 'Zostały $hours godziny',
-      one: 'Została 1 godzina',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    String _temp0 = intl.Intl.pluralLogic(
-      minutes,
-      locale: localeName,
-      other: 'Zostało $minutes minuty',
-      many: 'Zostało $minutes minut',
-      few: 'Zostały $minutes minuty',
-      one: 'Została 1 minuta',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get lockedLabel => 'Zablokowane';
 
   @override
   String get unlockedLabel => 'Odblokowane';
-
-  @override
-  String patternUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Obejrzyj 1 krótki film, aby odblokować ten wzór i jego instrukcję krok po kroku na $hours godziny.',
-      many:
-          'Obejrzyj 1 krótki film, aby odblokować ten wzór i jego instrukcję krok po kroku na $hours godzin.',
-      few:
-          'Obejrzyj 1 krótki film, aby odblokować ten wzór i jego instrukcję krok po kroku na $hours godziny.',
-      one: 'Obejrzyj 1 krótki film, aby odblokować ten wzór i jego instrukcję krok po kroku na 1 godzinę.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Obejrzyj 1 krótki film, aby przez następne $hours godziny otwierać tę lekcję, ile razy chcesz.',
-      many:
-          'Obejrzyj 1 krótki film, aby przez następne $hours godzin otwierać tę lekcję, ile razy chcesz.',
-      few:
-          'Obejrzyj 1 krótki film, aby przez następne $hours godziny otwierać tę lekcję, ile razy chcesz.',
-      one: 'Obejrzyj 1 krótki film, aby przez następną godzinę otwierać tę lekcję, ile razy chcesz.',
-    );
-    return '$_temp0';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'Układanie dużych kostek';
@@ -2925,14 +2867,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get onboardingStart => 'Zaczynamy';
 
   @override
-  String get onboardingWhatTitle => 'Twój kostkowy towarzysz';
+  String get onboardingWhatTitle => 'Twoja kostka ułożona w kilka sekund.';
 
   @override
   String get onboardingWhatBody =>
       'Układaj, ucz się i baw się kostkami od 2×2 do 6×6.';
 
   @override
-  String get onboardingScanTitle => 'Skanuj i układaj w kilka sekund';
+  String get onboardingScanTitle => 'Wyceluj, zeskanuj, gotowe!';
 
   @override
   String get onboardingScanBody =>
@@ -2959,15 +2901,11 @@ class AppLocalizationsPl extends AppLocalizations {
   String get scanEditManually => 'Popraw kolory ręcznie';
 
   @override
-  String get scanLightingHint =>
-      'Ustaw ścianę na środku siatki. Użyj jasnego, równego światła i unikaj odblasków.';
-
-  @override
   String get crownExplain =>
       'Warstwa to jeden poziomy plaster kostki: pierwsza warstwa to biała na dole, druga to środkowa, a trzecia to żółta na górze.';
 
   @override
-  String get lessonObjectiveHeading => 'Cel lekcji';
+  String get lessonObjectiveHeading => 'Twoja misja';
 
   @override
   String get dirRowTop => 'Górny rząd przedniej ściany';
@@ -3113,7 +3051,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'Niektóre krawędzie nie mogą istnieć na prawdziwej kostce. Sprawdź zaznaczone naklejki krawędzi.';
+      'Sprawdź migające naklejki krawędzi: ich kolory nie pasują.';
 
   @override
   String solveTitle(int size) {
@@ -3209,45 +3147,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Aplikacja nie ma własnej usługi raportowania awarii. Jeśli zezwolisz telefonowi na udostępnianie Google danych o użytkowaniu i diagnostyce, Google Play może otrzymywać raporty o awariach i wydajności zgodnie z własną polityką; my widzimy je tylko jako zbiorcze statystyki.';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'Obejrzyj krótki film, aby odblokować ten wzór na $hours godziny',
-      many: 'Obejrzyj krótki film, aby odblokować ten wzór na $hours godzin',
-      few: 'Obejrzyj krótki film, aby odblokować ten wzór na $hours godziny',
-      one: 'Obejrzyj krótki film, aby odblokować ten wzór na 1 godzinę',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'Wskazówka: w tym czasie trzymaj ułożoną kostkę białym do góry';
-
-  @override
   String get patternPlaySteps => 'Odtwórz krok po kroku';
 
   @override
   String get patternPreviewHint =>
       'Przeciągnij, aby obrócić wzór i zobaczyć go z każdej strony';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other: 'Obejrzyj krótki film, aby odblokować tę lekcję na $hours godziny',
-      many: 'Obejrzyj krótki film, aby odblokować tę lekcję na $hours godzin',
-      few: 'Obejrzyj krótki film, aby odblokować tę lekcję na $hours godziny',
-      one: 'Obejrzyj krótki film, aby odblokować tę lekcję na 1 godzinę',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'Wskazówka: trzymaj kostkę pod ręką, aby ćwiczyć na bieżąco';
 
   @override
   String get scanPaintHint =>
@@ -3342,6 +3246,25 @@ class AppLocalizationsPl extends AppLocalizations {
       many: '$count gwiazdek',
       few: '$count gwiazdki',
       one: '1 gwiazdka',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get homePlay3d => 'Graj w 3D';
+
+  @override
+  String get infoMore => 'Powiedz więcej';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Odblokowujemy jeszcze $count darmowej lekcji lub wzoru…',
+      many: 'Odblokowujemy jeszcze $count darmowych lekcji i wzorów…',
+      few: 'Odblokowujemy jeszcze $count darmowe lekcje i wzory…',
+      one: 'Odblokowujemy jeszcze $count darmową lekcję lub wzór…',
     );
     return '$_temp0';
   }

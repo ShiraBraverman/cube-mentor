@@ -3,8 +3,7 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/ads/reward_gate.dart';
-import '../../core/ads/reward_prompt.dart';
+import '../../core/ads/free_entries.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
@@ -20,9 +19,7 @@ import 'patterns.dart';
 /// on a real cube), and the Solve button brings it back to normal.
 ///
 /// No padlocks: every pattern looks open. Tapping one opens its large 3D
-/// preview ([PatternPreviewScreen]) right away; the first starter patterns
-/// of every size play for free, the others ask for one short video (24
-/// hours) on the step-by-step button there.
+/// preview ([PatternPreviewScreen]) right away.
 class PatternsScreen extends ConsumerStatefulWidget {
   /// Opens on [initialSize]: the size selected on the home screen, or the
   /// 3x3 (the size most people own) by default.
@@ -223,9 +220,6 @@ class _PatternGrid extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Rebuild when a pattern gets unlocked.
-    ref.watch(rewardGateProvider);
-    final gate = ref.read(rewardGateProvider.notifier);
     final patterns = patternsFor(size);
     return CustomScrollView(
       key: PageStorageKey('patterns-grid-$size'),
@@ -241,16 +235,7 @@ class _PatternGrid extends ConsumerWidget {
             ),
             itemCount: patterns.length,
             itemBuilder: (context, i) {
-              final item = patternItem(size, patterns[i].id);
-              final gated = patternNeedsUnlock(size, i);
-              return _PatternCard(
-                pattern: patterns[i],
-                size: size,
-                index: i,
-                timeLeft: gated
-                    ? gate.timeLeft(RewardFeature.pattern, item: item)
-                    : null,
-              );
+              return _PatternCard(pattern: patterns[i], size: size, index: i);
             },
           ),
         ),
@@ -259,31 +244,26 @@ class _PatternGrid extends ConsumerWidget {
   }
 }
 
-class _PatternCard extends StatelessWidget {
+class _PatternCard extends ConsumerWidget {
   const _PatternCard({
     required this.pattern,
     required this.size,
     required this.index,
-    required this.timeLeft,
   });
 
   final CubePattern pattern;
   final int size;
 
-  /// Position on the size page (the first ones are free).
+  /// Position on the size page.
   final int index;
 
-  /// Time left on this pattern's 24-hour unlock, if one is running.
-  final Duration? timeLeft;
-
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final moves = pattern.movesFor(size);
     final name = patternName(l10n, pattern.id);
     final subtitle = patternSubtitle(l10n, pattern.id);
-    final left = timeLeft;
     return GlassCard(
       key: ValueKey('pattern-${pattern.id}'),
       padding: const EdgeInsetsDirectional.fromSTEB(
@@ -292,12 +272,20 @@ class _PatternCard extends StatelessWidget {
         AppSpace.sm,
         AppSpace.md,
       ),
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) =>
-              PatternPreviewScreen(pattern: pattern, size: size, index: index),
-        ),
-      ),
+      onTap: () async {
+        // The shared silent free-entry cycle (may play an interstitial).
+        await passFreeEntry(context, ref);
+        if (!context.mounted) return;
+        await Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => PatternPreviewScreen(
+              pattern: pattern,
+              size: size,
+              index: index,
+            ),
+          ),
+        );
+      },
       child: Column(
         children: [
           Expanded(
@@ -322,18 +310,11 @@ class _PatternCard extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           Text(
-            left == null
-                ? l10n.solveSummary(moves.length)
-                : unlockTimeLeftLabel(l10n, left),
-            key: left == null
-                ? null
-                : ValueKey('pattern-${pattern.id}-time-left'),
+            l10n.solveSummary(moves.length),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: textTheme.bodySmall?.copyWith(
-              color: left == null
-                  ? AppColors.textSecondary
-                  : AppColors.accentSecondary,
+              color: AppColors.textSecondary,
             ),
           ),
         ],

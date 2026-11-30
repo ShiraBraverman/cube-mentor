@@ -170,6 +170,13 @@ class FeedbackService {
   void success() => play(FeedbackCue.success);
   void tap() => play(FeedbackCue.tap);
 
+  /// The strong haptic kick of a celebration burst (no sound: the success
+  /// chime already plays): one heavy impact.
+  void celebrate() {
+    if (!enabled) return;
+    HapticFeedback.heavyImpact();
+  }
+
   void _haptic(FeedbackCue cue) {
     switch (cue) {
       case FeedbackCue.turn:

@@ -31,13 +31,25 @@ bool isBigCube(int size) => size >= 4;
 /// * During a guided solve the next move is shown with a pulsing 3D arrow.
 ///   A hand turn matching it advances the solution (with a firmer haptic);
 ///   any other turn springs back with a shake and is not applied.
+/// How long the viewport's victory spin takes.
+const Duration kVictorySpinDuration = Duration(milliseconds: 1400);
+
 class CubeViewport extends ConsumerStatefulWidget {
   const CubeViewport({
     super.key,
     required this.size,
     this.showResetView = false,
     this.muted = const {},
+    this.victorySpin = 0,
+    this.onVictorySpinDone,
   });
+
+  /// Called once a victory spin has finished.
+  final VoidCallback? onVictorySpinDone;
+
+  /// Bump to play the victory spin: one smooth 360 degree turn of the
+  /// whole cube with a light sweeping across its faces.
+  final int victorySpin;
 
   final int size;
 
@@ -97,6 +109,13 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
   );
 
   // Orbit with inertia (radians per second) and the optional reset target.
+  /// The victory spin: 0 to 1 over one full turn.
+  late final AnimationController _spin = AnimationController(
+    vsync: this,
+    duration: kVictorySpinDuration,
+  )..addListener(_onSpinTick);
+  double _spinDone = 0;
+
   late final Ticker _orbitTicker = createTicker(_onOrbitTick);
   final ValueNotifier<CubeOrientation> _orbit = ValueNotifier(
     CubeOrientation.initial,
@@ -115,7 +134,26 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
   }
 
   @override
+  void didUpdateWidget(CubeViewport old) {
+    super.didUpdateWidget(old);
+    if (widget.victorySpin != old.victorySpin && widget.victorySpin > 0) {
+      _spinDone = 0;
+      _spin.forward(from: 0).whenCompleteOrCancel(() {
+        if (mounted) widget.onVictorySpinDone?.call();
+      });
+    }
+  }
+
+  /// Turns the cube by the part of the full turn added since the last tick.
+  void _onSpinTick() {
+    final angle = Curves.easeInOutCubic.transform(_spin.value) * 2 * math.pi;
+    _orbit.value = _orbit.value.rotatedOnScreen(angle - _spinDone, 0);
+    _spinDone = angle;
+  }
+
+  @override
   void dispose() {
+    _spin.dispose();
     _eased.dispose();
     _turn.dispose();
     _snap.dispose();
@@ -412,6 +450,7 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
             _dragTurn,
             _pulse,
             _shake,
+            _spin,
           ]),
           builder: (context, _) {
             final active = _activeMove;
@@ -429,7 +468,7 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
             final wobble = _shake.isAnimating
                 ? math.sin(t * math.pi * 6) * (1 - t) * 10
                 : 0.0;
-            return Transform.translate(
+            final cube = Transform.translate(
               offset: Offset(wobble, 0),
               child: CustomPaint(
                 size: Size.infinite,
@@ -447,6 +486,29 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
                   guidePhase: _pulse.value,
                 ),
               ),
+            );
+            if (!_spin.isAnimating) return cube;
+            // A soft light band sweeps across the cube during the spin
+            // (drawn on the cube's own pixels only).
+            final sweep = -0.6 + 2.2 * _spin.value;
+            return ShaderMask(
+              key: const ValueKey('victory-sweep'),
+              blendMode: BlendMode.srcATop,
+              shaderCallback: (bounds) => LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Colors.white.withValues(alpha: 0),
+                  Colors.white.withValues(alpha: 0.55),
+                  Colors.white.withValues(alpha: 0),
+                ],
+                stops: [
+                  (sweep - 0.15).clamp(0.0, 1.0),
+                  sweep.clamp(0.0, 1.0),
+                  (sweep + 0.15).clamp(0.0, 1.0),
+                ],
+              ).createShader(bounds),
+              child: cube,
             );
           },
         ),

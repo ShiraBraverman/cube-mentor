@@ -235,7 +235,7 @@ class SolveMethodToggle extends ConsumerWidget {
         children: [
           option(
             SolveMethod.layerByLayer,
-            Icons.school_rounded,
+            Icons.stairs_rounded,
             l10n.solveModeGuided,
             const ValueKey('solve-mode-guided'),
           ),

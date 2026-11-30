@@ -471,8 +471,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'সামনের অবস্থান থেকে নিচের দিকটি নিজের দিকে কাত করুন, যাতে সেটি ক্যামেরার দিকে থাকে।';
 
   @override
-  String get scanAlignHint =>
-      'গ্রিডটি দিকটি দিয়ে ভরিয়ে তুলুন, তারপর শাটার চাপুন।';
+  String get scanAlignHint => 'গ্রিড ভরাও, তারপর ক্যাপচার করো';
 
   @override
   String get scanCapture => 'দিক ক্যাপচার করুন';
@@ -533,16 +532,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get scanIssuePieces =>
-      'এই স্টিকারগুলো এমন টুকরো বানাচ্ছে যা আসল কিউবে নেই।';
+      'জ্বলজ্বলে স্টিকারগুলো দেখো: ওদের রং একসাথে মেলে না।';
 
   @override
-  String get scanIssueTwist => 'একটি কোণ মোচড়ানো। কোণের স্টিকারগুলো দেখুন।';
+  String get scanIssueTwist =>
+      'জ্বলজ্বলে স্টিকারগুলো দেখো: একটা কোণ মোচড়ানো মনে হচ্ছে।';
 
   @override
-  String get scanIssueFlip => 'একটি কিনারা উল্টানো। কিনারার স্টিকারগুলো দেখুন।';
+  String get scanIssueFlip =>
+      'জ্বলজ্বলে স্টিকারগুলো দেখো: একটা কিনারা উল্টানো মনে হচ্ছে।';
 
   @override
-  String get scanIssueParity => 'দুটি টুকরো অদলবদল হয়ে আছে বলে মনে হচ্ছে।';
+  String get scanIssueParity =>
+      'জ্বলজ্বলে স্টিকারগুলো দেখো: দুটো টুকরো অদলবদল হয়েছে মনে হচ্ছে।';
 
   @override
   String get scanIssueUnavailable => 'এই ডিভাইসে রং যাচাই উপলভ্য নয়।';
@@ -2433,30 +2435,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String unlockHoursLeft(int hours) {
-    return '$hours ঘণ্টা বাকি';
-  }
-
-  @override
-  String unlockMinutesLeft(int minutes) {
-    return '$minutes মিনিট বাকি';
-  }
-
-  @override
   String get lockedLabel => 'লক করা';
 
   @override
   String get unlockedLabel => 'আনলক করা';
-
-  @override
-  String patternUnlockBody(int hours) {
-    return 'এই প্যাটার্ন ও এর ধাপে ধাপে গাইড $hours ঘণ্টার জন্য আনলক করতে 1টি ছোট ভিডিও দেখুন।';
-  }
-
-  @override
-  String lessonUnlockBody(int hours) {
-    return 'পরের $hours ঘণ্টা এই পাঠ যতবার খুশি খুলতে 1টি ছোট ভিডিও দেখুন।';
-  }
 
   @override
   String get bigCubeUnlockTitle => 'বড় কিউব সমাধান করুন';
@@ -2823,14 +2805,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get onboardingStart => 'শুরু করুন';
 
   @override
-  String get onboardingWhatTitle => 'আপনার কিউব সঙ্গী';
+  String get onboardingWhatTitle => 'তোমার কিউব, কয়েক সেকেন্ডেই মিলে যাবে।';
 
   @override
   String get onboardingWhatBody =>
       '2×2 থেকে 6×6, প্রতিটি কিউব সমাধান করুন, শিখুন, খেলুন।';
 
   @override
-  String get onboardingScanTitle => 'কয়েক সেকেন্ডে স্ক্যান করে সমাধান';
+  String get onboardingScanTitle => 'তাক করো, স্ক্যান করো, শেষ!';
 
   @override
   String get onboardingScanBody => 'ক্যামেরা ধরুন, 3D সমাধান অনুসরণ করুন।';
@@ -2855,15 +2837,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get scanEditManually => 'হাতে রং ঠিক করুন';
 
   @override
-  String get scanLightingHint =>
-      'দিকটি গ্রিডের মাঝখানে রাখুন। উজ্জ্বল, সমান আলো ব্যবহার করুন এবং ঝলক এড়িয়ে চলুন।';
-
-  @override
   String get crownExplain =>
       'স্তর হলো কিউবের একটি অনুভূমিক ফালি: প্রথম স্তর নিচের সাদা স্তর, দ্বিতীয়টি মাঝের স্তর আর তৃতীয়টি উপরের হলুদ স্তর।';
 
   @override
-  String get lessonObjectiveHeading => 'শেখার লক্ষ্য';
+  String get lessonObjectiveHeading => 'তোমার মিশন';
 
   @override
   String get dirRowTop => 'সামনের দিকের উপরের সারি';
@@ -3007,7 +2985,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get scanIssueEdges =>
-      'কিছু এজ টুকরো আসল কিউবে থাকতে পারে না। চিহ্নিত এজ স্টিকারগুলো দেখে নিন।';
+      'জ্বলজ্বলে কিনারার স্টিকারগুলো দেখো: রং মেলে না।';
 
   @override
   String solveTitle(int size) {
@@ -3103,28 +3081,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'অ্যাপটির নিজস্ব কোনো ক্র্যাশ রিপোর্টিং পরিষেবা নেই। আপনি যদি ফোনকে Google-এর সঙ্গে ব্যবহার ও ডায়াগনস্টিক ডেটা শেয়ার করার অনুমতি দিয়ে থাকেন, তবে Google Play নিজস্ব নীতি অনুযায়ী ক্র্যাশ ও পারফরম্যান্স রিপোর্ট পেতে পারে; আমরা সেগুলো শুধু সম্মিলিত পরিসংখ্যান হিসেবে দেখি।';
 
   @override
-  String patternUnlockPrompt(int hours) {
-    return 'এই প্যাটার্নটি $hours ঘণ্টার জন্য আনলক করতে একটি ছোট ভিডিও দেখুন';
-  }
-
-  @override
-  String get patternUnlockTip =>
-      'টিপ: দেখার সময় আপনার সমাধান করা কিউবটি সাদা দিক উপরে রেখে ধরে রাখুন';
-
-  @override
   String get patternPlaySteps => 'ধাপে ধাপে চালান';
 
   @override
   String get patternPreviewHint => 'প্যাটার্নটি ঘুরিয়ে সব দিক দেখতে টেনে আনুন';
-
-  @override
-  String lessonUnlockPrompt(int hours) {
-    return 'এই পাঠটি $hours ঘণ্টার জন্য আনলক করতে একটি ছোট ভিডিও দেখুন';
-  }
-
-  @override
-  String get lessonUnlockTip =>
-      'টিপ: সঙ্গে সঙ্গে অনুশীলনের জন্য কিউবটি কাছে রাখুন';
 
   @override
   String get scanPaintHint =>
@@ -3196,5 +3156,22 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String rateStars(int count) {
     return '$countটি তারা';
+  }
+
+  @override
+  String get homePlay3d => '3D-তে খেলুন';
+
+  @override
+  String get infoMore => 'আরও জানো';
+
+  @override
+  String freeEntriesUnlocking(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'আরও $countটি ফ্রি পাঠ ও প্যাটার্ন খুলছে…',
+      one: 'আরও 1টি ফ্রি পাঠ বা প্যাটার্ন খুলছে…',
+    );
+    return '$_temp0';
   }
 }

@@ -14,6 +14,7 @@ import 'core/ads/admob_service.dart';
 import 'core/diagnostics/error_reporter.dart';
 import 'core/notifications/daily_reminder.dart';
 import 'core/review/review_service.dart';
+import 'core/settings/first_launch.dart';
 import 'core/settings/preferences.dart';
 
 Future<void> main() async {
@@ -37,6 +38,8 @@ Future<void> main() async {
       ],
     ],
   );
+  // Stamps the first launch (starts the ad-free first day).
+  container.read(firstLaunchProvider);
   runApp(
     UncontrolledProviderScope(
       container: container,

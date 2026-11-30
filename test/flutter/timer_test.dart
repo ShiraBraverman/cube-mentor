@@ -292,10 +292,8 @@ void main() {
     );
     await tester.tap(find.byKey(const ValueKey('timer-delete')));
     await tester.pump();
-    expect(
-      tester.widget<Text>(find.byKey(const ValueKey('timer-stat-count'))).data,
-      '0',
-    );
+    // No solves left: the stats (and their jargon) step aside again.
+    expect(find.byKey(const ValueKey('timer-stat-count')), findsNothing);
   });
 
   testWidgets('timer screen: 15 s inspection countdown, then +2', (
@@ -329,9 +327,10 @@ void main() {
       ),
       findsOneWidget,
     );
-    // Captions explain every stat and button.
-    expect(find.text('Avg of 5'), findsOneWidget);
-    expect(find.text('Avg of 100'), findsOneWidget);
+    // No jargon (PB, ao5, +2, DNF) before the first timed solve.
+    expect(find.text('Avg of 5'), findsNothing);
+    expect(find.byKey(const ValueKey('timer-stat-pb')), findsNothing);
+    expect(find.byKey(const ValueKey('timer-dnf')), findsNothing);
 
     final pad = find.byKey(const ValueKey('timer-pad'));
     await tester.tap(pad);

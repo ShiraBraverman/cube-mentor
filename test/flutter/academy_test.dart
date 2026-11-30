@@ -302,7 +302,7 @@ void main() {
     expect(find.byKey(const ValueKey('lesson-intro')), findsOneWidget);
     expect(find.byKey(const ValueKey('intro-preview')), findsOneWidget);
     // A learning objective, unlike the solver's "What's the goal?".
-    expect(find.text('Learning objective'), findsOneWidget);
+    expect(find.text('Your Goal'), findsOneWidget);
     expect(find.text("What's the goal?"), findsNothing);
     expect(find.textContaining('Learn to read the cube'), findsOneWidget);
     // Hold / how / why are folded behind one toggle, closed at first.
@@ -645,13 +645,26 @@ void main() {
     // One numbering: the sub-step badge and the lesson's name.
     expect(find.text('1.1'), findsWidgets);
     expect(find.text('צלב לבן מותאם למרכזים'), findsWidgets);
+    // What a layer is hides behind the "?".
+    expect(find.byKey(const ValueKey('academy-crown-explain')), findsNothing);
+    final info = find.byKey(const ValueKey('academy-crown-info'));
+    await tester.ensureVisible(info);
+    await tester.tap(info);
+    await tester.pump();
     expect(find.byKey(const ValueKey('academy-crown-explain')), findsOneWidget);
+    await tester.tap(info);
+    await tester.pump();
     expect(find.byKey(const ValueKey('academy-crown-1')), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.text('אקדמיה').first)),
       TextDirection.rtl,
     );
     // Opened on the 3x3 lessons; show every size.
+    await tester.scrollUntilVisible(
+      find.byKey(const ValueKey('academy-size-all')),
+      -200,
+      scrollable: find.byType(Scrollable).last,
+    );
     await tester.ensureVisible(find.byKey(const ValueKey('academy-size-all')));
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('academy-size-all')));

@@ -15,6 +15,7 @@ import '../../core/review/review_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
+import '../../shared/widgets/game_glyphs.dart';
 import '../../shared/widgets/cube_icons/cube_icons.dart';
 import '../solver_3d/model/guide_script.dart';
 import '../solver_3d/solver_3d_screen.dart';
@@ -30,7 +31,11 @@ import 'daily_controller.dart';
 /// solves it (timed on the real cube, or on the 3D cube). The hint sits
 /// below.
 class DailyScreen extends ConsumerStatefulWidget {
-  const DailyScreen({super.key});
+  const DailyScreen({super.key, this.switcher});
+
+  /// The Daily Challenge / Speed Timer switch under the title when hosted
+  /// in the Timer & Daily Challenge hub.
+  final PreferredSizeWidget? switcher;
 
   @override
   ConsumerState<DailyScreen> createState() => _DailyScreenState();
@@ -172,7 +177,12 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
 
     return GlassBackground(
       child: Scaffold(
-        appBar: AppBar(title: Text(l10n.dailyTitle)),
+        appBar: AppBar(
+          title: Text(
+            widget.switcher == null ? l10n.dailyTitle : l10n.homePractice,
+          ),
+          bottom: widget.switcher,
+        ),
         body: SafeArea(
           top: false,
           child: PageFrame(
@@ -419,7 +429,7 @@ class _StatsCard extends StatelessWidget {
               key: const ValueKey('daily-milestone'),
               label: l10n.dailyMilestone(state.streak),
               color: AppColors.gold,
-              icon: Icons.celebration_rounded,
+              glyph: Glyph.burst,
             ),
           ],
           const SizedBox(height: AppSpace.sm),
@@ -698,7 +708,7 @@ class DailyCompleteScreen extends StatelessWidget {
                   const SizedBox(height: AppSpace.sm),
                   const Center(
                     child: AccentIcon(
-                      icon: Icons.emoji_events_rounded,
+                      glyph: Glyph.trophy,
                       color: AppColors.gold,
                       size: 84,
                       glow: true,
@@ -728,7 +738,7 @@ class DailyCompleteScreen extends StatelessWidget {
                         key: const ValueKey('daily-congrats-pb'),
                         label: l10n.timerNewPb,
                         color: AppColors.gold,
-                        icon: Icons.emoji_events_rounded,
+                        glyph: Glyph.trophy,
                       ),
                     ),
                   ],
@@ -769,7 +779,7 @@ class DailyCompleteScreen extends StatelessWidget {
                             Expanded(
                               child: _StatTile(
                                 key: const ValueKey('daily-complete-streak'),
-                                icon: Icons.local_fire_department_rounded,
+                                glyph: Glyph.flame,
                                 color: AppColors.accentWarm,
                                 label: l10n.dailyStatStreak,
                                 value: l10n.streakDays(streak),
@@ -784,7 +794,7 @@ class DailyCompleteScreen extends StatelessWidget {
                           children: [
                             Expanded(
                               child: _StatTile(
-                                icon: Icons.emoji_events_rounded,
+                                glyph: Glyph.trophy,
                                 color: AppColors.gold,
                                 label: l10n.dailyStatBest,
                                 value: best == null ? '–' : formatTime(best),
@@ -831,14 +841,18 @@ class DailyCompleteScreen extends StatelessWidget {
 class _StatTile extends StatelessWidget {
   const _StatTile({
     super.key,
-    required this.icon,
+    this.icon,
+    this.glyph,
     required this.color,
     required this.label,
     required this.value,
     this.hero = false,
   });
 
-  final IconData icon;
+  final IconData? icon;
+
+  /// A painted emblem (flame, trophy) in place of [icon].
+  final Glyph? glyph;
   final Color color;
   final String label;
   final String value;
@@ -851,7 +865,10 @@ class _StatTile extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return Column(
       children: [
-        Icon(icon, color: color, size: hero ? 36 : 24),
+        if (glyph case final g?)
+          GameGlyph(g, color: color, size: hero ? 38 : 26)
+        else
+          Icon(icon, color: color, size: hero ? 36 : 24),
         const SizedBox(height: AppSpace.xxs),
         Text(
           value,
