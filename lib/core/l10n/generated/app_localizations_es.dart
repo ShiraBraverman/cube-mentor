@@ -3177,4 +3177,134 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'La app no incluye ningún servicio propio de informes de fallos. Si permitiste que tu teléfono comparta datos de uso y diagnóstico con Google, Google Play puede recibir informes de fallos y rendimiento según su propia política; nosotros solo los vemos como estadísticas agregadas.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other:
+          'Mira un vídeo corto para desbloquear este patrón durante $hours horas',
+      one: 'Mira un vídeo corto para desbloquear este patrón durante 1 hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'Consejo: mientras tanto, sujeta tu cubo resuelto con el blanco arriba';
+
+  @override
+  String get patternPlaySteps => 'Reproducir paso a paso';
+
+  @override
+  String get patternPreviewHint =>
+      'Arrastra para girar el patrón y verlo por todos los lados';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other:
+          'Mira un vídeo corto para desbloquear esta lección durante $hours horas',
+      one: 'Mira un vídeo corto para desbloquear esta lección durante 1 hora',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'Consejo: ten tu cubo cerca para practicar a la vez';
+
+  @override
+  String get scanPaintHint =>
+      'Elige un color abajo y toca las pegatinas para pintarlas · Mantén pulsada una cara para verla de cerca';
+
+  @override
+  String get scanFaceEditorHint =>
+      'Toca una pegatina para pintarla · Las franjas de alrededor muestran las caras vecinas';
+
+  @override
+  String get scanFriendlyRetry =>
+      '¿No salió bien? No pasa nada, prueba a escanear de nuevo';
+
+  @override
+  String get scanScanAgain => 'Escanear de nuevo';
+
+  @override
+  String get solveSomethingWrong => '¿Algo salió mal?';
+
+  @override
+  String get solveRescanBody =>
+      '¿Empezaste y algo se desordenó? ¡Vuelve a escanear y obtendrás una solución aún más corta!';
+
+  @override
+  String get solveRescanNow => 'Volver a escanear';
+
+  @override
+  String get solveKeepGoing => 'Seguir';
+
+  @override
+  String solvedInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '¡Resuelto en $count movimientos!',
+      one: '¡Resuelto en 1 movimiento!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '¡Patrón listo en $count movimientos!',
+      one: '¡Patrón listo en 1 movimiento!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternDoneBody =>
+      '¡Precioso! Gira tu cubo y admíralo por todos los lados.';
+
+  @override
+  String get solvedCelebrationBody =>
+      '¡Buen trabajo! Cada cara vuelve a ser de un solo color.';
+
+  @override
+  String get celebrationContinue => '¡Genial!';
+
+  @override
+  String get rateTitle => '¿Te gusta CubeMentor?';
+
+  @override
+  String get rateBody => 'Toca las estrellas para valorar tu experiencia.';
+
+  @override
+  String get rateFollowUpTitle => '¿Ha mejorado tu experiencia?';
+
+  @override
+  String get rateFollowUpBody =>
+      'Antes nos diste una valoración baja. Si ahora va mejor, puedes actualizarla.';
+
+  @override
+  String get rateSend => 'Enviar valoración';
+
+  @override
+  String get rateThanksLow => '¡Gracias! Seguiremos mejorando CubeMentor.';
+
+  @override
+  String rateStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count estrellas',
+      one: '1 estrella',
+    );
+    return '$_temp0';
+  }
 }

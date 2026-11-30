@@ -3101,4 +3101,100 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'অ্যাপটির নিজস্ব কোনো ক্র্যাশ রিপোর্টিং পরিষেবা নেই। আপনি যদি ফোনকে Google-এর সঙ্গে ব্যবহার ও ডায়াগনস্টিক ডেটা শেয়ার করার অনুমতি দিয়ে থাকেন, তবে Google Play নিজস্ব নীতি অনুযায়ী ক্র্যাশ ও পারফরম্যান্স রিপোর্ট পেতে পারে; আমরা সেগুলো শুধু সম্মিলিত পরিসংখ্যান হিসেবে দেখি।';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return 'এই প্যাটার্নটি $hours ঘণ্টার জন্য আনলক করতে একটি ছোট ভিডিও দেখুন';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'টিপ: দেখার সময় আপনার সমাধান করা কিউবটি সাদা দিক উপরে রেখে ধরে রাখুন';
+
+  @override
+  String get patternPlaySteps => 'ধাপে ধাপে চালান';
+
+  @override
+  String get patternPreviewHint => 'প্যাটার্নটি ঘুরিয়ে সব দিক দেখতে টেনে আনুন';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return 'এই পাঠটি $hours ঘণ্টার জন্য আনলক করতে একটি ছোট ভিডিও দেখুন';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'টিপ: সঙ্গে সঙ্গে অনুশীলনের জন্য কিউবটি কাছে রাখুন';
+
+  @override
+  String get scanPaintHint =>
+      'নিচে একটি রং বেছে নিন, তারপর স্টিকারে ট্যাপ করে রং করুন · কাছ থেকে সম্পাদনা করতে একটি দিক চেপে ধরে রাখুন';
+
+  @override
+  String get scanFaceEditorHint =>
+      'রং করতে স্টিকারে ট্যাপ করুন · চারপাশের ফালিগুলো পাশের দিকগুলো দেখায়';
+
+  @override
+  String get scanFriendlyRetry =>
+      'ঠিকমতো আসেনি? কোনো সমস্যা নেই, আবার স্ক্যান করে দেখুন';
+
+  @override
+  String get scanScanAgain => 'আবার স্ক্যান করুন';
+
+  @override
+  String get solveSomethingWrong => 'কিছু ভুল হয়েছে?';
+
+  @override
+  String get solveRescanBody =>
+      'শুরু করার পর কিছু এলোমেলো হয়ে গেছে? এখনই আবার স্ক্যান করুন, আরও ছোট সমাধান পাবেন!';
+
+  @override
+  String get solveRescanNow => 'এখনই আবার স্ক্যান করুন';
+
+  @override
+  String get solveKeepGoing => 'চালিয়ে যান';
+
+  @override
+  String solvedInMoves(int count) {
+    return '$countটি চালে সমাধান!';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return '$countটি চালে প্যাটার্ন তৈরি!';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'অপূর্ব! কিউবটি ঘুরিয়ে সব দিক থেকে উপভোগ করুন।';
+
+  @override
+  String get solvedCelebrationBody => 'দারুণ! প্রতিটি দিক আবার এক রঙের।';
+
+  @override
+  String get celebrationContinue => 'চমৎকার!';
+
+  @override
+  String get rateTitle => 'CubeMentor ভালো লাগছে?';
+
+  @override
+  String get rateBody => 'আপনার অভিজ্ঞতা রেট করতে তারায় ট্যাপ করুন।';
+
+  @override
+  String get rateFollowUpTitle => 'আপনার অভিজ্ঞতা কি ভালো হয়েছে?';
+
+  @override
+  String get rateFollowUpBody =>
+      'আগে আপনি কম রেটিং দিয়েছিলেন। এখন ভালো হলে আপনি সেটি আপডেট করতে পারেন।';
+
+  @override
+  String get rateSend => 'রেটিং পাঠান';
+
+  @override
+  String get rateThanksLow => 'ধন্যবাদ! আমরা CubeMentor আরও ভালো করে চলব।';
+
+  @override
+  String rateStars(int count) {
+    return '$countটি তারা';
+  }
 }

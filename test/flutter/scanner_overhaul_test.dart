@@ -9,6 +9,7 @@ import 'package:cube_mentor/core/vision/color_science.dart';
 import 'package:cube_mentor/core/vision/scan_analyzer.dart';
 import 'package:cube_mentor/features/scanner/camera/camera_scan_view.dart';
 import 'package:cube_mentor/features/scanner/camera/frame_sampler.dart';
+import 'package:cube_mentor/features/scanner/model/face_neighbors.dart';
 import 'package:cube_mentor/features/scanner/model/scan_report.dart';
 import 'package:cube_mentor/features/scanner/model/scan_session.dart';
 import 'package:cube_mentor/features/scanner/scanner_screen.dart';
@@ -252,6 +253,12 @@ void main() {
       // The rescan button names the face.
       final l10n = lookupAppLocalizations(const Locale('en'));
       expect(find.textContaining(faceName(l10n, problem!)), findsWidgets);
+      // A warm, encouraging title instead of a cold error.
+      expect(
+        find.text("Didn't come out right? No worries, try scanning again"),
+        findsOneWidget,
+      );
+      expect(find.text('Scan again'), findsOneWidget);
 
       // Start over: cancel keeps every scanned face.
       await tapKey(tester, 'scan-status-restart');
@@ -289,40 +296,89 @@ void main() {
       expect(session.samples, isEmpty);
     });
 
-    testWidgets('4x4-6x6: a tapped face opens with 48 dp stickers', (
-      tester,
-    ) async {
-      for (final size in [4, 6]) {
+    testWidgets('every size: a long-pressed face opens enlarged with its '
+        'neighbours, and Back returns to the net', (tester) async {
+      for (final size in [2, 3, 4, 5, 6]) {
         final truth = scrambledFacelets(size, 14);
         final container = await pumpReview(tester, size: size, truth: truth);
-        expect(
-          find.text(lookupAppLocalizations(const Locale('en')).scanZoomHint),
-          findsOneWidget,
-        );
-        // Net stickers are not tap targets on big cubes.
-        expect(find.byKey(const ValueKey('scan-sticker-0')), findsNothing);
-        await tapKey(tester, 'scan-face-$kFaceR');
+        expect(find.byKey(const ValueKey('scan-palette-bar')), findsOneWidget);
+        // Net stickers are tap targets on every size.
+        expect(find.byKey(const ValueKey('scan-sticker-0')), findsOneWidget);
+        final face = find.byKey(const ValueKey('scan-face-$kFaceR'));
+        await tester.ensureVisible(face);
+        await tester.pump();
+        await tester.longPress(face);
         await settle(tester);
         expect(find.byKey(const ValueKey('scan-face-editor')), findsOneWidget);
+        // The four neighbouring faces frame it, named.
+        final l10n = lookupAppLocalizations(const Locale('en'));
+        for (final side in FaceSide.values) {
+          final strip = find.byKey(ValueKey('scan-neighbor-${side.name}'));
+          expect(strip, findsOneWidget, reason: '$size $side');
+          final neighbour = neighborEdge(kFaceR, side, size).face;
+          expect(
+            find.descendant(
+              of: strip,
+              matching: find.text(faceName(l10n, neighbour)),
+            ),
+            findsOneWidget,
+          );
+        }
+        // R's neighbours: U above, D below, F to the left, B to the right.
+        Offset centerOf(String key) =>
+            tester.getCenter(find.byKey(ValueKey(key)));
         final first = kFaceR * size * size;
+        final middle = tester.getCenter(
+          find.byKey(ValueKey('scan-zoom-sticker-$first')),
+        );
+        expect(centerOf('scan-neighbor-top').dy, lessThan(middle.dy));
+        expect(centerOf('scan-neighbor-bottom').dy, greaterThan(middle.dy));
+        expect(centerOf('scan-neighbor-left').dx, lessThan(middle.dx));
+        expect(centerOf('scan-neighbor-right').dx, greaterThan(middle.dx));
+        // Comfortable touch targets, even on the 6x6.
         for (final i in [first, first + size * size - 1]) {
           final box = tester.getSize(
             find.byKey(ValueKey('scan-zoom-sticker-$i')),
           );
-          expect(box.width, greaterThanOrEqualTo(48), reason: '$size: $i');
-          expect(box.height, greaterThanOrEqualTo(48), reason: '$size: $i');
+          expect(box.width, greaterThanOrEqualTo(44), reason: '$size: $i');
+          expect(box.height, greaterThanOrEqualTo(44), reason: '$size: $i');
         }
-        // Tap-to-fix inside the editor cycles the color.
+        // No color picked: a tap cycles; with one picked, a tap paints.
         final before = container
             .read(scanSessionProvider(size))
             .stickers[first];
         await tester.tap(find.byKey(ValueKey('scan-zoom-sticker-$first')));
         await tester.pump();
-        final after = container.read(scanSessionProvider(size)).stickers[first];
-        expect(after, isNot(before));
-        await tapKey(tester, 'scan-face-editor-done');
+        expect(
+          container.read(scanSessionProvider(size)).stickers[first],
+          isNot(before),
+        );
+        await tester.tap(find.byKey(const ValueKey('scan-palette-orange')));
+        await tester.pump();
+        await tester.tap(find.byKey(ValueKey('scan-zoom-sticker-$first')));
+        await tester.pump();
+        expect(
+          container.read(scanSessionProvider(size)).stickers[first],
+          StickerColor.orange,
+        );
+        // Back returns to the whole net (never further).
+        await tester.pageBack();
         await settle(tester);
         expect(find.byKey(const ValueKey('scan-face-editor')), findsNothing);
+        expect(
+          find.byKey(const ValueKey('scan-review-scroll')),
+          findsOneWidget,
+        );
+        // Done does the same.
+        await tester.longPress(face);
+        await settle(tester);
+        await tapKey(tester, 'scan-face-editor-done');
+        await settle(tester);
+        expect(
+          find.byKey(const ValueKey('scan-review-scroll')),
+          findsOneWidget,
+        );
+        container.read(scanBrushProvider.notifier).toggle(StickerColor.orange);
         expect(tester.takeException(), isNull);
       }
     });

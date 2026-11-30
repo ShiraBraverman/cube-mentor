@@ -3110,4 +3110,102 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'Uygulamanın kendine ait bir çökme raporlama hizmeti yoktur. Telefonunuzun kullanım ve teşhis verilerini Google ile paylaşmasına izin verdiyseniz Google Play kendi politikasına göre çökme ve performans raporları alabilir; biz bunları yalnızca toplu istatistik olarak görürüz.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return 'Bu desenin kilidini $hours saatliğine açmak için kısa bir video izle';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'İpucu: İzlerken çözülmüş küpünü beyaz üstte olacak şekilde tut';
+
+  @override
+  String get patternPlaySteps => 'Adım adım oynat';
+
+  @override
+  String get patternPreviewHint =>
+      'Deseni döndürüp her yüzünü görmek için sürükle';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return 'Bu dersin kilidini $hours saatliğine açmak için kısa bir video izle';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'İpucu: Hemen eşlik edebilmek için küpünü yakınında tut';
+
+  @override
+  String get scanPaintHint =>
+      'Aşağıdan bir renk seç, sonra boyamak için çıkartmalara dokun · Yakından düzenlemek için bir yüze uzun bas';
+
+  @override
+  String get scanFaceEditorHint =>
+      'Boyamak için bir çıkartmaya dokun · Çevredeki şeritler komşu yüzleri gösterir';
+
+  @override
+  String get scanFriendlyRetry =>
+      'Doğru çıkmadı mı? Sorun değil, yeniden taramayı dene';
+
+  @override
+  String get scanScanAgain => 'Yeniden tara';
+
+  @override
+  String get solveSomethingWrong => 'Bir şeyler mi ters gitti?';
+
+  @override
+  String get solveRescanBody =>
+      'Başladın ve bir şeyler mi karıştı? Şimdi yeniden tara, daha da kısa bir çözüm al!';
+
+  @override
+  String get solveRescanNow => 'Şimdi yeniden tara';
+
+  @override
+  String get solveKeepGoing => 'Devam et';
+
+  @override
+  String solvedInMoves(int count) {
+    return '$count hamlede çözüldü!';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return 'Desen $count hamlede tamam!';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'Harika görünüyor! Küpünü çevir ve her yüzünü seyret.';
+
+  @override
+  String get solvedCelebrationBody => 'Aferin! Her yüz yeniden tek renk.';
+
+  @override
+  String get celebrationContinue => 'Süper!';
+
+  @override
+  String get rateTitle => 'CubeMentor hoşuna gidiyor mu?';
+
+  @override
+  String get rateBody => 'Deneyimini puanlamak için yıldızlara dokun.';
+
+  @override
+  String get rateFollowUpTitle => 'Deneyimin iyileşti mi?';
+
+  @override
+  String get rateFollowUpBody =>
+      'Daha önce bize düşük puan verdin. Şimdi daha iyiyse puanını güncelleyebilirsin.';
+
+  @override
+  String get rateSend => 'Puanı gönder';
+
+  @override
+  String get rateThanksLow =>
+      'Teşekkürler! CubeMentor’ı geliştirmeye devam edeceğiz.';
+
+  @override
+  String rateStars(int count) {
+    return '$count yıldız';
+  }
 }

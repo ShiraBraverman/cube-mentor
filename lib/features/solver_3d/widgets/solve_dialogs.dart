@@ -146,7 +146,10 @@ enum GuidedSolvedAction { solveAgain, home }
 /// Celebration at the end of a guided (step-by-step) solve: "Solved!",
 /// then Solve again (the same cube from its first step) or Back to Home.
 class GuidedSolvedDialog extends StatelessWidget {
-  const GuidedSolvedDialog({super.key});
+  const GuidedSolvedDialog({super.key, this.moves});
+
+  /// Moves the solve took ("Solved in 42 moves!"); null says "Solved!".
+  final int? moves;
 
   @override
   Widget build(BuildContext context) {
@@ -186,7 +189,9 @@ class GuidedSolvedDialog extends StatelessWidget {
               ),
               const SizedBox(height: AppSpace.md),
               Text(
-                l10n.guidedSolvedTitle,
+                moves == null
+                    ? l10n.guidedSolvedTitle
+                    : l10n.solvedInMoves(moves!),
                 key: const ValueKey('guided-solved-title'),
                 textAlign: TextAlign.center,
                 style: textTheme.headlineMedium?.copyWith(
@@ -213,6 +218,174 @@ class GuidedSolvedDialog extends StatelessWidget {
                 onPressed: () => navigator.pop(GuidedSolvedAction.home),
                 icon: const Icon(Icons.home_rounded),
                 label: Text(l10n.backToHome, textAlign: TextAlign.center),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Celebration at the end of a Fast Solve ("Solved in 23 moves!") or of a
+/// pattern ("Pattern done in 15 moves!"), before the rating prompt.
+class SolvedCelebrationDialog extends StatelessWidget {
+  const SolvedCelebrationDialog({
+    super.key,
+    required this.moves,
+    this.pattern = false,
+  });
+
+  final int moves;
+
+  /// A Pattern Library pattern was made (not a cube solved).
+  final bool pattern;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return Dialog(
+      key: const ValueKey('solved-celebration'),
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.gutter,
+        vertical: AppSpace.lg,
+      ),
+      child: GlassCard(
+        blur: 28,
+        selected: true,
+        accent: AppColors.gold,
+        borderRadius: AppRadius.lg,
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpace.gutter,
+          AppSpace.lg,
+          AppSpace.gutter,
+          AppSpace.md,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Center(
+                child: CubeIconTile(
+                  accent: AppColors.gold,
+                  size: 84,
+                  glow: true,
+                  child: AnimatedSolveCubeIcon(),
+                ),
+              ),
+              const SizedBox(height: AppSpace.md),
+              Text(
+                pattern
+                    ? l10n.patternDoneInMoves(moves)
+                    : l10n.solvedInMoves(moves),
+                key: const ValueKey('solved-celebration-title'),
+                textAlign: TextAlign.center,
+                style: textTheme.headlineSmall?.copyWith(
+                  color: AppColors.gold,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: AppSpace.xs),
+              Text(
+                pattern ? l10n.patternDoneBody : l10n.solvedCelebrationBody,
+                textAlign: TextAlign.center,
+                style: textTheme.bodyLarge,
+              ),
+              const SizedBox(height: AppSpace.lg),
+              FilledButton.icon(
+                key: const ValueKey('solved-celebration-ok'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                ),
+                onPressed: () => Navigator.of(context).pop(),
+                icon: const Icon(Icons.celebration_rounded),
+                label: Text(
+                  l10n.celebrationContinue,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Something went wrong?" during a Fast Solve: a friendly nudge to rescan
+/// the cube, which also gives a shorter solve from where it is now.
+/// Resolves to true when the user chose to rescan.
+class RescanPromptDialog extends StatelessWidget {
+  const RescanPromptDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final navigator = Navigator.of(context);
+    return Dialog(
+      key: const ValueKey('solve-rescan-dialog'),
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(
+        horizontal: AppSpace.gutter,
+        vertical: AppSpace.lg,
+      ),
+      child: GlassCard(
+        blur: 28,
+        selected: true,
+        borderRadius: AppRadius.lg,
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpace.gutter,
+          AppSpace.lg,
+          AppSpace.gutter,
+          AppSpace.sm,
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Center(
+                child: AccentIcon(
+                  icon: Icons.photo_camera_rounded,
+                  color: AppColors.accent,
+                  size: 52,
+                ),
+              ),
+              const SizedBox(height: AppSpace.md),
+              Text(
+                l10n.solveSomethingWrong,
+                textAlign: TextAlign.center,
+                style: textTheme.titleLarge,
+              ),
+              const SizedBox(height: AppSpace.xs),
+              Text(
+                l10n.solveRescanBody,
+                textAlign: TextAlign.center,
+                style: textTheme.bodyMedium?.copyWith(
+                  color: AppColors.textSecondary,
+                ),
+              ),
+              const SizedBox(height: AppSpace.lg),
+              FilledButton.icon(
+                key: const ValueKey('solve-rescan-now'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(50),
+                ),
+                onPressed: () => navigator.pop(true),
+                icon: const Icon(Icons.photo_camera_rounded),
+                label: Text(l10n.solveRescanNow, textAlign: TextAlign.center),
+              ),
+              TextButton(
+                key: const ValueKey('solve-rescan-keep'),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.textSecondary,
+                ),
+                onPressed: () => navigator.pop(false),
+                child: Text(l10n.solveKeepGoing, textAlign: TextAlign.center),
               ),
             ],
           ),

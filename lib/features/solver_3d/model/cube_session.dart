@@ -261,8 +261,10 @@ class CubeSession {
         : StepHint.wideInner;
   }
 
-  /// Base duration of a quarter turn at speed 1.0.
-  static const Duration baseQuarterTurn = Duration(milliseconds: 320);
+  /// Base duration of a quarter turn at speed 1.0. At the default speed
+  /// ([kDefaultAnimationSpeed], 0.6x) a quarter turn takes about 367 ms:
+  /// calm enough to follow every Fast Solve move on a real cube.
+  static const Duration baseQuarterTurn = Duration(milliseconds: 220);
   static const Duration fastQuarterTurn = Duration(milliseconds: 90);
 
   Duration durationFor(QueuedMove queued) {

@@ -3187,4 +3187,136 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'L\'application n\'a aucun service de rapport de plantage à elle. Si vous avez autorisé votre téléphone à partager les données d\'utilisation et de diagnostic avec Google, Google Play peut recevoir des rapports de plantage et de performances selon sa propre politique ; nous ne les voyons que sous forme de statistiques agrégées.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other:
+          'Regardez une courte vidéo pour débloquer ce motif pendant $hours heures',
+      one:
+          'Regardez une courte vidéo pour débloquer ce motif pendant $hours heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'Astuce : pendant ce temps, tenez votre cube résolu avec le blanc en haut';
+
+  @override
+  String get patternPlaySteps => 'Lire pas à pas';
+
+  @override
+  String get patternPreviewHint =>
+      'Faites glisser pour tourner le motif et le voir sous tous les angles';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other:
+          'Regardez une courte vidéo pour débloquer cette leçon pendant $hours heures',
+      one:
+          'Regardez une courte vidéo pour débloquer cette leçon pendant $hours heure',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'Astuce : gardez votre cube à portée de main pour suivre';
+
+  @override
+  String get scanPaintHint =>
+      'Choisissez une couleur en bas, puis touchez les stickers pour les peindre · Appui long sur une face pour la voir de près';
+
+  @override
+  String get scanFaceEditorHint =>
+      'Touchez un sticker pour le peindre · Les bandes autour montrent les faces voisines';
+
+  @override
+  String get scanFriendlyRetry =>
+      'Pas tout à fait juste ? Pas de souci, réessayez le scan';
+
+  @override
+  String get scanScanAgain => 'Scanner à nouveau';
+
+  @override
+  String get solveSomethingWrong => 'Un problème ?';
+
+  @override
+  String get solveRescanBody =>
+      'Vous avez commencé et tout s’est mélangé ? Scannez à nouveau et vous aurez une solution encore plus courte !';
+
+  @override
+  String get solveRescanNow => 'Scanner maintenant';
+
+  @override
+  String get solveKeepGoing => 'Continuer';
+
+  @override
+  String solvedInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Résolu en $count mouvements !',
+      one: 'Résolu en $count mouvement !',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Motif terminé en $count mouvements !',
+      one: 'Motif terminé en $count mouvement !',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'Magnifique ! Tournez votre cube et admirez-le sous tous les angles.';
+
+  @override
+  String get solvedCelebrationBody =>
+      'Bravo ! Chaque face est de nouveau d’une seule couleur.';
+
+  @override
+  String get celebrationContinue => 'Génial !';
+
+  @override
+  String get rateTitle => 'CubeMentor vous plaît ?';
+
+  @override
+  String get rateBody => 'Touchez les étoiles pour noter votre expérience.';
+
+  @override
+  String get rateFollowUpTitle => 'Votre expérience s’est-elle améliorée ?';
+
+  @override
+  String get rateFollowUpBody =>
+      'Vous nous aviez donné une note basse. Si c’est mieux maintenant, vous pouvez la modifier.';
+
+  @override
+  String get rateSend => 'Envoyer la note';
+
+  @override
+  String get rateThanksLow => 'Merci ! Nous continuons d’améliorer CubeMentor.';
+
+  @override
+  String rateStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étoiles',
+      one: '$count étoile',
+    );
+    return '$_temp0';
+  }
 }

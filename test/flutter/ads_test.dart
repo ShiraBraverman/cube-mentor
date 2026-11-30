@@ -542,79 +542,92 @@ void main() {
       await tester.pump();
     }
 
-    /// Taps a locked lesson and chooses "Watch Video" in the unlock sheet.
+    /// Opens a lesson (always free on its intro) and taps the video offer
+    /// that stands in for "start step by step".
     Future<void> tapLesson(WidgetTester tester, String id) async {
       final tile = find.byKey(ValueKey('lesson-$id'));
       await reveal(tester, tile);
       await tester.tap(tile);
       await _advance(tester, 8);
-      expect(find.byKey(const ValueKey('reward-unlock-sheet')), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('reward-sheet-watch')));
+      expect(find.byType(LessonScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('lesson-unlock-offer')), findsOneWidget);
+      final watch = find.byKey(const ValueKey('lesson-unlock-watch'));
+      await tester.ensureVisible(watch);
+      await tester.tap(watch);
       await _advance(tester, 8);
     }
 
-    testWidgets('only the first two lessons are open', (tester) async {
-      await pumpAcademy(tester, FakeAdService());
-      // The first two lessons: a green open padlock, no ad badge.
-      for (final id in ['basics', 'cross']) {
+    testWidgets('no padlocks; the first four lessons play without a video', (
+      tester,
+    ) async {
+      final ads = await pumpAcademy(tester, FakeAdService());
+      // A foundational lesson goes straight from its intro to the demo.
+      final middle = find.byKey(const ValueKey('lesson-middle'));
+      await reveal(tester, middle);
+      await tester.tap(middle);
+      await _advance(tester, 8);
+      expect(find.byKey(const ValueKey('lesson-unlock-offer')), findsNothing);
+      final start = find.byKey(const ValueKey('intro-start'));
+      await tester.ensureVisible(start);
+      await tester.tap(start);
+      await _advance(tester, 8);
+      expect(find.byKey(const ValueKey('lesson-part')), findsOneWidget);
+      expect(ads.rewardedShown, 0);
+
+      await tester.pageBack();
+      await _advance(tester, 8);
+      for (final id in ['f2l', 'oll']) {
         await reveal(tester, find.byKey(ValueKey('lesson-$id')));
-        expect(
-          find.byKey(ValueKey('lesson-$id-open'), skipOffstage: false),
-          findsOneWidget,
-        );
-        expect(
-          find.byKey(ValueKey('lesson-$id-ad-badge'), skipOffstage: false),
-          findsNothing,
-        );
+        expect(find.byIcon(Icons.lock_rounded), findsNothing);
+        expect(find.byIcon(Icons.lock_open_rounded), findsNothing);
+        expect(find.text('Watch ad'), findsNothing);
       }
-      // Every later lesson, beginner or advanced, is locked.
-      for (final id in ['corners', 'oll']) {
-        final badge = find.byKey(ValueKey('lesson-$id-ad-badge'));
-        await reveal(tester, badge);
-        expect(badge, findsOneWidget);
-      }
-      expect(find.text('Watch ad'), findsWidgets);
-      expect(find.text('Free'), findsNothing);
     });
 
-    testWidgets('"Not Now" in the unlock sheet shows no ad', (tester) async {
+    testWidgets('a later lesson opens free on its goal and morph', (
+      tester,
+    ) async {
       final ads = await pumpAcademy(tester, FakeAdService());
-      final tile = find.byKey(const ValueKey('lesson-corners'));
+      final tile = find.byKey(const ValueKey('lesson-oll'));
       await reveal(tester, tile);
       await tester.tap(tile);
       await _advance(tester, 8);
-      await tester.tap(find.byKey(const ValueKey('reward-sheet-not-now')));
+      expect(find.byKey(const ValueKey('lesson-intro')), findsOneWidget);
+      expect(find.byKey(const ValueKey('intro-preview')), findsOneWidget);
+      expect(find.byKey(const ValueKey('reward-offer-tip')), findsOneWidget);
+      expect(
+        find.text('Tip: Keep your cube nearby so you can follow along'),
+        findsOneWidget,
+      );
+      // The stage pills cannot skip the offer either.
+      await tester.tap(find.byKey(const ValueKey('lesson-stage-2')));
       await _advance(tester, 8);
+      expect(find.byKey(const ValueKey('lesson-intro')), findsOneWidget);
       expect(ads.rewardedShown, 0);
-      expect(find.byType(LessonScreen), findsNothing);
     });
 
-    testWidgets('watching the ad opens the lesson and drops the badge', (
+    testWidgets('watching the ad continues to the demo for 24 hours', (
       tester,
     ) async {
       final ads = await pumpAcademy(tester, FakeAdService());
       await tapLesson(tester, 'oll');
       expect(ads.rewardedShown, 1);
-      expect(find.byType(LessonScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('lesson-part')), findsOneWidget);
 
       await tester.pageBack();
       await _advance(tester, 8);
-      expect(
-        find.byKey(const ValueKey('lesson-oll-ad-badge'), skipOffstage: false),
-        findsNothing,
-      );
       // Open for 24 hours, with the time left.
       expect(find.text('24 hours left', skipOffstage: false), findsOneWidget);
     });
 
-    testWidgets('closing the ad early stays on the Academy', (tester) async {
+    testWidgets('closing the ad early stays on the intro', (tester) async {
       final ads = await pumpAcademy(
         tester,
         FakeAdService(outcome: RewardOutcome.dismissed),
       );
       await tapLesson(tester, 'pll');
       expect(ads.rewardedShown, 1);
-      expect(find.byType(LessonScreen), findsNothing);
+      expect(find.byKey(const ValueKey('lesson-intro')), findsOneWidget);
       expect(find.byKey(const ValueKey('reward-declined')), findsOneWidget);
     });
 
@@ -630,8 +643,7 @@ void main() {
       ads.pendingReward!.complete(RewardOutcome.unavailable);
       await _advance(tester, 8);
       expect(find.byKey(const ValueKey('reward-loading')), findsNothing);
-      expect(find.byType(LessonScreen), findsOneWidget);
-      // Shown on both scaffolds while the lesson route slides in.
+      expect(find.byKey(const ValueKey('lesson-part')), findsOneWidget);
       expect(find.byKey(const ValueKey('reward-free-pass')), findsWidgets);
     });
   });

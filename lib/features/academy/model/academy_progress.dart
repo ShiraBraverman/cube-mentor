@@ -86,10 +86,11 @@ int lessonsOfSize(int size) => kLessons.where((l) => l.size == size).length;
 /// Index of a lesson in [kLessons], or -1.
 int lessonIndex(String id) => kLessons.indexWhere((l) => l.id == id);
 
-/// Lessons open without an ad: the first beginner lessons, so anyone can
-/// start learning right away.
-const int kFreeLessons = 2;
+/// Lessons open without an ad, intro to practice: the first foundational
+/// beginner lessons, so anyone can start learning right away.
+const int kFreeLessons = 4;
 
-/// Whether the lesson [id] needs its own 24-hour rewarded unlock (every
-/// lesson after the first [kFreeLessons]).
+/// Whether the lesson [id] needs its own 24-hour rewarded unlock for its
+/// demo and practice (every lesson after the first [kFreeLessons]; the
+/// intro of every lesson is always free).
 bool lessonNeedsUnlock(String id) => lessonIndex(id) >= kFreeLessons;

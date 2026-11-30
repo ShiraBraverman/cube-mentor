@@ -3112,4 +3112,103 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'Aplikasi ini tidak punya layanan pelaporan error sendiri. Jika kamu mengizinkan ponsel berbagi data penggunaan dan diagnostik dengan Google, Google Play dapat menerima laporan error dan kinerja sesuai kebijakannya sendiri; kami hanya melihatnya sebagai statistik gabungan.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return 'Tonton video singkat untuk membuka pola ini selama $hours jam';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'Tips: sambil menonton, pegang kubus yang sudah selesai dengan putih di atas';
+
+  @override
+  String get patternPlaySteps => 'Putar langkah demi langkah';
+
+  @override
+  String get patternPreviewHint =>
+      'Geser untuk memutar pola dan melihat semua sisinya';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return 'Tonton video singkat untuk membuka pelajaran ini selama $hours jam';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'Tips: siapkan kubusmu di dekatmu agar bisa langsung ikut berlatih';
+
+  @override
+  String get scanPaintHint =>
+      'Pilih warna di bawah, lalu ketuk stiker untuk mewarnainya · Tekan lama sebuah sisi untuk melihatnya lebih dekat';
+
+  @override
+  String get scanFaceEditorHint =>
+      'Ketuk stiker untuk mewarnainya · Strip di sekelilingnya menunjukkan sisi-sisi tetangga';
+
+  @override
+  String get scanFriendlyRetry =>
+      'Hasilnya kurang tepat? Tidak apa-apa, coba pindai lagi';
+
+  @override
+  String get scanScanAgain => 'Pindai lagi';
+
+  @override
+  String get solveSomethingWrong => 'Ada yang salah?';
+
+  @override
+  String get solveRescanBody =>
+      'Sudah mulai lalu ada yang teracak? Pindai ulang sekarang dan kamu akan mendapat solusi yang lebih pendek!';
+
+  @override
+  String get solveRescanNow => 'Pindai ulang sekarang';
+
+  @override
+  String get solveKeepGoing => 'Lanjutkan';
+
+  @override
+  String solvedInMoves(int count) {
+    return 'Selesai dalam $count gerakan!';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return 'Pola jadi dalam $count gerakan!';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'Indah! Putar kubusmu dan kagumi dari setiap sisi.';
+
+  @override
+  String get solvedCelebrationBody =>
+      'Kerja bagus! Setiap sisi kembali satu warna.';
+
+  @override
+  String get celebrationContinue => 'Keren!';
+
+  @override
+  String get rateTitle => 'Suka CubeMentor?';
+
+  @override
+  String get rateBody => 'Ketuk bintang untuk menilai pengalamanmu.';
+
+  @override
+  String get rateFollowUpTitle => 'Apakah pengalamanmu sudah membaik?';
+
+  @override
+  String get rateFollowUpBody =>
+      'Sebelumnya kamu memberi nilai rendah. Kalau sekarang sudah lebih baik, kamu bisa memperbaruinya.';
+
+  @override
+  String get rateSend => 'Kirim penilaian';
+
+  @override
+  String get rateThanksLow =>
+      'Terima kasih! Kami akan terus membuat CubeMentor lebih baik.';
+
+  @override
+  String rateStars(int count) {
+    return '$count bintang';
+  }
 }

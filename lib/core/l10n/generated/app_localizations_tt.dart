@@ -3100,4 +3100,102 @@ class AppLocalizationsTt extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'Кушымтаның үз өзелү хисаплары хезмәте юк. Телефонга Google белән куллану һәм диагностика мәгълүматларын уртаклашырга рөхсәт иткән булсагыз, Google Play үз кагыйдәләре буенча өзелү һәм җитештерүчәнлек хисапларын ала ала; без аларны гомумиләштерелгән статистика буларак кына күрәбез.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return 'Бу үрнәкне $hours сәгатькә ачу өчен кыска видео карагыз';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'Киңәш: карап торганда, җыелган кубикны ак ягы белән өскә тотыгыз';
+
+  @override
+  String get patternPlaySteps => 'Адымлап уйнату';
+
+  @override
+  String get patternPreviewHint =>
+      'Үрнәкне әйләндереп, һәр ягын күрү өчен тартыгыз';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return 'Бу дәресне $hours сәгатькә ачу өчен кыска видео карагыз';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'Киңәш: шунда ук кабатлар өчен кубигыгызны янәшәдә тотыгыз';
+
+  @override
+  String get scanPaintHint =>
+      'Астан төс сайлагыз, аннары стикерларга басып буягыз · Якынрак үзгәртү өчен ягына озак басыгыз';
+
+  @override
+  String get scanFaceEditorHint =>
+      'Буяр өчен стикерга басыгыз · Тирәдәге полосалар күрше якларны күрсәтә';
+
+  @override
+  String get scanFriendlyRetry =>
+      'Дөрес чыкмадымы? Борчылмагыз, тагын бер тапкыр сканерлап карагыз';
+
+  @override
+  String get scanScanAgain => 'Яңадан сканерлау';
+
+  @override
+  String get solveSomethingWrong => 'Нәрсәдер дөрес бармыймы?';
+
+  @override
+  String get solveRescanBody =>
+      'Башладыгыз да нәрсәдер буталдымы? Хәзер яңадан сканерлагыз һәм тагын да кыскарак чишелеш алыгыз!';
+
+  @override
+  String get solveRescanNow => 'Хәзер яңадан сканерлау';
+
+  @override
+  String get solveKeepGoing => 'Дәвам итү';
+
+  @override
+  String solvedInMoves(int count) {
+    return '$count хәрәкәттә җыелды!';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return 'Үрнәк $count хәрәкәттә әзер!';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'Матур! Кубикны әйләндереп, аны һәр яктан карагыз.';
+
+  @override
+  String get solvedCelebrationBody => 'Булдырдыгыз! Һәр як яңадан бер төстә.';
+
+  @override
+  String get celebrationContinue => 'Шәп!';
+
+  @override
+  String get rateTitle => 'CubeMentor ошыймы?';
+
+  @override
+  String get rateBody => 'Тәэсирләрегезне бәяләү өчен йолдызларга басыгыз.';
+
+  @override
+  String get rateFollowUpTitle => 'Яхшырак булдымы?';
+
+  @override
+  String get rateFollowUpBody =>
+      'Элек сез безгә түбән бәя куйдыгыз. Хәзер яхшырак булса, аны үзгәртә аласыз.';
+
+  @override
+  String get rateSend => 'Бәяне җибәрү';
+
+  @override
+  String get rateThanksLow =>
+      'Рәхмәт! Без CubeMentor’ны яхшыртуны дәвам итәрбез.';
+
+  @override
+  String rateStars(int count) {
+    return '$count йолдыз';
+  }
 }

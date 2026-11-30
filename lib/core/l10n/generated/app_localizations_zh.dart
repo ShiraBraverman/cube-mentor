@@ -2911,6 +2911,94 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       '本应用没有自己的崩溃报告服务。如果你允许手机与 Google 共享使用情况和诊断数据，Google Play 可能会按其自身政策接收崩溃和性能报告；我们只能看到汇总的统计数据。';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return '观看一个短视频，即可解锁此图案 $hours 小时';
+  }
+
+  @override
+  String get patternUnlockTip => '小贴士：观看时，把还原好的魔方白色朝上拿好';
+
+  @override
+  String get patternPlaySteps => '分步播放';
+
+  @override
+  String get patternPreviewHint => '拖动可旋转图案，从各个角度欣赏';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return '观看一个短视频，即可解锁本课 $hours 小时';
+  }
+
+  @override
+  String get lessonUnlockTip => '小贴士：把魔方放在手边，随时跟着练习';
+
+  @override
+  String get scanPaintHint => '在下方选一种颜色，再点按色块涂色 · 长按一个面可放大编辑';
+
+  @override
+  String get scanFaceEditorHint => '点按色块即可涂色 · 四周的色条显示相邻的面';
+
+  @override
+  String get scanFriendlyRetry => '结果不太对？没关系，再扫描一次试试';
+
+  @override
+  String get scanScanAgain => '重新扫描';
+
+  @override
+  String get solveSomethingWrong => '出了点问题？';
+
+  @override
+  String get solveRescanBody => '已经开始但魔方乱了？现在重新扫描，就能得到更短的解法！';
+
+  @override
+  String get solveRescanNow => '立即重新扫描';
+
+  @override
+  String get solveKeepGoing => '继续';
+
+  @override
+  String solvedInMoves(int count) {
+    return '$count 步还原成功！';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return '$count 步完成图案！';
+  }
+
+  @override
+  String get patternDoneBody => '真漂亮！转动魔方，从各个角度欣赏吧。';
+
+  @override
+  String get solvedCelebrationBody => '干得好！每个面又是同一种颜色了。';
+
+  @override
+  String get celebrationContinue => '太棒了！';
+
+  @override
+  String get rateTitle => '喜欢 CubeMentor 吗？';
+
+  @override
+  String get rateBody => '点按星星为你的体验评分。';
+
+  @override
+  String get rateFollowUpTitle => '体验变好了吗？';
+
+  @override
+  String get rateFollowUpBody => '你之前给了较低的评分。如果现在好些了，可以更新评分。';
+
+  @override
+  String get rateSend => '提交评分';
+
+  @override
+  String get rateThanksLow => '谢谢！我们会继续改进 CubeMentor。';
+
+  @override
+  String rateStars(int count) {
+    return '$count 颗星';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5833,4 +5921,92 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get privacyDiagnosticsBody =>
       '本應用程式沒有自己的當機回報服務。如果你允許手機與 Google 分享使用情形和診斷資料，Google Play 可能會依其自身政策接收當機與效能報告；我們只會看到彙總的統計資料。';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return '觀看一支短片，即可解鎖此花式 $hours 小時';
+  }
+
+  @override
+  String get patternUnlockTip => '小提示：觀看時，把解開的方塊白色朝上拿好';
+
+  @override
+  String get patternPlaySteps => '逐步播放';
+
+  @override
+  String get patternPreviewHint => '拖曳即可旋轉花式，從每個角度欣賞';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return '觀看一支短片，即可解鎖本課 $hours 小時';
+  }
+
+  @override
+  String get lessonUnlockTip => '小提示：把方塊放在手邊，隨時跟著練習';
+
+  @override
+  String get scanPaintHint => '在下方選一種顏色，再點按貼紙上色 · 長按一個面可放大編輯';
+
+  @override
+  String get scanFaceEditorHint => '點按貼紙即可上色 · 四周的色條顯示相鄰的面';
+
+  @override
+  String get scanFriendlyRetry => '結果不太對？沒關係，再掃描一次試試';
+
+  @override
+  String get scanScanAgain => '重新掃描';
+
+  @override
+  String get solveSomethingWrong => '出了點問題？';
+
+  @override
+  String get solveRescanBody => '已經開始但方塊亂了？現在重新掃描，就能得到更短的解法！';
+
+  @override
+  String get solveRescanNow => '立即重新掃描';
+
+  @override
+  String get solveKeepGoing => '繼續';
+
+  @override
+  String solvedInMoves(int count) {
+    return '$count 步解開！';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return '$count 步完成花式！';
+  }
+
+  @override
+  String get patternDoneBody => '真漂亮！轉動方塊，從每個角度欣賞吧。';
+
+  @override
+  String get solvedCelebrationBody => '做得好！每一面又是同一種顏色了。';
+
+  @override
+  String get celebrationContinue => '太棒了！';
+
+  @override
+  String get rateTitle => '喜歡 CubeMentor 嗎？';
+
+  @override
+  String get rateBody => '點按星星為你的體驗評分。';
+
+  @override
+  String get rateFollowUpTitle => '體驗變好了嗎？';
+
+  @override
+  String get rateFollowUpBody => '你之前給了較低的評分。如果現在好些了，可以更新評分。';
+
+  @override
+  String get rateSend => '送出評分';
+
+  @override
+  String get rateThanksLow => '謝謝！我們會持續改進 CubeMentor。';
+
+  @override
+  String rateStars(int count) {
+    return '$count 顆星';
+  }
 }

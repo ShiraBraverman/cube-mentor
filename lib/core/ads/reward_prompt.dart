@@ -262,3 +262,96 @@ Future<bool> ensureBigCubeSolve(
   if (watch != true || !context.mounted) return false;
   return unlockWithFeedback(context, ref, RewardFeature.bigCubeSolver);
 }
+
+/// The friendly "watch one short video" offer shown in place of a gated
+/// action (a pattern's step-by-step guide, a lesson's demo and practice):
+/// the [prompt], a practical [tip] under it and the gold watch button.
+class RewardOfferCard extends StatelessWidget {
+  const RewardOfferCard({
+    super.key,
+    required this.prompt,
+    required this.tip,
+    required this.onWatch,
+    this.buttonKey,
+    this.buttonLabel,
+  });
+
+  final String prompt;
+  final String tip;
+  final VoidCallback onWatch;
+  final Key? buttonKey;
+
+  /// Defaults to "Watch Video".
+  final String? buttonLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return GlassCard(
+      selected: true,
+      accent: AppColors.gold,
+      padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.ondemand_video_rounded,
+                color: AppColors.gold,
+                size: 22,
+              ),
+              const SizedBox(width: AppSpace.xs),
+              Expanded(
+                child: Text(
+                  prompt,
+                  key: const ValueKey('reward-offer-prompt'),
+                  style: textTheme.titleSmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpace.xxs),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(
+                Icons.lightbulb_outline_rounded,
+                color: AppColors.accentSecondary,
+                size: 18,
+              ),
+              const SizedBox(width: AppSpace.xs),
+              Expanded(
+                child: Text(
+                  tip,
+                  key: const ValueKey('reward-offer-tip'),
+                  style: textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpace.sm),
+          FilledButton.icon(
+            key: buttonKey,
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(50),
+              backgroundColor: AppColors.gold,
+              foregroundColor: AppColors.onAccent,
+            ),
+            onPressed: onWatch,
+            icon: const Icon(Icons.play_circle_fill_rounded),
+            label: Text(
+              buttonLabel ?? l10n.patternsWatchVideo,
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

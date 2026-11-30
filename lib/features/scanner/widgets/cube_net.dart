@@ -35,6 +35,7 @@ class CubeNet extends StatefulWidget {
     this.onStickerTap,
     this.onStickerLongPress,
     this.onFaceTap,
+    this.onFaceLongPress,
     this.stickerKeyPrefix,
     this.faceKeyPrefix,
   });
@@ -56,6 +57,10 @@ class CubeNet extends StatefulWidget {
   final ValueChanged<int>? onStickerTap;
   final ValueChanged<int>? onStickerLongPress;
   final ValueChanged<int>? onFaceTap;
+
+  /// A long press anywhere on a face (e.g. to open it enlarged); sticker
+  /// taps still reach [onStickerTap].
+  final ValueChanged<int>? onFaceLongPress;
 
   /// Widget key prefixes (`<prefix>-<index>`) for tests and accessibility.
   final String? stickerKeyPrefix;
@@ -161,13 +166,17 @@ class _CubeNetState extends State<CubeNet> with SingleTickerProviderStateMixin {
       ),
     );
     final onFaceTap = widget.onFaceTap;
-    if (onFaceTap != null) {
+    final onFaceLongPress = widget.onFaceLongPress;
+    if (onFaceTap != null || onFaceLongPress != null) {
       grid = GestureDetector(
         key: widget.faceKeyPrefix == null
             ? null
             : ValueKey('${widget.faceKeyPrefix}-$face'),
         behavior: HitTestBehavior.opaque,
-        onTap: () => onFaceTap(face),
+        onTap: onFaceTap == null ? null : () => onFaceTap(face),
+        onLongPress: onFaceLongPress == null
+            ? null
+            : () => onFaceLongPress(face),
         child: grid,
       );
     }

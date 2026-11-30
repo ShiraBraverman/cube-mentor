@@ -3187,4 +3187,135 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'Die App hat keinen eigenen Dienst für Absturzberichte. Wenn du deinem Telefon erlaubt hast, Nutzungs- und Diagnosedaten mit Google zu teilen, kann Google Play nach seinen eigenen Richtlinien Absturz- und Leistungsberichte erhalten; wir sehen sie nur als zusammengefasste Statistiken.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other:
+          'Sieh dir ein kurzes Video an, um dieses Muster $hours Stunden lang freizuschalten',
+      one: 'Sieh dir ein kurzes Video an, um dieses Muster 1 Stunde lang freizuschalten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'Tipp: Halte deinen gelösten Würfel währenddessen mit Weiß oben';
+
+  @override
+  String get patternPlaySteps => 'Schritt für Schritt abspielen';
+
+  @override
+  String get patternPreviewHint =>
+      'Ziehen, um das Muster zu drehen und von allen Seiten zu sehen';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other:
+          'Sieh dir ein kurzes Video an, um diese Lektion $hours Stunden lang freizuschalten',
+      one: 'Sieh dir ein kurzes Video an, um diese Lektion 1 Stunde lang freizuschalten',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'Tipp: Leg deinen Würfel bereit, damit du gleich mitmachen kannst';
+
+  @override
+  String get scanPaintHint =>
+      'Wähle unten eine Farbe und tippe auf Sticker, um sie zu färben · Lange auf eine Seite drücken, um sie groß zu sehen';
+
+  @override
+  String get scanFaceEditorHint =>
+      'Tippe auf einen Sticker, um ihn zu färben · Die Streifen ringsum zeigen die Nachbarseiten';
+
+  @override
+  String get scanFriendlyRetry =>
+      'Nicht ganz richtig? Kein Problem, scanne einfach noch einmal';
+
+  @override
+  String get scanScanAgain => 'Erneut scannen';
+
+  @override
+  String get solveSomethingWrong => 'Etwas schiefgelaufen?';
+
+  @override
+  String get solveRescanBody =>
+      'Angefangen und etwas ist durcheinandergeraten? Scanne jetzt neu und du bekommst eine noch kürzere Lösung!';
+
+  @override
+  String get solveRescanNow => 'Jetzt neu scannen';
+
+  @override
+  String get solveKeepGoing => 'Weitermachen';
+
+  @override
+  String solvedInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'In $count Zügen gelöst!',
+      one: 'In 1 Zug gelöst!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Muster in $count Zügen fertig!',
+      one: 'Muster in 1 Zug fertig!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'Wunderschön! Dreh deinen Würfel und bewundere ihn von allen Seiten.';
+
+  @override
+  String get solvedCelebrationBody =>
+      'Super gemacht! Jede Seite ist wieder einfarbig.';
+
+  @override
+  String get celebrationContinue => 'Klasse!';
+
+  @override
+  String get rateTitle => 'Gefällt dir CubeMentor?';
+
+  @override
+  String get rateBody =>
+      'Tippe auf die Sterne, um deine Erfahrung zu bewerten.';
+
+  @override
+  String get rateFollowUpTitle => 'Ist es besser geworden?';
+
+  @override
+  String get rateFollowUpBody =>
+      'Du hast uns früher niedrig bewertet. Wenn es jetzt besser ist, kannst du deine Bewertung ändern.';
+
+  @override
+  String get rateSend => 'Bewertung senden';
+
+  @override
+  String get rateThanksLow => 'Danke! Wir machen CubeMentor weiter besser.';
+
+  @override
+  String rateStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Sterne',
+      one: '1 Stern',
+    );
+    return '$_temp0';
+  }
 }

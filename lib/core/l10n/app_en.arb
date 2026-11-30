@@ -2367,5 +2367,134 @@
   "privacyDiagnosticsBody": "The app has no crash-reporting service of its own. If you allowed your phone to share usage and diagnostics with Google, Google Play may receive crash and performance reports under its own policy; we only see them as aggregated statistics.",
   "@privacyDiagnosticsBody": {
     "description": "Privacy policy section: no crash SDK; Google Play (Android Vitals) may collect crash data if the user opted in to share diagnostics with Google."
+  },
+  "patternUnlockPrompt": "{hours, plural, =1{Watch a short video to unlock this pattern for 1 hour} other{Watch a short video to unlock this pattern for {hours} hours}}",
+  "@patternUnlockPrompt": {
+    "description": "Friendly offer on a pattern preview past the free starter patterns: one rewarded video unlocks it.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "patternUnlockTip": "Tip: Hold your solved cube with White on top while watching",
+  "@patternUnlockTip": {
+    "description": "Practical tip under the pattern unlock offer."
+  },
+  "patternPlaySteps": "Play step by step",
+  "@patternPlaySteps": {
+    "description": "Button on a pattern preview opening its step-by-step guide."
+  },
+  "patternPreviewHint": "Drag to turn the pattern and see every side",
+  "@patternPreviewHint": {
+    "description": "Hint under the large 3D pattern preview."
+  },
+  "lessonUnlockPrompt": "{hours, plural, =1{Watch a short video to unlock this lesson for 1 hour} other{Watch a short video to unlock this lesson for {hours} hours}}",
+  "@lessonUnlockPrompt": {
+    "description": "Friendly offer on a lesson intro before the demo and practice: one rewarded video unlocks the lesson.",
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonUnlockTip": "Tip: Keep your cube nearby so you can follow along",
+  "@lessonUnlockTip": {
+    "description": "Practical tip under the lesson unlock offer."
+  },
+  "scanPaintHint": "Pick a color below, then tap stickers to paint them · Long-press a face to edit it up close",
+  "@scanPaintHint": {
+    "description": "Hint under the scanned cube net: pick a palette color and tap stickers; long-press a face to zoom."
+  },
+  "scanFaceEditorHint": "Tap a sticker to paint it · The strips around it show the neighboring faces",
+  "@scanFaceEditorHint": {
+    "description": "Hint at the top of the enlarged single-face editor with its four neighbour strips."
+  },
+  "scanFriendlyRetry": "Didn't come out right? No worries, try scanning again",
+  "@scanFriendlyRetry": {
+    "description": "Warm title on the scan review when the scanned colors do not add up."
+  },
+  "scanScanAgain": "Scan again",
+  "@scanScanAgain": {
+    "description": "Prominent button on a failed scan review: back to the camera to scan again."
+  },
+  "solveSomethingWrong": "Something went wrong?",
+  "@solveSomethingWrong": {
+    "description": "Button during a Fast Solve and title of its dialog: the real cube got mixed up."
+  },
+  "solveRescanBody": "Started and something got mixed up? Rescan now and you'll get an even shorter solve!",
+  "@solveRescanBody": {
+    "description": "Dialog text: rescanning mid-solve gives an even shorter solution."
+  },
+  "solveRescanNow": "Rescan now",
+  "@solveRescanNow": {
+    "description": "Dialog button: back to the camera scanner."
+  },
+  "solveKeepGoing": "Keep going",
+  "@solveKeepGoing": {
+    "description": "Dialog button: close and continue the current solve."
+  },
+  "solvedInMoves": "{count, plural, =1{Solved in 1 move!} other{Solved in {count} moves!}}",
+  "@solvedInMoves": {
+    "description": "Celebration title at the end of a solve.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternDoneInMoves": "{count, plural, =1{Pattern done in 1 move!} other{Pattern done in {count} moves!}}",
+  "@patternDoneInMoves": {
+    "description": "Celebration title at the end of a pattern guide.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "patternDoneBody": "Beautiful! Turn your cube and admire it from every side.",
+  "@patternDoneBody": {
+    "description": "Celebration text at the end of a pattern guide."
+  },
+  "solvedCelebrationBody": "Great job! Every face is one color again.",
+  "@solvedCelebrationBody": {
+    "description": "Celebration text at the end of a Fast Solve."
+  },
+  "celebrationContinue": "Awesome!",
+  "@celebrationContinue": {
+    "description": "Button closing a celebration dialog."
+  },
+  "rateTitle": "Enjoying CubeMentor?",
+  "@rateTitle": {
+    "description": "Title of the in-app star rating prompt."
+  },
+  "rateBody": "Tap the stars to rate your experience.",
+  "@rateBody": {
+    "description": "Text of the in-app star rating prompt."
+  },
+  "rateFollowUpTitle": "Has your experience improved?",
+  "@rateFollowUpTitle": {
+    "description": "Title of the follow-up rating prompt after an earlier low rating."
+  },
+  "rateFollowUpBody": "You gave us a lower rating before. If things are better now, you can update it.",
+  "@rateFollowUpBody": {
+    "description": "Text of the follow-up rating prompt after an earlier low rating."
+  },
+  "rateSend": "Send rating",
+  "@rateSend": {
+    "description": "Button sending the star rating."
+  },
+  "rateThanksLow": "Thank you! We'll keep making CubeMentor better.",
+  "@rateThanksLow": {
+    "description": "Snack bar after a low (1-3 stars) rating."
+  },
+  "rateStars": "{count, plural, =1{1 star} other{{count} stars}}",
+  "@rateStars": {
+    "description": "Tooltip / screen reader label of a rating star.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

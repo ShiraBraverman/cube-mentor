@@ -235,11 +235,16 @@ class LessonIntroCard extends StatefulWidget {
     required this.onStart,
     this.previewHeight = 200,
     this.objective = false,
+    this.startOffer,
   });
 
   final Lesson lesson;
   final VoidCallback onStart;
   final double previewHeight;
+
+  /// Shown in place of the start button while the step into the demo and
+  /// practice still needs a short video (e.g. a RewardOfferCard).
+  final Widget? startOffer;
 
   /// Inside an Academy lesson: the goal reads as a gold "Learning
   /// objective" (what you will learn), unlike the solver's "What's the
@@ -443,13 +448,16 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
           ),
         ),
         const SizedBox(height: 12),
-        FilledButton.icon(
-          key: const ValueKey('intro-start'),
-          style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
-          onPressed: widget.onStart,
-          icon: const Icon(Icons.play_arrow_rounded),
-          label: Text(l10n.introStart, textAlign: TextAlign.center),
-        ),
+        if (widget.startOffer case final offer?)
+          offer
+        else
+          FilledButton.icon(
+            key: const ValueKey('intro-start'),
+            style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
+            onPressed: widget.onStart,
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: Text(l10n.introStart, textAlign: TextAlign.center),
+          ),
       ],
     );
   }

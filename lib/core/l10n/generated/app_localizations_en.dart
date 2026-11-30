@@ -3161,4 +3161,133 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'The app has no crash-reporting service of its own. If you allowed your phone to share usage and diagnostics with Google, Google Play may receive crash and performance reports under its own policy; we only see them as aggregated statistics.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Watch a short video to unlock this pattern for $hours hours',
+      one: 'Watch a short video to unlock this pattern for 1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'Tip: Hold your solved cube with White on top while watching';
+
+  @override
+  String get patternPlaySteps => 'Play step by step';
+
+  @override
+  String get patternPreviewHint =>
+      'Drag to turn the pattern and see every side';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Watch a short video to unlock this lesson for $hours hours',
+      one: 'Watch a short video to unlock this lesson for 1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'Tip: Keep your cube nearby so you can follow along';
+
+  @override
+  String get scanPaintHint =>
+      'Pick a color below, then tap stickers to paint them · Long-press a face to edit it up close';
+
+  @override
+  String get scanFaceEditorHint =>
+      'Tap a sticker to paint it · The strips around it show the neighboring faces';
+
+  @override
+  String get scanFriendlyRetry =>
+      'Didn\'t come out right? No worries, try scanning again';
+
+  @override
+  String get scanScanAgain => 'Scan again';
+
+  @override
+  String get solveSomethingWrong => 'Something went wrong?';
+
+  @override
+  String get solveRescanBody =>
+      'Started and something got mixed up? Rescan now and you\'ll get an even shorter solve!';
+
+  @override
+  String get solveRescanNow => 'Rescan now';
+
+  @override
+  String get solveKeepGoing => 'Keep going';
+
+  @override
+  String solvedInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Solved in $count moves!',
+      one: 'Solved in 1 move!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pattern done in $count moves!',
+      one: 'Pattern done in 1 move!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'Beautiful! Turn your cube and admire it from every side.';
+
+  @override
+  String get solvedCelebrationBody =>
+      'Great job! Every face is one color again.';
+
+  @override
+  String get celebrationContinue => 'Awesome!';
+
+  @override
+  String get rateTitle => 'Enjoying CubeMentor?';
+
+  @override
+  String get rateBody => 'Tap the stars to rate your experience.';
+
+  @override
+  String get rateFollowUpTitle => 'Has your experience improved?';
+
+  @override
+  String get rateFollowUpBody =>
+      'You gave us a lower rating before. If things are better now, you can update it.';
+
+  @override
+  String get rateSend => 'Send rating';
+
+  @override
+  String get rateThanksLow =>
+      'Thank you! We\'ll keep making CubeMentor better.';
+
+  @override
+  String rateStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
 }

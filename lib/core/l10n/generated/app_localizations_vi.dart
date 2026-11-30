@@ -3104,4 +3104,101 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'Ứng dụng không có dịch vụ báo cáo sự cố riêng. Nếu bạn cho phép điện thoại chia sẻ dữ liệu sử dụng và chẩn đoán với Google, Google Play có thể nhận báo cáo sự cố và hiệu năng theo chính sách riêng của họ; chúng tôi chỉ thấy chúng dưới dạng thống kê tổng hợp.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return 'Xem một video ngắn để mở khóa hoa văn này trong $hours giờ';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'Mẹo: Trong lúc xem, hãy cầm khối đã giải với mặt trắng ở trên';
+
+  @override
+  String get patternPlaySteps => 'Phát từng bước';
+
+  @override
+  String get patternPreviewHint => 'Kéo để xoay hoa văn và ngắm mọi mặt';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return 'Xem một video ngắn để mở khóa bài học này trong $hours giờ';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'Mẹo: Để khối lập phương gần bên để luyện theo ngay';
+
+  @override
+  String get scanPaintHint =>
+      'Chọn một màu bên dưới rồi chạm vào ô màu để tô · Nhấn giữ một mặt để sửa phóng to';
+
+  @override
+  String get scanFaceEditorHint =>
+      'Chạm vào ô màu để tô · Các dải xung quanh cho thấy các mặt kề bên';
+
+  @override
+  String get scanFriendlyRetry => 'Chưa đúng lắm? Không sao, hãy thử quét lại';
+
+  @override
+  String get scanScanAgain => 'Quét lại';
+
+  @override
+  String get solveSomethingWrong => 'Có gì đó không ổn?';
+
+  @override
+  String get solveRescanBody =>
+      'Đã bắt đầu mà khối bị lẫn? Quét lại ngay và bạn sẽ có lời giải còn ngắn hơn!';
+
+  @override
+  String get solveRescanNow => 'Quét lại ngay';
+
+  @override
+  String get solveKeepGoing => 'Tiếp tục';
+
+  @override
+  String solvedInMoves(int count) {
+    return 'Giải xong trong $count nước!';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return 'Hoàn thành hoa văn trong $count nước!';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'Đẹp quá! Xoay khối của bạn và ngắm từ mọi phía.';
+
+  @override
+  String get solvedCelebrationBody =>
+      'Làm tốt lắm! Mỗi mặt lại chỉ còn một màu.';
+
+  @override
+  String get celebrationContinue => 'Tuyệt vời!';
+
+  @override
+  String get rateTitle => 'Bạn có thích CubeMentor không?';
+
+  @override
+  String get rateBody => 'Chạm vào các ngôi sao để đánh giá trải nghiệm.';
+
+  @override
+  String get rateFollowUpTitle => 'Trải nghiệm của bạn đã tốt hơn chưa?';
+
+  @override
+  String get rateFollowUpBody =>
+      'Trước đây bạn đã đánh giá thấp. Nếu giờ đã tốt hơn, bạn có thể cập nhật đánh giá.';
+
+  @override
+  String get rateSend => 'Gửi đánh giá';
+
+  @override
+  String get rateThanksLow =>
+      'Cảm ơn bạn! Chúng tôi sẽ tiếp tục cải thiện CubeMentor.';
+
+  @override
+  String rateStars(int count) {
+    return '$count sao';
+  }
 }

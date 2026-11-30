@@ -28,6 +28,9 @@ import 'widgets/cube_viewport.dart';
 import 'widgets/double_turn_badge.dart';
 import 'widgets/move_pad.dart';
 import 'widgets/solve_dialogs.dart';
+import '../scanner/model/scan_session.dart';
+import '../scanner/scanner_screen.dart';
+import '../../core/review/rating_prompt.dart';
 import 'widgets/solve_banner.dart';
 
 /// Where a solver screen's cube came from, when it was scanned or typed in
@@ -164,10 +167,14 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
   }
 
   Future<void> _showGuidedSolved() async {
+    final moves = ref.read(cubeSessionProvider(widget.size)).playback.length;
     final action = await showDialog<GuidedSolvedAction>(
       context: context,
-      builder: (_) => const GuidedSolvedDialog(),
+      builder: (_) => GuidedSolvedDialog(moves: moves),
     );
+    if (!mounted) return;
+    // The celebration flows into the (rate limited) rating prompt.
+    await maybeAskForRating(context, ref, ReviewMoment.solve);
     if (!mounted) return;
     switch (action) {
       case GuidedSolvedAction.solveAgain:
@@ -177,6 +184,45 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
         Navigator.of(context).popUntil((route) => route.isFirst);
       case null:
         break;
+    }
+  }
+
+  /// "Solved in X moves!" after a Fast Solve (or "Pattern done" after a
+  /// pattern guide), then the rating prompt when it is due.
+  Future<void> _celebrate({required bool pattern}) async {
+    final moves = ref.read(cubeSessionProvider(widget.size)).playback.length;
+    await showDialog<void>(
+      context: context,
+      builder: (_) => SolvedCelebrationDialog(moves: moves, pattern: pattern),
+    );
+    if (!mounted) return;
+    await maybeAskForRating(
+      context,
+      ref,
+      pattern ? ReviewMoment.pattern : ReviewMoment.solve,
+    );
+  }
+
+  /// "Something went wrong?" during a Fast Solve: back to the camera for a
+  /// fresh scan (the review under this page restarts its capture), or a
+  /// new scanner when the cube was not scanned.
+  Future<void> _offerRescan() async {
+    final rescan = await showDialog<bool>(
+      context: context,
+      builder: (_) => const RescanPromptDialog(),
+    );
+    if (rescan != true || !mounted) return;
+    final size = widget.size;
+    final navigator = Navigator.of(context);
+    ref.read(cubeSessionProvider(size).notifier).clearSolution();
+    if (widget.scanSource != null) {
+      ref.read(scanSessionProvider(size).notifier).restart();
+      navigator.pop();
+    } else {
+      ref.read(scanSessionProvider(size).notifier).restart();
+      await navigator.pushReplacement(
+        MaterialPageRoute<void>(builder: (_) => ScannerScreen(size: size)),
+      );
     }
   }
 
@@ -353,15 +399,14 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       },
     );
 
-    // A solver solution played to the end: a genuine success that may ask
-    // for a store review (rate limited); quick (2x2 / 3x3) ones also count
-    // toward the next interstitial.
+    // A solver solution played to the end: quick (2x2 / 3x3) ones count
+    // toward the next interstitial. The rating prompt follows the
+    // celebrations below.
     ref.listen(
       cubeSessionProvider(size)
           .select((s) => s.isComplete && s.solvedWith != null),
       (previous, next) {
         if (previous != false || !next) return;
-        unawaited(ref.read(reviewProvider).recordSuccess(ReviewMoment.solve));
         if (size > 3) return;
         _quickSolveFinished = true;
         unawaited(ref.read(interstitialPacerProvider.notifier).recordSolve());
@@ -380,6 +425,28 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       (previous, next) {
         if (widget.challenge || previous != false || !next) return;
         _showGuidedSolved();
+      },
+    );
+
+    // The last turn of a Fast Solve has landed: "Solved in X moves!".
+    ref.listen(
+      cubeSessionProvider(size).select(
+        (s) => s.isComplete && s.isIdle && s.solvedWith == SolveMethod.fast,
+      ),
+      (previous, next) {
+        if (widget.challenge || previous != false || !next) return;
+        _celebrate(pattern: false);
+      },
+    );
+
+    // A pattern guide played to the end: "Pattern done in X moves!".
+    ref.listen(
+      cubeSessionProvider(size)
+          .select((s) => s.isComplete && s.isIdle && s.solvedWith == null),
+      (previous, next) {
+        if (widget.guide?.phase != 'pattern') return;
+        if (previous != false || !next) return;
+        _celebrate(pattern: true);
       },
     );
 
@@ -471,6 +538,17 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                                   ?.copyWith(color: AppColors.textSecondary),
                             ),
                           ),
+                        ),
+                      // Mid Fast Solve: a friendly way back to the scanner
+                      // when the real cube got mixed up.
+                      if (!widget.challenge &&
+                          session.solvedWith == SolveMethod.fast &&
+                          session.hasPlayback &&
+                          !session.isComplete)
+                        PositionedDirectional(
+                          bottom: AppSpace.xs,
+                          end: AppSpace.sm,
+                          child: _RescueButton(onPressed: _offerRescan),
                         ),
                       // A half turn is called out right above the cube.
                       PositionedDirectional(
@@ -576,6 +654,31 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "Something went wrong?": a compact pill over the cube's lower corner.
+class _RescueButton extends StatelessWidget {
+  const _RescueButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return TextButton.icon(
+      key: const ValueKey('solve-rescue'),
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.textPrimary,
+        backgroundColor: AppColors.glassFill,
+        visualDensity: VisualDensity.compact,
+        shape: StadiumBorder(side: BorderSide(color: AppColors.glassBorder)),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+      ),
+      onPressed: onPressed,
+      icon: const Icon(Icons.help_outline_rounded, size: 18),
+      label: Text(l10n.solveSomethingWrong),
     );
   }
 }

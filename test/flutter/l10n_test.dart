@@ -1,4 +1,5 @@
 import 'package:cube_mentor/app.dart';
+import 'package:cube_mentor/core/review/rating_prompt.dart';
 import 'package:cube_mentor/core/ads/reward_prompt.dart';
 import 'package:cube_mentor/core/celebration/celebration.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
@@ -419,9 +420,7 @@ void main() {
         );
         expect(find.byKey(const ValueKey('lesson-intro')), findsOneWidget);
         expect(find.byKey(const ValueKey('lesson-stages')), findsOneWidget);
-        await tester.ensureVisible(find.byKey(const ValueKey('intro-start')));
-        await tester.tap(find.byKey(const ValueKey('intro-start')));
-        await _advance(tester, 4);
+        await _startLesson(tester);
         expect(find.byKey(const ValueKey('lesson-part')), findsOneWidget);
         expect(find.byKey(const ValueKey('lesson-cue')), findsOneWidget);
         expect(tester.takeException(), isNull, reason: 'lesson $id');
@@ -442,9 +441,7 @@ void main() {
       await show(
         LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'sixParity')),
       );
-      await tester.ensureVisible(find.byKey(const ValueKey('intro-start')));
-      await tester.tap(find.byKey(const ValueKey('intro-start')));
-      await _advance(tester, 4);
+      await _startLesson(tester);
       expect(find.byKey(const ValueKey('wing-parity-rule')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'six wing rule');
       // Free practice from a finished lesson, with its goal banner.
@@ -550,6 +547,26 @@ void main() {
         scroll: false,
       );
       await show(const Scaffold(body: GuidedSolvedDialog()), scroll: false);
+      // The celebrations, the mid-solve rescan offer and the rating prompts
+      // (with the longest move counts).
+      await show(
+        const Scaffold(body: GuidedSolvedDialog(moves: 188)),
+        scroll: false,
+      );
+      await show(
+        const Scaffold(body: SolvedCelebrationDialog(moves: 188)),
+        scroll: false,
+      );
+      await show(
+        const Scaffold(body: SolvedCelebrationDialog(moves: 21, pattern: true)),
+        scroll: false,
+      );
+      await show(const Scaffold(body: RescanPromptDialog()), scroll: false);
+      await show(const Scaffold(body: RatingDialog()), scroll: false);
+      await show(
+        const Scaffold(body: RatingDialog(followUp: true)),
+        scroll: false,
+      );
       // "Hold your cube like this": after a camera scan (with the flip
       // back from the bottom face) and on an even cube (no centers).
       await show(
@@ -656,17 +673,18 @@ void main() {
       );
       expect(tester.takeException(), isNull, reason: 'scrambled card');
       await show(const PatternsScreen());
-      // A 4x4 page: size chips with counts, open and locked padlocks, then
-      // the 3D preview + "watch a video" sheet from a locked pattern.
+      // A 4x4 page: size chips with counts, then the large 3D preview of a
+      // pattern past the free ones with its "watch a video" offer and tip.
       await show(const PatternsScreen(initialSize: 4), scroll: false);
-      await tester.ensureVisible(
-        find.byKey(const ValueKey('pattern-cubeInCube')),
-      );
+      await tester.ensureVisible(find.byKey(const ValueKey('pattern-kilt')));
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('pattern-cubeInCube')));
+      await tester.tap(find.byKey(const ValueKey('pattern-kilt')));
       await _advance(tester, 8);
-      expect(find.byKey(const ValueKey('reward-unlock-sheet')), findsOneWidget);
-      expect(tester.takeException(), isNull, reason: 'pattern unlock sheet');
+      expect(
+        find.byKey(const ValueKey('pattern-unlock-offer')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull, reason: 'pattern preview');
       // The big-cube and lesson unlock sheets (longest bodies).
       for (final big in [true, false]) {
         await show(
@@ -779,9 +797,10 @@ void main() {
         find.byKey(const ValueKey('scan-face-$kFaceF')),
       );
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('scan-face-$kFaceF')));
+      await tester.longPress(find.byKey(const ValueKey('scan-face-$kFaceF')));
       await _advance(tester, 20);
       expect(find.byKey(const ValueKey('scan-face-editor')), findsOneWidget);
+      expect(find.byKey(const ValueKey('scan-neighbor-top')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'face editor');
       await tester.tap(find.byKey(const ValueKey('scan-face-editor-done')));
       await _advance(tester, 20);
@@ -927,4 +946,15 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+}
+
+/// Leaves a lesson's intro: straight on when the lesson is free or open,
+/// else through its video offer (the fake ad always rewards).
+Future<void> _startLesson(WidgetTester tester) async {
+  final start = find.byKey(const ValueKey('intro-start'));
+  final watch = find.byKey(const ValueKey('lesson-unlock-watch'));
+  final button = start.evaluate().isNotEmpty ? start : watch;
+  await tester.ensureVisible(button);
+  await tester.tap(button);
+  await _advance(tester, 4);
 }

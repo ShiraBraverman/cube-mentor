@@ -3,12 +3,16 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/ad_config.dart';
+import '../../core/ads/reward_gate.dart';
+import '../../core/ads/reward_prompt.dart';
 import '../../core/celebration/celebration.dart';
 import '../../core/cube/cube_move.dart';
 import '../../core/cube/cube_state.dart';
 import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/l10n/move_words.dart';
+import '../../core/review/rating_prompt.dart';
 import '../../core/review/review_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
@@ -184,8 +188,32 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     }
   }
 
+  /// The demo and practice still need this lesson's 24-hour video unlock
+  /// (the intro is always free).
+  bool get _locked =>
+      lessonNeedsUnlock(_lesson.id) &&
+      !ref
+          .read(rewardGateProvider.notifier)
+          .isUnlocked(RewardFeature.lesson, item: _lesson.id);
+
+  /// Runs the video unlock, then continues to the first demo page.
+  Future<void> _unlockAndStart() async {
+    final granted = await unlockWithFeedback(
+      context,
+      ref,
+      RewardFeature.lesson,
+      item: _lesson.id,
+    );
+    if (granted && mounted) _goTo(1);
+  }
+
   void _goTo(int index) {
     if (index == _page) return;
+    // Past the intro of a locked lesson: the intro's video offer first.
+    if (index > 0 && _locked) {
+      if (_page != 0) setState(() => _page = 0);
+      return;
+    }
     setState(() => _page = index);
     final page = _pages[index];
     _load(page);
@@ -202,8 +230,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     ref.read(feedbackProvider).success();
     await ref.read(academyProgressProvider.notifier).complete(_lesson.id);
     if (!mounted) return;
-    // A finished lesson is a genuine success (the review is rate limited).
-    unawaited(ref.read(reviewProvider).recordSuccess(ReviewMoment.lesson));
+    // A finished lesson is a genuine success (the prompt is rate limited).
+    unawaited(maybeAskForRating(context, ref, ReviewMoment.lesson));
   }
 
   /// [action] preceded by the soft step-complete tick.
@@ -253,71 +281,104 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final beats = _beatsOf(_page);
     final beat = _beatAt(beats, session);
 
+    // Rebuild once a rewarded video opens the lesson.
+    ref.watch(rewardGateProvider);
     final Widget body;
     if (page.isIntro) {
       body = LessonIntroCard(
         lesson: _lesson,
         objective: true,
         onStart: _ticked(() => _goTo(1)),
+        startOffer: _locked
+            ? RewardOfferCard(
+                key: const ValueKey('lesson-unlock-offer'),
+                prompt: l10n.lessonUnlockPrompt(
+                  AdConfig.itemUnlockDuration.inHours,
+                ),
+                tip: l10n.lessonUnlockTip,
+                buttonKey: const ValueKey('lesson-unlock-watch'),
+                onWatch: _unlockAndStart,
+              )
+            : null,
       );
     } else if (page.isDone) {
       body = _NextStage(lesson: _lesson);
     } else {
-      body = Column(
-        children: [
-          Row(
+      // The cube keeps one generous height on every page (concept, demo,
+      // practice, parity...): long texts scroll inside the card below and
+      // never squeeze it.
+      body = LayoutBuilder(
+        builder: (context, constraints) {
+          final cubeHeight =
+              constraints.maxHeight * (isBigCube(size) ? 0.56 : 0.5);
+          return Column(
             children: [
-              Expanded(
-                child: Text(
-                  _pageLabel(l10n, page),
-                  key: const ValueKey('lesson-part'),
-                  style: textTheme.labelLarge?.copyWith(
-                    color: AppColors.accent,
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _pageLabel(l10n, page),
+                      key: const ValueKey('lesson-part'),
+                      style: textTheme.labelLarge?.copyWith(
+                        color: AppColors.accent,
+                      ),
+                    ),
                   ),
+                  if (beat?.bonus ?? false)
+                    AppPill(
+                      key: const ValueKey('lesson-bonus'),
+                      label: l10n.lessonBonusCase,
+                      icon: Icons.auto_awesome_rounded,
+                      color: AppColors.gold,
+                      filled: true,
+                    ),
+                ],
+              ),
+              SizedBox(
+                key: const ValueKey('lesson-cube-viewport'),
+                height: cubeHeight,
+                child: Stack(
+                  children: [
+                    const Positioned.fill(child: CubeStage(intensity: 0.7)),
+                    Positioned.fill(
+                      child: CubeViewport(
+                        size: size,
+                        muted:
+                            page.stage == LessonStage.concept && !page.hasDemo
+                            ? _conceptMuted
+                            : const {},
+                      ),
+                    ),
+                    PositionedDirectional(
+                      top: AppSpace.xs,
+                      start: 0,
+                      end: 0,
+                      child: Center(child: DoubleTurnBadge(size: size)),
+                    ),
+                  ],
                 ),
               ),
-              if (beat?.bonus ?? false)
-                AppPill(
-                  key: const ValueKey('lesson-bonus'),
-                  label: l10n.lessonBonusCase,
-                  icon: Icons.auto_awesome_rounded,
-                  color: AppColors.gold,
-                  filled: true,
+              // Under the cube, never over it; it takes the room left and
+              // scrolls inside.
+              Expanded(
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: _Explanation(lesson: _lesson, page: page, beat: beat),
                 ),
+              ),
+              SizedBox(height: isBigCube(size) ? 4 : 8),
+              _LessonNav(
+                onPrevious: _previous(session),
+                onNext: _next(session),
+                stepsMove:
+                    page.hasDemo &&
+                    session.hasPlayback &&
+                    session.canStepForward,
+                last: _pages[_page + 1].isDone,
+              ),
             ],
-          ),
-          Expanded(
-            child: Stack(
-              children: [
-                const Positioned.fill(child: CubeStage(intensity: 0.7)),
-                Positioned.fill(
-                  child: CubeViewport(
-                    size: size,
-                    muted: page.stage == LessonStage.concept && !page.hasDemo
-                        ? _conceptMuted
-                        : const {},
-                  ),
-                ),
-                PositionedDirectional(
-                  top: AppSpace.xs,
-                  start: 0,
-                  end: 0,
-                  child: Center(child: DoubleTurnBadge(size: size)),
-                ),
-              ],
-            ),
-          ),
-          // Under the cube, never over it.
-          _Explanation(lesson: _lesson, page: page, beat: beat),
-          SizedBox(height: isBigCube(size) ? 4 : 8),
-          _LessonNav(
-            onPrevious: _previous(session),
-            onNext: _next(session),
-            stepsMove:
-                page.hasDemo && session.hasPlayback && session.canStepForward,
-            last: _pages[_page + 1].isDone,
-          ),
-        ],
+          );
+        },
       );
     }
 
@@ -716,38 +777,16 @@ class _ExplanationState extends ConsumerState<_Explanation> {
                 ),
               ],
             ),
-            if (tracked)
-              Padding(
-                padding: EdgeInsetsDirectional.only(
-                  top: compact ? 2 : 6,
-                  end: 8,
-                ),
-                child: AlgorithmTracker(
-                  tokens: tokens,
-                  // The move on screen, counted inside this algorithm.
-                  index: session.currentStepIndex - beat.start,
-                  accent: beat.bonus
-                      ? AppColors.gold
-                      : AppColors.accentSecondary,
-                  compact: compact,
-                ),
-              ),
-            if (session.stepHint case final hint?)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(top: 4, end: 8),
-                child: StepHintText(hint: hint),
-              ),
-            if (_expanded)
-              // Long translations scroll inside the card instead of
-              // squeezing the cube away. A visible scrollbar and a soft fade
-              // at the bottom edge show there is more, so a line cut by the
-              // cap never reads as clipped text.
-              ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight:
-                      MediaQuery.sizeOf(context).height *
-                      (compact ? 0.15 : 0.22),
-                ),
+            // The algorithm tracker and the step hint open the scrolling
+            // part (also while folded), so on short phones and in tall
+            // scripts the card shrinks into the room left under the
+            // fixed-height cube instead of overflowing it.
+            if (tracked || session.stepHint != null || _expanded)
+              // Long translations scroll inside the card (it takes the room
+              // under the fixed-height cube) instead of squeezing the cube.
+              // A visible scrollbar and a soft fade at the bottom edge show
+              // there is more, so a cut line never reads as clipped text.
+              Flexible(
                 child: ShaderMask(
                   blendMode: BlendMode.dstIn,
                   shaderCallback: (rect) => LinearGradient(
@@ -778,59 +817,78 @@ class _ExplanationState extends ConsumerState<_Explanation> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          if (cue.isNotEmpty) ...[
-                            _CueCallout(
-                              text: cue,
-                              // The tracker above already lists the moves.
-                              moves: tracked ? '' : beat!.moves,
-                              size: size,
-                              bonus: beat.bonus,
+                          if (tracked) ...[
+                            AlgorithmTracker(
+                              tokens: tokens,
+                              // The move on screen, counted inside this
+                              // algorithm.
+                              index: session.currentStepIndex - beat.start,
+                              accent: beat.bonus
+                                  ? AppColors.gold
+                                  : AppColors.accentSecondary,
                               compact: compact,
                             ),
-                            SizedBox(height: compact ? 4 : 8),
+                            SizedBox(height: compact ? 4 : 6),
                           ],
-                          // Said once: skipped when the part's own text
-                          // already opens with how to hold the cube.
-                          if (step == null ||
-                              !kStepsSayingHold.contains(step.id)) ...[
-                            Text(
-                              hold,
-                              key: const ValueKey('lesson-hold-text'),
-                              style: secondary,
-                            ),
+                          if (session.stepHint case final hint?) ...[
+                            StepHintText(hint: hint),
                             const SizedBox(height: 6),
                           ],
-                          if (step != null) ...[
-                            Text(
-                              lessonStepTitle(l10n, step.id),
-                              key: const ValueKey('lesson-step-title'),
-                              style: compact
-                                  ? textTheme.titleSmall
-                                  : textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: 4),
-                            Text(lessonStepBody(l10n, step.id), style: body),
-                            if (page.stage == LessonStage.concept)
-                              GlossaryNote(
-                                lessonId: widget.lesson.id,
+                          if (_expanded) ...[
+                            if (cue.isNotEmpty) ...[
+                              _CueCallout(
+                                text: cue,
+                                // The tracker above already lists the moves.
+                                moves: tracked ? '' : beat!.moves,
+                                size: size,
+                                bonus: beat.bonus,
                                 compact: compact,
                               ),
-                            if (step.id == 'sixWingRule') ...[
-                              const SizedBox(height: 8),
-                              const WingParityRule(),
+                              SizedBox(height: compact ? 4 : 8),
                             ],
-                          ] else
-                            // Stage 3 goes straight to the coaching: how this
-                            // step is solved, in the lesson's own words.
-                            Text(
-                              introHowText(l10n, widget.lesson.id),
-                              key: const ValueKey('lesson-practice-coach'),
-                              style: body,
-                            ),
-                          if (session.guideMove != null &&
-                              session.stepHint == null) ...[
-                            const SizedBox(height: 6),
-                            Text(l10n.lessonTryIt, style: secondary),
+                            // Said once: skipped when the part's own text
+                            // already opens with how to hold the cube.
+                            if (step == null ||
+                                !kStepsSayingHold.contains(step.id)) ...[
+                              Text(
+                                hold,
+                                key: const ValueKey('lesson-hold-text'),
+                                style: secondary,
+                              ),
+                              const SizedBox(height: 6),
+                            ],
+                            if (step != null) ...[
+                              Text(
+                                lessonStepTitle(l10n, step.id),
+                                key: const ValueKey('lesson-step-title'),
+                                style: compact
+                                    ? textTheme.titleSmall
+                                    : textTheme.titleMedium,
+                              ),
+                              const SizedBox(height: 4),
+                              Text(lessonStepBody(l10n, step.id), style: body),
+                              if (page.stage == LessonStage.concept)
+                                GlossaryNote(
+                                  lessonId: widget.lesson.id,
+                                  compact: compact,
+                                ),
+                              if (step.id == 'sixWingRule') ...[
+                                const SizedBox(height: 8),
+                                const WingParityRule(),
+                              ],
+                            ] else
+                              // Stage 3 goes straight to the coaching: how this
+                              // step is solved, in the lesson's own words.
+                              Text(
+                                introHowText(l10n, widget.lesson.id),
+                                key: const ValueKey('lesson-practice-coach'),
+                                style: body,
+                              ),
+                            if (session.guideMove != null &&
+                                session.stepHint == null) ...[
+                              const SizedBox(height: 6),
+                              Text(l10n.lessonTryIt, style: secondary),
+                            ],
                           ],
                         ],
                       ),

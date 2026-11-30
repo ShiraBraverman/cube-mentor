@@ -3131,4 +3131,104 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'ဤအက်ပ်တွင် ကိုယ်ပိုင် ပျက်ကျမှု အစီရင်ခံသည့် ဝန်ဆောင်မှု မရှိပါ။ အသုံးပြုမှုနှင့် ချို့ယွင်းချက်ရှာဖွေမှု ဒေတာကို Google နှင့် မျှဝေရန် ဖုန်းကို ခွင့်ပြုထားလျှင် Google Play သည် ၎င်း၏ ကိုယ်ပိုင်မူဝါဒအတိုင်း ပျက်ကျမှုနှင့် စွမ်းဆောင်ရည် အစီရင်ခံစာများကို ရရှိနိုင်သည်။ ကျွန်ုပ်တို့သည် ၎င်းတို့ကို စုစုပေါင်း စာရင်းအင်းအဖြစ်သာ မြင်ရပါသည်။';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return 'ဤပုံစံကို $hours နာရီ ဖွင့်ရန် ဗီဒီယိုတိုတစ်ခု ကြည့်ပါ';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'အကြံပြုချက် − ကြည့်နေစဉ် ဖြေရှင်းပြီး ကုဗကို အဖြူရောင် အပေါ်ထားပြီး ကိုင်ထားပါ';
+
+  @override
+  String get patternPlaySteps => 'အဆင့်လိုက် ဖွင့်ပြရန်';
+
+  @override
+  String get patternPreviewHint =>
+      'ပုံစံကို လှည့်ပြီး ဘက်တိုင်းမှ ကြည့်ရန် ဆွဲပါ';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return 'ဤသင်ခန်းစာကို $hours နာရီ ဖွင့်ရန် ဗီဒီယိုတိုတစ်ခု ကြည့်ပါ';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'အကြံပြုချက် − လိုက်လုပ်နိုင်ရန် ကုဗကို အနားတွင် ထားပါ';
+
+  @override
+  String get scanPaintHint =>
+      'အောက်တွင် အရောင်တစ်ခုရွေးပြီး စတစ်ကာများကို တို့၍ ဆေးခြယ်ပါ · မျက်နှာတစ်ခုကို ကြာကြာဖိ၍ အနီးကပ် ပြင်ပါ';
+
+  @override
+  String get scanFaceEditorHint =>
+      'စတစ်ကာကို တို့၍ ဆေးခြယ်ပါ · ပတ်လည်ရှိ အစင်းများက ကပ်လျက် မျက်နှာများကို ပြသည်';
+
+  @override
+  String get scanFriendlyRetry =>
+      'မှန်ကန်စွာ မထွက်လာဘူးလား။ ကိစ္စမရှိပါ၊ ထပ်စကင်ဖတ်ကြည့်ပါ';
+
+  @override
+  String get scanScanAgain => 'ထပ်စကင်ဖတ်ရန်';
+
+  @override
+  String get solveSomethingWrong => 'တစ်ခုခု မှားသွားလား။';
+
+  @override
+  String get solveRescanBody =>
+      'စလုပ်ပြီးမှ တစ်ခုခု ရောထွေးသွားလား။ ယခု ထပ်စကင်ဖတ်ပါက ပိုတိုသော ဖြေရှင်းနည်း ရပါမည်!';
+
+  @override
+  String get solveRescanNow => 'ယခု ထပ်စကင်ဖတ်ရန်';
+
+  @override
+  String get solveKeepGoing => 'ဆက်လုပ်ရန်';
+
+  @override
+  String solvedInMoves(int count) {
+    return 'လှုပ်ရှားမှု $count ကြိမ်ဖြင့် ဖြေရှင်းပြီးပါပြီ!';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return 'လှုပ်ရှားမှု $count ကြိမ်ဖြင့် ပုံစံ ပြီးပါပြီ!';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'လှပလိုက်တာ! ကုဗကို လှည့်ပြီး ဘက်တိုင်းမှ ကြည့်ရှုပါ။';
+
+  @override
+  String get solvedCelebrationBody =>
+      'တော်လိုက်တာ! မျက်နှာတိုင်း တစ်ရောင်တည်း ပြန်ဖြစ်သွားပါပြီ။';
+
+  @override
+  String get celebrationContinue => 'အရမ်းကောင်း!';
+
+  @override
+  String get rateTitle => 'CubeMentor ကို နှစ်သက်ပါသလား။';
+
+  @override
+  String get rateBody =>
+      'သင့်အတွေ့အကြုံကို အဆင့်သတ်မှတ်ရန် ကြယ်များကို တို့ပါ။';
+
+  @override
+  String get rateFollowUpTitle => 'သင့်အတွေ့အကြုံ ပိုကောင်းလာပြီလား။';
+
+  @override
+  String get rateFollowUpBody =>
+      'ယခင်က အဆင့်နိမ့် ပေးခဲ့ပါသည်။ ယခု ပိုကောင်းလာပါက ပြင်ဆင်နိုင်ပါသည်။';
+
+  @override
+  String get rateSend => 'အဆင့်သတ်မှတ်ချက် ပို့ရန်';
+
+  @override
+  String get rateThanksLow =>
+      'ကျေးဇူးတင်ပါသည်! CubeMentor ကို ဆက်လက် ပိုကောင်းအောင် လုပ်ပါမည်။';
+
+  @override
+  String rateStars(int count) {
+    return 'ကြယ် $count ပွင့်';
+  }
 }

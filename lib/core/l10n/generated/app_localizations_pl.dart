@@ -3207,4 +3207,142 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'Aplikacja nie ma własnej usługi raportowania awarii. Jeśli zezwolisz telefonowi na udostępnianie Google danych o użytkowaniu i diagnostyce, Google Play może otrzymywać raporty o awariach i wydajności zgodnie z własną polityką; my widzimy je tylko jako zbiorcze statystyki.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Obejrzyj krótki film, aby odblokować ten wzór na $hours godziny',
+      many: 'Obejrzyj krótki film, aby odblokować ten wzór na $hours godzin',
+      few: 'Obejrzyj krótki film, aby odblokować ten wzór na $hours godziny',
+      one: 'Obejrzyj krótki film, aby odblokować ten wzór na 1 godzinę',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'Wskazówka: w tym czasie trzymaj ułożoną kostkę białym do góry';
+
+  @override
+  String get patternPlaySteps => 'Odtwórz krok po kroku';
+
+  @override
+  String get patternPreviewHint =>
+      'Przeciągnij, aby obrócić wzór i zobaczyć go z każdej strony';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'Obejrzyj krótki film, aby odblokować tę lekcję na $hours godziny',
+      many: 'Obejrzyj krótki film, aby odblokować tę lekcję na $hours godzin',
+      few: 'Obejrzyj krótki film, aby odblokować tę lekcję na $hours godziny',
+      one: 'Obejrzyj krótki film, aby odblokować tę lekcję na 1 godzinę',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'Wskazówka: trzymaj kostkę pod ręką, aby ćwiczyć na bieżąco';
+
+  @override
+  String get scanPaintHint =>
+      'Wybierz kolor poniżej i stukaj naklejki, aby je pomalować · Przytrzymaj ścianę, aby zobaczyć ją z bliska';
+
+  @override
+  String get scanFaceEditorHint =>
+      'Stuknij naklejkę, aby ją pomalować · Paski dookoła pokazują sąsiednie ściany';
+
+  @override
+  String get scanFriendlyRetry =>
+      'Nie wyszło? Nic nie szkodzi, spróbuj zeskanować jeszcze raz';
+
+  @override
+  String get scanScanAgain => 'Skanuj ponownie';
+
+  @override
+  String get solveSomethingWrong => 'Coś poszło nie tak?';
+
+  @override
+  String get solveRescanBody =>
+      'Zaczęło się i coś się pomieszało? Zeskanuj kostkę ponownie, a dostaniesz jeszcze krótsze rozwiązanie!';
+
+  @override
+  String get solveRescanNow => 'Skanuj teraz';
+
+  @override
+  String get solveKeepGoing => 'Kontynuuj';
+
+  @override
+  String solvedInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ułożona w $count ruchu!',
+      many: 'Ułożona w $count ruchach!',
+      few: 'Ułożona w $count ruchach!',
+      one: 'Ułożona w 1 ruchu!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Wzór gotowy w $count ruchu!',
+      many: 'Wzór gotowy w $count ruchach!',
+      few: 'Wzór gotowy w $count ruchach!',
+      one: 'Wzór gotowy w 1 ruchu!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'Pięknie! Obróć kostkę i podziwiaj ją z każdej strony.';
+
+  @override
+  String get solvedCelebrationBody =>
+      'Świetna robota! Każda ściana znów ma jeden kolor.';
+
+  @override
+  String get celebrationContinue => 'Super!';
+
+  @override
+  String get rateTitle => 'Podoba ci się CubeMentor?';
+
+  @override
+  String get rateBody => 'Stuknij gwiazdki, aby ocenić aplikację.';
+
+  @override
+  String get rateFollowUpTitle => 'Czy jest już lepiej?';
+
+  @override
+  String get rateFollowUpBody =>
+      'Wcześniej dałeś nam niską ocenę. Jeśli teraz jest lepiej, możesz ją zmienić.';
+
+  @override
+  String get rateSend => 'Wyślij ocenę';
+
+  @override
+  String get rateThanksLow => 'Dziękujemy! Będziemy dalej ulepszać CubeMentor.';
+
+  @override
+  String rateStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gwiazdki',
+      many: '$count gwiazdek',
+      few: '$count gwiazdki',
+      one: '1 gwiazdka',
+    );
+    return '$_temp0';
+  }
 }

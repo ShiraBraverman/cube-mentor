@@ -260,10 +260,11 @@ void main() {
 
   group('pattern library unlock', () {
     test('which patterns are free', () {
-      // Only the first (most striking) pattern of every size, 3x3 included.
+      // The first two (most striking) starter patterns of every size.
       for (final size in [2, 3, 4, 5, 6]) {
         expect(patternNeedsUnlock(size, 0), isFalse);
-        expect(patternNeedsUnlock(size, 1), isTrue);
+        expect(patternNeedsUnlock(size, 1), isFalse);
+        expect(patternNeedsUnlock(size, 2), isTrue);
         expect(patternNeedsUnlock(size, 5), isTrue);
       }
     });
@@ -331,114 +332,140 @@ void main() {
       );
     });
 
-    testWidgets('size chips count patterns; locked ones preview, then unlock', (
-      tester,
-    ) async {
-      final prefs = await _prefs();
-      final ads = FakeAdService();
-      _phone(tester);
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            sharedPreferencesProvider.overrideWithValue(prefs),
-            cubeSolverProvider.overrideWithValue(FakeCubeSolver()),
-            clockProvider.overrideWithValue(() => DateTime(2026, 11, 20, 8)),
-            adServiceProvider.overrideWithValue(ads),
-            adsTestingBypassProvider.overrideWithValue(false),
-          ],
-          child: testApp(const PatternsScreen()),
-        ),
-      );
-      await tester.pump();
-
-      // Each size chip says how many patterns it holds.
-      for (final size in [2, 3, 4, 5, 6]) {
-        final count = patternsFor(size).length;
-        expect(
-          find.descendant(
-            of: find.byKey(ValueKey('patterns-size-$size')),
-            matching: find.text('$count'),
+    testWidgets(
+      'size chips count patterns; every pattern previews, then unlocks',
+      (tester) async {
+        final prefs = await _prefs();
+        final ads = FakeAdService();
+        _phone(tester);
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              sharedPreferencesProvider.overrideWithValue(prefs),
+              cubeSolverProvider.overrideWithValue(FakeCubeSolver()),
+              clockProvider.overrideWithValue(() => DateTime(2026, 11, 20, 8)),
+              adServiceProvider.overrideWithValue(ads),
+              adsTestingBypassProvider.overrideWithValue(false),
+            ],
+            child: testApp(const PatternsScreen()),
           ),
+        );
+        await tester.pump();
+
+        // Each size chip says how many patterns it holds.
+        for (final size in [2, 3, 4, 5, 6]) {
+          final count = patternsFor(size).length;
+          expect(
+            find.descendant(
+              of: find.byKey(ValueKey('patterns-size-$size')),
+              matching: find.text('$count'),
+            ),
+            findsOneWidget,
+          );
+          expect(
+            tester
+                .widget<Tooltip>(
+                  find.ancestor(
+                    of: find.byKey(ValueKey('patterns-size-$size')),
+                    matching: find.byType(Tooltip),
+                  ),
+                )
+                .message,
+            '$size×$size • $count patterns',
+          );
+        }
+        // No global unlock banner or countdown, no "Free" badge.
+        expect(
+          find.byKey(const ValueKey('patterns-unlock-banner')),
+          findsNothing,
+        );
+        expect(find.text('Free'), findsNothing);
+
+        // No padlocks anywhere: every pattern looks open.
+        expect(find.byIcon(Icons.lock_rounded), findsNothing);
+        expect(find.byIcon(Icons.lock_open_rounded), findsNothing);
+
+        // A free starter pattern: the preview plays its guide right away.
+        await tester.tap(
+          find.byKey(const ValueKey('pattern-cubeInCubeInCube')),
+        );
+        await _advance(tester, 20);
+        expect(
+          find.byKey(const ValueKey('pattern-preview-cubeInCubeInCube')),
           findsOneWidget,
         );
         expect(
-          tester
-              .widget<Tooltip>(
-                find.ancestor(
-                  of: find.byKey(ValueKey('patterns-size-$size')),
-                  matching: find.byType(Tooltip),
-                ),
-              )
-              .message,
-          '$size×$size • $count patterns',
+          find.byKey(const ValueKey('pattern-unlock-offer')),
+          findsNothing,
         );
-      }
-      // No global unlock banner or countdown, no "Free" badge.
-      expect(
-        find.byKey(const ValueKey('patterns-unlock-banner')),
-        findsNothing,
-      );
-      expect(find.text('Free'), findsNothing);
+        await tester.tap(find.byKey(const ValueKey('pattern-play')));
+        await _advance(tester, 20);
+        expect(find.byType(Solver3DScreen), findsOneWidget);
+        expect(ads.rewardedShown, 0);
+        await tester.pageBack();
+        await _advance(tester, 20);
+        await tester.pageBack();
+        await _advance(tester, 20);
 
-      // On the 3x3 only the checkerboard (the first one) is open.
-      expect(
-        find.byKey(const ValueKey('pattern-checkerboard-open')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey('pattern-cubeInCubeInCube-locked')),
-        findsOneWidget,
-      );
+        // 4x4: a pattern past the starters opens its large 3D preview too,
+        // with the friendly video offer and tip on the play area.
+        await tester.tap(find.byKey(const ValueKey('patterns-size-4')));
+        await _advance(tester, 30);
+        await tester.tap(find.byKey(const ValueKey('pattern-kilt')));
+        await _advance(tester, 20);
+        expect(find.byType(Solver3DScreen), findsNothing);
+        expect(
+          find.byKey(const ValueKey('pattern-preview-kilt')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('pattern-unlock-offer')),
+          findsOneWidget,
+        );
+        expect(
+          find.text('Watch a short video to unlock this pattern for 24 hours'),
+          findsOneWidget,
+        );
+        expect(
+          find.text(
+            'Tip: Hold your solved cube with White on top while watching',
+          ),
+          findsOneWidget,
+        );
+        // Dragging turns the previewed pattern.
+        await tester.drag(
+          find.byKey(const ValueKey('pattern-preview-cube')),
+          const Offset(80, 20),
+        );
+        await _advance(tester, 4);
+        expect(ads.rewardedShown, 0);
 
-      // 4x4: the first pattern is open, the rest locked.
-      await tester.tap(find.byKey(const ValueKey('patterns-size-4')));
-      await _advance(tester, 30);
-      expect(
-        find.byKey(const ValueKey('pattern-framedCenter-open')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey('pattern-cubeInCube-locked')),
-        findsOneWidget,
-      );
+        // Watching unlocks that one pattern and opens its guide.
+        await tester.tap(find.byKey(const ValueKey('pattern-unlock-watch')));
+        await _advance(tester, 20);
+        expect(ads.rewardedShown, 1);
+        expect(find.byType(Solver3DScreen), findsOneWidget);
 
-      // Tapping a locked pattern previews it in 3D with the offer.
-      await tester.tap(find.byKey(const ValueKey('pattern-cubeInCube')));
-      await _advance(tester, 8);
-      expect(find.byType(Solver3DScreen), findsNothing);
-      expect(find.byKey(const ValueKey('reward-unlock-sheet')), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('pattern-preview-cubeInCube')),
-        findsOneWidget,
-      );
-      await tester.tap(find.byKey(const ValueKey('reward-sheet-not-now')));
-      await _advance(tester, 8);
-      expect(ads.rewardedShown, 0);
-
-      // Watching unlocks that one pattern and opens its guide.
-      await tester.tap(find.byKey(const ValueKey('pattern-cubeInCube')));
-      await _advance(tester, 8);
-      await tester.tap(find.byKey(const ValueKey('reward-sheet-watch')));
-      await _advance(tester, 8);
-      expect(ads.rewardedShown, 1);
-      expect(find.byType(Solver3DScreen), findsOneWidget);
-
-      await tester.pageBack();
-      await _advance(tester, 8);
-      expect(
-        find.byKey(const ValueKey('pattern-cubeInCube-open')),
-        findsOneWidget,
-      );
-      expect(
-        find.byKey(const ValueKey('pattern-cubeInCube-time-left')),
-        findsOneWidget,
-      );
-      // Only that one: the next pattern is still locked.
-      final second = patternsFor(4)[2].id;
-      expect(
-        find.byKey(ValueKey('pattern-$second-locked'), skipOffstage: false),
-        findsOneWidget,
-      );
-    });
+        await tester.pageBack();
+        await _advance(tester, 20);
+        // Back on the preview: now with the play button and the time left.
+        expect(find.byKey(const ValueKey('pattern-play')), findsOneWidget);
+        expect(find.text('24 hours left'), findsOneWidget);
+        await tester.pageBack();
+        await _advance(tester, 20);
+        expect(
+          find.byKey(const ValueKey('pattern-kilt-time-left')),
+          findsOneWidget,
+        );
+        // Only that one: the next pattern still asks for its own video.
+        final next = patternsFor(4)[3].id;
+        await tester.tap(find.byKey(ValueKey('pattern-$next')));
+        await _advance(tester, 8);
+        expect(
+          find.byKey(const ValueKey('pattern-unlock-offer')),
+          findsOneWidget,
+        );
+      },
+    );
   });
 }

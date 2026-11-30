@@ -2950,4 +2950,92 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'このアプリには独自のクラッシュレポート機能はありません。使用状況と診断情報を Google と共有することを端末で許可している場合、Google Play が独自のポリシーに基づいてクラッシュやパフォーマンスのレポートを受け取ることがあります。私たちが見るのは集計された統計のみです。';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return '短い動画を見ると、この模様が$hours時間解放されます';
+  }
+
+  @override
+  String get patternUnlockTip => 'ヒント：見ている間、完成したキューブを白を上にして持っておきましょう';
+
+  @override
+  String get patternPlaySteps => 'ステップごとに再生';
+
+  @override
+  String get patternPreviewHint => 'ドラッグして模様を回し、すべての面を見てみよう';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return '短い動画を見ると、このレッスンが$hours時間解放されます';
+  }
+
+  @override
+  String get lessonUnlockTip => 'ヒント：すぐに練習できるよう、キューブを手元に用意しましょう';
+
+  @override
+  String get scanPaintHint => '下で色を選び、ステッカーをタップして塗ります・面を長押しすると大きく編集できます';
+
+  @override
+  String get scanFaceEditorHint => 'ステッカーをタップして塗ります・周りの帯は隣の面を示します';
+
+  @override
+  String get scanFriendlyRetry => 'うまくいかなかった？大丈夫、もう一度スキャンしてみよう';
+
+  @override
+  String get scanScanAgain => 'もう一度スキャン';
+
+  @override
+  String get solveSomethingWrong => '何かおかしい？';
+
+  @override
+  String get solveRescanBody => '始めたけど何かずれてしまった？今スキャンし直せば、さらに短い解法が手に入ります！';
+
+  @override
+  String get solveRescanNow => '今すぐスキャンし直す';
+
+  @override
+  String get solveKeepGoing => 'このまま続ける';
+
+  @override
+  String solvedInMoves(int count) {
+    return '$count手で完成！';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return '$count手で模様が完成！';
+  }
+
+  @override
+  String get patternDoneBody => 'きれい！キューブを回して、いろいろな面から眺めてみよう。';
+
+  @override
+  String get solvedCelebrationBody => 'よくできました！すべての面がまた一色になりました。';
+
+  @override
+  String get celebrationContinue => 'やった！';
+
+  @override
+  String get rateTitle => 'CubeMentorを楽しんでいますか？';
+
+  @override
+  String get rateBody => '星をタップして評価してください。';
+
+  @override
+  String get rateFollowUpTitle => '使い心地は良くなりましたか？';
+
+  @override
+  String get rateFollowUpBody => '以前は低めの評価でした。今は良くなっていれば、評価を更新できます。';
+
+  @override
+  String get rateSend => '評価を送信';
+
+  @override
+  String get rateThanksLow => 'ありがとうございます！CubeMentorをもっと良くしていきます。';
+
+  @override
+  String rateStars(int count) {
+    return '星$countつ';
+  }
 }

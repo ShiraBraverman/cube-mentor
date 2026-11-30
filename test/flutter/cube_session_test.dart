@@ -188,13 +188,13 @@ void main() {
       overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
     );
     addTearDown(saved.dispose);
-    expect(kDefaultAnimationSpeed, 1.0);
-    expect(saved.read(cubeSessionProvider(3)).speed, 1.0);
+    expect(kDefaultAnimationSpeed, 0.6);
+    expect(saved.read(cubeSessionProvider(3)).speed, 0.6);
     saved.read(cubeSessionProvider(3).notifier).setSpeed(2.5);
     await Future<void>.delayed(Duration.zero);
     expect(saved.read(cubeSessionProvider(3)).speed, 2.5);
     expect(saved.read(appSettingsProvider).animationSpeed, 2.5);
-    expect(prefs.getDouble('settings_animation_speed'), 2.5);
+    expect(prefs.getDouble('settings_animation_speed_v2'), 2.5);
     // The next cube (any size) starts at the saved speed.
     expect(saved.read(cubeSessionProvider(5)).speed, 2.5);
   });

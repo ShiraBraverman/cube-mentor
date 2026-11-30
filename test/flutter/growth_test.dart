@@ -207,19 +207,20 @@ void main() {
 
     test('never on the first or second launch', () async {
       final (review, prompter, _) = await make(launches: 2);
-      expect(await review.recordSuccess(ReviewMoment.solve), isFalse);
-      expect(await review.recordSuccess(ReviewMoment.solve), isFalse);
+      expect(await review.recordSuccess(ReviewMoment.solve), ReviewAsk.none);
+      expect(await review.recordSuccess(ReviewMoment.solve), ReviewAsk.none);
       expect(prompter.requests, 0);
     });
 
     test('never on the first success; asks on the second', () async {
       final (review, prompter, _) = await make();
-      expect(await review.recordSuccess(ReviewMoment.lesson), isFalse);
-      expect(await review.recordSuccess(ReviewMoment.solve), isTrue);
-      expect(prompter.requests, 1);
+      expect(await review.recordSuccess(ReviewMoment.lesson), ReviewAsk.none);
+      expect(await review.recordSuccess(ReviewMoment.solve), ReviewAsk.rate);
+      // Only a happy rating goes on to the store.
+      expect(prompter.requests, 0);
     });
 
-    test('waits 30 days between requests', () async {
+    test('waits 30 days between prompts', () async {
       final (review, prompter, _) = await make(
         extra: {
           'review.successes': 5,
@@ -228,11 +229,11 @@ void main() {
           'review.versionAttempts': 1,
         },
       );
-      expect(await review.recordSuccess(ReviewMoment.daily), isFalse);
+      expect(await review.recordSuccess(ReviewMoment.daily), ReviewAsk.none);
       expect(prompter.requests, 0);
     });
 
-    test('at most two requests per version; a new version resets', () async {
+    test('at most two prompts per version; a new version resets', () async {
       final old = DateTime(2026, 1, 1).millisecondsSinceEpoch;
       final capped = {
         'review.successes': 5,
@@ -240,18 +241,72 @@ void main() {
         'review.version': '1.0.0+1',
         'review.versionAttempts': 2,
       };
-      final (review, prompter, _) = await make(extra: capped);
-      expect(await review.recordSuccess(ReviewMoment.solve), isFalse);
-      expect(prompter.requests, 0);
+      final (review, _, _) = await make(extra: capped);
+      expect(await review.recordSuccess(ReviewMoment.solve), ReviewAsk.none);
 
-      final (next, nextPrompter, prefs) = await make(
-        version: '1.1.0+2',
-        extra: capped,
-      );
-      expect(await next.recordSuccess(ReviewMoment.solve), isTrue);
-      expect(nextPrompter.requests, 1);
+      final (next, _, prefs) = await make(version: '1.1.0+2', extra: capped);
+      expect(await next.recordSuccess(ReviewMoment.solve), ReviewAsk.rate);
       expect(prefs.getString('review.version'), '1.1.0+2');
       expect(prefs.getInt('review.versionAttempts'), 1);
+    });
+
+    test(
+      'a happy rating opens the store once and is never asked again',
+      () async {
+        final (review, prompter, prefs) = await make(
+          extra: {'review.successes': 3},
+        );
+        expect(await review.recordSuccess(ReviewMoment.solve), ReviewAsk.rate);
+        expect(await review.submitRating(5), isTrue);
+        expect(prompter.requests, 1);
+        expect(prefs.getInt('review.rating'), 5);
+        // Even long after, with many more solves and a new version.
+        final (later, laterPrompter, _) = await make(
+          now: DateTime(2028, 1, 1),
+          version: '2.0.0+9',
+          extra: {
+            'review.successes': 40,
+            'review.rating': 4,
+            'review.ratedAtMs': DateTime(2026, 1, 1).millisecondsSinceEpoch,
+            'review.successesSinceRating': 30,
+          },
+        );
+        for (var i = 0; i < 5; i++) {
+          expect(await later.recordSuccess(ReviewMoment.solve), ReviewAsk.none);
+        }
+        expect(laterPrompter.requests, 0);
+      },
+    );
+
+    test('a low rating stays in the app and gets one polite follow-up '
+        'after later solves', () async {
+      final (review, prompter, prefs) = await make(
+        extra: {'review.successes': 3},
+      );
+      expect(await review.recordSuccess(ReviewMoment.solve), ReviewAsk.rate);
+      expect(await review.submitRating(2), isFalse);
+      expect(prompter.requests, 0);
+      expect(prefs.getInt('review.rating'), 2);
+
+      // Too soon: within the cooldown and without new solves.
+      expect(await review.recordSuccess(ReviewMoment.solve), ReviewAsk.none);
+
+      final ratedAt = DateTime(2026, 9, 1).millisecondsSinceEpoch;
+      final (later, laterPrompter, laterPrefs) = await make(
+        extra: {
+          'review.successes': 10,
+          'review.rating': 3,
+          'review.ratedAtMs': ratedAt,
+          'review.lastAttemptMs': ratedAt,
+          'review.successesSinceRating': 2,
+        },
+      );
+      expect(await later.recordSuccess(ReviewMoment.solve), ReviewAsk.followUp);
+      // Raised to five stars: on to the store, then never again.
+      expect(await later.submitRating(5), isTrue);
+      expect(laterPrompter.requests, 1);
+      expect(laterPrefs.getInt('review.rating'), 5);
+      expect(await later.recordSuccess(ReviewMoment.solve), ReviewAsk.none);
     });
 
     test('falls back quietly when unavailable or failing', () async {
@@ -259,7 +314,7 @@ void main() {
         available: false,
         extra: {'review.successes': 3},
       );
-      expect(await review.recordSuccess(ReviewMoment.solve), isFalse);
+      expect(await review.recordSuccess(ReviewMoment.solve), ReviewAsk.none);
       expect(prefs.getInt('review.lastAttemptMs'), isNull);
 
       clearRecentErrors();
@@ -267,9 +322,12 @@ void main() {
         fails: true,
         extra: {'review.successes': 3},
       );
-      expect(await failing.recordSuccess(ReviewMoment.solve), isFalse);
-      // The failed attempt still counts, so it does not retry right away.
+      expect(await failing.recordSuccess(ReviewMoment.solve), ReviewAsk.rate);
+      // The prompt counts as an attempt, so it does not retry right away.
       expect(failingPrefs.getInt('review.lastAttemptMs'), isNotNull);
+      expect(await failing.submitRating(5), isFalse);
+      // The rating is kept even when the store is missing.
+      expect(failingPrefs.getInt('review.rating'), 5);
       expect(recentErrors.single.context, contains('in-app review'));
       expect(prompter.requests, 0);
     });

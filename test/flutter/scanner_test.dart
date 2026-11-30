@@ -327,12 +327,21 @@ void main() {
       );
       expect(solveEnabled(tester), isFalse);
 
-      await tester.longPress(find.byKey(const ValueKey('scan-sticker-0')));
-      await advance(tester);
+      // The palette stays open under the net: pick white, tap to paint.
+      expect(find.byKey(const ValueKey('scan-palette-bar')), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('scan-palette-white')));
+      await advance(tester);
+      await tester.tap(find.byKey(const ValueKey('scan-sticker-0')));
       await advance(tester);
       expect(find.text('All stickers look right.'), findsOneWidget);
       expect(solveEnabled(tester), isTrue);
+      // With a color picked, taps paint instead of cycling.
+      await tester.tap(find.byKey(const ValueKey('scan-sticker-0')));
+      await advance(tester);
+      expect(
+        container.read(scanSessionProvider(2)).stickers[0],
+        StickerColor.white,
+      );
     });
 
     testWidgets('a valid scan loads into the 3D viewport and solves', (

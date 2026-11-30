@@ -10,6 +10,7 @@ import '../../core/cube/cube_state.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/l10n/move_words.dart';
 import '../../core/notifications/reminder_ui.dart';
+import '../../core/review/rating_prompt.dart';
 import '../../core/review/review_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
@@ -136,8 +137,8 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
   /// Today's challenge is done: the completion summary opens over whatever
   /// page finished it (timer or 3D cube); its Back returns to this page.
   void _openComplete({required int? millis, required bool newBest}) {
-    // A solved challenge is a genuine success (the review is rate limited).
-    unawaited(ref.read(reviewProvider).recordSuccess(ReviewMoment.daily));
+    // A solved challenge is a genuine success (the prompt is rate limited).
+    unawaited(maybeAskForRating(context, ref, ReviewMoment.daily));
     final daily = ModalRoute.of(context);
     final state = ref.read(dailyProvider);
     Navigator.of(context).push(

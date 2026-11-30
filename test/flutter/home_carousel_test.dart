@@ -3,6 +3,7 @@ import 'package:cube_mentor/core/settings/clock.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/core/solver/cube_solver.dart';
 import 'package:cube_mentor/core/theme/ui_kit.dart';
+import 'package:cube_mentor/features/home/cube_carousel.dart';
 import 'package:cube_mentor/features/home/home_controller.dart';
 import 'package:cube_mentor/features/solver_3d/solver_3d_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -114,21 +115,44 @@ void main() {
     expect(screen.size, 4);
   });
 
-  testWidgets('the sliding cubes stay clear of the chevrons', (tester) async {
+  testWidgets('the wheel runs to the screen edges and fades its neighbours', (
+    tester,
+  ) async {
     await _pumpHome(tester);
-    final lane = tester.getRect(find.byType(PageView));
-    final prev = tester.getRect(find.byKey(const ValueKey('carousel-prev')));
-    final next = tester.getRect(find.byKey(const ValueKey('carousel-next')));
-    expect(lane.left, greaterThanOrEqualTo(prev.right));
-    expect(lane.right, lessThanOrEqualTo(next.left));
-    // Mid-swipe the neighbours are clipped to that lane.
+    final screen = tester.view.physicalSize / tester.view.devicePixelRatio;
+    final wheel = tester.getRect(find.byType(PageView));
+    // Edge to edge, past the page gutters.
+    expect(wheel.left, lessThanOrEqualTo(0.5));
+    expect(wheel.right, greaterThanOrEqualTo(screen.width - 0.5));
+    final view = tester.widget<PageView>(find.byType(PageView));
+    expect(view.controller!.viewportFraction, kCarouselViewportFraction);
+
+    double opacityOf(int size) => tester
+        .widget<Opacity>(
+          find
+              .ancestor(
+                of: find.byKey(ValueKey('carousel-cube-$size')),
+                matching: find.byType(Opacity),
+              )
+              .first,
+        )
+        .opacity;
+    // The centered 3x3 is solid; its neighbours peek in, translucent.
+    expect(opacityOf(3), closeTo(1, 0.01));
+    for (final size in [2, 4]) {
+      expect(find.byKey(ValueKey('carousel-cube-$size')), findsOneWidget);
+      expect(opacityOf(size), inInclusiveRange(0.25, 0.35));
+    }
+    // Mid-swipe the opacity follows the distance smoothly.
     final gesture = await tester.startGesture(
       tester.getCenter(find.byType(PageView)),
     );
-    await gesture.moveBy(const Offset(-60, 0));
-    await tester.pump();
-    final view = tester.widget<PageView>(find.byType(PageView));
-    expect(view.clipBehavior, Clip.hardEdge);
+    for (var i = 0; i < 4; i++) {
+      await gesture.moveBy(const Offset(-20, 0));
+      await tester.pump();
+    }
+    expect(opacityOf(3), inExclusiveRange(0.3, 1));
+    expect(opacityOf(4), inExclusiveRange(0.3, 1));
     await gesture.up();
     await _advance(tester);
   });

@@ -23,6 +23,7 @@ import 'package:cube_mentor/core/ads/ad_service.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
 import 'package:cube_mentor/core/l10n/generated/app_localizations.dart';
+import 'package:cube_mentor/core/review/rating_prompt.dart';
 import 'package:cube_mentor/core/notifications/daily_reminder.dart';
 import 'package:cube_mentor/core/scramble/scrambler.dart';
 import 'package:cube_mentor/core/settings/clock.dart';
@@ -401,6 +402,29 @@ Future<void> _tap(WidgetTester tester, String key, [int frames = 12]) async {
   await _advance(tester, frames);
 }
 
+Future<void> _longPress(
+  WidgetTester tester,
+  String key, [
+  int frames = 12,
+]) async {
+  final finder = find.byKey(ValueKey(key));
+  await tester.ensureVisible(finder.first);
+  await tester.pump();
+  await tester.longPress(finder.first);
+  await _advance(tester, frames);
+}
+
+/// Leaves a lesson's intro: straight on for free (or open) lessons, else
+/// through its video offer (the fake ad rewards).
+Future<void> _startLesson(WidgetTester tester, [int frames = 12]) async {
+  final start = find.byKey(const ValueKey('intro-start'));
+  await _tap(
+    tester,
+    start.evaluate().isNotEmpty ? 'intro-start' : 'lesson-unlock-watch',
+    frames,
+  );
+}
+
 void main() {
   // Only when asked to write screenshots (--update-goldens).
   final skip = !autoUpdateGoldenFiles;
@@ -486,10 +510,27 @@ void main() {
   }
 
   shot('33_scanner_review_issue', badBigScan);
-  // 4x4-6x6: a tapped face of the net opens enlarged, 48 dp stickers.
+  // Any size: a long-pressed face of the net opens enlarged, framed by
+  // the touching edges of its four neighbours.
   shot('34_scanner_face_editor', (t) async {
     await badBigScan(t);
-    await _tap(t, 'scan-face-$kFaceF', 30);
+    await _longPress(t, 'scan-face-$kFaceF', 30);
+  });
+  shot('39_scanner_face_editor_3x3', (t) async {
+    await _show(t, const ScannerScreen(size: 3, cameraOverride: false));
+    final scope = ProviderScope.containerOf(
+      t.element(find.byType(ScannerScreen)),
+    );
+    final scan = scope.read(scanSessionProvider(3).notifier)..restart();
+    final truth = scrambledFacelets(3, 6);
+    for (var i = 0; i < 6; i++) {
+      scan.capture(
+        faceSamples(truth, 3, scope.read(scanSessionProvider(3)).face),
+      );
+    }
+    await _advance(t, 30);
+    await _tap(t, 'scan-palette-green', 4);
+    await _longPress(t, 'scan-face-$kFaceF', 30);
   });
   final scrambled = CubeState.solved(3)
       .applyAll(MoveNotation.parseSequence("R2 U F' L D2 B R' U2 F", 3));
@@ -545,6 +586,49 @@ void main() {
     );
     await _advance(t, 20);
   });
+  // Mid Fast Solve: "Something went wrong?" offers a rescan.
+  shot('40_solver_rescan', (t) async {
+    await _show(
+      t,
+      Solver3DScreen(
+        size: 3,
+        initialCube: scrambled,
+        autoSolve: SolveMethod.fast,
+      ),
+      solver: _FastOrGuidedSolver(),
+    );
+    await _advance(t, 20);
+    await _tap(t, 'playback-next', 20);
+    await _tap(t, 'solve-rescue', 16);
+  });
+  // The last Fast Solve move lands: "Solved in X moves!".
+  shot('41_solved_celebration', (t) async {
+    await _show(
+      t,
+      Solver3DScreen(
+        size: 3,
+        initialCube: scrambled,
+        autoSolve: SolveMethod.fast,
+      ),
+      solver: _FastOrGuidedSolver(),
+    );
+    await _advance(t, 20);
+    final scope = ProviderScope.containerOf(
+      t.element(find.byType(Solver3DScreen)),
+    );
+    final controller = scope.read(cubeSessionProvider(3).notifier);
+    for (var i = 0; i < 40; i++) {
+      if (scope.read(cubeSessionProvider(3)).isComplete) break;
+      controller.stepForward();
+      await _advance(t, 16);
+    }
+    await _advance(t, 24);
+  });
+  // After a celebration, when due: the in-app star rating.
+  shot(
+    '42_rating_prompt',
+    (t) => _show(t, const Scaffold(body: Center(child: RatingDialog()))),
+  );
   // 4x4-6x6 solving after the free first solve: a 24 h rewarded unlock.
   shot('24_bigcube_unlock', (t) async {
     await _prefs.setBool('reward.bigCubeFreeUsed', true);
@@ -576,12 +660,12 @@ void main() {
   shot('12_lesson_goal', (t) => _show(t, LessonScreen(lesson: lesson)));
   shot('13_lesson_part', (t) async {
     await _show(t, LessonScreen(lesson: lesson));
-    await _tap(t, 'intro-start');
+    await _startLesson(t);
     await _tap(t, 'lesson-next', 20);
   });
   shot('14_lesson_complete', (t) async {
     await _show(t, LessonScreen(lesson: lesson));
-    await _tap(t, 'intro-start');
+    await _startLesson(t);
     for (var i = 0; i < 80; i++) {
       if (find.byKey(const ValueKey('lesson-complete')).evaluate().isNotEmpty) {
         break;
@@ -593,7 +677,7 @@ void main() {
   // Stage 1 of the white cross: the four white edges lit, the rest gray.
   shot('38_lesson_concept', (t) async {
     await _show(t, LessonScreen(lesson: lesson));
-    await _tap(t, 'intro-start', 20);
+    await _startLesson(t, 20);
   });
   // The intro's folded "How it works" details, opened.
   shot('37_lesson_goal_details', (t) async {
@@ -606,7 +690,7 @@ void main() {
       t,
       LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'bigParity')),
     );
-    await _tap(t, 'intro-start');
+    await _startLesson(t);
     await _tap(t, 'lesson-stage-1', 20);
     for (var i = 0; i < 4; i++) {
       await _tap(t, 'lesson-next', 14);
@@ -619,12 +703,12 @@ void main() {
       t,
       LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'sixParity')),
     );
-    await _tap(t, 'intro-start', 20);
+    await _startLesson(t, 20);
   });
   // Stage 3: walkthroughs of the whole step, ending on a bonus case.
   shot('25_lesson_walkthrough', (t) async {
     await _show(t, LessonScreen(lesson: lesson));
-    await _tap(t, 'intro-start');
+    await _startLesson(t);
     await _tap(t, 'lesson-stage-2', 20);
     for (var i = 0; i < 80; i++) {
       if (find.byKey(const ValueKey('lesson-bonus')).evaluate().isNotEmpty) {
@@ -671,9 +755,11 @@ void main() {
     );
     await _tap(t, 'playback-next', 20);
   });
+  // Every pattern opens its large 3D preview; past the free starters the
+  // play area offers one short video (with a tip) for 24 hours.
   shot('18_pattern_unlock', (t) async {
     await _show(t, const PatternsScreen(initialSize: 4));
-    await _tap(t, 'pattern-cubeInCube');
+    await _tap(t, 'pattern-kilt', 20);
   });
 
   // Timer & Daily Challenge.

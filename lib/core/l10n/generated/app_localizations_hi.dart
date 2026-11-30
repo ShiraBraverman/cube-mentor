@@ -3141,4 +3141,132 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       'ऐप में क्रैश रिपोर्ट करने की अपनी कोई सेवा नहीं है। अगर आपने फ़ोन को Google के साथ उपयोग और डायग्नोस्टिक डेटा साझा करने की अनुमति दी है, तो Google Play अपनी नीति के अनुसार क्रैश और परफ़ॉर्मेंस रिपोर्ट पा सकता है; हम उन्हें केवल कुल आँकड़ों के रूप में देखते हैं।';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'यह पैटर्न $hours घंटे के लिए अनलॉक करने को एक छोटा वीडियो देखें',
+      one: 'यह पैटर्न 1 घंटे के लिए अनलॉक करने को एक छोटा वीडियो देखें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternUnlockTip =>
+      'टिप: वीडियो देखते समय अपना हल किया हुआ क्यूब सफ़ेद ऊपर रखकर पकड़ें';
+
+  @override
+  String get patternPlaySteps => 'स्टेप-बाय-स्टेप चलाएँ';
+
+  @override
+  String get patternPreviewHint =>
+      'पैटर्न घुमाने और हर तरफ़ से देखने के लिए खींचें';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    String _temp0 = intl.Intl.pluralLogic(
+      hours,
+      locale: localeName,
+      other: 'यह पाठ $hours घंटे के लिए अनलॉक करने को एक छोटा वीडियो देखें',
+      one: 'यह पाठ 1 घंटे के लिए अनलॉक करने को एक छोटा वीडियो देखें',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get lessonUnlockTip =>
+      'टिप: साथ-साथ अभ्यास के लिए अपना क्यूब पास रखें';
+
+  @override
+  String get scanPaintHint =>
+      'नीचे एक रंग चुनें, फिर स्टिकरों पर टैप करके उन्हें रंगें · किसी फलक को पास से देखने के लिए उसे दबाकर रखें';
+
+  @override
+  String get scanFaceEditorHint =>
+      'स्टिकर को रंगने के लिए उस पर टैप करें · चारों ओर की पट्टियाँ पड़ोसी फलक दिखाती हैं';
+
+  @override
+  String get scanFriendlyRetry =>
+      'ठीक नहीं बना? कोई बात नहीं, फिर से स्कैन करके देखें';
+
+  @override
+  String get scanScanAgain => 'फिर से स्कैन करें';
+
+  @override
+  String get solveSomethingWrong => 'कुछ गड़बड़ हुई?';
+
+  @override
+  String get solveRescanBody =>
+      'शुरू किया और कुछ उलझ गया? अभी फिर से स्कैन करें और आपको और भी छोटा हल मिलेगा!';
+
+  @override
+  String get solveRescanNow => 'अभी फिर से स्कैन करें';
+
+  @override
+  String get solveKeepGoing => 'जारी रखें';
+
+  @override
+  String solvedInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count चालों में हल हो गया!',
+      one: '1 चाल में हल हो गया!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'पैटर्न $count चालों में तैयार!',
+      one: 'पैटर्न 1 चाल में तैयार!',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get patternDoneBody =>
+      'बहुत सुंदर! अपना क्यूब घुमाएँ और हर तरफ़ से देखें।';
+
+  @override
+  String get solvedCelebrationBody => 'शाबाश! हर फलक फिर से एक ही रंग का है।';
+
+  @override
+  String get celebrationContinue => 'बढ़िया!';
+
+  @override
+  String get rateTitle => 'CubeMentor पसंद आ रहा है?';
+
+  @override
+  String get rateBody => 'अपने अनुभव को रेट करने के लिए सितारों पर टैप करें।';
+
+  @override
+  String get rateFollowUpTitle => 'क्या आपका अनुभव बेहतर हुआ?';
+
+  @override
+  String get rateFollowUpBody =>
+      'पहले आपने हमें कम रेटिंग दी थी। अगर अब बेहतर है, तो आप उसे अपडेट कर सकते हैं।';
+
+  @override
+  String get rateSend => 'रेटिंग भेजें';
+
+  @override
+  String get rateThanksLow =>
+      'धन्यवाद! हम CubeMentor को और बेहतर बनाते रहेंगे।';
+
+  @override
+  String rateStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count सितारे',
+      one: '1 सितारा',
+    );
+    return '$_temp0';
+  }
 }

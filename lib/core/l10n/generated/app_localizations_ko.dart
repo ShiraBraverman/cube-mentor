@@ -2959,4 +2959,93 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get privacyDiagnosticsBody =>
       '이 앱에는 자체 오류 보고 서비스가 없어요. 휴대폰에서 사용 및 진단 정보를 Google과 공유하도록 허용했다면 Google Play가 자체 정책에 따라 비정상 종료 및 성능 보고서를 받을 수 있으며, 저희는 이를 집계된 통계로만 봐요.';
+
+  @override
+  String patternUnlockPrompt(int hours) {
+    return '짧은 동영상을 보면 이 패턴이 $hours시간 동안 열려요';
+  }
+
+  @override
+  String get patternUnlockTip => '팁: 보는 동안 맞춘 큐브를 흰색이 위로 오게 들고 있어요';
+
+  @override
+  String get patternPlaySteps => '단계별로 재생';
+
+  @override
+  String get patternPreviewHint => '드래그해서 패턴을 돌려 모든 면을 보세요';
+
+  @override
+  String lessonUnlockPrompt(int hours) {
+    return '짧은 동영상을 보면 이 레슨이 $hours시간 동안 열려요';
+  }
+
+  @override
+  String get lessonUnlockTip => '팁: 바로 따라 할 수 있게 큐브를 곁에 두세요';
+
+  @override
+  String get scanPaintHint =>
+      '아래에서 색을 고르고 스티커를 탭해 칠하세요 · 면을 길게 누르면 크게 편집할 수 있어요';
+
+  @override
+  String get scanFaceEditorHint => '스티커를 탭해 칠하세요 · 주변 띠는 이웃한 면을 보여 줘요';
+
+  @override
+  String get scanFriendlyRetry => '제대로 안 나왔나요? 괜찮아요, 다시 스캔해 보세요';
+
+  @override
+  String get scanScanAgain => '다시 스캔';
+
+  @override
+  String get solveSomethingWrong => '뭔가 잘못됐나요?';
+
+  @override
+  String get solveRescanBody => '시작했는데 뭔가 섞였나요? 지금 다시 스캔하면 더 짧은 풀이를 받을 수 있어요!';
+
+  @override
+  String get solveRescanNow => '지금 다시 스캔';
+
+  @override
+  String get solveKeepGoing => '계속하기';
+
+  @override
+  String solvedInMoves(int count) {
+    return '$count수 만에 완성!';
+  }
+
+  @override
+  String patternDoneInMoves(int count) {
+    return '$count수 만에 패턴 완성!';
+  }
+
+  @override
+  String get patternDoneBody => '멋져요! 큐브를 돌려 모든 면에서 감상해 보세요.';
+
+  @override
+  String get solvedCelebrationBody => '잘했어요! 모든 면이 다시 한 가지 색이 됐어요.';
+
+  @override
+  String get celebrationContinue => '최고예요!';
+
+  @override
+  String get rateTitle => 'CubeMentor가 마음에 드세요?';
+
+  @override
+  String get rateBody => '별을 탭해 사용 경험을 평가해 주세요.';
+
+  @override
+  String get rateFollowUpTitle => '사용 경험이 나아졌나요?';
+
+  @override
+  String get rateFollowUpBody => '전에는 낮은 평점을 주셨어요. 지금은 더 좋아졌다면 평점을 바꿀 수 있어요.';
+
+  @override
+  String get rateSend => '평점 보내기';
+
+  @override
+  String get rateThanksLow => '고마워요! CubeMentor를 계속 더 좋게 만들게요.';
+
+  @override
+  String rateStars(int count) {
+    return '별 $count개';
+  }
 }

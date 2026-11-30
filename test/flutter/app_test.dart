@@ -22,7 +22,7 @@ import 'fake_cube_solver.dart';
 Future<SharedPreferences> _prefs([Map<String, Object> values = const {}]) {
   SharedPreferences.setMockInitialValues({
     'onboarding_done': true,
-    'settings_animation_speed': 1.0,
+    'settings_animation_speed_v2': 1.0,
     ...values,
   });
   return SharedPreferences.getInstance();
@@ -637,9 +637,13 @@ void main() {
       );
       expect(painter(tester).guide, isNull);
 
-      // The end of a guided solve: "Solved!" with Solve again / Home.
+      // The end of a guided solve: "Solved in X moves!" with Solve again /
+      // Home.
       expect(find.byKey(const ValueKey('guided-solved')), findsOneWidget);
-      expect(find.text('Solved!'), findsOneWidget);
+      expect(
+        find.textContaining(RegExp(r'^Solved in \d+ moves?!$')),
+        findsOneWidget,
+      );
       final dialog = find.byKey(const ValueKey('guided-solved'));
       expect(
         find.descendant(of: dialog, matching: find.text('Back to Home')),

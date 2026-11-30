@@ -9,9 +9,9 @@ import 'preferences.dart';
 const double kMinAnimationSpeed = 0.25;
 const double kMaxAnimationSpeed = 3;
 
-/// Speed a fresh install starts with: the base pace, crisp enough that a
-/// fast solve feels snappy and still easy to follow.
-const double kDefaultAnimationSpeed = 1.0;
+/// Speed a fresh install starts with: a calm, easy-to-follow pace (a Fast
+/// Solve quarter turn takes about 370 ms); the slider speeds it up.
+const double kDefaultAnimationSpeed = 0.6;
 
 /// App-wide preferences edited in the Settings sheet.
 @immutable
@@ -46,7 +46,14 @@ class AppSettings {
 
 class AppSettingsController extends Notifier<AppSettings> {
   static const _hapticsKey = 'settings_sound_haptics';
-  static const _speedKey = 'settings_animation_speed';
+
+  /// The speed slider (since the calmer default pace).
+  static const _speedKey = 'settings_animation_speed_v2';
+
+  /// The slider of older versions, measured against a 320 ms base turn
+  /// (now 220 ms); converted once so a chosen pace stays the same.
+  static const _legacySpeedKey = 'settings_animation_speed';
+  static const double _legacyScale = 220 / 320;
   static const _colorSchemeKey = 'settings_color_scheme';
 
   SharedPreferences? _prefs;
@@ -63,9 +70,23 @@ class AppSettingsController extends Notifier<AppSettings> {
     final prefs = _prefs!;
     return AppSettings(
       soundHaptics: prefs.getBool(_hapticsKey) ?? true,
-      animationSpeed: (prefs.getDouble(_speedKey) ?? kDefaultAnimationSpeed)
-          .clamp(kMinAnimationSpeed, kMaxAnimationSpeed),
+      animationSpeed: _storedSpeed(prefs),
       colorScheme: CubeColorScheme.fromName(prefs.getString(_colorSchemeKey)),
+    );
+  }
+
+  /// The saved slider speed; an older version's choice keeps its pace,
+  /// while its untouched default moves to the calmer [kDefaultAnimationSpeed].
+  static double _storedSpeed(SharedPreferences prefs) {
+    final saved = prefs.getDouble(_speedKey);
+    if (saved != null) {
+      return saved.clamp(kMinAnimationSpeed, kMaxAnimationSpeed);
+    }
+    final legacy = prefs.getDouble(_legacySpeedKey);
+    if (legacy == null || legacy == 1.0) return kDefaultAnimationSpeed;
+    return (legacy * _legacyScale).clamp(
+      kMinAnimationSpeed,
+      kMaxAnimationSpeed,
     );
   }
 

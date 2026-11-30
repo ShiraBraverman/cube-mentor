@@ -5229,6 +5229,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The app has no crash-reporting service of its own. If you allowed your phone to share usage and diagnostics with Google, Google Play may receive crash and performance reports under its own policy; we only see them as aggregated statistics.'**
   String get privacyDiagnosticsBody;
+
+  /// Friendly offer on a pattern preview past the free starter patterns: one rewarded video unlocks it.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{Watch a short video to unlock this pattern for 1 hour} other{Watch a short video to unlock this pattern for {hours} hours}}'**
+  String patternUnlockPrompt(int hours);
+
+  /// Practical tip under the pattern unlock offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: Hold your solved cube with White on top while watching'**
+  String get patternUnlockTip;
+
+  /// Button on a pattern preview opening its step-by-step guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Play step by step'**
+  String get patternPlaySteps;
+
+  /// Hint under the large 3D pattern preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to turn the pattern and see every side'**
+  String get patternPreviewHint;
+
+  /// Friendly offer on a lesson intro before the demo and practice: one rewarded video unlocks the lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours, plural, =1{Watch a short video to unlock this lesson for 1 hour} other{Watch a short video to unlock this lesson for {hours} hours}}'**
+  String lessonUnlockPrompt(int hours);
+
+  /// Practical tip under the lesson unlock offer.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: Keep your cube nearby so you can follow along'**
+  String get lessonUnlockTip;
+
+  /// Hint under the scanned cube net: pick a palette color and tap stickers; long-press a face to zoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a color below, then tap stickers to paint them · Long-press a face to edit it up close'**
+  String get scanPaintHint;
+
+  /// Hint at the top of the enlarged single-face editor with its four neighbour strips.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a sticker to paint it · The strips around it show the neighboring faces'**
+  String get scanFaceEditorHint;
+
+  /// Warm title on the scan review when the scanned colors do not add up.
+  ///
+  /// In en, this message translates to:
+  /// **'Didn\'t come out right? No worries, try scanning again'**
+  String get scanFriendlyRetry;
+
+  /// Prominent button on a failed scan review: back to the camera to scan again.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get scanScanAgain;
+
+  /// Button during a Fast Solve and title of its dialog: the real cube got mixed up.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong?'**
+  String get solveSomethingWrong;
+
+  /// Dialog text: rescanning mid-solve gives an even shorter solution.
+  ///
+  /// In en, this message translates to:
+  /// **'Started and something got mixed up? Rescan now and you\'ll get an even shorter solve!'**
+  String get solveRescanBody;
+
+  /// Dialog button: back to the camera scanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Rescan now'**
+  String get solveRescanNow;
+
+  /// Dialog button: close and continue the current solve.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get solveKeepGoing;
+
+  /// Celebration title at the end of a solve.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Solved in 1 move!} other{Solved in {count} moves!}}'**
+  String solvedInMoves(int count);
+
+  /// Celebration title at the end of a pattern guide.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Pattern done in 1 move!} other{Pattern done in {count} moves!}}'**
+  String patternDoneInMoves(int count);
+
+  /// Celebration text at the end of a pattern guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Beautiful! Turn your cube and admire it from every side.'**
+  String get patternDoneBody;
+
+  /// Celebration text at the end of a Fast Solve.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job! Every face is one color again.'**
+  String get solvedCelebrationBody;
+
+  /// Button closing a celebration dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome!'**
+  String get celebrationContinue;
+
+  /// Title of the in-app star rating prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying CubeMentor?'**
+  String get rateTitle;
+
+  /// Text of the in-app star rating prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the stars to rate your experience.'**
+  String get rateBody;
+
+  /// Title of the follow-up rating prompt after an earlier low rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Has your experience improved?'**
+  String get rateFollowUpTitle;
+
+  /// Text of the follow-up rating prompt after an earlier low rating.
+  ///
+  /// In en, this message translates to:
+  /// **'You gave us a lower rating before. If things are better now, you can update it.'**
+  String get rateFollowUpBody;
+
+  /// Button sending the star rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Send rating'**
+  String get rateSend;
+
+  /// Snack bar after a low (1-3 stars) rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! We\'ll keep making CubeMentor better.'**
+  String get rateThanksLow;
+
+  /// Tooltip / screen reader label of a rating star.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String rateStars(int count);
 }
 
 class _AppLocalizationsDelegate

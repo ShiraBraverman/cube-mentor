@@ -8,6 +8,7 @@ import '../../core/ads/reward_prompt.dart';
 import '../../core/cube/cube_state.dart';
 import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/l10n/move_words.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/solver/cube_solver.dart';
 import '../../core/solver/solve_step.dart';
@@ -19,6 +20,7 @@ import '../../core/vision/color_science.dart';
 import '../../core/vision/scan_analyzer.dart';
 import '../solver_3d/solver_3d_screen.dart';
 import 'camera/camera_scan_view.dart';
+import 'model/face_neighbors.dart';
 import 'model/scan_report.dart';
 import 'model/scan_session.dart';
 import 'model/scan_turns.dart';
@@ -771,17 +773,14 @@ class _ReviewBody extends ConsumerWidget {
     final scanned = !session.manual && session.isCaptured;
     final broken = scanned && !session.isValid;
     final problem = broken ? problemFace(session) : null;
-    // 4x4-6x6 stickers are too small to tap on the net: a tap on a face
-    // opens it enlarged instead.
-    final zoom = size >= 4;
+    final brush = ref.watch(scanBrushProvider);
 
-    Future<void> palette(int index) async {
-      final color = await showModalBottomSheet<StickerColor>(
-        context: context,
-        builder: (_) => const _PaletteSheet(),
-      );
-      if (color != null) controller.setSticker(index, color);
-    }
+    // Every size alike: a tap paints the sticker with the picked color (or
+    // cycles it when none is picked); a long press on a face opens it
+    // enlarged with its neighbours around it.
+    void paint(int index) => brush == null
+        ? controller.cycleSticker(index)
+        : controller.setSticker(index, brush);
 
     // The status, net and rescan choices scroll on short phones (and in
     // long translations); the solve buttons stay pinned underneath.
@@ -821,17 +820,14 @@ class _ReviewBody extends ConsumerWidget {
                     currentFace: problem,
                     stickerKeyPrefix: 'scan-sticker',
                     faceKeyPrefix: 'scan-face',
-                    onStickerTap: zoom ? null : controller.cycleSticker,
-                    onStickerLongPress: zoom ? null : palette,
-                    onFaceTap: zoom
-                        ? (face) =>
-                              showFaceEditor(context, size: size, face: face)
-                        : null,
+                    onStickerTap: paint,
+                    onFaceLongPress: (face) =>
+                        showFaceEditor(context, size: size, face: face),
                   ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  zoom ? l10n.scanZoomHint : l10n.scanEditHint,
+                  l10n.scanPaintHint,
                   key: const ValueKey('scan-edit-hint'),
                   textAlign: TextAlign.center,
                   style: textTheme.bodySmall?.copyWith(
@@ -896,7 +892,10 @@ class _ReviewBody extends ConsumerWidget {
             ),
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 8),
+        // The six colors stay open under the net: pick one, then tap.
+        const ScanPaletteBar(),
+        const SizedBox(height: 10),
         // Fast Solve is the primary action; the guided, stage-by-stage
         // solve is the quieter outlined choice under it.
         FilledButton.icon(
@@ -1037,152 +1036,250 @@ Future<void> reportScan(
     );
 }
 
-/// Opens one face of the net enlarged, every sticker a comfortable touch
-/// target (4x4-6x6, where the net's stickers are about 13-17 dp).
+/// Opens one face of the net enlarged on its own page, over the review:
+/// Back (or Done) returns to the whole net, never further.
 Future<void> showFaceEditor(
   BuildContext context, {
   required int size,
   required int face,
-}) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  backgroundColor: Colors.transparent,
-  builder: (_) => FaceEditorSheet(size: size, face: face),
+}) => Navigator.of(context).push(
+  MaterialPageRoute<void>(
+    builder: (_) => FaceEditorScreen(size: size, face: face),
+  ),
 );
 
-/// Enlarged single-face editor: tap a sticker for the next color,
-/// long-press for the palette; flagged stickers keep their markers.
-class FaceEditorSheet extends ConsumerWidget {
-  const FaceEditorSheet({super.key, required this.size, required this.face});
+/// Enlarged single-face editor for every size (2x2-6x6): the face in the
+/// middle, the touching edge of each of its four neighbours around it
+/// (with the neighbour's name), so it is always clear which way the face is
+/// turned, and the six-color palette at the bottom. A tap paints a sticker
+/// with the picked color (or cycles it when none is picked).
+class FaceEditorScreen extends ConsumerWidget {
+  const FaceEditorScreen({super.key, required this.size, required this.face});
 
   final int size;
   final int face;
 
-  /// Smallest sticker side: Material's minimum touch target.
-  static const double minSticker = 48;
+  /// Smallest sticker side: a comfortable touch target that still fits a
+  /// 6x6 face and its neighbour strips on a 360 dp phone.
+  static const double minSticker = 44;
+
+  /// Thickness of a neighbour strip and of its name band.
+  static const double strip = 12;
+  static const double label = 18;
+  static const double gap = 4;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
     final session = ref.watch(scanSessionProvider(size));
     final controller = ref.read(scanSessionProvider(size).notifier);
+    final brush = ref.watch(scanBrushProvider);
     final palette = StickerPalette.of(context);
     final n = size;
     final start = face * n * n;
-    final invalid = session.invalid;
-    final uncertain = session.uncertain;
-    // A glass card like the app's other sheets.
-    return SafeArea(
-      child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * 0.9,
-          maxWidth: 560,
+    final stickers = session.stickers;
+    // The face map is drawn left to right; its labels keep the app's own
+    // reading direction.
+    final textDirection = Directionality.of(context);
+
+    Color colorAt(int index) {
+      final color = index < stickers.length ? stickers[index] : null;
+      return color == null ? AppColors.glassFill : palette[color]!;
+    }
+
+    Widget neighbor(FaceSide side, double cell) {
+      final edge = neighborEdge(face, side, n);
+      final horizontal = side == FaceSide.top || side == FaceSide.bottom;
+      final cells = [
+        for (final index in edge.stickers)
+          Container(
+            width: horizontal ? cell : strip,
+            height: horizontal ? strip : cell,
+            padding: const EdgeInsets.all(1.5),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: colorAt(index),
+                borderRadius: BorderRadius.circular(3),
+              ),
+            ),
+          ),
+      ];
+      final name = Text(
+        faceName(l10n, edge.face),
+        textDirection: textDirection,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: textTheme.labelSmall?.copyWith(color: AppColors.textSecondary),
+      );
+      final line = horizontal
+          ? Row(mainAxisSize: MainAxisSize.min, children: cells)
+          : Column(mainAxisSize: MainAxisSize.min, children: cells);
+      final band = horizontal
+          ? SizedBox(
+              width: cell * n,
+              height: label,
+              child: Center(child: name),
+            )
+          : SizedBox(
+              width: label,
+              height: cell * n,
+              child: Center(
+                child: RotatedBox(
+                  quarterTurns: side == FaceSide.left ? 3 : 1,
+                  child: name,
+                ),
+              ),
+            );
+      final parts = switch (side) {
+        FaceSide.top || FaceSide.left => [band, line],
+        FaceSide.bottom || FaceSide.right => [line, band],
+      };
+      return Semantics(
+        label: faceName(l10n, edge.face),
+        child: KeyedSubtree(
+          key: ValueKey('scan-neighbor-${side.name}'),
+          child: horizontal
+              ? Column(mainAxisSize: MainAxisSize.min, children: parts)
+              : Row(mainAxisSize: MainAxisSize.min, children: parts),
         ),
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 12),
-          child: GlassCard(
-            blur: 28,
-            borderRadius: AppRadius.lg,
-            padding: const EdgeInsetsDirectional.all(AppSpace.md),
-            child: SingleChildScrollView(
-              key: const ValueKey('scan-face-editor'),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    faceName(l10n, face),
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.titleMedium,
+      );
+    }
+
+    return GlassBackground(
+      child: Scaffold(
+        appBar: AppBar(title: Text(faceName(l10n, face))),
+        body: SafeArea(
+          top: false,
+          child: Padding(
+            key: const ValueKey('scan-face-editor'),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppSpace.sm,
+              AppSpace.xxs,
+              AppSpace.sm,
+              AppSpace.md,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l10n.scanFaceEditorHint,
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    l10n.scanEditHint,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodySmall
-                        ?.copyWith(color: AppColors.textSecondary),
-                  ),
-                  const SizedBox(height: AppSpace.sm),
-                  LayoutBuilder(
+                ),
+                const SizedBox(height: AppSpace.xs),
+                Expanded(
+                  child: LayoutBuilder(
                     builder: (context, constraints) {
+                      // The face plus a strip and a name band on each side.
+                      const frame = 2 * (strip + label + gap) + 8;
                       final side = math.min(
-                        // The 4 dp frame on each side comes out of the width.
-                        constraints.maxWidth - 8,
-                        // Keep the face and the buttons on screen in landscape.
-                        math.max(
-                          n * minSticker,
-                          0.6 * MediaQuery.sizeOf(context).height,
-                        ),
+                        constraints.maxWidth - frame,
+                        constraints.maxHeight - frame,
                       );
                       final cell = math.max(minSticker, side / n);
-                      // Never below 48 dp: phones narrower than 340 dp
-                      // scroll the 6x6 face sideways instead.
+                      // A spatial map: never mirrored in right-to-left
+                      // locales. Very small screens scroll instead of
+                      // shrinking the stickers.
                       return SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minWidth: constraints.maxWidth,
-                          ),
-                          child: Center(
-                            // A spatial map: never mirrored in right-to-left locales.
-                            child: Directionality(
-                              textDirection: TextDirection.ltr,
-                              child: Container(
-                                width: cell * n + 8,
-                                padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(
-                                  color: AppColors.cubeBody,
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minWidth: constraints.maxWidth,
+                              minHeight: constraints.maxHeight,
+                            ),
+                            child: Center(
+                              child: Directionality(
+                                textDirection: TextDirection.ltr,
                                 child: Column(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    for (var row = 0; row < n; row++)
-                                      Row(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          for (var col = 0; col < n; col++)
-                                            _ZoomSticker(
-                                              key: ValueKey(
-                                                'scan-zoom-sticker-${start + row * n + col}',
-                                              ),
-                                              side: cell,
-                                              color:
-                                                  palette[session
-                                                      .stickers[start +
-                                                      row * n +
-                                                      col]]!,
-                                              invalid: invalid.contains(
-                                                start + row * n + col,
-                                              ),
-                                              uncertain: uncertain.contains(
-                                                start + row * n + col,
-                                              ),
-                                              onTap: () =>
-                                                  controller.cycleSticker(
-                                                    start + row * n + col,
-                                                  ),
-                                              onLongPress: () async {
-                                                final index =
-                                                    start + row * n + col;
-                                                final color =
-                                                    await showModalBottomSheet<
-                                                      StickerColor
-                                                    >(
-                                                      context: context,
-                                                      builder: (_) =>
-                                                          const _PaletteSheet(),
-                                                    );
-                                                if (color != null) {
-                                                  controller.setSticker(
-                                                    index,
-                                                    color,
-                                                  );
-                                                }
-                                              },
+                                    neighbor(FaceSide.top, cell),
+                                    const SizedBox(height: gap),
+                                    Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        neighbor(FaceSide.left, cell),
+                                        const SizedBox(width: gap),
+                                        Container(
+                                          padding: const EdgeInsets.all(4),
+                                          decoration: BoxDecoration(
+                                            color: AppColors.cubeBody,
+                                            borderRadius: BorderRadius.circular(
+                                              12,
                                             ),
-                                        ],
-                                      ),
+                                            border: Border.all(
+                                              color: AppColors.accent,
+                                              width: 2,
+                                            ),
+                                          ),
+                                          child: Column(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              for (var row = 0; row < n; row++)
+                                                Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: [
+                                                    for (
+                                                      var col = 0;
+                                                      col < n;
+                                                      col++
+                                                    )
+                                                      _ZoomSticker(
+                                                        key: ValueKey(
+                                                          'scan-zoom-sticker-${start + row * n + col}',
+                                                        ),
+                                                        side: cell,
+                                                        color: colorAt(
+                                                          start + row * n + col,
+                                                        ),
+                                                        invalid: session.invalid
+                                                            .contains(
+                                                              start +
+                                                                  row * n +
+                                                                  col,
+                                                            ),
+                                                        uncertain: session
+                                                            .uncertain
+                                                            .contains(
+                                                              start +
+                                                                  row * n +
+                                                                  col,
+                                                            ),
+                                                        onTap: () {
+                                                          final index =
+                                                              start +
+                                                              row * n +
+                                                              col;
+                                                          if (brush == null) {
+                                                            controller
+                                                                .cycleSticker(
+                                                                  index,
+                                                                );
+                                                          } else {
+                                                            controller
+                                                                .setSticker(
+                                                                  index,
+                                                                  brush,
+                                                                );
+                                                          }
+                                                        },
+                                                      ),
+                                                  ],
+                                                ),
+                                            ],
+                                          ),
+                                        ),
+                                        const SizedBox(width: gap),
+                                        neighbor(FaceSide.right, cell),
+                                      ],
+                                    ),
+                                    const SizedBox(height: gap),
+                                    neighbor(FaceSide.bottom, cell),
                                   ],
                                 ),
                               ),
@@ -1192,17 +1289,95 @@ class FaceEditorSheet extends ConsumerWidget {
                       );
                     },
                   ),
-                  const SizedBox(height: AppSpace.md),
-                  FilledButton(
-                    key: const ValueKey('scan-face-editor-done'),
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: Text(l10n.scanFaceEditorDone),
-                  ),
-                ],
-              ),
+                ),
+                const SizedBox(height: AppSpace.xs),
+                const ScanPaletteBar(),
+                const SizedBox(height: AppSpace.sm),
+                FilledButton(
+                  key: const ValueKey('scan-face-editor-done'),
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(l10n.scanFaceEditorDone),
+                ),
+              ],
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The six sticker colors, always open on the review and in the face
+/// editor: tap one to paint stickers with it, tap it again to go back to
+/// cycling colors.
+class ScanPaletteBar extends ConsumerWidget {
+  const ScanPaletteBar({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final palette = StickerPalette.of(context);
+    final scheme = StickerPalette.schemeOf(context);
+    final brush = ref.watch(scanBrushProvider);
+    return GlassCard(
+      key: const ValueKey('scan-palette-bar'),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+      child: Row(
+        children: [
+          for (final color in StickerColor.values)
+            Expanded(
+              child: Semantics(
+                button: true,
+                selected: brush == color,
+                label: colorName(l10n, color, scheme: scheme),
+                excludeSemantics: true,
+                child: InkWell(
+                  key: ValueKey('scan-palette-${color.name}'),
+                  customBorder: const CircleBorder(),
+                  onTap: () =>
+                      ref.read(scanBrushProvider.notifier).toggle(color),
+                  child: Center(
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
+                      width: brush == color ? 44 : 36,
+                      height: brush == color ? 44 : 36,
+                      decoration: BoxDecoration(
+                        color: palette[color],
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: brush == color
+                              ? AppColors.accent
+                              : Colors.white54,
+                          width: brush == color ? 3.5 : 2,
+                        ),
+                        boxShadow: brush == color
+                            ? [
+                                BoxShadow(
+                                  color: AppColors.accent.withValues(
+                                    alpha: 0.55,
+                                  ),
+                                  blurRadius: 10,
+                                ),
+                              ]
+                            : null,
+                      ),
+                      child: brush == color
+                          ? Icon(
+                              Icons.brush_rounded,
+                              size: 18,
+                              color:
+                                  color == StickerColor.white ||
+                                      color == StickerColor.yellow
+                                  ? Colors.black87
+                                  : Colors.white,
+                            )
+                          : null,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -1216,7 +1391,6 @@ class _ZoomSticker extends StatelessWidget {
     required this.invalid,
     required this.uncertain,
     required this.onTap,
-    required this.onLongPress,
   });
 
   final double side;
@@ -1224,7 +1398,6 @@ class _ZoomSticker extends StatelessWidget {
   final bool invalid;
   final bool uncertain;
   final VoidCallback onTap;
-  final VoidCallback onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -1233,7 +1406,6 @@ class _ZoomSticker extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      onLongPress: onLongPress,
       child: SizedBox.square(
         dimension: side,
         child: Padding(
@@ -1303,13 +1475,22 @@ class _StatusCard extends StatelessWidget {
     final valid = session.isValid;
     final invalid = session.invalid.length;
     final uncertain = session.uncertain.length;
+    // A camera scan that does not add up gets a warm, encouraging title
+    // (no blame, no jargon); hand entry keeps the plain check.
+    final friendly = !valid && onStartOver != null;
     final title = valid
         ? l10n.scanAllGood
-        : (invalid > 0 ? l10n.scanStickersWrong(invalid) : l10n.scanCheckCube);
+        : (friendly
+              ? l10n.scanFriendlyRetry
+              : (invalid > 0
+                    ? l10n.scanStickersWrong(invalid)
+                    : l10n.scanCheckCube));
     final detail = valid
         ? (uncertain > 0 ? l10n.scanUncertain(uncertain) : null)
         : issueText(l10n, analysis?.issue ?? ScanIssue.unavailable, session);
-    final color = valid ? AppColors.accentSecondary : AppColors.danger;
+    final color = valid
+        ? AppColors.accentSecondary
+        : (friendly ? AppColors.accentWarm : AppColors.danger);
     final rescan = onRescanFace;
     final manual = onManual;
     final quiet = TextButton.styleFrom(
@@ -1327,7 +1508,11 @@ class _StatusCard extends StatelessWidget {
           Row(
             children: [
               Icon(
-                valid ? Icons.check_circle_rounded : Icons.error_rounded,
+                valid
+                    ? Icons.check_circle_rounded
+                    : (friendly
+                          ? Icons.sentiment_satisfied_alt_rounded
+                          : Icons.error_rounded),
                 color: color,
                 size: 30,
               ),
@@ -1353,10 +1538,23 @@ class _StatusCard extends StatelessWidget {
             ],
           ),
           // Stacked full width so long translations stay on one or two
-          // lines: the face rescan first, fixing by hand under it.
-          if (rescan != null) ...[
+          // lines: back to the scanner first (prominent), then the single
+          // face rescan and fixing by hand.
+          if (onStartOver case final startOver?) ...[
             const SizedBox(height: AppSpace.sm),
             FilledButton.icon(
+              key: const ValueKey('scan-status-restart'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(50),
+              ),
+              onPressed: startOver,
+              icon: const Icon(Icons.photo_camera_rounded),
+              label: Text(l10n.scanScanAgain, textAlign: TextAlign.center),
+            ),
+          ],
+          if (rescan != null) ...[
+            const SizedBox(height: AppSpace.xs),
+            OutlinedButton.icon(
               key: const ValueKey('scan-status-rescan-face'),
               onPressed: rescan,
               icon: const Icon(Icons.photo_camera_rounded, size: 18),
@@ -1379,33 +1577,17 @@ class _StatusCard extends StatelessWidget {
           ],
           if (manual != null) ...[
             const SizedBox(height: AppSpace.xs),
-            if (rescan == null)
-              FilledButton.icon(
-                key: const ValueKey('scan-status-manual'),
-                onPressed: manual,
-                icon: const Icon(Icons.edit_rounded, size: 18),
-                label: Text(l10n.scanEditManually, textAlign: TextAlign.center),
-              )
-            else
-              OutlinedButton.icon(
-                key: const ValueKey('scan-status-manual'),
-                onPressed: manual,
-                icon: const Icon(Icons.edit_rounded, size: 18),
-                label: Text(l10n.scanEditManually, textAlign: TextAlign.center),
-              ),
+            OutlinedButton.icon(
+              key: const ValueKey('scan-status-manual'),
+              onPressed: manual,
+              icon: const Icon(Icons.edit_rounded, size: 18),
+              label: Text(l10n.scanEditManually, textAlign: TextAlign.center),
+            ),
           ],
-          if (onStartOver != null || onReport != null)
+          if (onReport != null)
             Wrap(
-              alignment: WrapAlignment.spaceBetween,
+              alignment: WrapAlignment.end,
               children: [
-                if (onStartOver case final startOver?)
-                  TextButton.icon(
-                    key: const ValueKey('scan-status-restart'),
-                    onPressed: startOver,
-                    style: quiet,
-                    icon: const Icon(Icons.restart_alt_rounded, size: 16),
-                    label: Text(l10n.scanRestart),
-                  ),
                 if (onReport case final report?)
                   TextButton.icon(
                     key: const ValueKey('scan-report'),
@@ -1417,51 +1599,6 @@ class _StatusCard extends StatelessWidget {
               ],
             ),
         ],
-      ),
-    );
-  }
-}
-
-class _PaletteSheet extends StatelessWidget {
-  const _PaletteSheet();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.scanPaletteTitle,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 16),
-            Wrap(
-              spacing: 14,
-              runSpacing: 14,
-              children: [
-                for (final color in StickerColor.values)
-                  InkWell(
-                    key: ValueKey('scan-palette-${color.name}'),
-                    customBorder: const CircleBorder(),
-                    onTap: () => Navigator.of(context).pop(color),
-                    child: Container(
-                      width: 48,
-                      height: 48,
-                      decoration: BoxDecoration(
-                        color: StickerPalette.of(context)[color],
-                        shape: BoxShape.circle,
-                        border: Border.all(color: Colors.white54, width: 2),
-                      ),
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
       ),
     );
   }

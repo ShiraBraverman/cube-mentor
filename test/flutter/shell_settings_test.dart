@@ -378,7 +378,7 @@ void main() {
       await tester.drag(slider, const Offset(1000, 0));
       await _advance(tester, 2);
       expect(container.read(appSettingsProvider).animationSpeed, 3);
-      expect(prefs.getDouble('settings_animation_speed'), 3);
+      expect(prefs.getDouble('settings_animation_speed_v2'), 3);
       expect(find.text('3.00×'), findsOneWidget);
       // A new 3D cube starts at the chosen speed.
       expect(container.read(cubeSessionProvider(5)).speed, 3);

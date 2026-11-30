@@ -11,6 +11,7 @@ import 'package:cube_mentor/core/solver/solve_step.dart';
 import 'package:cube_mentor/features/daily/daily_controller.dart';
 import 'package:cube_mentor/features/daily/daily_screen.dart';
 import 'package:cube_mentor/features/patterns/patterns.dart';
+import 'package:cube_mentor/features/patterns/pattern_preview_screen.dart';
 import 'package:cube_mentor/features/patterns/patterns_screen.dart';
 import 'package:cube_mentor/features/solver_3d/model/cube_session.dart';
 import 'package:cube_mentor/features/solver_3d/solver_3d_screen.dart';
@@ -251,9 +252,12 @@ void main() {
     expect(find.text('Checkerboard'), findsNothing);
     expect(find.text('Framed center'), findsOneWidget);
 
-    // The first pattern of a page is the free one.
+    // A tap opens the large 3D preview; the starter patterns play free.
     await tester.tap(find.byKey(const ValueKey('pattern-framedCenter')));
-    await _advance(tester);
+    await _advance(tester, 20);
+    expect(find.byType(PatternPreviewScreen), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('pattern-play')));
+    await _advance(tester, 20);
     expect(find.byType(Solver3DScreen), findsOneWidget);
     expect(find.text('Framed center · 4×4'), findsOneWidget);
     final container = ProviderScope.containerOf(
@@ -268,6 +272,17 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('playback-next')));
     await _advance(tester, 16);
     expect(find.text('Step 2 / 6'), findsOneWidget);
+
+    // The last move lands: "Pattern done in 6 moves!".
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(find.byKey(const ValueKey('playback-next')));
+      await _advance(tester, 16);
+    }
+    expect(find.byKey(const ValueKey('solved-celebration')), findsOneWidget);
+    expect(find.text('Pattern done in 6 moves!'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('solved-celebration-ok')));
+    await _advance(tester, 8);
+    expect(find.byKey(const ValueKey('solved-celebration')), findsNothing);
   });
 
   group('daily challenge', () {

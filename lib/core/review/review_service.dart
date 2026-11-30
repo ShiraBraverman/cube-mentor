@@ -60,9 +60,24 @@ enum ReviewMoment {
 
   /// Today's Daily Challenge was solved.
   daily,
+
+  /// A Pattern Library pattern was played to the end.
+  pattern,
 }
 
-/// When the review dialog may be requested.
+/// What to ask after a success.
+enum ReviewAsk {
+  /// Nothing this time.
+  none,
+
+  /// The first "How do you like CubeMentor?" star rating.
+  rate,
+
+  /// A polite follow-up after an earlier low rating: has it improved?
+  followUp,
+}
+
+/// When the rating prompt may show.
 abstract final class ReviewPolicy {
   /// Never on the first or second launch.
   static const int minLaunches = 3;
@@ -70,16 +85,32 @@ abstract final class ReviewPolicy {
   /// Never on the first success: the second one at the earliest.
   static const int minSuccesses = 2;
 
-  /// At most one request per this period.
+  /// At most one prompt per this period.
   static const Duration cooldown = Duration(days: 30);
 
-  /// At most this many requests per app version.
+  /// At most this many first prompts per app version.
   static const int maxAttemptsPerVersion = 2;
+
+  /// Ratings from this many stars up are happy ones: they go on to the
+  /// store's review dialog and are never asked again.
+  static const int happyStars = 4;
+
+  /// After a low rating, the follow-up waits this long...
+  static const Duration followUpAfter = Duration(days: 14);
+
+  /// ...and for this many new successes since that rating.
+  static const int followUpSuccesses = 3;
 }
 
-/// Counts launches and successes and asks for a review, rate limited by
-/// [ReviewPolicy]. Only success hooks call [recordSuccess], so a review is
-/// never requested after a scan or solve error.
+/// Counts launches and successes, keeps the user's own star rating, and
+/// decides when to ask (rate limited by [ReviewPolicy]). Only success hooks
+/// call [recordSuccess], so nothing is ever asked after a scan or solve
+/// error.
+///
+/// Rating history: a happy rating (4-5 stars) ends the prompts for good
+/// and opens the store's review dialog; a low one (1-3 stars) may get one
+/// polite follow-up after later successful solves, so the user can raise
+/// it once things improved.
 class ReviewController {
   ReviewController(this.ref);
 
@@ -90,9 +121,12 @@ class ReviewController {
   static const _lastAttemptKey = 'review.lastAttemptMs';
   static const _versionKey = 'review.version';
   static const _versionAttemptsKey = 'review.versionAttempts';
+  static const _ratingKey = 'review.rating';
+  static const _ratedAtKey = 'review.ratedAtMs';
+  static const _sinceRatingKey = 'review.successesSinceRating';
 
-  /// One request at a time; a second success meanwhile is just counted.
-  bool _requesting = false;
+  /// One prompt at a time; a second success meanwhile is just counted.
+  bool _asking = false;
 
   /// Counts one app launch (called once from `main()`).
   Future<void> recordLaunch() async {
@@ -100,46 +134,95 @@ class ReviewController {
     await prefs.setInt(_launchesKey, (prefs.getInt(_launchesKey) ?? 0) + 1);
   }
 
-  /// Counts a success and requests the review dialog when the policy
-  /// allows it. Returns whether a request was made.
-  Future<bool> recordSuccess(ReviewMoment moment) async {
+  /// The user's last star rating (1-5), or null when never rated.
+  int? get rating => ref.read(sharedPreferencesProvider).getInt(_ratingKey);
+
+  /// Counts a success and says whether to show the rating prompt now.
+  /// A prompt counts as an attempt right away (cooldown, per-version cap).
+  Future<ReviewAsk> recordSuccess(ReviewMoment moment) async {
     final prefs = ref.read(sharedPreferencesProvider);
     final successes = (prefs.getInt(_successesKey) ?? 0) + 1;
     await prefs.setInt(_successesKey, successes);
-    if (_requesting || !_eligible(successes)) return false;
+    final rated = rating;
+    if (rated != null) {
+      await prefs.setInt(
+        _sinceRatingKey,
+        (prefs.getInt(_sinceRatingKey) ?? 0) + 1,
+      );
+    }
+    if (_asking) return ReviewAsk.none;
+    final ask = _eligible(successes, rated);
+    if (ask == ReviewAsk.none) return ReviewAsk.none;
 
-    _requesting = true;
+    _asking = true;
     try {
-      final prompter = ref.read(reviewPrompterProvider);
-      if (!await prompter.isAvailable()) return false;
-      // Book the attempt first: the store never reports whether the
-      // dialog really appeared, and a failure must not retry right away.
-      await _bookAttempt();
-      await prompter.requestReview();
-      return true;
+      // No store on this device (desktop): nowhere to send a rating.
+      if (!await ref.read(reviewPrompterProvider).isAvailable()) {
+        return ReviewAsk.none;
+      }
+      await _bookAttempt(firstAsk: ask == ReviewAsk.rate);
+      return ask;
     } catch (error, stack) {
-      // Play Store missing, outdated or offline: no review this time.
       reportError(error, stack, context: 'in-app review ($moment)');
-      return false;
+      return ReviewAsk.none;
     } finally {
-      _requesting = false;
+      _asking = false;
     }
   }
 
-  bool _eligible(int successes) {
+  /// Saves the user's [stars] (1-5). A happy rating opens the store's
+  /// review dialog; returns whether it was requested.
+  Future<bool> submitRating(int stars) async {
     final prefs = ref.read(sharedPreferencesProvider);
-    if ((prefs.getInt(_launchesKey) ?? 0) < ReviewPolicy.minLaunches) {
+    final value = stars.clamp(1, 5);
+    await prefs.setInt(_ratingKey, value);
+    await prefs.setInt(
+      _ratedAtKey,
+      ref.read(clockProvider)().millisecondsSinceEpoch,
+    );
+    await prefs.setInt(_sinceRatingKey, 0);
+    if (value < ReviewPolicy.happyStars) return false;
+    try {
+      await ref.read(reviewPrompterProvider).requestReview();
+      return true;
+    } catch (error, stack) {
+      // Play Store missing, outdated or offline: the rating is kept anyway.
+      reportError(error, stack, context: 'in-app review (store)');
       return false;
     }
-    if (successes < ReviewPolicy.minSuccesses) return false;
-    final last = prefs.getInt(_lastAttemptKey);
-    if (last != null) {
-      final since = ref
-          .read(clockProvider)()
-          .difference(DateTime.fromMillisecondsSinceEpoch(last));
-      if (since < ReviewPolicy.cooldown) return false;
+  }
+
+  ReviewAsk _eligible(int successes, int? rated) {
+    final prefs = ref.read(sharedPreferencesProvider);
+    // A happy rating is never asked again.
+    if (rated != null && rated >= ReviewPolicy.happyStars) {
+      return ReviewAsk.none;
     }
-    return _versionAttempts() < ReviewPolicy.maxAttemptsPerVersion;
+    if ((prefs.getInt(_launchesKey) ?? 0) < ReviewPolicy.minLaunches) {
+      return ReviewAsk.none;
+    }
+    final now = ref.read(clockProvider)();
+    final last = prefs.getInt(_lastAttemptKey);
+    if (last != null &&
+        now.difference(DateTime.fromMillisecondsSinceEpoch(last)) <
+            ReviewPolicy.cooldown) {
+      return ReviewAsk.none;
+    }
+    if (rated != null) {
+      final ratedAt = prefs.getInt(_ratedAtKey);
+      final waited =
+          ratedAt == null ||
+          now.difference(DateTime.fromMillisecondsSinceEpoch(ratedAt)) >=
+              ReviewPolicy.followUpAfter;
+      final solvedSince =
+          (prefs.getInt(_sinceRatingKey) ?? 0) >=
+          ReviewPolicy.followUpSuccesses;
+      return waited && solvedSince ? ReviewAsk.followUp : ReviewAsk.none;
+    }
+    if (successes < ReviewPolicy.minSuccesses) return ReviewAsk.none;
+    return _versionAttempts() < ReviewPolicy.maxAttemptsPerVersion
+        ? ReviewAsk.rate
+        : ReviewAsk.none;
   }
 
   int _versionAttempts() {
@@ -150,11 +233,13 @@ class ReviewController {
     return prefs.getInt(_versionAttemptsKey) ?? 0;
   }
 
-  Future<void> _bookAttempt() async {
+  Future<void> _bookAttempt({required bool firstAsk}) async {
     final prefs = ref.read(sharedPreferencesProvider);
-    final attempts = _versionAttempts() + 1;
-    await prefs.setString(_versionKey, ref.read(appVersionProvider));
-    await prefs.setInt(_versionAttemptsKey, attempts);
+    if (firstAsk) {
+      final attempts = _versionAttempts() + 1;
+      await prefs.setString(_versionKey, ref.read(appVersionProvider));
+      await prefs.setInt(_versionAttemptsKey, attempts);
+    }
     await prefs.setInt(
       _lastAttemptKey,
       ref.read(clockProvider)().millisecondsSinceEpoch,
