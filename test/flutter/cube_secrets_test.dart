@@ -7,7 +7,6 @@ import 'package:cube_mentor/core/l10n/generated/app_localizations.dart';
 import 'package:cube_mentor/core/secrets/cube_secrets.dart';
 import 'package:cube_mentor/core/secrets/secret_texts.dart';
 import 'package:cube_mentor/core/settings/clock.dart';
-import 'package:cube_mentor/core/settings/first_launch.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/features/home/home_screen.dart';
 import 'package:cube_mentor/features/secrets/cube_secrets_screen.dart';
@@ -26,8 +25,6 @@ final _he = lookupAppLocalizations(const Locale('he'));
 Future<SharedPreferences> _prefs([Map<String, Object> values = const {}]) {
   SharedPreferences.setMockInitialValues({
     'onboarding_done': true,
-    // An established install: past the ad-free first day.
-    FirstLaunch.key: DateTime(2026).millisecondsSinceEpoch,
     ...values,
   });
   return SharedPreferences.getInstance();
@@ -190,7 +187,7 @@ void main() {
   group('every ad type reveals a secret', () {
     test('an interstitial after quick solves', () async {
       final prefs = await _prefs({
-        'ads.solvesSinceInterstitial': AdConfig.solvesPerInterstitial,
+        InterstitialPacer.pendingKey: true,
       });
       final ads = FakeAdService();
       final container = _container(prefs, ads);
@@ -203,7 +200,7 @@ void main() {
 
     test('no interstitial ready: no secret', () async {
       final prefs = await _prefs({
-        'ads.solvesSinceInterstitial': AdConfig.solvesPerInterstitial,
+        InterstitialPacer.pendingKey: true,
       });
       final ads = FakeAdService()..interstitialReady = false;
       final container = _container(prefs, ads);
@@ -214,7 +211,7 @@ void main() {
     testWidgets('the Academy / Pattern Library entry interstitial', (
       tester,
     ) async {
-      final prefs = await _prefs({FreeEntries.key: 0});
+      final prefs = await _prefs({FreeEntries.key: 4});
       final ads = FakeAdService();
       final container = await _pump(
         tester,
@@ -254,7 +251,7 @@ void main() {
         final container = _container(prefs, FakeAdService(outcome: outcome));
         await container
             .read(rewardGateProvider.notifier)
-            .unlock(RewardFeature.bigCubeSolver);
+            .unlock(RewardFeature.dailyHint);
         expect(container.read(cubeSecretsProvider).unlocked, 0);
       }
     });

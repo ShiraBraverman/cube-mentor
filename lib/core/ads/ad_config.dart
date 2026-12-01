@@ -93,12 +93,20 @@ abstract final class AdConfig {
   /// falls back to unlocking for free.
   static const Duration rewardedLoadTimeout = Duration(seconds: 6);
 
-  /// How long one rewarded ad unlocks a gated item: a single lesson, a
-  /// single pattern, or 4x4-6x6 solving.
-  static const Duration itemUnlockDuration = Duration(hours: 24);
+  /// Counted events (Academy / Pattern Library entries, or finished 2x2 /
+  /// 3x3 solves; each kind has its own count) that never play an ad: a
+  /// fresh install starts with these, from the very first launch (there is
+  /// no ad-free first day).
+  static const int graceEvents = 2;
 
-  /// Completed 2x2 / 3x3 solves per interstitial: at most one interstitial
-  /// every this many solves, shown only after the user leaves a finished
-  /// solve (never before or during one).
-  static const int solvesPerInterstitial = 3;
+  /// Free events between two ads once the grace events are used: the
+  /// cycle is [freeEventsPerAd] free events, then one direct interstitial.
+  static const int freeEventsPerAd = 2;
+
+  /// Whether the [count]-th counted event (1-based) is the one that plays
+  /// the interstitial: 2 grace, then 2 free / 1 ad, so the 5th, 8th, 11th
+  /// ... event.
+  static bool adDueAt(int count) =>
+      count > graceEvents &&
+      (count - graceEvents) % (freeEventsPerAd + 1) == 0;
 }

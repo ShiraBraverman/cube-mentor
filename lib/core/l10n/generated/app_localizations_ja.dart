@@ -624,7 +624,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get trackCfop => 'CFOP入門';
 
   @override
-  String get trackTwoByTwo => '2×2初心者 & Ortega';
+  String get trackTwoByTwo => 'はじめての2×2';
 
   @override
   String get trackBigCubes => '大型キューブ：リダクションとパリティ';
@@ -918,7 +918,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      '黄色を上、緑を手前に持ちます。まず4つの白いエッジを、白を上にして黄色いセンターのまわりに花びらのように集めます。これがデイジーです。それから花びらを1つずつ白いセンターへ下ろし、横の色をとなりのセンターに合わせます。';
+      '黄色を上、緑を手前に持ちます。まず4つの白いエッジを、白を上にして黄色いセンターのまわりに花びらのように集めます。それから1つずつ白いセンターへ下ろし、横の色をとなりのセンターに合わせます。';
 
   @override
   String get stepCrossTop => '上にあるエッジ';
@@ -1067,7 +1067,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stepPllUBody => 'コーナーがそろったら、Uパームで3つのエッジを回します。完成している面を奥にして持ちます。';
 
   @override
-  String get lessonTwoFirst => '2×2の1段目';
+  String get lessonTwoFirst => '白い面を作ろう';
 
   @override
   String get lessonTwoFirstDesc => 'コーナーの色がそろった面を作ります。';
@@ -1087,10 +1087,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '3×3の白いコーナーと同じです。コーナーを右手前の空いた場所の真上に運んで入れます。ここではU R U\' R\'、または白が下を向くまでR U R\' U\'をくり返します。横の色をとなりと見比べましょう。';
 
   @override
-  String get lessonTwoOll => '上面の向きをそろえる';
+  String get lessonTwoOll => '上の面を黄色に';
 
   @override
-  String get lessonTwoOllDesc => 'スーンを使ったOrtega法のOLL。';
+  String get lessonTwoOllDesc => 'ひっくり返して、上が全部黄色になるまで楽しい手順をくり返そう。';
 
   @override
   String get stepTwoSune => 'またスーン';
@@ -1100,10 +1100,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '上を向いた黄色のステッカーを数えます。黄色が上を向いた唯一のコーナーを左手前にしてSune（R U R\' U R U2 R\'）をします。数え直して持ち直し、Suneは最大3回。間は上の段だけを回します。';
 
   @override
-  String get lessonTwoPbl => '上下の層の位置をそろえる';
+  String get lessonTwoPbl => '最後のコーナーを入れかえよう';
 
   @override
-  String get lessonTwoPblDesc => 'コーナーを入れ替えて完成させます。';
+  String get lessonTwoPblDesc => '入れかえの手順ひとつでキューブが完成！';
 
   @override
   String get stepTwoAdjacent => '隣同士の入れ替え';
@@ -1286,7 +1286,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      '白いエッジを白を上に向けて上の段に集め、黄色いセンターを囲みます。これがデイジーです。\n上の段を回して、花びらの横の色を同じ色のセンターの上に合わせます。\nその面を2回まわして下ろし、4つとも同じようにします。';
+      '白いエッジを白を上に向けて上の段に集め、花びらのように黄色いセンターを囲みます。\n上の段を回して、花びらの横の色を同じ色のセンターの上に合わせます。\nその面を2回まわして下ろし、4つとも同じようにします。';
 
   @override
   String get introHoldCross =>
@@ -2075,29 +2075,6 @@ class AppLocalizationsJa extends AppLocalizations {
       'プライバシー設定を開けませんでした。しばらくしてからもう一度お試しください。';
 
   @override
-  String get nicknamePromptTitle => 'なんとお呼びしましょうか？';
-
-  @override
-  String get nicknamePromptBody => '揃えるたびに、お名前で応援します。';
-
-  @override
-  String get nicknameHint => 'お名前またはニックネーム';
-
-  @override
-  String get nicknameSave => '保存';
-
-  @override
-  String get settingsNickname => 'お名前';
-
-  @override
-  String get settingsNicknameNotSet => '未設定 — タップして追加';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'やったね、$nameさん！';
-  }
-
-  @override
   String get celebrateAnon => 'やったね！';
 
   @override
@@ -2115,9 +2092,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String fastSolveRatioTooltip(int limit) {
     return 'どんなスクランブルも$limit手以内で揃えられます';
   }
-
-  @override
-  String get patternsWatchVideo => '動画を見る';
 
   @override
   String get patternsNotNow => '今はしない';
@@ -2285,20 +2259,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'ロック中';
-
-  @override
-  String get unlockedLabel => '解放済み';
-
-  @override
-  String get bigCubeUnlockTitle => '大型キューブを解く';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return '4×4–6×6の無料ソルブは使用済みです。短い動画を1本見ると、これから$hours時間、大型キューブを解けます。';
-  }
-
-  @override
   String get doubleTurnBadge => '2回回す・180°';
 
   @override
@@ -2372,7 +2332,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lessonStagePractice => '実践';
 
   @override
-  String get lessonStageNext => '次へ / 自由';
+  String get lessonStageNext => 'できた！';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -2963,29 +2923,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get celebrationContinue => 'やった！';
 
   @override
-  String get rateTitle => 'CubeMentorを楽しんでいますか？';
-
-  @override
-  String get rateBody => '星をタップして評価してください。';
-
-  @override
-  String get rateFollowUpTitle => '使い心地は良くなりましたか？';
-
-  @override
-  String get rateFollowUpBody => '以前は低めの評価でした。今は良くなっていれば、評価を更新できます。';
-
-  @override
-  String get rateSend => '評価を送信';
-
-  @override
-  String get rateThanksLow => 'ありがとうございます！CubeMentorをもっと良くしていきます。';
-
-  @override
-  String rateStars(int count) {
-    return '星$countつ';
-  }
-
-  @override
   String get homePlay3d => '3Dで遊ぶ';
 
   @override
@@ -3273,7 +3210,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'CubeMentorで動画を見るたびにレベルアップして、キューブの次のひみつが明らかになります。いくつ集められるかな？';
+      'CubeMentorで動画を最後まで見るたびに、キューブの新しいひみつがひとつ明らかになります。いくつ見つけられるかな？';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3706,4 +3643,54 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String get coachMessyBottom => '下の段がくずれて見えても大丈夫。続ければ元にもどるよ！';
+
+  @override
+  String get coachYellowDone => '黄色い面が完成！';
+
+  @override
+  String get matchCheckTitle => '手元のキューブも同じになった？';
+
+  @override
+  String get matchCheckYes => 'うん！';
+
+  @override
+  String get matchCheckAgain => 'もう一度見る';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return '本物のキューブで $number / $total 回目';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return '本物のキューブで解けたら星をタップ：$count/$total';
+  }
+
+  @override
+  String get challengeAllDone => '5回ぜんぶ達成！君は本物のキューバーだ！';
+
+  @override
+  String get holdFlipYellowTitle => '黄色を上にひっくり返そう';
+
+  @override
+  String get holdFlipYellowBody =>
+      'キューブ全体を回して、黄色いセンターを上、白を下にします。アカデミーと同じように、最後までこの向きで持ちます。';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => '見つけたひみつ';
+
+  @override
+  String get stepTwoFlip => 'ひっくり返そう';
+
+  @override
+  String get stepTwoFlipBody =>
+      '白い面ができたね！キューブをひっくり返して、白を下、黄色を上にします。黄色が上を向いているコーナーを数えよう：0個、1個、2個のどれかです。次は、ぜんぶ黄色にする楽しい手順を覚えます。';
 }

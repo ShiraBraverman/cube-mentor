@@ -667,7 +667,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get trackCfop => 'CFOP\'a giriş';
 
   @override
-  String get trackTwoByTwo => '2×2 başlangıç ve Ortega';
+  String get trackTwoByTwo => 'Yeni başlayanlar için 2×2';
 
   @override
   String get trackBigCubes => 'Büyük küpler: indirgeme ve parity';
@@ -967,7 +967,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'Sarıyı üstte, yeşili sana dönük tut. Önce dört beyaz kenarı sarı merkezin etrafına, beyazı yukarı bakacak şekilde, yapraklar gibi topla: bu papatya. Sonra her yaprak beyaz merkeze iner ve yan rengi yanındaki merkezle eşleşir.';
+      'Sarıyı üstte, yeşili sana dönük tut. Önce dört beyaz kenarı sarı merkezin etrafına, beyazı yukarı bakacak şekilde, bir çiçeğin yaprakları gibi topla. Sonra her biri beyaz merkeze iner ve yan rengi yanındaki merkezle eşleşir.';
 
   @override
   String get stepCrossTop => 'Üstteki kenar';
@@ -1120,7 +1120,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Köşeler bittiğinde U-perm üç kenarı döngüsel olarak taşır. Bitmiş tarafı arkada tut.';
 
   @override
-  String get lessonTwoFirst => '2×2 birinci katman';
+  String get lessonTwoFirst => 'Beyaz yüzü kur';
 
   @override
   String get lessonTwoFirstDesc => 'Eşleşen köşelerle bir yüz kur.';
@@ -1140,10 +1140,11 @@ class AppLocalizationsTr extends AppLocalizations {
       '3×3\'teki beyaz köşeler gibi: bir köşeyi ön sağdaki boş yerinin üstüne getir ve sok; burada U R U\' R\' ile ya da beyaz aşağı bakana kadar R U R\' U\' tekrarlayarak. Yan renklerini komşusuyla karşılaştır.';
 
   @override
-  String get lessonTwoOll => 'Üstü yönlendir';
+  String get lessonTwoOll => 'Üstü sarı yap';
 
   @override
-  String get lessonTwoOllDesc => 'Sune ile Ortega OLL.';
+  String get lessonTwoOllDesc =>
+      'Ters çevir, sonra üst tamamen sarı olana kadar eğlenceli bir hamle.';
 
   @override
   String get stepTwoSune => 'Yine Sune';
@@ -1153,10 +1154,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Yukarı bakan sarı çıkartmaları say. Sarısı yukarı bakan tek köşeyi ön solda tut ve Sune yap (R U R\' U R U2 R\'). Yeniden say ve tut; en fazla üç Sune. Aralarda yalnızca üstü çevir.';
 
   @override
-  String get lessonTwoPbl => 'İki katmanı da permüte et';
+  String get lessonTwoPbl => 'Son köşeleri değiştir';
 
   @override
-  String get lessonTwoPblDesc => 'Bitirmek için köşeleri yer değiştir.';
+  String get lessonTwoPblDesc => 'Tek bir değiştirme hamlesi tüm küpü bitirir.';
 
   @override
   String get stepTwoAdjacent => 'Komşu değişim';
@@ -1355,7 +1356,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'Her beyaz kenarı beyazı yukarı bakacak şekilde, sarı merkezin etrafına üste çıkar: bu papatya.\nÜst katmanı, bir yaprağın yan rengi kendi merkezinin üstüne gelene kadar çevir.\nO yüzü iki kez çevirip aşağı indir; dördü için de tekrarla.';
+      'Her beyaz kenarı beyazı yukarı bakacak şekilde, sarı merkezin etrafına, çiçek yaprakları gibi üste çıkar.\nÜst katmanı, bir yaprağın yan rengi kendi merkezinin üstüne gelene kadar çevir.\nO yüzü iki kez çevirip aşağı indir; dördü için de tekrarla.';
 
   @override
   String get introHoldCross =>
@@ -2205,30 +2206,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Gizlilik seçenekleri açılamadı. Daha sonra tekrar dene.';
 
   @override
-  String get nicknamePromptTitle => 'Sana nasıl hitap edelim?';
-
-  @override
-  String get nicknamePromptBody =>
-      'Her çözdüğünde seni adınla tebrik edeceğiz.';
-
-  @override
-  String get nicknameHint => 'Adın veya takma adın';
-
-  @override
-  String get nicknameSave => 'Kaydet';
-
-  @override
-  String get settingsNickname => 'Adın';
-
-  @override
-  String get settingsNicknameNotSet => 'Ayarlanmadı — eklemek için dokun';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'Harikasın, $name!';
-  }
-
-  @override
   String get celebrateAnon => 'Harikasın!';
 
   @override
@@ -2258,9 +2235,6 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get patternsWatchVideo => 'Video İzle';
 
   @override
   String get patternsNotNow => 'Şimdi Değil';
@@ -2431,20 +2405,6 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'Kilitli';
-
-  @override
-  String get unlockedLabel => 'Kilidi açık';
-
-  @override
-  String get bigCubeUnlockTitle => 'Büyük küpleri çöz';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return 'Ücretsiz 4×4–6×6 çözüm hakkını kullandın. Önümüzdeki $hours saat boyunca büyük küpleri çözmek için 1 kısa video izle.';
-  }
-
-  @override
   String get doubleTurnBadge => 'Çift çevirme · 180°';
 
   @override
@@ -2519,7 +2479,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lessonStagePractice => 'Uygulama';
 
   @override
-  String get lessonStageNext => 'Devam / serbest';
+  String get lessonStageNext => 'Başardın!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3132,31 +3092,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get celebrationContinue => 'Süper!';
 
   @override
-  String get rateTitle => 'CubeMentor hoşuna gidiyor mu?';
-
-  @override
-  String get rateBody => 'Deneyimini puanlamak için yıldızlara dokun.';
-
-  @override
-  String get rateFollowUpTitle => 'Deneyimin iyileşti mi?';
-
-  @override
-  String get rateFollowUpBody =>
-      'Daha önce bize düşük puan verdin. Şimdi daha iyiyse puanını güncelleyebilirsin.';
-
-  @override
-  String get rateSend => 'Puanı gönder';
-
-  @override
-  String get rateThanksLow =>
-      'Teşekkürler! CubeMentor’ı geliştirmeye devam edeceğiz.';
-
-  @override
-  String rateStars(int count) {
-    return '$count yıldız';
-  }
-
-  @override
   String get homePlay3d => '3D oyna';
 
   @override
@@ -3456,7 +3391,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'CubeMentor\'da izlediğin her video seviyeni yükseltir ve küpün bir sonraki sırrını açığa çıkarır. Kaç tane toplayabilirsin?';
+      'CubeMentor’da sonuna kadar izlediğin her video küpün yeni bir sırrını açığa çıkarır. Kaç tanesini keşfedeceksin?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3892,4 +3827,55 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count/$total';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'Alt katman dağınık görünüyor — devam et, kendiliğinden düzelecek!';
+
+  @override
+  String get coachYellowDone => 'Sarı yüz tamam!';
+
+  @override
+  String get matchCheckTitle => 'Gerçek küpün de böyle mi?';
+
+  @override
+  String get matchCheckYes => 'Evet!';
+
+  @override
+  String get matchCheckAgain => 'Tekrar göster';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'Gerçek çözüm $number/$total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'Her gerçek çözümden sonra bir yıldız işaretle: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => '5’i de tamam! Gerçek bir küpçüsün!';
+
+  @override
+  String get holdFlipYellowTitle => 'Sarıyı üste çevir';
+
+  @override
+  String get holdFlipYellowBody =>
+      'Tüm küpü, sarı merkez üstte ve beyaz altta olacak şekilde çevir. Çözüm boyunca böyle tut, tıpkı Akademi’deki gibi.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'Keşfedilen sırlar';
+
+  @override
+  String get stepTwoFlip => 'Ters çevir';
+
+  @override
+  String get stepTwoFlipBody =>
+      'Beyaz yüzün tamam! Küpü ters çevir: beyaz altta, sarı üstte. Şimdi sarısı yukarı bakan köşeleri say: hiç, bir ya da iki. Sırada hepsini sarı yapan eğlenceli bir hamle var.';
 }

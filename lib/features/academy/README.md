@@ -31,8 +31,16 @@ Interactive, localized lessons (Milestone 4).
 - `lesson_screen.dart`: plays a lesson on the shared 3D session with the
   guided-playback arrows; "Show me" animates the demo, swipes follow it.
 
-The first two lessons are open (green open padlock). Every later lesson
-goes through `RewardGate` (`lib/core/ads/reward_gate.dart`): a sheet offers
-one rewarded video that opens that lesson alone for 24 hours. A `×2` pill
+Every lesson is open (no padlocks). Entries go through the silent shared
+free-entry counter (`lib/core/ads/free_entries.dart`); the "Meet the cube"
+warm-up and a lesson re-opened within 10 minutes never count.
+
+The coach under the cube (`widgets/crisp_coach.dart`) shows one big arrow
+and one short phrase per turn, with a "2 of 4" counter and a chant for
+repeated triggers; notation and the longer "why" are behind its "?". A
+corner twist shows a "bottom looks messy" reassurance, a finished yellow
+top gets a sticker burst, and every finished example or walkthrough asks
+"Does your real cube match?" (Yes! / Show me again) before moving on. The
+finish page has five tap-to-tick real-cube challenge stars per lesson. A `×2` pill
 (`solver_3d/widgets/double_turn_badge.dart`) sits above the cube on every
 half-turn step.

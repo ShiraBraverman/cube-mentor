@@ -1207,7 +1207,7 @@ abstract class AppLocalizations {
   /// No description provided for @trackTwoByTwo.
   ///
   /// In en, this message translates to:
-  /// **'2×2 beginner & Ortega'**
+  /// **'2×2 for beginners'**
   String get trackTwoByTwo;
 
   /// No description provided for @trackBigCubes.
@@ -1741,7 +1741,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepCrossGoalBody.
   ///
   /// In en, this message translates to:
-  /// **'Hold yellow on top and green facing you. First gather the four white edges around the yellow center, white facing up, like petals: that\'s the daisy. Then each petal goes down to the white center, its side color matching the center beside it.'**
+  /// **'Hold yellow on top and green facing you. First gather the four white edges around the yellow center, white facing up, like flower petals. Then each one goes down to the white center, its side color matching the center beside it.'**
   String get stepCrossGoalBody;
 
   /// No description provided for @stepCrossTop.
@@ -2011,7 +2011,7 @@ abstract class AppLocalizations {
   /// No description provided for @lessonTwoFirst.
   ///
   /// In en, this message translates to:
-  /// **'2×2 first layer'**
+  /// **'Build the white side'**
   String get lessonTwoFirst;
 
   /// No description provided for @lessonTwoFirstDesc.
@@ -2047,13 +2047,13 @@ abstract class AppLocalizations {
   /// No description provided for @lessonTwoOll.
   ///
   /// In en, this message translates to:
-  /// **'Orient the top'**
+  /// **'Make the top yellow'**
   String get lessonTwoOll;
 
   /// No description provided for @lessonTwoOllDesc.
   ///
   /// In en, this message translates to:
-  /// **'Ortega OLL with Sune.'**
+  /// **'Turn it over, then one fun move until the top is all yellow.'**
   String get lessonTwoOllDesc;
 
   /// No description provided for @stepTwoSune.
@@ -2071,13 +2071,13 @@ abstract class AppLocalizations {
   /// No description provided for @lessonTwoPbl.
   ///
   /// In en, this message translates to:
-  /// **'Permute both layers'**
+  /// **'Swap the last corners'**
   String get lessonTwoPbl;
 
   /// No description provided for @lessonTwoPblDesc.
   ///
   /// In en, this message translates to:
-  /// **'Swap corners to finish.'**
+  /// **'One swap move finishes the whole cube.'**
   String get lessonTwoPblDesc;
 
   /// No description provided for @stepTwoAdjacent.
@@ -2419,7 +2419,7 @@ abstract class AppLocalizations {
   /// No description provided for @introHowCross.
   ///
   /// In en, this message translates to:
-  /// **'Bring each white edge to the top, white facing up, around the yellow center: that\'s the daisy.\nTurn the top until a petal\'s side color sits above its matching center.\nTurn that face twice to drop it down; repeat for all four.'**
+  /// **'Bring each white edge to the top, white facing up, around the yellow center, like flower petals.\nTurn the top until a petal\'s side color sits above its matching center.\nTurn that face twice to drop it down; repeat for all four.'**
   String get introHowCross;
 
   /// No description provided for @introHoldCross.
@@ -3820,48 +3820,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open the privacy options. Try again later.'**
   String get settingsPrivacyAdsError;
 
-  /// Title of the Settings dialog asking for the user's nickname.
-  ///
-  /// In en, this message translates to:
-  /// **'What should we call you?'**
-  String get nicknamePromptTitle;
-
-  /// First-launch welcome prompt text under the title.
-  ///
-  /// In en, this message translates to:
-  /// **'We\'ll cheer you on by name every time you solve.'**
-  String get nicknamePromptBody;
-
-  /// Hint inside the nickname text field.
-  ///
-  /// In en, this message translates to:
-  /// **'Your name or nickname'**
-  String get nicknameHint;
-
-  /// Button saving an edited nickname (opened from Settings).
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get nicknameSave;
-
-  /// Settings row title for the user's nickname.
-  ///
-  /// In en, this message translates to:
-  /// **'Your name'**
-  String get settingsNickname;
-
-  /// Settings nickname row subtitle when no nickname was given.
-  ///
-  /// In en, this message translates to:
-  /// **'Not set — tap to add one'**
-  String get settingsNicknameNotSet;
-
-  /// Celebration card headline with the user's nickname.
-  ///
-  /// In en, this message translates to:
-  /// **'Way to go, {name}!'**
-  String celebrateNamed(String name);
-
   /// Celebration card headline when no nickname was set.
   ///
   /// In en, this message translates to:
@@ -3891,12 +3849,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{limit, plural, =1{Any scramble can be solved in 1 move or fewer} other{Any scramble can be solved in {limit} moves or fewer}}'**
   String fastSolveRatioTooltip(int limit);
-
-  /// Button that plays a rewarded video to unlock the patterns.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch Video'**
-  String get patternsWatchVideo;
 
   /// Button that closes the pattern unlock sheet.
   ///
@@ -4174,30 +4126,6 @@ abstract class AppLocalizations {
   /// **'{size} • {count, plural, =1{1 pattern} other{{count} patterns}}'**
   String patternsSizeChip(String size, int count);
 
-  /// Screen-reader label of the closed padlock on content that needs a rewarded video.
-  ///
-  /// In en, this message translates to:
-  /// **'Locked'**
-  String get lockedLabel;
-
-  /// Screen-reader label of the green open padlock on open content.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlocked'**
-  String get unlockedLabel;
-
-  /// Title of the sheet offering a rewarded video to unlock 4x4-6x6 solving.
-  ///
-  /// In en, this message translates to:
-  /// **'Solve big cubes'**
-  String get bigCubeUnlockTitle;
-
-  /// Sheet text once the free 4x4-6x6 solve is used: one rewarded video unlocks big-cube solving.
-  ///
-  /// In en, this message translates to:
-  /// **'{hours, plural, =1{Your free 4×4–6×6 solve is used. Watch 1 short video to solve big cubes for the next hour.} other{Your free 4×4–6×6 solve is used. Watch 1 short video to solve big cubes for the next {hours} hours.}}'**
-  String bigCubeUnlockBody(int hours);
-
   /// Bold pill above the 3D cube when the current guided move is a 180° (double) turn.
   ///
   /// In en, this message translates to:
@@ -4321,7 +4249,7 @@ abstract class AppLocalizations {
   /// No description provided for @lessonStageNext.
   ///
   /// In en, this message translates to:
-  /// **'Next / free'**
+  /// **'You did it!'**
   String get lessonStageNext;
 
   /// No description provided for @lessonStageOf.
@@ -5266,48 +5194,6 @@ abstract class AppLocalizations {
   /// **'Awesome!'**
   String get celebrationContinue;
 
-  /// Title of the in-app star rating prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Enjoying CubeMentor?'**
-  String get rateTitle;
-
-  /// Text of the in-app star rating prompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the stars to rate your experience.'**
-  String get rateBody;
-
-  /// Title of the follow-up rating prompt after an earlier low rating.
-  ///
-  /// In en, this message translates to:
-  /// **'Has your experience improved?'**
-  String get rateFollowUpTitle;
-
-  /// Text of the follow-up rating prompt after an earlier low rating.
-  ///
-  /// In en, this message translates to:
-  /// **'You gave us a lower rating before. If things are better now, you can update it.'**
-  String get rateFollowUpBody;
-
-  /// Button sending the star rating.
-  ///
-  /// In en, this message translates to:
-  /// **'Send rating'**
-  String get rateSend;
-
-  /// Snack bar after a low (1-3 stars) rating.
-  ///
-  /// In en, this message translates to:
-  /// **'Thank you! We\'ll keep making CubeMentor better.'**
-  String get rateThanksLow;
-
-  /// Tooltip / screen reader label of a rating star.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
-  String rateStars(int count);
-
   /// Prominent button under the home 3D cube that opens the 3D playground.
   ///
   /// In en, this message translates to:
@@ -5773,7 +5659,7 @@ abstract class AppLocalizations {
   /// Banner at the top of the Cube Secrets album explaining that every ad unlocks the next secret.
   ///
   /// In en, this message translates to:
-  /// **'Every video you watch in CubeMentor levels you up and reveals the next cube secret. How many can you collect?'**
+  /// **'Every video you watch to the end in CubeMentor reveals a new cube secret. How many will you discover?'**
   String get cubeSecretsExplainer;
 
   /// Label of one revealed secret card, e.g. 'Secret #3'.
@@ -6423,6 +6309,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.'**
   String get cubeSecret100;
+
+  /// Lesson coach: which repetition of a repeated trigger is playing, e.g. "2 of 4".
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {total}'**
+  String coachRepeatOf(int count, int total);
+
+  /// Big reassuring note over the lesson cube while a corner-twist trigger (R' D' R D) temporarily scrambles the bottom layer; kid-friendly.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom looks messy — keep going, it fixes itself!'**
+  String get coachMessyBottom;
+
+  /// Short cheer with a confetti burst when the top face of the lesson cube becomes all yellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow face done!'**
+  String get coachYellowDone;
+
+  /// Checkpoint after each guided example / walkthrough of a lesson: asks the learner whether their physical cube looks like the 3D cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Does your real cube match?'**
+  String get matchCheckTitle;
+
+  /// Checkpoint button: the real cube matches, go on to the next part.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes!'**
+  String get matchCheckYes;
+
+  /// Checkpoint button: replay this part of the lesson from the start.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me again'**
+  String get matchCheckAgain;
+
+  /// Screen-reader label of one tap-to-tick star of the real-cube challenge (one star per real solve).
+  ///
+  /// In en, this message translates to:
+  /// **'Real solve {number} of {total}'**
+  String challengeStarLabel(int number, int total);
+
+  /// Under the five challenge stars: how many real-cube solves were ticked, e.g. "Tick a star after each real solve: 2/5".
+  ///
+  /// In en, this message translates to:
+  /// **'Tick a star after each real solve: {count}/{total}'**
+  String challengeProgress(int count, int total);
+
+  /// Under the five challenge stars once all five are ticked.
+  ///
+  /// In en, this message translates to:
+  /// **'All 5 done! You’re a real cuber!'**
+  String get challengeAllDone;
+
+  /// Title of the card after a scan when the guided solve needs the cube turned so yellow is on top (the same hold as the Academy).
+  ///
+  /// In en, this message translates to:
+  /// **'Flip yellow to the top'**
+  String get holdFlipYellowTitle;
+
+  /// Body of the "Flip yellow to the top" card after a scan, before the guided solve starts.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the whole cube so the yellow center is on top and white is at the bottom. Keep it this way for the whole solve, just like in the Academy.'**
+  String get holdFlipYellowBody;
+
+  /// Heading above the revealed secrets in the Cube Secrets album.
+  ///
+  /// In en, this message translates to:
+  /// **'Discovered secrets'**
+  String get cubeSecretsDiscoveredTitle;
+
+  /// 2x2 lesson "Make the top yellow", first part: turn the cube over after building the white side.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it over'**
+  String get stepTwoFlip;
+
+  /// Body of the 2x2 "Turn it over" part: white down, yellow up, count the yellow-up corners before learning the Sune.
+  ///
+  /// In en, this message translates to:
+  /// **'Your white side is done! Turn the cube over: white on the bottom, yellow on top. Now count the corners with yellow facing up: none, one or two. Next comes one fun move that turns them all yellow.'**
+  String get stepTwoFlipBody;
 }
 
 class _AppLocalizationsDelegate

@@ -675,7 +675,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get trackCfop => 'Panimula sa CFOP';
 
   @override
-  String get trackTwoByTwo => '2×2 pambaguhan at Ortega';
+  String get trackTwoByTwo => '2×2 para sa baguhan';
 
   @override
   String get trackBigCubes => 'Malalaking cube: reduction at parity';
@@ -987,7 +987,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'Hawakan ang dilaw sa itaas at ang berde na nakaharap sa iyo. Una, ipunin ang apat na puting edge sa paligid ng dilaw na center, puti pataas, parang talulot: iyan ang daisy. Saka bababa ang bawat talulot sa puting center, tugma ang gilid na kulay sa katabing center.';
+      'Hawakan ang dilaw sa itaas at ang berde na nakaharap sa iyo. Una, ipunin ang apat na puting edge sa paligid ng dilaw na center, puti pataas, parang mga talulot ng bulaklak. Saka bababa ang bawat isa sa puting center, tugma ang gilid na kulay sa katabing center.';
 
   @override
   String get stepCrossTop => 'Edge sa itaas';
@@ -1140,7 +1140,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Kapag tapos na ang mga kanto, iniikot ng U-perm ang tatlong edge. Ilagay sa likod ang tapos nang panig.';
 
   @override
-  String get lessonTwoFirst => 'Unang layer ng 2×2';
+  String get lessonTwoFirst => 'Buuin ang puting gilid';
 
   @override
   String get lessonTwoFirstDesc =>
@@ -1161,10 +1161,11 @@ class AppLocalizationsFil extends AppLocalizations {
       'Gaya ng mga puting kanto sa 3×3: dalhin ang kanto sa ibabaw ng bakanteng puwesto sa harap-kanan at ipasok, dito gamit ang U R U\' R\' o pag-uulit ng R U R\' U\' hanggang pababa ang puti. Itugma ang gilid na kulay nito sa katabi.';
 
   @override
-  String get lessonTwoOll => 'Ayusin ang itaas';
+  String get lessonTwoOll => 'Gawing dilaw ang itaas';
 
   @override
-  String get lessonTwoOllDesc => 'Ortega OLL gamit ang Sune.';
+  String get lessonTwoOllDesc =>
+      'Baligtarin ito, saka isang masayang galaw hanggang dilaw na lahat ang itaas.';
 
   @override
   String get stepTwoSune => 'Sune ulit';
@@ -1174,10 +1175,11 @@ class AppLocalizationsFil extends AppLocalizations {
       'Bilangin ang mga dilaw na sticker na nakataas. Hawakan sa harap-kaliwa ang nag-iisang kantong nakataas ang dilaw at gawin ang Sune (R U R\' U R U2 R\'). Bilangin at hawakan ulit; hanggang tatlong Sune. Sa pagitan, itaas lang ang ikutin.';
 
   @override
-  String get lessonTwoPbl => 'I-permute ang dalawang layer';
+  String get lessonTwoPbl => 'Pagpalitin ang huling mga kanto';
 
   @override
-  String get lessonTwoPblDesc => 'Pagpalitin ang mga kanto para matapos.';
+  String get lessonTwoPblDesc =>
+      'Isang galaw na pagpapalit ang tatapos sa buong cube.';
 
   @override
   String get stepTwoAdjacent => 'Magkatabing palitan';
@@ -1378,7 +1380,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'Iakyat ang bawat puting edge, puti pataas, sa paligid ng dilaw na center: iyan ang daisy.\nIkutin ang itaas hanggang nasa ibabaw ng katugmang center ang gilid na kulay ng isang talulot.\nIkutin nang dalawang beses ang mukhang iyon para ibaba ito; ulitin sa apat.';
+      'Iakyat ang bawat puting edge, puti pataas, sa paligid ng dilaw na center, parang mga talulot ng bulaklak.\nIkutin ang itaas hanggang nasa ibabaw ng katugmang center ang gilid na kulay ng isang talulot.\nIkutin nang dalawang beses ang mukhang iyon para ibaba ito; ulitin sa apat.';
 
   @override
   String get introHoldCross =>
@@ -2228,30 +2230,6 @@ class AppLocalizationsFil extends AppLocalizations {
       'Hindi mabuksan ang mga opsyon sa privacy. Subukan ulit mamaya.';
 
   @override
-  String get nicknamePromptTitle => 'Ano ang itatawag namin sa iyo?';
-
-  @override
-  String get nicknamePromptBody =>
-      'Ichi-cheer ka namin gamit ang pangalan mo tuwing makakalutas ka.';
-
-  @override
-  String get nicknameHint => 'Pangalan o palayaw mo';
-
-  @override
-  String get nicknameSave => 'I-save';
-
-  @override
-  String get settingsNickname => 'Pangalan mo';
-
-  @override
-  String get settingsNicknameNotSet => 'Wala pa — i-tap para magdagdag';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'Ang galing mo, $name!';
-  }
-
-  @override
   String get celebrateAnon => 'Ang galing mo!';
 
   @override
@@ -2269,9 +2247,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String fastSolveRatioTooltip(int limit) {
     return 'Malulutas ang anumang scramble sa $limit galaw o mas kaunti';
   }
-
-  @override
-  String get patternsWatchVideo => 'Manood ng video';
 
   @override
   String get patternsNotNow => 'Mamaya na';
@@ -2443,20 +2418,6 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'Naka-lock';
-
-  @override
-  String get unlockedLabel => 'Naka-unlock';
-
-  @override
-  String get bigCubeUnlockTitle => 'Lutasin ang malalaking cube';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return 'Nagamit mo na ang libreng paglutas mo ng 4×4–6×6. Manood ng 1 maikling video para makalutas ng malalaking cube sa susunod na $hours oras.';
-  }
-
-  @override
   String get doubleTurnBadge => 'Dobleng ikot · 180°';
 
   @override
@@ -2532,7 +2493,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get lessonStagePractice => 'Praktis';
 
   @override
-  String get lessonStageNext => 'Susunod / malaya';
+  String get lessonStageNext => 'Nagawa mo!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3151,31 +3112,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get celebrationContinue => 'Astig!';
 
   @override
-  String get rateTitle => 'Nag-e-enjoy ka ba sa CubeMentor?';
-
-  @override
-  String get rateBody => 'I-tap ang mga bituin para i-rate ang karanasan mo.';
-
-  @override
-  String get rateFollowUpTitle => 'Gumanda na ba ang karanasan mo?';
-
-  @override
-  String get rateFollowUpBody =>
-      'Mababa ang rating na ibinigay mo dati. Kung mas maayos na ngayon, puwede mo itong i-update.';
-
-  @override
-  String get rateSend => 'Ipadala ang rating';
-
-  @override
-  String get rateThanksLow =>
-      'Salamat! Patuloy naming pagagandahin ang CubeMentor.';
-
-  @override
-  String rateStars(int count) {
-    return '$count bituin';
-  }
-
-  @override
   String get homePlay3d => 'Maglaro sa 3D';
 
   @override
@@ -3477,7 +3413,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'Bawat video na pinapanood mo sa CubeMentor ay nagpapataas ng level mo at nagbubukas ng susunod na sikreto ng cube. Ilan ang kaya mong kolektahin?';
+      'Bawat video na pinanood mo hanggang dulo sa CubeMentor ay nagbubukas ng bagong sikreto ng cube. Ilan ang matutuklasan mo?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3913,4 +3849,55 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count sa $total';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'Mukhang magulo ang ibaba — tuloy lang, aayos din ito nang kusa!';
+
+  @override
+  String get coachYellowDone => 'Tapos ang dilaw na mukha!';
+
+  @override
+  String get matchCheckTitle => 'Kapareho ba ang totoong cube mo?';
+
+  @override
+  String get matchCheckYes => 'Oo!';
+
+  @override
+  String get matchCheckAgain => 'Ipakita ulit';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'Totoong lutas $number sa $total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'Mag-tsek ng isang bituin sa bawat totoong lutas: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => 'Tapos ang lahat ng 5! Tunay kang cuber!';
+
+  @override
+  String get holdFlipYellowTitle => 'Ibaliktad: dilaw sa itaas';
+
+  @override
+  String get holdFlipYellowBody =>
+      'Ikutin ang buong cube para nasa itaas ang dilaw na center at nasa ibaba ang puti. Hawakan ito nang ganito sa buong paglutas, gaya ng sa Academy.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'Mga natuklasang sikreto';
+
+  @override
+  String get stepTwoFlip => 'Baligtarin ito';
+
+  @override
+  String get stepTwoFlipBody =>
+      'Tapos na ang puting gilid mo! Baligtarin ang cube: puti sa ibaba, dilaw sa itaas. Bilangin ngayon ang mga kanto na dilaw ang nakaharap pataas: wala, isa o dalawa. Susunod ang isang masayang galaw na magpapadilaw sa lahat.';
 }

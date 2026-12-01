@@ -3,7 +3,8 @@ Play listing text) and writes store_assets/PLAY_STORE_LISTING.md.
 
 Checks: the Play limits (title <= 30, short <= 80, full <= 4000
 characters), one listing per app locale, no emoji, no third-party
-trademark, no "optimal" claim for the 3x3 (English copy) and the expanded length of
+trademark, no ad-free-day claim, the outcome line first, magic / puzzle /
+speed cube in the English short text, no "optimal" claim for the 3x3 (English copy) and the expanded length of
 the priority listings.
 
 Run from the repository root:  python store_assets/build_listing.py
@@ -23,6 +24,8 @@ APP_LOCALES = {'en', 'he', 'es', 'pt', 'pt_BR', 'id', 'hi', 'fil', 'ar', 'fr',
 PRIORITY = {'en', 'he', 'es', 'pt_BR', 'id', 'hi', 'ru', 'ar'}
 EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u23E9-\u23FA\uFE0F]')
 TRADEMARKS = re.compile(r"rubik|רוביק|روبيك|рубик", re.I)
+# Every full description opens with the outcome (scan -> 3D -> solved).
+OUTCOME_START = {'en': 'Scan your cube → see every turn in 3D → solved in seconds.'}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                    'PLAY_STORE_LISTING.md')
 
@@ -41,6 +44,14 @@ def main():
                 errors.append(f"{l['app']} {field}: contains an emoji")
             if TRADEMARKS.search(l[field]):
                 errors.append(f"{l['app']} {field}: third-party trademark")
+        if re.search(r'\b24\b', l['full'] + l['short']):
+            errors.append(f"{l['app']}: no ad-free-day (24 h) claim")
+        if not l['full'].startswith(OUTCOME_START.get(l['app'], '')):
+            errors.append(f"{l['app']} full: must open with the outcome line")
+        if l['app'] == 'en':
+            for phrase in ('magic cube', 'puzzle cube', 'speed cube'):
+                if phrase not in l['short'].lower():
+                    errors.append(f'en short: missing "{phrase}"')
         if re.search(r'\boptimal', l['full'], re.I) and l['app'] == 'en':
             errors.append('en full: do not call the 3x3 solver optimal')
         if l['app'] in PRIORITY and not 2600 <= len(l['full']) <= 3600:

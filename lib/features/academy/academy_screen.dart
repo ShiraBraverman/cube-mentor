@@ -16,9 +16,13 @@ import 'model/lesson.dart';
 import 'model/lesson_catalog.dart';
 import 'widgets/stage_cube.dart';
 
+/// Lessons that never count as an entry: the "Meet the cube" warm-up.
+const Set<String> kFreeLessons = {'basics'};
+
 /// Opens [lesson], fully: no padlocks and no unlock prompts. The entry goes
 /// through the shared silent free-entry cycle ([passFreeEntry]), which may
-/// play a short interstitial first.
+/// play a short interstitial (and its secret sheet) first. The warm-up and
+/// a lesson re-opened within 10 minutes are never counted.
 Future<void> openLesson(
   BuildContext context,
   WidgetRef ref,
@@ -26,7 +30,12 @@ Future<void> openLesson(
   bool replace = false,
 }) async {
   if (!context.mounted) return;
-  await passFreeEntry(context, ref);
+  await passFreeEntry(
+    context,
+    ref,
+    item: 'lesson:${lesson.id}',
+    exempt: kFreeLessons.contains(lesson.id),
+  );
   if (!context.mounted) return;
   final route = MaterialPageRoute<void>(
     builder: (_) => LessonScreen(lesson: lesson),
@@ -152,7 +161,16 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
                     )) ...[
                       // A header opens each crown of the beginner's method.
                       if (lesson.crown > 0 && lesson.subStep == 1)
-                        _CrownSectionHeader(crown: lesson.crown),
+                        _CrownSectionHeader(
+                          crown: lesson.crown,
+                          done: {
+                            for (var c = 1; c <= 3; c++)
+                              if (kLessons
+                                  .where((l) => l.crown == c)
+                                  .every((l) => progress.isDone(l.id)))
+                                c,
+                          },
+                        ),
                       Padding(
                         padding: const EdgeInsetsDirectional.only(
                           bottom: AppSpace.sm,
@@ -396,9 +414,12 @@ class _DoneBadge extends StatelessWidget {
 
 /// The crown badges, the crown's name and its goal above its lessons.
 class _CrownSectionHeader extends StatelessWidget {
-  const _CrownSectionHeader({required this.crown});
+  const _CrownSectionHeader({required this.crown, required this.done});
 
   final int crown;
+
+  /// Layers whose lessons are all completed.
+  final Set<int> done;
 
   @override
   Widget build(BuildContext context) {
@@ -414,7 +435,7 @@ class _CrownSectionHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          CrownTracker(active: crown),
+          CrownTracker(active: crown, done: done),
           const SizedBox(width: AppSpace.sm),
           Expanded(
             child: Column(

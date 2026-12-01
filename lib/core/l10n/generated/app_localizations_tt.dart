@@ -667,7 +667,7 @@ class AppLocalizationsTt extends AppLocalizations {
   String get trackCfop => 'CFOP белән танышу';
 
   @override
-  String get trackTwoByTwo => '2×2 башлангыч һәм Ortega';
+  String get trackTwoByTwo => 'Башлап җибәрүчеләр өчен 2×2';
 
   @override
   String get trackBigCubes => 'Зур кублар: редукция һәм паритет';
@@ -971,7 +971,7 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'Сарыны өстә, яшелне үзегезгә таба тотыгыз. Башта дүрт ак кырны агы өскә карап, сары үзәк тирәсенә чәчәк яфраклары кебек җыегыз: бу — ромашка. Аннары һәр яфракны ак үзәккә төшерегез, ян төсе янәшә үзәккә туры килсен.';
+      'Сарыны өстә, яшелне үзегезгә таба тотыгыз. Башта дүрт ак кырны агы өскә карап, сары үзәк тирәсенә чәчәк яфраклары кебек җыегыз. Аннары һәрберсен ак үзәккә төшерегез, ян төсе янәшә үзәккә туры килсен.';
 
   @override
   String get stepCrossTop => 'Өстәге кыр';
@@ -1124,7 +1124,7 @@ class AppLocalizationsTt extends AppLocalizations {
       'Почмаклар әзер булгач, U-perm өч кырны әйләндерә. Әзер якны артта тотыгыз.';
 
   @override
-  String get lessonTwoFirst => '2×2 нең беренче катламы';
+  String get lessonTwoFirst => 'Ак якны җыегыз';
 
   @override
   String get lessonTwoFirstDesc => 'Туры килгән почмаклардан бер як җыегыз.';
@@ -1144,10 +1144,11 @@ class AppLocalizationsTt extends AppLocalizations {
       '3×3 тагы ак почмаклар кебек: почмакны алгы-уңдагы буш урын өстенә китереп кертегез, монда U R U\' R\' белән яки ак аска караганчы R U R\' U\' кабатлап. Ян төсләрен күршесе белән чагыштырыгыз.';
 
   @override
-  String get lessonTwoOll => 'Өскене юнәлтү';
+  String get lessonTwoOll => 'Өскене сары итегез';
 
   @override
-  String get lessonTwoOllDesc => 'Sune белән Ortega OLL.';
+  String get lessonTwoOllDesc =>
+      'Әйләндерегез, аннары өске як тулысынча сары булганчы бер күңелле хәрәкәт.';
 
   @override
   String get stepTwoSune => 'Тагын Sune';
@@ -1157,10 +1158,10 @@ class AppLocalizationsTt extends AppLocalizations {
       'Өскә караган сары стикерларны санагыз. Сарысы өскә караган бердәнбер почмакны алгы-сулга куеп, Sune (R U R\' U R U2 R\') эшләгез. Яңадан санап, яңадан тотыгыз; Sune иң күбе өч тапкыр. Арада өсне генә борыгыз.';
 
   @override
-  String get lessonTwoPbl => 'Ике катламны да урнаштыру';
+  String get lessonTwoPbl => 'Соңгы почмакларны алмаштырыгыз';
 
   @override
-  String get lessonTwoPblDesc => 'Тәмамлау өчен почмакларны алмаштырыгыз.';
+  String get lessonTwoPblDesc => 'Бер алмаштыру хәрәкәте бөтен кубны тәмамлый.';
 
   @override
   String get stepTwoAdjacent => 'Янәшә алмашу';
@@ -1360,7 +1361,7 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'Һәр ак кырны агы өскә карап, сары үзәк тирәсенә өскә күтәрегез: бу — ромашка.\nӨске катламны чәчәк яфрагының ян төсе үз үзәге өстенә килгәнче борыгыз.\nШул якны ике тапкыр борып, аны төшерегез; дүртесе белән дә шулай.';
+      'Һәр ак кырны агы өскә карап, сары үзәк тирәсенә чәчәк яфраклары кебек өскә күтәрегез.\nӨске катламны чәчәк яфрагының ян төсе үз үзәге өстенә килгәнче борыгыз.\nШул якны ике тапкыр борып, аны төшерегез; дүртесе белән дә шулай.';
 
   @override
   String get introHoldCross =>
@@ -2207,30 +2208,6 @@ class AppLocalizationsTt extends AppLocalizations {
       'Хосусыйлык көйләүләрен ачып булмады. Соңрак тагын карагыз.';
 
   @override
-  String get nicknamePromptTitle => 'Сезгә ничек эндәшик?';
-
-  @override
-  String get nicknamePromptBody =>
-      'Һәр җыйганда без сезне исемегез белән котлыйбыз.';
-
-  @override
-  String get nicknameHint => 'Исемегез яки кушаматыгыз';
-
-  @override
-  String get nicknameSave => 'Саклау';
-
-  @override
-  String get settingsNickname => 'Исемегез';
-
-  @override
-  String get settingsNicknameNotSet => 'Билгеләнмәгән — өстәү өчен басыгыз';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'Афәрин, $name!';
-  }
-
-  @override
   String get celebrateAnon => 'Афәрин!';
 
   @override
@@ -2248,9 +2225,6 @@ class AppLocalizationsTt extends AppLocalizations {
   String fastSolveRatioTooltip(int limit) {
     return 'Теләсә нинди буталышны $limit яки азрак хәрәкәттә җыеп була';
   }
-
-  @override
-  String get patternsWatchVideo => 'Видео карау';
 
   @override
   String get patternsNotNow => 'Хәзер түгел';
@@ -2420,20 +2394,6 @@ class AppLocalizationsTt extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'Йозакланган';
-
-  @override
-  String get unlockedLabel => 'Ачык';
-
-  @override
-  String get bigCubeUnlockTitle => 'Зур кубларны җыю';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return '4×4–6×6 өчен бушлай җыю кулланылды. Киләсе $hours сәгать эчендә зур кубларны җыю өчен 1 кыска видео карагыз.';
-  }
-
-  @override
   String get doubleTurnBadge => 'Ике тапкыр бору · 180°';
 
   @override
@@ -2508,7 +2468,7 @@ class AppLocalizationsTt extends AppLocalizations {
   String get lessonStagePractice => 'Күнегү';
 
   @override
-  String get lessonStageNext => 'Алга / ирекле';
+  String get lessonStageNext => 'Булдырдыгыз!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3120,31 +3080,6 @@ class AppLocalizationsTt extends AppLocalizations {
   String get celebrationContinue => 'Шәп!';
 
   @override
-  String get rateTitle => 'CubeMentor ошыймы?';
-
-  @override
-  String get rateBody => 'Тәэсирләрегезне бәяләү өчен йолдызларга басыгыз.';
-
-  @override
-  String get rateFollowUpTitle => 'Яхшырак булдымы?';
-
-  @override
-  String get rateFollowUpBody =>
-      'Элек сез безгә түбән бәя куйдыгыз. Хәзер яхшырак булса, аны үзгәртә аласыз.';
-
-  @override
-  String get rateSend => 'Бәяне җибәрү';
-
-  @override
-  String get rateThanksLow =>
-      'Рәхмәт! Без CubeMentor’ны яхшыртуны дәвам итәрбез.';
-
-  @override
-  String rateStars(int count) {
-    return '$count йолдыз';
-  }
-
-  @override
   String get homePlay3d => '3D уйнау';
 
   @override
@@ -3443,7 +3378,7 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'CubeMentor-да караган һәр видео сезне яңа дәрәҗәгә күтәрә һәм кубның чираттагы серен ача. Сез ничәсен җыя алырсыз?';
+      'CubeMentor-да ахырынача караган һәр видео кубның яңа серен ача. Сез ничәсен табарсыз?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3878,4 +3813,55 @@ class AppLocalizationsTt extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$total дән $count';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'Аскы катлам бутаулы күренә — дәвам итегез, ул үзе төзәлә!';
+
+  @override
+  String get coachYellowDone => 'Сары як әзер!';
+
+  @override
+  String get matchCheckTitle => 'Чын кубыгыз да шундыймы?';
+
+  @override
+  String get matchCheckYes => 'Әйе!';
+
+  @override
+  String get matchCheckAgain => 'Тагын күрсәтегез';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'Чын җыю: $total дән $number';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'Һәр чын җыюдан соң бер йолдыз билгеләгез: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => 'Бишесе дә әзер! Сез чын кубчы!';
+
+  @override
+  String get holdFlipYellowTitle => 'Сарыны өскә әйләндерегез';
+
+  @override
+  String get holdFlipYellowBody =>
+      'Бөтен кубны сары үзәк өстә, ак аста булырлык итеп борыгыз. Академиядәге кебек, җыеп бетергәнче шулай тотыгыз.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'Ачылган серләр';
+
+  @override
+  String get stepTwoFlip => 'Әйләндерегез';
+
+  @override
+  String get stepTwoFlipBody =>
+      'Ак ягыгыз әзер! Кубны әйләндерегез: ак аста, сары өстә. Хәзер сарысы өскә караган почмакларны санагыз: берсе дә юк, бер яки ике. Алга таба — барысын да сары итә торган бер күңелле хәрәкәт.';
 }

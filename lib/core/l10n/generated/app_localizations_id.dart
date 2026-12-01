@@ -669,7 +669,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get trackCfop => 'Pengenalan CFOP';
 
   @override
-  String get trackTwoByTwo => '2×2 pemula & Ortega';
+  String get trackTwoByTwo => '2×2 untuk pemula';
 
   @override
   String get trackBigCubes => 'Kubus besar: reduksi & parity';
@@ -977,7 +977,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'Pegang kuning di atas dan hijau menghadapmu. Kumpulkan dulu empat rusuk putih di sekeliling pusat kuning, putih menghadap atas, seperti kelopak: itulah bunga. Lalu tiap kelopak turun ke pusat putih dengan warna samping cocok dengan pusat di sebelahnya.';
+      'Pegang kuning di atas dan hijau menghadapmu. Kumpulkan dulu empat rusuk putih di sekeliling pusat kuning, putih menghadap atas, seperti kelopak bunga. Lalu tiap rusuk turun ke pusat putih dengan warna samping cocok dengan pusat di sebelahnya.';
 
   @override
   String get stepCrossTop => 'Rusuk di atas';
@@ -1130,7 +1130,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Setelah sudut selesai, U-perm memutar tiga rusuk. Letakkan sisi yang sudah selesai di belakang.';
 
   @override
-  String get lessonTwoFirst => 'Lapisan pertama 2×2';
+  String get lessonTwoFirst => 'Susun sisi putih';
 
   @override
   String get lessonTwoFirstDesc => 'Bentuk satu sisi dengan sudut yang cocok.';
@@ -1150,10 +1150,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Seperti sudut putih di 3×3: bawa sudut ke atas slot kosongnya di depan kanan lalu masukkan, di sini dengan U R U\' R\' atau dengan mengulang R U R\' U\' sampai putih di bawah. Cocokkan warna sampingnya dengan tetangganya.';
 
   @override
-  String get lessonTwoOll => 'Orientasikan bagian atas';
+  String get lessonTwoOll => 'Buat bagian atas kuning';
 
   @override
-  String get lessonTwoOllDesc => 'OLL Ortega dengan Sune.';
+  String get lessonTwoOllDesc =>
+      'Balik kubusnya, lalu satu gerakan seru sampai bagian atas kuning semua.';
 
   @override
   String get stepTwoSune => 'Sune lagi';
@@ -1163,10 +1164,11 @@ class AppLocalizationsId extends AppLocalizations {
       'Hitung stiker kuning yang menghadap atas. Pegang satu-satunya sudut dengan kuning di atas di depan kiri dan lakukan Sune (R U R\' U R U2 R\'). Hitung dan pegang ulang; paling banyak tiga Sune. Di antaranya putar hanya lapisan atas.';
 
   @override
-  String get lessonTwoPbl => 'Permutasi kedua lapisan';
+  String get lessonTwoPbl => 'Tukar sudut terakhir';
 
   @override
-  String get lessonTwoPblDesc => 'Tukar sudut untuk menyelesaikan.';
+  String get lessonTwoPblDesc =>
+      'Satu gerakan tukar menyelesaikan seluruh kubus.';
 
   @override
   String get stepTwoAdjacent => 'Tukar berdampingan';
@@ -1368,7 +1370,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'Bawa setiap rusuk putih ke atas, putih menghadap atas, di sekeliling pusat kuning: itulah bunga (daisy).\nPutar lapisan atas sampai warna samping satu kelopak ada di atas pusat yang sewarna.\nPutar sisi itu dua kali untuk menurunkannya; ulangi untuk keempatnya.';
+      'Bawa setiap rusuk putih ke atas, putih menghadap atas, di sekeliling pusat kuning, seperti kelopak bunga.\nPutar lapisan atas sampai warna samping satu kelopak ada di atas pusat yang sewarna.\nPutar sisi itu dua kali untuk menurunkannya; ulangi untuk keempatnya.';
 
   @override
   String get introHoldCross =>
@@ -2216,30 +2218,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Tidak dapat membuka opsi privasi. Coba lagi nanti.';
 
   @override
-  String get nicknamePromptTitle => 'Kami panggil kamu siapa?';
-
-  @override
-  String get nicknamePromptBody =>
-      'Kami akan menyemangatimu dengan namamu setiap kali kamu berhasil menyelesaikan kubus.';
-
-  @override
-  String get nicknameHint => 'Nama atau panggilanmu';
-
-  @override
-  String get nicknameSave => 'Simpan';
-
-  @override
-  String get settingsNickname => 'Namamu';
-
-  @override
-  String get settingsNicknameNotSet => 'Belum diatur — ketuk untuk menambahkan';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'Hebat, $name!';
-  }
-
-  @override
   String get celebrateAnon => 'Hebat!';
 
   @override
@@ -2257,9 +2235,6 @@ class AppLocalizationsId extends AppLocalizations {
   String fastSolveRatioTooltip(int limit) {
     return 'Setiap acakan bisa diselesaikan dalam $limit gerakan atau kurang';
   }
-
-  @override
-  String get patternsWatchVideo => 'Tonton video';
 
   @override
   String get patternsNotNow => 'Nanti saja';
@@ -2429,20 +2404,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'Terkunci';
-
-  @override
-  String get unlockedLabel => 'Terbuka';
-
-  @override
-  String get bigCubeUnlockTitle => 'Selesaikan kubus besar';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return 'Penyelesaian gratis 4×4–6×6 sudah terpakai. Tonton 1 video singkat untuk menyelesaikan kubus besar selama $hours jam ke depan.';
-  }
-
-  @override
   String get doubleTurnBadge => 'Putaran ganda · 180°';
 
   @override
@@ -2517,7 +2478,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get lessonStagePractice => 'Latihan';
 
   @override
-  String get lessonStageNext => 'Lanjut / bebas';
+  String get lessonStageNext => 'Berhasil!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3134,31 +3095,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get celebrationContinue => 'Keren!';
 
   @override
-  String get rateTitle => 'Suka CubeMentor?';
-
-  @override
-  String get rateBody => 'Ketuk bintang untuk menilai pengalamanmu.';
-
-  @override
-  String get rateFollowUpTitle => 'Apakah pengalamanmu sudah membaik?';
-
-  @override
-  String get rateFollowUpBody =>
-      'Sebelumnya kamu memberi nilai rendah. Kalau sekarang sudah lebih baik, kamu bisa memperbaruinya.';
-
-  @override
-  String get rateSend => 'Kirim penilaian';
-
-  @override
-  String get rateThanksLow =>
-      'Terima kasih! Kami akan terus membuat CubeMentor lebih baik.';
-
-  @override
-  String rateStars(int count) {
-    return '$count bintang';
-  }
-
-  @override
   String get homePlay3d => 'Main 3D';
 
   @override
@@ -3458,7 +3394,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'Setiap video yang kamu tonton di CubeMentor menaikkan levelmu dan membuka rahasia kubus berikutnya. Berapa banyak yang bisa kamu kumpulkan?';
+      'Setiap video yang kamu tonton sampai habis di CubeMentor membuka satu rahasia kubus baru. Berapa banyak yang akan kamu temukan?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3894,4 +3830,55 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count dari $total';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'Bagian bawah terlihat berantakan — terus saja, nanti beres sendiri!';
+
+  @override
+  String get coachYellowDone => 'Sisi kuning selesai!';
+
+  @override
+  String get matchCheckTitle => 'Apakah kubus aslimu sama?';
+
+  @override
+  String get matchCheckYes => 'Ya!';
+
+  @override
+  String get matchCheckAgain => 'Tunjukkan lagi';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'Penyelesaian nyata $number dari $total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'Centang satu bintang tiap selesai sungguhan: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => 'Kelima selesai! Kamu cuber sejati!';
+
+  @override
+  String get holdFlipYellowTitle => 'Balik kuning ke atas';
+
+  @override
+  String get holdFlipYellowBody =>
+      'Putar seluruh kubus agar pusat kuning di atas dan putih di bawah. Pegang begini selama penyelesaian, sama seperti di Akademi.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'Rahasia yang ditemukan';
+
+  @override
+  String get stepTwoFlip => 'Balik kubusnya';
+
+  @override
+  String get stepTwoFlipBody =>
+      'Sisi putihmu sudah jadi! Balik kubusnya: putih di bawah, kuning di atas. Sekarang hitung sudut yang kuningnya menghadap atas: nol, satu, atau dua. Berikutnya ada satu gerakan seru yang membuat semuanya kuning.';
 }

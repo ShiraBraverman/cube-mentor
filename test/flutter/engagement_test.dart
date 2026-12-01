@@ -4,7 +4,6 @@ import 'package:cube_mentor/core/ads/ad_service.dart';
 import 'package:cube_mentor/core/celebration/celebration.dart';
 import 'package:cube_mentor/core/scramble/scrambler.dart';
 import 'package:cube_mentor/core/settings/clock.dart';
-import 'package:cube_mentor/core/settings/nickname.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/core/solver/cube_solver.dart';
 import 'package:cube_mentor/core/vision/scan_analyzer.dart';
@@ -59,15 +58,7 @@ Future<void> _pumpApp(WidgetTester tester, SharedPreferences prefs) async {
 }
 
 void main() {
-  group('nickname', () {
-    test('is trimmed, collapsed and capped; blank means none', () {
-      expect(normalizeNickname('  Shira  '), 'Shira');
-      expect(normalizeNickname('Mary   Ann'), 'Mary Ann');
-      expect(normalizeNickname('   '), isNull);
-      expect(normalizeNickname(null), isNull);
-      expect(normalizeNickname('x' * 40), hasLength(kNicknameMaxLength));
-    });
-
+  group('no personal data', () {
     testWidgets('first launch never asks for a name', (tester) async {
       final prefs = await _prefs();
       await _pumpApp(tester, prefs);
@@ -75,7 +66,7 @@ void main() {
       expect(find.text('What should we call you?'), findsNothing);
     });
 
-    testWidgets('Settings shows and edits the nickname', (tester) async {
+    testWidgets('Settings has no name or nickname row', (tester) async {
       final prefs = await _prefs({'user_nickname': 'Shira'});
       _phone(tester);
       await tester.pumpWidget(
@@ -85,57 +76,20 @@ void main() {
         ),
       );
       await tester.pump();
-      Text value() => tester.widget<Text>(
-        find.byKey(const ValueKey('settings-nickname-value')),
-      );
-      expect(value().data, 'Shira');
-
-      await tester.tap(find.byKey(const ValueKey('settings-nickname')));
-      await _advance(tester, 8);
-      expect(find.text('Save'), findsOneWidget);
-      expect(find.text('Cancel'), findsOneWidget);
-      await tester.enterText(
-        find.byKey(const ValueKey('nickname-field')),
-        'Noa',
-      );
-      await tester.tap(find.byKey(const ValueKey('nickname-save')));
-      await _advance(tester, 8);
-      expect(value().data, 'Noa');
-      expect(prefs.getString('user_nickname'), 'Noa');
-
-      // Clearing it falls back to the "not set" line.
-      await tester.tap(find.byKey(const ValueKey('settings-nickname')));
-      await _advance(tester, 8);
-      await tester.enterText(find.byKey(const ValueKey('nickname-field')), '');
-      await tester.tap(find.byKey(const ValueKey('nickname-save')));
-      await _advance(tester, 8);
-      expect(value().data, 'Not set — tap to add one');
-      expect(prefs.getString('user_nickname'), isNull);
+      expect(find.byKey(const ValueKey('settings-nickname')), findsNothing);
+      expect(find.text('Shira'), findsNothing);
+      // Feedback keeps its own button.
+      expect(find.byKey(const ValueKey('settings-feedback')), findsOneWidget);
     });
   });
 
   group('celebrations', () {
-    testWidgets('the card greets the user by name, or generically', (
-      tester,
-    ) async {
-      final named = await _prefs({'user_nickname': 'Shira'});
+    testWidgets('the card cheers without any name', (tester) async {
+      // Even an old stored nickname is never shown.
+      final prefs = await _prefs({'user_nickname': 'Shira'});
       await tester.pumpWidget(
         ProviderScope(
-          overrides: [sharedPreferencesProvider.overrideWithValue(named)],
-          child: testApp(
-            const Scaffold(body: CelebrationCard(message: 'Cube solved!')),
-          ),
-        ),
-      );
-      await tester.pumpAndSettle();
-      expect(find.text('Way to go, Shira!'), findsOneWidget);
-      expect(find.text('Cube solved!'), findsOneWidget);
-
-      final anonymous = await _prefs();
-      await tester.pumpWidget(
-        ProviderScope(
-          key: UniqueKey(),
-          overrides: [sharedPreferencesProvider.overrideWithValue(anonymous)],
+          overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
           child: testApp(
             const Scaffold(body: CelebrationCard(message: 'Cube solved!')),
           ),
@@ -143,13 +97,14 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Way to go!'), findsOneWidget);
+      expect(find.textContaining('Shira'), findsNothing);
+      expect(find.text('Cube solved!'), findsOneWidget);
     });
 
-    testWidgets('a new speed-timer PB floats a named celebration', (
+    testWidgets('a new speed-timer PB floats a celebration', (
       tester,
     ) async {
       final prefs = await _prefs({
-        'user_nickname': 'Shira',
         // One earlier 3x3 solve of 20 s.
         'timer_history_3':
             '[{"ms":20000,"s":"","at":${DateTime(2026, 11, 1).millisecondsSinceEpoch},"p":0}]',
@@ -180,7 +135,7 @@ void main() {
       await _advance(tester, 4);
 
       expect(find.byKey(const ValueKey('celebration-toast')), findsOneWidget);
-      expect(find.text('Way to go, Shira!'), findsOneWidget);
+      expect(find.text('Way to go!'), findsOneWidget);
       expect(find.text('New personal best!'), findsWidgets);
       await tester.pump(kCelebrationDuration);
       await _advance(tester, 4);

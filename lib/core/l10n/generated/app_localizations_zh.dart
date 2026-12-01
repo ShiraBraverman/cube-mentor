@@ -620,7 +620,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trackCfop => 'CFOP 入门';
 
   @override
-  String get trackTwoByTwo => '2×2 新手与 Ortega';
+  String get trackTwoByTwo => '2×2 新手入门';
 
   @override
   String get trackBigCubes => '高阶魔方：降阶与奇偶校验';
@@ -914,7 +914,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      '黄色朝上、绿色朝向你。先把四个白色棱块白色朝上围在黄色中心周围，像花瓣一样：这就是小花。然后把每片花瓣转到白色中心，让侧面颜色和旁边的中心块对上。';
+      '黄色朝上、绿色朝向你。先把四个白色棱块白色朝上围在黄色中心周围，像花瓣一样。然后把每一个转到白色中心，让侧面颜色和旁边的中心块对上。';
 
   @override
   String get stepCrossTop => '顶层的棱块';
@@ -1062,7 +1062,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stepPllUBody => '角块完成后，U 置换会轮换三个棱块。把已经完成的一面放在后面。';
 
   @override
-  String get lessonTwoFirst => '2×2 第一层';
+  String get lessonTwoFirst => '拼好白色面';
 
   @override
   String get lessonTwoFirstDesc => '拼出一面并让角块颜色相配。';
@@ -1082,10 +1082,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '和 3×3 的白色角块一样：把角块转到右前方空位上方再放进去，这里用 U R U\' R\'，或重复 R U R\' U\' 直到白色朝下。再和旁边的角块核对侧面颜色。';
 
   @override
-  String get lessonTwoOll => '调整顶面朝向';
+  String get lessonTwoOll => '把顶面变黄';
 
   @override
-  String get lessonTwoOllDesc => '用小鱼公式做 Ortega OLL。';
+  String get lessonTwoOllDesc => '翻过来，再用一个好玩的公式，直到顶面全黄。';
 
   @override
   String get stepTwoSune => '又是小鱼';
@@ -1095,10 +1095,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '数一数朝上的黄色贴纸。把唯一黄色朝上的角块放在左前方，做小鱼（R U R\' U R U2 R\'）。再数、再调整拿法；最多做三次小鱼，中间只转顶层。';
 
   @override
-  String get lessonTwoPbl => '调整两层位置';
+  String get lessonTwoPbl => '交换最后的角块';
 
   @override
-  String get lessonTwoPblDesc => '交换角块完成还原。';
+  String get lessonTwoPblDesc => '一个交换公式就能完成整个魔方。';
 
   @override
   String get stepTwoAdjacent => '相邻交换';
@@ -1279,7 +1279,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      '把白色棱块白色朝上转到顶层，围在黄色中心块周围：这就是小花。\n转动顶层，让一片花瓣的侧面颜色对准同色的中心块。\n把那一面转 180° 放下去，四片花瓣都这样做。';
+      '把白色棱块白色朝上转到顶层，像花瓣一样围在黄色中心块周围。\n转动顶层，让一片花瓣的侧面颜色对准同色的中心块。\n把那一面转 180° 放下去，四片花瓣都这样做。';
 
   @override
   String get introHoldCross => '整个步骤黄色中心朝上、白色中心朝下。对花瓣时转顶层，不要转整个魔方。';
@@ -2042,29 +2042,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsPrivacyAdsError => '无法打开隐私选项，请稍后重试。';
 
   @override
-  String get nicknamePromptTitle => '我们该怎么称呼你？';
-
-  @override
-  String get nicknamePromptBody => '每次还原成功，我们都会喊着你的名字为你喝彩。';
-
-  @override
-  String get nicknameHint => '你的名字或昵称';
-
-  @override
-  String get nicknameSave => '保存';
-
-  @override
-  String get settingsNickname => '你的名字';
-
-  @override
-  String get settingsNicknameNotSet => '未设置 — 点按添加';
-
-  @override
-  String celebrateNamed(String name) {
-    return '干得好，$name！';
-  }
-
-  @override
   String get celebrateAnon => '干得好！';
 
   @override
@@ -2082,9 +2059,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String fastSolveRatioTooltip(int limit) {
     return '任何打乱都能在 $limit 步以内还原';
   }
-
-  @override
-  String get patternsWatchVideo => '观看视频';
 
   @override
   String get patternsNotNow => '以后再说';
@@ -2252,20 +2226,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => '已锁定';
-
-  @override
-  String get unlockedLabel => '已解锁';
-
-  @override
-  String get bigCubeUnlockTitle => '还原高阶魔方';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return '你已用完 4×4–6×6 的免费还原次数。观看 1 个短视频，即可在接下来的 $hours 小时内还原高阶魔方。';
-  }
-
-  @override
   String get doubleTurnBadge => '转两次 · 180°';
 
   @override
@@ -2339,7 +2299,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lessonStagePractice => '实战';
 
   @override
-  String get lessonStageNext => '继续 / 自由';
+  String get lessonStageNext => '你做到了！';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -2925,29 +2885,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get celebrationContinue => '太棒了！';
 
   @override
-  String get rateTitle => '喜欢 CubeMentor 吗？';
-
-  @override
-  String get rateBody => '点按星星为你的体验评分。';
-
-  @override
-  String get rateFollowUpTitle => '体验变好了吗？';
-
-  @override
-  String get rateFollowUpBody => '你之前给了较低的评分。如果现在好些了，可以更新评分。';
-
-  @override
-  String get rateSend => '提交评分';
-
-  @override
-  String get rateThanksLow => '谢谢！我们会继续改进 CubeMentor。';
-
-  @override
-  String rateStars(int count) {
-    return '$count 颗星';
-  }
-
-  @override
   String get homePlay3d => '3D 畅玩';
 
   @override
@@ -3234,7 +3171,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      '在 CubeMentor 中每观看一个视频，你就会升一级，并揭开魔方的下一个秘密。你能收集多少个？';
+      '在 CubeMentor 中每完整看完一个视频，就会揭开一个新的魔方秘密。你能发现多少个？';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3667,6 +3604,55 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '第 $count / $total 次';
+  }
+
+  @override
+  String get coachMessyBottom => '底层看起来乱了？别停，它会自己恢复！';
+
+  @override
+  String get coachYellowDone => '黄色面完成！';
+
+  @override
+  String get matchCheckTitle => '你手里的魔方也是这样吗？';
+
+  @override
+  String get matchCheckYes => '是的！';
+
+  @override
+  String get matchCheckAgain => '再演示一次';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return '真实还原 第 $number / $total 次';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return '每真实还原一次就点亮一颗星：$count/$total';
+  }
+
+  @override
+  String get challengeAllDone => '5 次全部完成！你是真正的魔方玩家！';
+
+  @override
+  String get holdFlipYellowTitle => '把黄色翻到上面';
+
+  @override
+  String get holdFlipYellowBody => '转动整个魔方，让黄色中心朝上、白色朝下。像在学院里一样，整个还原过程都这样拿着。';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => '已发现的秘密';
+
+  @override
+  String get stepTwoFlip => '翻过来';
+
+  @override
+  String get stepTwoFlipBody =>
+      '白色面完成了！把魔方翻过来：白色朝下，黄色朝上。现在数一数黄色朝上的角块：0 个、1 个或 2 个。接下来学一个好玩的公式，把它们全变成黄色。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -4284,7 +4270,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get trackCfop => 'CFOP 入門';
 
   @override
-  String get trackTwoByTwo => '2×2 新手與 Ortega';
+  String get trackTwoByTwo => '2×2 新手入門';
 
   @override
   String get trackBigCubes => '高階方塊：降階與 Parity';
@@ -4577,7 +4563,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get stepCrossGoalBody =>
-      '黃色朝上、綠色朝向你。先把四個白色邊塊白色朝上圍在黃色中心旁邊，像花瓣一樣：這就是黃色小花。再把每片花瓣降到白色中心，讓側面顏色和旁邊的中心塊對齊。';
+      '黃色朝上、綠色朝向你。先把四個白色邊塊白色朝上圍在黃色中心旁邊，像花瓣一樣。再把每一個降到白色中心，讓側面顏色和旁邊的中心塊對齊。';
 
   @override
   String get stepCrossTop => '頂層的邊塊';
@@ -4725,7 +4711,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get stepPllUBody => '角塊完成後，U-perm 會循環三個邊塊。把已完成的那一側放在後面。';
 
   @override
-  String get lessonTwoFirst => '2×2 第一層';
+  String get lessonTwoFirst => '拼好白色面';
 
   @override
   String get lessonTwoFirstDesc => '用相符的角塊拼出一面。';
@@ -4745,10 +4731,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '和 3×3 的白色角塊一樣：把角塊轉到右前方空位上方再放進去，這裡用 U R U\' R\'，或重複 R U R\' U\' 直到白色朝下。再和旁邊的角塊核對側面顏色。';
 
   @override
-  String get lessonTwoOll => '調整頂面方向';
+  String get lessonTwoOll => '把頂面變黃';
 
   @override
-  String get lessonTwoOllDesc => '用 Sune 做 Ortega OLL。';
+  String get lessonTwoOllDesc => '翻過來，再用一個好玩的公式，直到頂面全黃。';
 
   @override
   String get stepTwoSune => '又是 Sune';
@@ -4758,10 +4744,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '數一數朝上的黃色貼紙。把唯一黃色朝上的角塊放在左前方，做小魚（R U R\' U R U2 R\'）。再數、再調整拿法；最多做三次小魚，中間只轉頂層。';
 
   @override
-  String get lessonTwoPbl => '兩層同時歸位';
+  String get lessonTwoPbl => '交換最後的角塊';
 
   @override
-  String get lessonTwoPblDesc => '交換角塊完成。';
+  String get lessonTwoPblDesc => '一個交換公式就能完成整個方塊。';
 
   @override
   String get stepTwoAdjacent => '相鄰交換';
@@ -4942,7 +4928,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get introHowCross =>
-      '把白色邊塊白色朝上轉到頂層，圍在黃色中心塊旁邊：這就是黃色小花。\n轉動頂層，讓一片花瓣的側面顏色對準同色的中心塊。\n把那一面轉 2 次讓花瓣降下去，四片都這樣做。';
+      '把白色邊塊白色朝上轉到頂層，像花瓣一樣圍在黃色中心塊旁邊。\n轉動頂層，讓一片花瓣的側面顏色對準同色的中心塊。\n把那一面轉 2 次讓花瓣降下去，四片都這樣做。';
 
   @override
   String get introHoldCross => '整個步驟黃色中心朝上、白色中心朝下。對花瓣時轉頂層，不要轉整顆方塊。';
@@ -5710,29 +5696,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settingsPrivacyAdsError => '無法開啟隱私權選項。請稍後再試。';
 
   @override
-  String get nicknamePromptTitle => '我們該怎麼稱呼你？';
-
-  @override
-  String get nicknamePromptBody => '每次你復原方塊時，我們都會叫著你的名字為你喝采。';
-
-  @override
-  String get nicknameHint => '你的名字或暱稱';
-
-  @override
-  String get nicknameSave => '儲存';
-
-  @override
-  String get settingsNickname => '你的名字';
-
-  @override
-  String get settingsNicknameNotSet => '尚未設定——點一下新增';
-
-  @override
-  String celebrateNamed(String name) {
-    return '太棒了，$name！';
-  }
-
-  @override
   String get celebrateAnon => '太棒了！';
 
   @override
@@ -5760,9 +5723,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
-
-  @override
-  String get patternsWatchVideo => '觀看影片';
 
   @override
   String get patternsNotNow => '稍後再說';
@@ -5930,20 +5890,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get lockedLabel => '已鎖定';
-
-  @override
-  String get unlockedLabel => '已解鎖';
-
-  @override
-  String get bigCubeUnlockTitle => '解開高階方塊';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return '你已用完 4×4–6×6 的免費解法次數。觀看 1 支短片，即可在接下來的 $hours 小時內解開高階方塊。';
-  }
-
-  @override
   String get doubleTurnBadge => '轉兩次 · 180°';
 
   @override
@@ -6017,7 +5963,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get lessonStagePractice => '實戰';
 
   @override
-  String get lessonStageNext => '繼續 / 自由';
+  String get lessonStageNext => '你做到了！';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -6603,29 +6549,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get celebrationContinue => '太棒了！';
 
   @override
-  String get rateTitle => '喜歡 CubeMentor 嗎？';
-
-  @override
-  String get rateBody => '點按星星為你的體驗評分。';
-
-  @override
-  String get rateFollowUpTitle => '體驗變好了嗎？';
-
-  @override
-  String get rateFollowUpBody => '你之前給了較低的評分。如果現在好些了，可以更新評分。';
-
-  @override
-  String get rateSend => '送出評分';
-
-  @override
-  String get rateThanksLow => '謝謝！我們會持續改進 CubeMentor。';
-
-  @override
-  String rateStars(int count) {
-    return '$count 顆星';
-  }
-
-  @override
   String get homePlay3d => '3D 暢玩';
 
   @override
@@ -6912,7 +6835,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get cubeSecretsExplainer =>
-      '在 CubeMentor 中每觀看一部影片，你就會升一級，並揭開魔術方塊的下一個祕密。你能收集多少個？';
+      '在 CubeMentor 中每完整看完一部影片，就會揭開一個新的魔術方塊祕密。你能發現多少個？';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -7345,4 +7268,53 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '第 $count / $total 次';
+  }
+
+  @override
+  String get coachMessyBottom => '底層看起來亂了？別停，它會自己復原！';
+
+  @override
+  String get coachYellowDone => '黃色面完成！';
+
+  @override
+  String get matchCheckTitle => '你手上的方塊也是這樣嗎？';
+
+  @override
+  String get matchCheckYes => '是的！';
+
+  @override
+  String get matchCheckAgain => '再示範一次';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return '真實還原 第 $number / $total 次';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return '每真實還原一次就點亮一顆星：$count/$total';
+  }
+
+  @override
+  String get challengeAllDone => '5 次全部完成！你是真正的方塊高手！';
+
+  @override
+  String get holdFlipYellowTitle => '把黃色翻到上面';
+
+  @override
+  String get holdFlipYellowBody => '轉動整個方塊，讓黃色中心朝上、白色朝下。像在學院裡一樣，整個還原過程都這樣拿著。';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => '已發現的祕密';
+
+  @override
+  String get stepTwoFlip => '翻過來';
+
+  @override
+  String get stepTwoFlipBody =>
+      '白色面完成了！把方塊翻過來：白色朝下，黃色朝上。現在數一數黃色朝上的角塊：0 個、1 個或 2 個。接下來學一個好玩的公式，把它們全變成黃色。';
 }

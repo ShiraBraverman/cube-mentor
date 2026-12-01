@@ -69,19 +69,18 @@ Regenerate the icon and feature graphic with
 Cube Solver 3x3 – CubeMentor
 ```
 
-**Short description** (75/80)
+**Short description** (76/80)
 
 ```text
-Scan & solve 2x2 to 6x6 cubes in 3D. Learn how to solve a 3x3 step by step!
+Magic cube & puzzle cube solver: scan, solve in 3D, learn. Speed cube timer!
 ```
 
-**Full description** (3145/4000)
+**Full description** (3057/4000)
 
 ```text
-Learn how to solve a 3x3 cube, or get any scrambled cube solved in seconds. CubeMentor scans your cube with the camera, finds the solution and walks you through every turn on a smooth 3D cube with clear arrows. It works for 2x2, 3x3, 4x4, 5x5 and 6x6.
+Scan your cube → see every turn in 3D → solved in seconds.
 
-FIRST 24 HOURS: EVERYTHING FREE, ZERO ADS
-Install today and every feature, lesson and pattern is open, with no ads at all, for your whole first day.
+Learn how to solve a 3x3 cube, or get any scrambled cube solved in seconds. CubeMentor scans your cube with the camera, finds the solution and walks you through every turn on a smooth 3D cube with clear arrows. It works for 2x2, 3x3, 4x4, 5x5 and 6x6.
 
 SCAN ANY CUBE WITH YOUR CAMERA
 • Hold each face up to the on-screen grid: smart color detection reads every sticker right on your phone, even in tricky lighting
@@ -123,7 +122,7 @@ English, Hebrew, Arabic, Spanish, Portuguese (Brazil and Portugal), French, Germ
 
 Whether you want to solve your very first 3x3 cube or speed up your 5x5, CubeMentor is the cube coach in your pocket.
 
-CubeMentor is free with ads. Scanning and 3x3 solving are never locked; after your first free big-cube solve, 4x4 to 6x6 solving unlocks with a short video.
+CubeMentor is free with ads: a small banner and, now and then, a short ad between lessons, patterns or solves. Scanning, solving and lessons are never locked.
 ```
 
 <a id="he"></a>
@@ -136,19 +135,18 @@ CubeMentor is free with ads. Scanning and 3x3 solving are never locked; after yo
 פותר קובייה 3x3 – CubeMentor
 ```
 
-**Short description** (72/80)
+**Short description** (75/80)
 
 ```text
-סורקים ופותרים קוביות 2x2 עד 6x6 בתלת־ממד ולומדים לפתור 3x3 צעד אחר צעד!
+פותר קובייה הונגרית וקוביית פאזל: סורקים ופותרים בתלת־ממד. טיימר ספיד קיוב!
 ```
 
-**Full description** (2716/4000)
+**Full description** (2632/4000)
 
 ```text
-לומדים איך פותרים קובייה 3x3, או מקבלים פתרון לכל קובייה מעורבבת תוך שניות. CubeMentor סורקת את הקובייה במצלמה, מוצאת את הפתרון ומלווה אתכם בכל סיבוב על קובייה תלת־ממדית חלקה עם חצים ברורים. מתאים ל־2x2, 3x3, 4x4, 5x5 ו־6x6.
+סורקים את הקובייה ← רואים כל סיבוב בתלת־ממד ← פתורה תוך שניות.
 
-24 השעות הראשונות: הכול חינם, בלי פרסומות
-מתקינים היום וכל התכונות, השיעורים והדוגמאות פתוחים, בלי אף פרסומת, במשך כל היום הראשון.
+לומדים איך פותרים קובייה 3x3, או מקבלים פתרון לכל קובייה מעורבבת תוך שניות. CubeMentor סורקת את הקובייה במצלמה, מוצאת את הפתרון ומלווה אתכם בכל סיבוב על קובייה תלת־ממדית חלקה עם חצים ברורים. מתאים ל־2x2, 3x3, 4x4, 5x5 ו־6x6.
 
 סורקים כל קובייה במצלמה
 • מציגים כל פאה מול הרשת שעל המסך: זיהוי הצבעים החכם קורא כל מדבקה ישירות בטלפון, גם בתאורה מאתגרת
@@ -190,7 +188,7 @@ CubeMentor is free with ads. Scanning and 3x3 solving are never locked; after yo
 
 בין אם אתם רוצים לפתור את קוביית ה־3x3 הראשונה שלכם ובין אם להאיץ את ה־5x5, CubeMentor היא מאמנת הקובייה שבכיס שלכם.
 
-CubeMentor חינמית עם פרסומות. סריקה ופתרון 3x3 אף פעם לא נעולים; אחרי הפתרון החינמי הראשון של קובייה גדולה, פתרון 4x4 עד 6x6 נפתח בצפייה בסרטון קצר.
+CubeMentor חינמית עם פרסומות: באנר קטן ומדי פעם פרסומת קצרה בין שיעורים, דוגמאות או פתרונות. סריקה, פתרון ושיעורים אף פעם לא נעולים.
 ```
 
 <a id="es"></a>
@@ -203,19 +201,18 @@ CubeMentor חינמית עם פרסומות. סריקה ופתרון 3x3 אף פ
 Resolver Cubo 3x3 – CubeMentor
 ```
 
-**Short description** (73/80)
+**Short description** (80/80)
 
 ```text
-Escanea y resuelve cubos de 2x2 a 6x6 en 3D. ¡Aprende el 3x3 paso a paso!
+Cubo mágico y cubo puzzle: escanea, resuelve en 3D y aprende. ¡Timer speed cube!
 ```
 
-**Full description** (3465/4000)
+**Full description** (3350/4000)
 
 ```text
-Aprende cómo resolver un cubo 3x3 o resuelve cualquier cubo desordenado en segundos. CubeMentor escanea tu cubo con la cámara, encuentra la solución y te guía en cada giro sobre un cubo 3D fluido con flechas claras. Funciona con 2x2, 3x3, 4x4, 5x5 y 6x6.
+Escanea tu cubo → mira cada giro en 3D → resuelto en segundos.
 
-PRIMERAS 24 HORAS: TODO GRATIS, CERO ANUNCIOS
-Instálalo hoy y todas las funciones, lecciones y patrones estarán abiertos, sin ningún anuncio, durante todo tu primer día.
+Aprende cómo resolver un cubo 3x3 o resuelve cualquier cubo desordenado en segundos. CubeMentor escanea tu cubo con la cámara, encuentra la solución y te guía en cada giro sobre un cubo 3D fluido con flechas claras. Funciona con 2x2, 3x3, 4x4, 5x5 y 6x6.
 
 ESCANEA CUALQUIER CUBO CON LA CÁMARA
 • Coloca cada cara frente a la cuadrícula de la pantalla: la detección inteligente de colores lee cada pegatina en tu propio teléfono, incluso con poca luz
@@ -257,7 +254,7 @@ Español, inglés, hebreo, árabe, portugués (Brasil y Portugal), francés, ale
 
 Tanto si quieres resolver tu primer cubo 3x3 como si buscas bajar tu tiempo en el 5x5, CubeMentor es el entrenador de cubos que llevas en el bolsillo.
 
-CubeMentor es gratis con anuncios. Escanear y resolver el 3x3 nunca se bloquea; tras tu primera solución gratuita de un cubo grande, resolver de 4x4 a 6x6 se desbloquea con un vídeo corto.
+CubeMentor es gratis con anuncios: un pequeño banner y, de vez en cuando, un anuncio breve entre lecciones, patrones o resoluciones. Escanear, resolver y aprender nunca se bloquea.
 ```
 
 <a id="pt"></a>
@@ -273,12 +270,14 @@ CubeMentor: Resolver o cubo
 **Short description** (75/80)
 
 ```text
-Digitaliza o cubo com a câmara e resolve do 2x2 ao 6x6 passo a passo em 3D.
+Cubo mágico e cubo puzzle: digitaliza, resolve em 3D e aprende. Speed cube!
 ```
 
-**Full description** (1481/4000)
+**Full description** (1519/4000)
 
 ```text
+Digitaliza o teu cubo → vê cada rotação em 3D → resolvido em segundos.
+
 Ficaste preso num cubo baralhado? Aponta a câmara e o CubeMentor mostra-te exatamente como o resolver, rotação a rotação.
 
 DIGITALIZAÇÃO INSTANTÂNEA
@@ -305,7 +304,7 @@ Xadrez, cubo dentro do cubo e muito mais, no cubo 3D.
 21 IDIOMAS, RESOLUÇÃO OFFLINE
 Sem conta, sem registo e sem internet para digitalizar e resolver. Esquemas de cores ocidental e japonês.
 
-O CubeMentor é gratuito com anúncios, e nas primeiras 24 horas é tudo grátis e sem anúncios. A digitalização e a resolução do 3x3 nunca ficam bloqueadas; a resolução de cubos grandes (4x4 a 6x6) desbloqueia-se com um vídeo curto.
+O CubeMentor é gratuito com anúncios: um pequeno banner e, de vez em quando, um anúncio curto entre lições, padrões ou resoluções. A digitalização, a resolução e as lições nunca ficam bloqueadas.
 ```
 
 <a id="pt-br"></a>
@@ -318,19 +317,18 @@ O CubeMentor é gratuito com anúncios, e nas primeiras 24 horas é tudo grátis
 Resolver Cubo 3x3 – CubeMentor
 ```
 
-**Short description** (70/80)
+**Short description** (77/80)
 
 ```text
-Escaneie e resolva cubos 2x2 a 6x6 em 3D. Aprenda o 3x3 passo a passo!
+Cubo mágico e cubo quebra-cabeça: escaneie e resolva em 3D. Timer speed cube!
 ```
 
-**Full description** (3306/4000)
+**Full description** (3196/4000)
 
 ```text
-Aprenda como montar o cubo 3x3 ou resolva qualquer cubo embaralhado em segundos. O CubeMentor escaneia seu cubo com a câmera, encontra a solução e guia você em cada giro num cubo 3D suave com setas claras. Funciona com 2x2, 3x3, 4x4, 5x5 e 6x6.
+Escaneie seu cubo → veja cada giro em 3D → resolvido em segundos.
 
-PRIMEIRAS 24 HORAS: TUDO GRÁTIS, ZERO ANÚNCIOS
-Instale hoje e todos os recursos, aulas e padrões ficam liberados, sem nenhum anúncio, durante todo o seu primeiro dia.
+Aprenda como montar o cubo 3x3 ou resolva qualquer cubo embaralhado em segundos. O CubeMentor escaneia seu cubo com a câmera, encontra a solução e guia você em cada giro num cubo 3D suave com setas claras. Funciona com 2x2, 3x3, 4x4, 5x5 e 6x6.
 
 ESCANEIE QUALQUER CUBO COM A CÂMERA
 • Mostre cada face para a grade na tela: a detecção inteligente de cores lê cada adesivo no próprio celular, mesmo com pouca luz
@@ -372,7 +370,7 @@ Português (Brasil e Portugal), inglês, espanhol, hebraico, árabe, francês, a
 
 Seja para montar seu primeiro cubo 3x3 ou para baixar seu tempo no 5x5, o CubeMentor é o treinador de cubo no seu bolso.
 
-O CubeMentor é grátis com anúncios. Escanear e resolver o 3x3 nunca fica bloqueado; depois da sua primeira solução grátis de cubo grande, resolver do 4x4 ao 6x6 é liberado com um vídeo curto.
+O CubeMentor é gratuito com anúncios: um pequeno banner e, de vez em quando, um anúncio curto entre lições, padrões ou resoluções. Escanear, resolver e aprender nunca fica bloqueado.
 ```
 
 <a id="id"></a>
@@ -385,19 +383,18 @@ O CubeMentor é grátis com anúncios. Escanear e resolver o 3x3 nunca fica bloq
 Pemecah Kubus 3x3 – CubeMentor
 ```
 
-**Short description** (74/80)
+**Short description** (77/80)
 
 ```text
-Pindai & selesaikan kubus 2x2–6x6 di 3D. Belajar 3x3 langkah demi langkah!
+Kubus ajaib & puzzle cube: pindai, selesaikan dalam 3D. Ada timer speed cube!
 ```
 
-**Full description** (3365/4000)
+**Full description** (3273/4000)
 
 ```text
-Belajar cara menyelesaikan kubus 3x3, atau selesaikan kubus acak apa pun dalam hitungan detik. CubeMentor memindai kubusmu dengan kamera, menemukan solusinya, lalu memandu setiap putaran di kubus 3D yang mulus dengan panah yang jelas. Mendukung 2x2, 3x3, 4x4, 5x5, dan 6x6.
+Pindai kubusmu → lihat setiap putaran dalam 3D → selesai dalam hitungan detik.
 
-24 JAM PERTAMA: SEMUA GRATIS, TANPA IKLAN
-Pasang hari ini dan semua fitur, pelajaran, dan pola terbuka tanpa iklan sama sekali sepanjang hari pertamamu.
+Belajar cara menyelesaikan kubus 3x3, atau selesaikan kubus acak apa pun dalam hitungan detik. CubeMentor memindai kubusmu dengan kamera, menemukan solusinya, lalu memandu setiap putaran di kubus 3D yang mulus dengan panah yang jelas. Mendukung 2x2, 3x3, 4x4, 5x5, dan 6x6.
 
 PINDAI KUBUS APA PUN DENGAN KAMERA
 • Hadapkan setiap sisi ke kisi di layar: deteksi warna pintar membaca setiap stiker langsung di ponselmu, bahkan saat cahaya kurang bagus
@@ -439,7 +436,7 @@ Indonesia, Inggris, Ibrani, Arab, Spanyol, Portugis (Brasil dan Portugal), Pranc
 
 Entah kamu ingin menyelesaikan kubus 3x3 pertamamu atau mempercepat waktu 5x5, CubeMentor adalah pelatih kubus di sakumu.
 
-CubeMentor gratis dengan iklan. Memindai dan menyelesaikan 3x3 tidak pernah dikunci; setelah solusi kubus besar gratis pertamamu, penyelesaian 4x4 hingga 6x6 terbuka dengan menonton video singkat.
+CubeMentor gratis dengan iklan: banner kecil dan sesekali iklan singkat di antara pelajaran, pola, atau penyelesaian. Memindai, menyelesaikan, dan pelajaran tidak pernah dikunci.
 ```
 
 <a id="hi"></a>
@@ -452,19 +449,18 @@ CubeMentor gratis dengan iklan. Memindai dan menyelesaikan 3x3 tidak pernah diku
 क्यूब सॉल्वर 3x3 – CubeMentor
 ```
 
-**Short description** (76/80)
+**Short description** (79/80)
 
 ```text
-2x2 से 6x6 क्यूब स्कैन करें, 3D में हल करें और 3x3 हल करना कदम-दर-कदम सीखें!
+मैजिक क्यूब व पज़ल क्यूब: स्कैन करें, 3D में हल करें, सीखें। स्पीड क्यूब टाइमर!
 ```
 
-**Full description** (2891/4000)
+**Full description** (2813/4000)
 
 ```text
-3x3 क्यूब हल करना सीखें, या किसी भी उलझे हुए क्यूब को सेकंडों में हल करें। CubeMentor कैमरे से आपका क्यूब स्कैन करता है, हल ढूँढता है और साफ़ तीरों वाले स्मूद 3D क्यूब पर हर घुमाव में आपका साथ देता है। 2x2, 3x3, 4x4, 5x5 और 6x6 के लिए।
+अपना क्यूब स्कैन करें → हर चाल 3D में देखें → सेकंडों में हल।
 
-पहले 24 घंटे: सब कुछ मुफ़्त, कोई विज्ञापन नहीं
-आज इंस्टॉल करें और पूरे पहले दिन हर फ़ीचर, पाठ और पैटर्न बिना किसी विज्ञापन के खुला रहेगा।
+3x3 क्यूब हल करना सीखें, या किसी भी उलझे हुए क्यूब को सेकंडों में हल करें। CubeMentor कैमरे से आपका क्यूब स्कैन करता है, हल ढूँढता है और साफ़ तीरों वाले स्मूद 3D क्यूब पर हर घुमाव में आपका साथ देता है। 2x2, 3x3, 4x4, 5x5 और 6x6 के लिए।
 
 कैमरे से कोई भी क्यूब स्कैन करें
 • हर फ़ेस को स्क्रीन की ग्रिड के सामने रखें: स्मार्ट रंग पहचान हर स्टिकर को सीधे आपके फ़ोन पर पढ़ती है, कम रोशनी में भी
@@ -506,7 +502,7 @@ CubeMentor gratis dengan iklan. Memindai dan menyelesaikan 3x3 tidak pernah diku
 
 चाहे आप अपना पहला 3x3 क्यूब हल करना चाहते हों या 5x5 पर समय घटाना, CubeMentor आपकी जेब में आपका क्यूब कोच है।
 
-CubeMentor विज्ञापनों के साथ मुफ़्त है। स्कैन और 3x3 हल कभी लॉक नहीं होते; बड़े क्यूब के पहले मुफ़्त हल के बाद, 4x4 से 6x6 हल एक छोटा वीडियो देखकर खुलता है।
+CubeMentor विज्ञापनों के साथ मुफ़्त है: एक छोटा बैनर और कभी-कभी पाठों, पैटर्न या हल के बीच एक छोटा विज्ञापन। स्कैन करना, हल करना और पाठ कभी लॉक नहीं होते।
 ```
 
 <a id="fil"></a>
@@ -519,15 +515,17 @@ CubeMentor विज्ञापनों के साथ मुफ़्त �
 CubeMentor: Cube Solver
 ```
 
-**Short description** (73/80)
+**Short description** (78/80)
 
 ```text
-I-scan ang cube gamit ang camera at lutasin ang 2x2 hanggang 6x6 nang 3D.
+Magic cube at puzzle cube solver: i-scan, lutasin sa 3D. May speed cube timer!
 ```
 
-**Full description** (1543/4000)
+**Full description** (1597/4000)
 
 ```text
+I-scan ang iyong cube → makita ang bawat ikot sa 3D → lutas sa ilang segundo.
+
 Naiipit sa magulong cube? Itutok ang camera at ipapakita ng CubeMentor kung paano ito lutasin, isang ikot bawat hakbang.
 
 MABILIS NA CAMERA SCAN
@@ -554,7 +552,7 @@ Checkerboard, cube-in-cube at iba pa, sa 3D cube.
 21 WIKA, OFFLINE NA PAGLUTAS
 Walang account, walang sign-up, walang internet na kailangan para mag-scan at lumutas. May Western at Japanese na color scheme.
 
-Libre ang CubeMentor na may ads, at libre at walang ads ang lahat sa unang 24 oras. Hindi kailanman naka-lock ang pag-scan at paglutas ng 3x3; nabubuksan ang paglutas ng malalaking cube (4x4 hanggang 6x6) sa isang maikling video.
+Libre ang CubeMentor na may ads: isang maliit na banner at, paminsan-minsan, isang maikling ad sa pagitan ng mga aralin, pattern o paglutas. Hindi kailanman naka-lock ang pag-scan, paglutas at mga aralin.
 ```
 
 <a id="ar"></a>
@@ -567,19 +565,18 @@ Libre ang CubeMentor na may ads, at libre at walang ads ang lahat sa unang 24 or
 حل المكعب 3x3 – CubeMentor
 ```
 
-**Short description** (76/80)
+**Short description** (73/80)
 
 ```text
-امسح وحلّ مكعبات 2x2 حتى 6x6 بتقنية ثلاثية الأبعاد وتعلّم حل 3x3 خطوة بخطوة!
+حلّال المكعب السحري ومكعب الألغاز: امسح وحلّ بتقنية 3D. مؤقت مكعب السرعة!
 ```
 
-**Full description** (2709/4000)
+**Full description** (2653/4000)
 
 ```text
-تعلّم طريقة حل مكعب 3x3، أو احصل على حل أي مكعب مبعثر خلال ثوانٍ. يمسح CubeMentor مكعبك بالكاميرا ويجد الحل ويرشدك في كل دورة على مكعب ثلاثي الأبعاد سلس مع أسهم واضحة. يدعم 2x2 و3x3 و4x4 و5x5 و6x6.
+امسح مكعبك ← شاهد كل حركة بتقنية ثلاثية الأبعاد ← يُحل في ثوانٍ.
 
-أول 24 ساعة: كل شيء مجاني وبلا إعلانات
-ثبّت التطبيق اليوم وستكون كل الميزات والدروس والأنماط مفتوحة دون أي إعلان طوال يومك الأول.
+تعلّم طريقة حل مكعب 3x3، أو احصل على حل أي مكعب مبعثر خلال ثوانٍ. يمسح CubeMentor مكعبك بالكاميرا ويجد الحل ويرشدك في كل دورة على مكعب ثلاثي الأبعاد سلس مع أسهم واضحة. يدعم 2x2 و3x3 و4x4 و5x5 و6x6.
 
 امسح أي مكعب بالكاميرا
 • وجّه كل وجه نحو الشبكة على الشاشة: يقرأ الكشف الذكي عن الألوان كل ملصق على هاتفك مباشرة، حتى في الإضاءة الصعبة
@@ -621,7 +618,7 @@ Libre ang CubeMentor na may ads, at libre at walang ads ang lahat sa unang 24 or
 
 سواء أردت حل أول مكعب 3x3 أو تسريع زمنك على 5x5، فإن CubeMentor هو مدرّب المكعب في جيبك.
 
-CubeMentor مجاني مع إعلانات. المسح وحل 3x3 لا يُقفلان أبدًا؛ وبعد أول حل مجاني لمكعب كبير، يُفتح حل 4x4 حتى 6x6 بمشاهدة فيديو قصير.
+CubeMentor مجاني مع إعلانات: شريط إعلاني صغير، وإعلان قصير بين حين وآخر بين الدروس أو الأنماط أو الحلول. المسح والحل والدروس لا تُقفل أبدًا.
 ```
 
 <a id="fr"></a>
@@ -637,12 +634,14 @@ CubeMentor : Solveur de cube
 **Short description** (76/80)
 
 ```text
-Scannez votre cube avec la caméra et résolvez du 2x2 au 6x6 pas à pas en 3D.
+Cube magique, cube casse-tête : scannez, résolvez en 3D. Chrono speed cube !
 ```
 
-**Full description** (1632/4000)
+**Full description** (1683/4000)
 
 ```text
+Scannez votre cube → voyez chaque mouvement en 3D → résolu en quelques secondes.
+
 Bloqué sur un cube mélangé ? Pointez la caméra et CubeMentor vous montre exactement comment le résoudre, mouvement par mouvement.
 
 SCAN INSTANTANÉ À LA CAMÉRA
@@ -669,7 +668,7 @@ Damier, cube dans le cube et bien d'autres, sur le cube 3D.
 21 LANGUES, RÉSOLUTION HORS LIGNE
 Aucun compte, aucune inscription, pas besoin d'internet pour scanner et résoudre. Schémas de couleurs occidental et japonais.
 
-CubeMentor est gratuit avec publicités, et tout est gratuit et sans publicité pendant les 24 premières heures. Le scan et la résolution du 3x3 ne sont jamais bloqués ; la résolution des grands cubes (4x4 à 6x6) se débloque avec une courte vidéo.
+CubeMentor est gratuit avec publicités : une petite bannière et, de temps en temps, une courte publicité entre les leçons, les motifs ou les résolutions. Le scan, la résolution et les leçons ne sont jamais bloqués.
 ```
 
 <a id="de"></a>
@@ -682,15 +681,17 @@ CubeMentor est gratuit avec publicités, et tout est gratuit et sans publicité 
 CubeMentor: Würfel-Löser
 ```
 
-**Short description** (77/80)
+**Short description** (75/80)
 
 ```text
-Scanne deinen Würfel mit der Kamera und löse 2x2 bis 6x6 Schritt für Schritt.
+Zauberwürfel & Puzzle-Würfel lösen: scannen, in 3D lösen. Speed-Cube-Timer!
 ```
 
-**Full description** (1511/4000)
+**Full description** (1529/4000)
 
 ```text
+Würfel scannen → jede Drehung in 3D sehen → in Sekunden gelöst.
+
 Hängst du an einem verdrehten Würfel fest? Richte die Kamera darauf und CubeMentor zeigt dir genau, wie du ihn löst – Zug für Zug.
 
 SOFORT-SCAN MIT DER KAMERA
@@ -717,7 +718,7 @@ Schachbrett, Würfel im Würfel und mehr – auf dem 3D-Würfel.
 21 SPRACHEN, LÖSEN OHNE INTERNET
 Kein Konto, keine Anmeldung, kein Internet zum Scannen und Lösen nötig. Westliches und japanisches Farbschema.
 
-CubeMentor ist kostenlos mit Werbung, und in den ersten 24 Stunden ist alles gratis und werbefrei. Scannen und das Lösen des 3x3 sind nie gesperrt; das Lösen großer Würfel (4x4 bis 6x6) schaltest du mit einem kurzen Video frei.
+CubeMentor ist kostenlos mit Werbung: ein kleines Banner und ab und zu eine kurze Anzeige zwischen Lektionen, Mustern oder Lösungen. Scannen, Lösen und Lektionen sind nie gesperrt.
 ```
 
 <a id="ru"></a>
@@ -730,19 +731,18 @@ CubeMentor ist kostenlos mit Werbung, und in den ersten 24 Stunden ist alles gra
 Сборка кубика 3x3 – CubeMentor
 ```
 
-**Short description** (76/80)
+**Short description** (74/80)
 
 ```text
-Сканируйте и собирайте кубики 2x2–6x6 в 3D. Научитесь собирать 3x3 по шагам!
+Магический кубик и кубик-головоломка: скан и сборка в 3D. Таймер спидкуба!
 ```
 
-**Full description** (3225/4000)
+**Full description** (3149/4000)
 
 ```text
-Узнайте, как собрать кубик 3x3, или соберите любой запутанный кубик за секунды. CubeMentor сканирует кубик камерой, находит решение и ведёт вас по каждому повороту на плавном 3D-кубике с понятными стрелками. Подходит для 2x2, 3x3, 4x4, 5x5 и 6x6.
+Отсканируйте кубик → смотрите каждый поворот в 3D → собран за секунды.
 
-ПЕРВЫЕ 24 ЧАСА: ВСЁ БЕСПЛАТНО И БЕЗ РЕКЛАМЫ
-Установите сегодня, и весь первый день все функции, уроки и узоры открыты без единой рекламы.
+Узнайте, как собрать кубик 3x3, или соберите любой запутанный кубик за секунды. CubeMentor сканирует кубик камерой, находит решение и ведёт вас по каждому повороту на плавном 3D-кубике с понятными стрелками. Подходит для 2x2, 3x3, 4x4, 5x5 и 6x6.
 
 СКАНИРУЙТЕ ЛЮБОЙ КУБИК КАМЕРОЙ
 • Покажите каждую грань сетке на экране: умное распознавание цветов считывает каждую наклейку прямо на телефоне, даже при неудобном освещении
@@ -784,7 +784,7 @@ CubeMentor ist kostenlos mit Werbung, und in den ersten 24 Stunden ist alles gra
 
 Хотите собрать свой первый кубик 3x3 или ускорить сборку 5x5? CubeMentor — тренер по кубику у вас в кармане.
 
-CubeMentor бесплатен и содержит рекламу. Сканирование и сборка 3x3 никогда не блокируются; после первой бесплатной сборки большого кубика решатель 4x4–6x6 открывается коротким видео.
+CubeMentor бесплатен и содержит рекламу: небольшой баннер и иногда короткая реклама между уроками, узорами или сборками. Сканирование, сборка и уроки никогда не блокируются.
 ```
 
 <a id="pl"></a>
@@ -797,15 +797,17 @@ CubeMentor бесплатен и содержит рекламу. Сканиро
 CubeMentor: Układanie kostki
 ```
 
-**Short description** (65/80)
+**Short description** (74/80)
 
 ```text
-Zeskanuj kostkę aparatem i ułóż od 2x2 do 6x6 krok po kroku w 3D.
+Magiczna kostka i kostka logiczna: skanuj, układaj w 3D. Timer speed cube!
 ```
 
-**Full description** (1465/4000)
+**Full description** (1490/4000)
 
 ```text
+Zeskanuj kostkę → zobacz każdy ruch w 3D → ułożona w kilka sekund.
+
 Utknąłeś na pomieszanej kostce? Skieruj na nią aparat, a CubeMentor pokaże ci dokładnie, jak ją ułożyć, ruch po ruchu.
 
 BŁYSKAWICZNE SKANOWANIE
@@ -832,7 +834,7 @@ Szachownica, kostka w kostce i wiele więcej na kostce 3D.
 21 JĘZYKÓW, UKŁADANIE OFFLINE
 Bez konta, bez rejestracji i bez internetu do skanowania i układania. Zachodni i japoński schemat kolorów.
 
-CubeMentor jest darmowy z reklamami, a przez pierwsze 24 godziny wszystko jest bezpłatne i bez reklam. Skanowanie i układanie 3x3 nigdy nie są blokowane; układanie dużych kostek (od 4x4 do 6x6) odblokujesz krótkim filmem.
+CubeMentor jest darmowy z reklamami: mały baner i od czasu do czasu krótka reklama między lekcjami, wzorami lub ułożeniami. Skanowanie, układanie i lekcje nigdy nie są blokowane.
 ```
 
 <a id="tr"></a>
@@ -845,15 +847,17 @@ CubeMentor jest darmowy z reklamami, a przez pierwsze 24 godziny wszystko jest b
 CubeMentor: Küp Çözücü
 ```
 
-**Short description** (67/80)
+**Short description** (79/80)
 
 ```text
-Küpünü kamerayla tara, 2x2 ile 6x6 arasını 3D olarak adım adım çöz.
+Sihirli küp ve zeka küpü çözücü: tara, 3D’de çöz. Hız küpü (speed cube) sayacı!
 ```
 
-**Full description** (1295/4000)
+**Full description** (1341/4000)
 
 ```text
+Küpünü tara → her hamleyi 3D’de gör → saniyeler içinde çözüldü.
+
 Karışık bir küpte mi takıldın? Kamerayı tut, CubeMentor sana nasıl çözeceğini hamle hamle göstersin.
 
 ANINDA KAMERA TARAMA
@@ -880,7 +884,7 @@ Dama tahtası, küp içinde küp ve daha fazlası 3D küpte.
 21 DİL, ÇEVRİMDIŞI ÇÖZÜM
 Hesap yok, kayıt yok, taramak ve çözmek için internet gerekmez. Batı ve Japon renk şemaları desteklenir.
 
-CubeMentor reklamlarla ücretsizdir ve ilk 24 saat her şey ücretsiz ve reklamsızdır. Tarama ve 3x3 çözümü hiçbir zaman kilitlenmez; büyük küp çözümü (4x4 ile 6x6 arası) kısa bir videoyla açılır.
+CubeMentor reklamlarla ücretsizdir: küçük bir banner ve ara sıra dersler, desenler ya da çözümler arasında kısa bir reklam. Tarama, çözme ve dersler hiçbir zaman kilitlenmez.
 ```
 
 <a id="ja"></a>
@@ -893,15 +897,17 @@ CubeMentor reklamlarla ücretsizdir ve ilk 24 saat her şey ücretsiz ve reklams
 CubeMentor: キューブ解法アプリ
 ```
 
-**Short description** (39/80)
+**Short description** (44/80)
 
 ```text
-カメラでキューブをスキャン。2×2〜6×6の解き方を3Dで一手ずつ案内します。
+マジックキューブ・パズルキューブをスキャンして3Dで解く。スピードキューブ用タイマーも！
 ```
 
-**Full description** (666/4000)
+**Full description** (688/4000)
 
 ```text
+キューブをスキャン → すべての回転を3Dで確認 → 数秒で完成。
+
 崩れたキューブが戻せない？カメラを向けるだけで、CubeMentor が一手ずつ解き方を教えます。
 
 カメラで一瞬スキャン
@@ -928,7 +934,7 @@ CubeMentor: キューブ解法アプリ
 21 言語・オフラインで解ける
 アカウント登録不要、スキャンと解法にインターネットは不要。西洋配色と日本配色に対応。
 
-CubeMentor は広告付きの無料アプリで、最初の 24 時間はすべて無料・広告なしです。スキャンと 3×3 の解法はいつでも使えます。大型キューブ（4×4〜6×6）の解法は短い動画を見ると使えます。
+CubeMentor は広告付きの無料アプリです。小さなバナー広告と、レッスン・パターン・解法の合間にときどき短い広告が表示されます。スキャン、解法、レッスンはいつでも使えます。
 ```
 
 <a id="ko"></a>
@@ -941,15 +947,17 @@ CubeMentor は広告付きの無料アプリで、最初の 24 時間はすべ�
 CubeMentor: 큐브 풀이
 ```
 
-**Short description** (43/80)
+**Short description** (39/80)
 
 ```text
-카메라로 큐브를 스캔하고 2×2부터 6×6까지 3D로 한 단계씩 풀어 보세요.
+매직큐브·퍼즐 큐브를 스캔하고 3D로 풀어요. 스피드 큐브 타이머까지!
 ```
 
-**Full description** (740/4000)
+**Full description** (754/4000)
 
 ```text
+큐브를 스캔 → 모든 회전을 3D로 확인 → 몇 초 만에 완성.
+
 섞인 큐브가 막막한가요? 카메라를 비추면 CubeMentor가 한 수씩 정확한 풀이를 보여 줍니다.
 
 카메라 즉시 스캔
@@ -976,7 +984,7 @@ CubeMentor: 큐브 풀이
 21개 언어, 오프라인 풀이
 계정도 가입도 필요 없고, 스캔과 풀이에 인터넷이 필요 없어요. 서양식·일본식 색 배치를 지원합니다.
 
-CubeMentor는 광고가 포함된 무료 앱이며, 처음 24시간은 모든 기능이 무료이고 광고도 없습니다. 스캔과 3×3 풀이는 언제나 열려 있고, 대형 큐브(4×4~6×6) 풀이는 짧은 영상을 보면 열립니다.
+CubeMentor는 광고가 포함된 무료 앱입니다. 작은 배너와 함께, 레슨·패턴·풀이 사이에 가끔 짧은 광고가 나옵니다. 스캔, 풀이, 레슨은 언제나 열려 있습니다.
 ```
 
 <a id="zh"></a>
@@ -989,15 +997,17 @@ CubeMentor는 광고가 포함된 무료 앱이며, 처음 24시간은 모든 �
 CubeMentor：魔方还原助手
 ```
 
-**Short description** (28/80)
+**Short description** (30/80)
 
 ```text
-用相机扫描魔方，3D 逐步教你还原 2×2 到 6×6。
+魔方、益智方块一扫即解，3D 逐步教学，还有速拧魔方计时器！
 ```
 
-**Full description** (516/4000)
+**Full description** (521/4000)
 
 ```text
+扫描魔方 → 3D 查看每一步转动 → 几秒内还原。
+
 魔方打乱了还不回去？用相机对准它，CubeMentor 会一步一步告诉你怎么还原。
 
 相机即时扫描
@@ -1024,7 +1034,7 @@ CubeMentor：魔方还原助手
 21 种语言，离线扫描与还原
 无需账号、无需注册，扫描和还原都不需要网络。支持西方配色和日本配色。
 
-CubeMentor 免费使用，含广告；安装后的前 24 小时全部免费且无广告。扫描和 3×3 还原始终开放，观看一段短视频即可解锁高阶魔方（4×4 至 6×6）求解。
+CubeMentor 免费使用，含广告：一个小横幅，以及在课程、图案或还原之间偶尔出现的短广告。扫描、还原和课程始终开放。
 ```
 
 <a id="zh-tw"></a>
@@ -1037,15 +1047,17 @@ CubeMentor 免费使用，含广告；安装后的前 24 小时全部免费且�
 CubeMentor：魔術方塊解法
 ```
 
-**Short description** (30/80)
+**Short description** (32/80)
 
 ```text
-用相機掃描魔術方塊，3D 逐步教你還原 2×2 到 6×6。
+魔術方塊、益智方塊一掃即解，3D 逐步教學，還有競速方塊計時器！
 ```
 
-**Full description** (519/4000)
+**Full description** (529/4000)
 
 ```text
+掃描方塊 → 以 3D 查看每一步轉動 → 幾秒內完成還原。
+
 魔術方塊轉亂了回不去？用相機對準它，CubeMentor 會一步一步告訴你怎麼還原。
 
 相機即時掃描
@@ -1072,7 +1084,7 @@ CubeMentor：魔術方塊解法
 21 種語言，離線掃描與還原
 不需帳號、不需註冊，掃描和還原都不需要網路。支援西方配色與日本配色。
 
-CubeMentor 免費使用，含廣告；安裝後的前 24 小時全部免費且無廣告。掃描和 3×3 還原始終開放，觀看一段短片即可解鎖高階方塊（4×4 至 6×6）解法。
+CubeMentor 免費使用，含廣告：一個小橫幅，以及在課程、圖案或還原之間偶爾出現的短廣告。掃描、還原和課程始終開放。
 ```
 
 <a id="vi"></a>
@@ -1085,15 +1097,17 @@ CubeMentor 免費使用，含廣告；安裝後的前 24 小時全部免費且�
 CubeMentor: Giải Khối 3D
 ```
 
-**Short description** (64/80)
+**Short description** (77/80)
 
 ```text
-Quét khối bằng camera và giải từ 2x2 đến 6x6 từng bước trong 3D.
+Giải khối ma thuật, khối xếp hình: quét, giải bằng 3D. Có đồng hồ speed cube!
 ```
 
-**Full description** (1371/4000)
+**Full description** (1416/4000)
 
 ```text
+Quét khối của bạn → xem từng bước xoay bằng 3D → giải xong trong vài giây.
+
 Bí với khối lập phương bị xáo trộn? Hướng camera vào và CubeMentor sẽ chỉ cho bạn cách giải, từng bước xoay một.
 
 QUÉT NGAY BẰNG CAMERA
@@ -1120,7 +1134,7 @@ Bàn cờ, khối trong khối và nhiều mẫu khác trên khối 3D.
 21 NGÔN NGỮ, GIẢI NGOẠI TUYẾN
 Không tài khoản, không đăng ký, không cần internet để quét và giải. Hỗ trợ phối màu phương Tây và Nhật Bản.
 
-CubeMentor miễn phí và có quảng cáo; trong 24 giờ đầu mọi thứ đều miễn phí và không có quảng cáo. Quét và giải 3x3 không bao giờ bị khóa; tính năng giải khối lớn (4x4 đến 6x6) được mở bằng một video ngắn.
+CubeMentor miễn phí và có quảng cáo: một banner nhỏ và thỉnh thoảng một quảng cáo ngắn giữa các bài học, họa tiết hoặc lần giải. Quét, giải và bài học không bao giờ bị khóa.
 ```
 
 <a id="my"></a>
@@ -1133,15 +1147,17 @@ CubeMentor miễn phí và có quảng cáo; trong 24 giờ đầu mọi thứ �
 CubeMentor: ကုဗ ဖြေရှင်းသူ
 ```
 
-**Short description** (77/80)
+**Short description** (74/80)
 
 ```text
-ကင်မရာဖြင့် ကုဗကို စကင်ဖတ်ပြီး 2x2 မှ 6x6 အထိ 3D ဖြင့် အဆင့်လိုက် ဖြေရှင်းပါ။
+မှော်ကုဗ၊ ပဟေဠိကုဗကို စကင်ဖတ်ပြီး 3D ဖြင့်ဖြေပါ။ speed cube အချိန်မှတ်စက်!
 ```
 
-**Full description** (1521/4000)
+**Full description** (1596/4000)
 
 ```text
+သင့်ကုဗကို စကင်ဖတ်ပါ → လှည့်ကွက်တိုင်းကို 3D ဖြင့်ကြည့်ပါ → စက္ကန့်ပိုင်းအတွင်း ပြီးပါပြီ။
+
 ရောထွေးနေသော ကုဗကို မဖြေနိုင်ဖြစ်နေပါသလား။ ကင်မရာကို ချိန်လိုက်ရုံဖြင့် CubeMentor က လှည့်ကွက်တစ်ခုချင်း ဖြေရှင်းနည်းကို ပြပေးပါမည်။
 
 ကင်မရာဖြင့် ချက်ချင်း စကင်ဖတ်ခြင်း
@@ -1168,7 +1184,7 @@ CubeMentor: ကုဗ ဖြေရှင်းသူ
 ဘာသာစကား 21 မျိုး၊ အော့ဖ်လိုင်းဖြင့် ဖြေရှင်း
 အကောင့်မလို၊ စာရင်းသွင်းရန်မလို၊ စကင်ဖတ်ရန်နှင့် ဖြေရှင်းရန် အင်တာနက် မလိုပါ။
 
-CubeMentor သည် ကြော်ငြာများဖြင့် အခမဲ့ ဖြစ်ပြီး ပထမ 24 နာရီအတွင်း အားလုံး အခမဲ့ဖြစ်ကာ ကြော်ငြာ မပါပါ။ စကင်ဖတ်ခြင်းနှင့် 3x3 ဖြေရှင်းခြင်းကို ဘယ်တော့မှ မပိတ်ပါ၊ ကုဗကြီး (4x4 မှ 6x6) ဖြေရှင်းခြင်းကို ဗီဒီယိုတိုတစ်ခု ကြည့်ပြီး ဖွင့်နိုင်သည်။
+CubeMentor သည် ကြော်ငြာများပါဝင်ပြီး အခမဲ့ဖြစ်သည်- ဘန်နာအသေးတစ်ခုနှင့် သင်ခန်းစာ၊ ပုံစံ သို့မဟုတ် ဖြေရှင်းမှုများကြားတွင် ရံဖန်ရံခါ ကြော်ငြာတိုတစ်ခု။ စကင်ဖတ်ခြင်း၊ ဖြေရှင်းခြင်းနှင့် သင်ခန်းစာများကို ဘယ်တော့မှ မပိတ်ထားပါ။
 ```
 
 <a id="bn"></a>
@@ -1181,15 +1197,17 @@ CubeMentor သည် ကြော်ငြာများဖြင့် အခ�
 CubeMentor: কিউব সলভার
 ```
 
-**Short description** (71/80)
+**Short description** (77/80)
 
 ```text
-ক্যামেরায় কিউব স্ক্যান করুন, 2x2 থেকে 6x6 ধাপে ধাপে 3D-তে সমাধান করুন।
+ম্যাজিক কিউব ও পাজল কিউব: স্ক্যান করুন, 3D-তে সমাধান করুন। স্পিড কিউব টাইমার!
 ```
 
-**Full description** (1281/4000)
+**Full description** (1326/4000)
 
 ```text
+আপনার কিউব স্ক্যান করুন → প্রতিটি চাল 3D-তে দেখুন → কয়েক সেকেন্ডে সমাধান।
+
 এলোমেলো কিউবে আটকে গেছেন? ক্যামেরা তাক করুন, CubeMentor প্রতিটি ঘোরানোর সাথে ঠিক কীভাবে সমাধান করবেন তা দেখাবে।
 
 তাৎক্ষণিক ক্যামেরা স্ক্যান
@@ -1216,7 +1234,7 @@ CubeMentor: কিউব সলভার
 21টি ভাষা, অফলাইনে সমাধান
 কোনো অ্যাকাউন্ট নেই, সাইন-আপ নেই, স্ক্যান ও সমাধানে ইন্টারনেট লাগে না। পশ্চিমা ও জাপানি রঙের বিন্যাস সমর্থিত।
 
-CubeMentor বিজ্ঞাপনসহ বিনামূল্যে, আর প্রথম 24 ঘণ্টা সবকিছু বিনামূল্যে ও বিজ্ঞাপনমুক্ত। স্ক্যান ও 3x3 সমাধান কখনো লক হয় না; বড় কিউব (4x4 থেকে 6x6) সমাধান একটি ছোট ভিডিও দেখে খোলা যায়।
+CubeMentor বিজ্ঞাপনসহ বিনামূল্যে: একটি ছোট ব্যানার এবং মাঝে মাঝে পাঠ, প্যাটার্ন বা সমাধানের মাঝে একটি ছোট বিজ্ঞাপন। স্ক্যান, সমাধান ও পাঠ কখনো লক থাকে না।
 ```
 
 <a id="tt"></a>
@@ -1229,15 +1247,17 @@ CubeMentor বিজ্ঞাপনসহ বিনামূল্যে, আর
 CubeMentor: кубик җыю
 ```
 
-**Short description** (79/80)
+**Short description** (69/80)
 
 ```text
-Кубикны камера белән сканерлагыз һәм 2×2 дән 6×6 га кадәр 3D-да адымлап җыегыз.
+Тылсымлы куб һәм башваткыч куб: сканерла, 3D-да җый. Спидкуб таймеры!
 ```
 
-**Full description** (1384/4000)
+**Full description** (1435/4000)
 
 ```text
+Кубыгызны сканерлагыз → һәр борылышны 3D-да карагыз → берничә секундта җыелган.
+
 Буталган кубикта тукталып калдыгызмы? Камераны юнәлтегез, CubeMentor аны ничек җыярга икәнен әйләнеш саен күрсәтәчәк.
 
 КАМЕРА БЕЛӘН ТИЗ СКАНЕРЛАУ
@@ -1264,5 +1284,5 @@ CubeMentor: кубик җыю
 21 ТЕЛ, ОФЛАЙН ЧИШЕЛЕШ
 Аккаунт та, теркәлү дә кирәкми, сканерлау һәм җыю өчен интернет кирәкми. Көнбатыш һәм япон төс схемалары.
 
-CubeMentor реклама белән бушлай, ә беренче 24 сәгатьтә барысы да бушлай һәм рекламасыз. Сканерлау һәм 3×3 җыю беркайчан да ябылмый; зур кубикларны (4×4 тән 6×6 га кадәр) җыюны кыска видео ачып бирә.
+CubeMentor реклама белән бушлай: кечкенә баннер һәм вакыт-вакыт дәресләр, үрнәкләр яки җыюлар арасында кыска реклама. Сканерлау, җыю һәм дәресләр беркайчан да бикләнми.
 ```

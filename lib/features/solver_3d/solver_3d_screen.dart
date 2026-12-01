@@ -6,7 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/ads/app_banner_ad.dart';
 import '../../core/ads/interstitial_pacer.dart';
-import '../../core/ads/reward_prompt.dart';
+import '../../core/cube/cube_move.dart';
 import '../../core/cube/cube_state.dart';
 import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
@@ -31,8 +31,8 @@ import 'widgets/move_pad.dart';
 import 'widgets/solve_dialogs.dart';
 import '../scanner/model/scan_session.dart';
 import '../scanner/scanner_screen.dart';
-import '../../core/review/rating_prompt.dart';
 import 'widgets/solve_banner.dart';
+import '../secrets/secret_reveal_sheet.dart';
 
 /// Where a solver screen's cube came from, when it was scanned or typed in
 /// on the scan review (not free play).
@@ -199,17 +199,19 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
     super.dispose();
   }
 
-  /// A 2x2 / 3x3 solver solution was played to the end and the user has
-  /// not left it yet.
-  bool _quickSolveFinished = false;
+  /// A solver solution was played to the end and the user has not left it
+  /// yet.
+  bool _solveFinished = false;
 
-  /// The user leaves a finished quick solve (Exit, back, scan the next
-  /// cube): the frequency-capped interstitial may show now, never before
-  /// or during a solve.
-  void _leaveFinishedSolve() {
-    if (!_quickSolveFinished) return;
-    _quickSolveFinished = false;
-    unawaited(ref.read(interstitialPacerProvider.notifier).maybeShow());
+  /// The user leaves a finished solve (Exit, back, Solve again): the
+  /// interstitial it earned (if any) may show now, never before or during
+  /// a solve. Its "Secret Unlocked!" sheet is shown and closed before
+  /// anything else opens.
+  Future<void> _leaveFinishedSolve() async {
+    if (!_solveFinished) return;
+    _solveFinished = false;
+    final shown = await ref.read(interstitialPacerProvider.notifier).maybeShow();
+    if (shown && mounted) await showPendingSecret(context, ref);
   }
 
   Future<void> _showGuidedSolved() async {
@@ -219,12 +221,13 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       builder: (_) => GuidedSolvedDialog(moves: moves),
     );
     if (!mounted) return;
-    // The celebration flows into the (rate limited) rating prompt.
-    await maybeAskForRating(context, ref, ReviewMoment.solve);
+    // A finished solve may ask Play for a review (rate limited).
+    await ref.read(reviewProvider).recordSuccess(ReviewMoment.solve);
     if (!mounted) return;
     switch (action) {
       case GuidedSolvedAction.solveAgain:
-        _leaveFinishedSolve();
+        await _leaveFinishedSolve();
+        if (!mounted) return;
         await ref.read(cubeSessionProvider(widget.size).notifier).solveAgain();
       case GuidedSolvedAction.home:
         Navigator.of(context).popUntil((route) => route.isFirst);
@@ -234,19 +237,15 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
   }
 
   /// "Solved in X moves!" after a Fast Solve (or "Pattern done" after a
-  /// pattern guide), then the rating prompt when it is due.
+  /// pattern guide), then the store's review dialog when it is due.
   Future<void> _celebrate({required bool pattern}) async {
     final moves = ref.read(cubeSessionProvider(widget.size)).playback.length;
     await showDialog<void>(
       context: context,
       builder: (_) => SolvedCelebrationDialog(moves: moves, pattern: pattern),
     );
-    if (!mounted) return;
-    await maybeAskForRating(
-      context,
-      ref,
-      pattern ? ReviewMoment.pattern : ReviewMoment.solve,
-    );
+    if (!mounted || pattern) return;
+    await ref.read(reviewProvider).recordSuccess(ReviewMoment.solve);
   }
 
   /// "Something went wrong?" during a Fast Solve: back to the camera for a
@@ -276,23 +275,43 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
   bool _holdOpen = false;
 
   /// Shows how to hold the scanned cube before its first move.
+  ///
+  /// A guided 3x3 solve uses the Academy's one orientation rule: yellow on
+  /// top, white down, for the whole solve. When the scanned cube is held
+  /// another way, the card says "Flip yellow to the top" once, shows the
+  /// hold to reach, and the 3D cube then plays that flip, so the solver
+  /// and the lessons match and nobody flips back and forth.
   Future<void> _showHoldPrompt(CubeState cube) async {
     final n = cube.size;
     // Odd cubes name their fixed centers; even cubes have none.
-    StickerColor? center(IVec3 normal) =>
-        n.isOdd ? cube.faceColors(normal)[n * n ~/ 2] : null;
+    StickerColor? center(CubeState c, IVec3 normal) =>
+        n.isOdd ? c.faceColors(normal)[n * n ~/ 2] : null;
+    final guided = widget.autoSolve == SolveMethod.layerByLayer && n == 3;
+    final flip = guided ? yellowUpRotation(cube) : null;
+    final held = flip == null
+        ? cube
+        : cube.applyAll(MoveNotation.parseSequence(flip, n));
     _holdOpen = true;
     await showDialog<void>(
       context: context,
       builder: (_) => HoldCubeDialog(
-        top: center(kNormalUp),
-        front: center(kNormalFront),
-        bottom: center(kNormalDown),
-        flipBack: widget.scanSource == ScanSource.camera,
+        top: center(held, kNormalUp),
+        front: center(held, kNormalFront),
+        bottom: center(cube, kNormalDown),
+        flipBack: flip == null && widget.scanSource == ScanSource.camera,
+        flipYellowFrom: flip == null ? null : center(cube, kNormalUp),
       ),
     );
     if (!mounted) return;
     _holdOpen = false;
+    if (flip != null) {
+      // The solution opens with that same whole-cube turn: play it now.
+      final session = ref.read(cubeSessionProvider(widget.size));
+      if (session.playbackIndex == 0 &&
+          session.currentStep?.explanationKey == 'lblOrientExplain') {
+        ref.read(cubeSessionProvider(widget.size).notifier).stepForward();
+      }
+    }
     _onWaitingSubStep(
       _waitingSubStep(ref.read(cubeSessionProvider(widget.size))),
     );
@@ -445,17 +464,20 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       },
     );
 
-    // A solver solution played to the end: quick (2x2 / 3x3) ones count
-    // toward the next interstitial. The rating prompt follows the
-    // celebrations below.
+    // A solver solution played to the end counts toward the interstitials
+    // (every solve, re-solves included; 4x4-6x6 earn one each). The Solve
+    // button of a lesson's free practice never counts. The rating prompt
+    // follows the celebrations below.
     ref.listen(
       cubeSessionProvider(size)
           .select((s) => s.isComplete && s.solvedWith != null),
       (previous, next) {
         if (previous != false || !next) return;
-        if (size > 3) return;
-        _quickSolveFinished = true;
-        unawaited(ref.read(interstitialPacerProvider.notifier).recordSolve());
+        if (widget.practiceBanner != null) return;
+        _solveFinished = true;
+        unawaited(
+          ref.read(interstitialPacerProvider.notifier).recordSolve(size),
+        );
       },
     );
 
@@ -515,16 +537,29 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
 
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop) _leaveFinishedSolve();
+        // The screen is gone: the app-wide host shows the secret sheet.
+        if (didPop && _solveFinished) {
+          _solveFinished = false;
+          unawaited(ref.read(interstitialPacerProvider.notifier).maybeShow());
+        }
       },
       child: GlassBackground(
         child: Scaffold(
           appBar: AppBar(
-            title: Text(
-              widget.title ??
-                  (widget.scanSource != null
-                      ? l10n.solveTitle(size)
-                      : l10n.playgroundTitle(size)),
+            // Never cut off ("3×3 Playground" on a 360 dp phone with the
+            // status pill and two icons): long titles shrink a little.
+            titleSpacing: AppSpace.xxs,
+            title: FittedBox(
+              key: const ValueKey('solver-title'),
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                widget.title ??
+                    (widget.scanSource != null
+                        ? l10n.solveTitle(size)
+                        : l10n.playgroundTitle(size)),
+                maxLines: 1,
+              ),
             ),
             actions: [
               if (widget.challenge)
@@ -679,9 +714,9 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                                 child: SolveBanner(
                                   size: size,
                                   guideDoneAction: widget.guideDoneAction,
-                                  onSolveAgain: () {
-                                    _leaveFinishedSolve();
-                                    controller.solveAgain();
+                                  onSolveAgain: () async {
+                                    await _leaveFinishedSolve();
+                                    await controller.solveAgain();
                                   },
                                   onHome: () =>
                                       Navigator.of(context)
@@ -697,7 +732,7 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                                   ? () => Navigator.of(context).maybePop()
                                   : () {
                                       controller.clearSolution();
-                                      _leaveFinishedSolve();
+                                      unawaited(_leaveFinishedSolve());
                                     },
                             ),
                           ] else if (widget.challenge)
@@ -1219,8 +1254,6 @@ extension on _ActionBar {
     } else {
       method = guided ? SolveMethod.layerByLayer : SolveMethod.fast;
     }
-    // 4x4-6x6: the first solve is free, then a rewarded video unlocks 24 h.
-    if (!await ensureBigCubeSolve(context, ref, size)) return;
     await controller.solve(method);
   }
 }

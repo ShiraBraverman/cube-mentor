@@ -413,6 +413,29 @@ class RescanPromptDialog extends StatelessWidget {
 ///
 /// [top] and [front] are the logical center colors (odd cubes); even cubes
 /// have no fixed centers, so the prompt names the scanned faces instead.
+/// The whole-cube turn that brings white down and yellow up on a 3x3,
+/// exactly like the first move of the guided (beginner's method) solver;
+/// null when white is already down.
+String? yellowUpRotation(CubeState cube) {
+  const faces = [
+    kNormalUp,
+    kNormalRight,
+    kNormalFront,
+    kNormalDown,
+    kNormalLeft,
+    kNormalBack,
+  ];
+  const rotations = ['x2', 'z', "x'", '', "z'", 'x'];
+  final n = cube.size;
+  if (n.isEven) return null;
+  for (final (i, normal) in faces.indexed) {
+    if (cube.faceColors(normal)[n * n ~/ 2] == StickerColor.white) {
+      return rotations[i].isEmpty ? null : rotations[i];
+    }
+  }
+  return null;
+}
+
 class HoldCubeDialog extends StatelessWidget {
   const HoldCubeDialog({
     super.key,
@@ -420,7 +443,12 @@ class HoldCubeDialog extends StatelessWidget {
     this.front,
     this.bottom,
     this.flipBack = false,
+    this.flipYellowFrom,
   });
+
+  /// Set when the cube must first be flipped yellow-up (the one orientation
+  /// rule of the guided solve and the Academy): the color on top now.
+  final StickerColor? flipYellowFrom;
 
   final StickerColor? top;
   final StickerColor? front;
@@ -437,6 +465,7 @@ class HoldCubeDialog extends StatelessWidget {
     final top = this.top;
     final front = this.front;
     final named = top != null && front != null;
+    final flipYellow = flipYellowFrom != null;
     return Dialog(
       key: const ValueKey('hold-cube'),
       backgroundColor: Colors.transparent,
@@ -461,7 +490,7 @@ class HoldCubeDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                l10n.holdTitle,
+                flipYellow ? l10n.holdFlipYellowTitle : l10n.holdTitle,
                 key: const ValueKey('hold-cube-title'),
                 textAlign: TextAlign.center,
                 style: textTheme.titleLarge?.copyWith(
@@ -472,8 +501,16 @@ class HoldCubeDialog extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  if (flipBack) FlipBackCue(from: bottom, to: front),
-                  if (flipBack && named) const SizedBox(width: AppSpace.lg),
+                  if (flipYellow)
+                    FlipBackCue(
+                      key: const ValueKey('hold-cube-flip-yellow'),
+                      from: flipYellowFrom,
+                      to: StickerColor.yellow,
+                    )
+                  else if (flipBack)
+                    FlipBackCue(from: bottom, to: front),
+                  if ((flipBack || flipYellow) && named)
+                    const SizedBox(width: AppSpace.lg),
                   if (named)
                     SizedBox(
                       width: 48,
@@ -485,7 +522,17 @@ class HoldCubeDialog extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpace.md),
-              if (flipBack) ...[
+              if (flipYellow) ...[
+                Text(
+                  l10n.holdFlipYellowBody,
+                  key: const ValueKey('hold-cube-flip-yellow-body'),
+                  textAlign: TextAlign.center,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: AppSpace.xs),
+              ] else if (flipBack) ...[
                 Text(
                   l10n.holdFlipBack,
                   key: const ValueKey('hold-cube-flip'),

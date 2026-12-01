@@ -20,6 +20,17 @@ Future<void> showSecretRevealSheet(BuildContext context, int number) =>
       builder: (_) => SecretRevealSheet(number: number),
     );
 
+/// Shows the "Secret Unlocked!" sheet an ad just earned right here, and
+/// waits until it closes, so whatever opens next (a lesson, a pattern, a
+/// solution) never has the sheet stacked over it. Does nothing when no
+/// reveal is pending. [SecretRevealHost] skips a reveal shown this way.
+Future<void> showPendingSecret(BuildContext context, WidgetRef ref) async {
+  final number = ref.read(cubeSecretsProvider).pendingReveal;
+  if (number == null || !context.mounted) return;
+  ref.read(cubeSecretsProvider.notifier).clearReveal(number);
+  await showSecretRevealSheet(context, number);
+}
+
 /// Content of [showSecretRevealSheet]: a sparkling bulb badge, the title
 /// with the secret's number, the fact itself and one "Awesome!" button.
 class SecretRevealSheet extends StatelessWidget {

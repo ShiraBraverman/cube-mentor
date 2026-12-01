@@ -574,6 +574,9 @@ final List<Lesson> kLessons = List.unmodifiable([
     track: LessonTrack.twoByTwo,
     size: 2,
     steps: [
+      // The in-between step: the white side is done, so turn the cube
+      // over (yellow up) and count the yellow stickers before any Sune.
+      const LessonStep('twoFlip', setup: 'z2', top: _yellow, front: _green),
       _example('twoSune', _sune, WalkCue.ollSune),
       _case('twoSuneTwice', const [
         WalkSegment(_sune, WalkCue.ollSune),
@@ -1320,6 +1323,7 @@ String lessonStepTitle(AppLocalizations l10n, String id) => switch (id) {
   'pllT' => l10n.stepPllT,
   'pllU' => l10n.stepPllU,
   'twoIntro' => l10n.stepTwoIntro,
+  'twoFlip' => l10n.stepTwoFlip,
   'twoCorner' => l10n.stepTwoCorner,
   'twoSune' => l10n.stepTwoSune,
   'twoAdjacent' => l10n.stepTwoAdjacent,
@@ -1391,6 +1395,7 @@ String lessonStepBody(AppLocalizations l10n, String id) => switch (id) {
   'pllT' => l10n.stepPllTBody,
   'pllU' => l10n.stepPllUBody,
   'twoIntro' => l10n.stepTwoIntroBody,
+  'twoFlip' => l10n.stepTwoFlipBody,
   'twoCorner' => l10n.stepTwoCornerBody,
   'twoSune' => l10n.stepTwoSuneBody,
   'twoAdjacent' => l10n.stepTwoAdjacentBody,

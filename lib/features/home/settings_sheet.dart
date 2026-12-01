@@ -10,14 +10,12 @@ import '../../core/notifications/daily_reminder.dart';
 import '../../core/notifications/reminder_ui.dart';
 import '../../core/settings/app_settings.dart';
 import '../../core/settings/locale_controller.dart';
-import '../../core/settings/nickname.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
 import '../academy/model/academy_progress.dart';
 import '../daily/daily_controller.dart';
 import 'language_sheet.dart';
-import 'nickname_prompt.dart';
 import 'privacy_policy_screen.dart';
 
 /// Where users send feature ideas and feedback.
@@ -72,7 +70,7 @@ Future<void> showSettingsSheet(BuildContext context) =>
       builder: (_) => const SettingsSheet(),
     );
 
-/// Nickname, language, cube color scheme, sound & haptics, default animation
+/// Language, cube color scheme, sound & haptics, default animation
 /// speed, the opt-in daily reminder, progress reset, feedback, the privacy
 /// policy and (where required) privacy & ad consent.
 class SettingsSheet extends ConsumerWidget {
@@ -87,7 +85,6 @@ class SettingsSheet extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final language = languageForTag(locale.toString()) ?? kAppLanguages.first;
     final media = MediaQuery.of(context);
-    final nickname = ref.watch(nicknameProvider.select((n) => n.name));
     final privacyOptionsRequired = ref.watch(
       adsProvider.select((c) => c.privacyOptionsRequired),
     );
@@ -114,30 +111,6 @@ class SettingsSheet extends ConsumerWidget {
                 children: [
                   Text(l10n.settings, style: textTheme.titleLarge),
                   const SizedBox(height: AppSpace.md),
-                  _SettingsRow(
-                    key: const ValueKey('settings-nickname'),
-                    icon: Icons.badge_outlined,
-                    accent: AppColors.gold,
-                    title: l10n.settingsNickname,
-                    subtitle: Text(
-                      nickname ?? l10n.settingsNicknameNotSet,
-                      key: const ValueKey('settings-nickname-value'),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: nickname == null
-                          ? textTheme.bodySmall
-                          : textTheme.bodyMedium?.copyWith(
-                              color: AppColors.gold,
-                              fontWeight: FontWeight.w700,
-                            ),
-                    ),
-                    trailing: const Icon(
-                      Icons.edit_rounded,
-                      size: 20,
-                      color: AppColors.textTertiary,
-                    ),
-                    onTap: () => showNicknamePrompt(context),
-                  ),
                   _SettingsRow(
                     key: const ValueKey('settings-language'),
                     icon: Icons.translate_rounded,

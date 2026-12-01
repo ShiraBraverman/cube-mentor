@@ -25,7 +25,7 @@
 - No account, no sign-up, no subscription, no backend servers.
 - Scanning, solving, lessons, timer and daily challenge work without internet.
 - Camera frames are analyzed on the device and never uploaded; progress and times stay on the device.
-- The app is free with Google AdMob ads (the only feature that needs a connection). Everything is free and ad-free for the first 24 hours after install; scanning and 3x3 solving are never locked; big-cube (4x4 to 6x6) solving unlocks with a short rewarded video after the first free big-cube solve.
+- The app is free with Google AdMob ads (the only feature that needs a connection). A small banner and, now and then, a short interstitial between lessons, patterns or solves; scanning, solving and lessons are never locked. Ad requests ask for G-rated (family-safe) content only.
 
 ## Languages
 

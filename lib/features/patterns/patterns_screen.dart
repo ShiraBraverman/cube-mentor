@@ -290,7 +290,11 @@ class _PatternCard extends ConsumerWidget {
       ),
       onTap: () async {
         // The shared silent free-entry cycle (may play an interstitial).
-        await passFreeEntry(context, ref);
+        await passFreeEntry(
+          context,
+          ref,
+          item: 'pattern:${pattern.id}:$size',
+        );
         if (!context.mounted) return;
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
@@ -305,7 +309,12 @@ class _PatternCard extends ConsumerWidget {
       child: Column(
         children: [
           Expanded(
-            child: CubePreview(size: size, cube: pattern.stateFor(size)),
+            // Gently turning while browsing (still with reduced motion).
+            child: CubePreview(
+              size: size,
+              cube: pattern.stateFor(size),
+              spin: !MediaQuery.disableAnimationsOf(context),
+            ),
           ),
           const SizedBox(height: AppSpace.xs),
           Text(

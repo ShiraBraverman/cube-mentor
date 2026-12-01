@@ -26,7 +26,6 @@ import 'package:cube_mentor/core/ads/ad_service.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
 import 'package:cube_mentor/core/l10n/generated/app_localizations.dart';
-import 'package:cube_mentor/core/review/rating_prompt.dart';
 import 'package:cube_mentor/core/notifications/daily_reminder.dart';
 import 'package:cube_mentor/core/scramble/scrambler.dart';
 import 'package:cube_mentor/core/settings/clock.dart';
@@ -432,7 +431,6 @@ void main() {
   setUp(() async {
     SharedPreferences.setMockInitialValues({
       'app_locale': _localeTag,
-      'user_nickname': 'Shira',
       // A running streak looks like real use.
       'daily_streak': 6,
       'daily_last_day': '2026-11-23',
@@ -571,6 +569,21 @@ void main() {
     );
     await _advance(t, 40);
   });
+  // A guided solve after a scan with white not at the bottom: the one
+  // animated "Flip yellow to the top" card (the Academy's orientation).
+  shot('47_flip_yellow', (t) async {
+    await _show(
+      t,
+      Solver3DScreen(
+        size: 3,
+        initialCube: scrambled,
+        autoSolve: SolveMethod.layerByLayer,
+        scanSource: ScanSource.camera,
+      ),
+      solver: _FastOrGuidedSolver(),
+    );
+    await _advance(t, 40);
+  });
   // The post-scan primary button: the clean Fast Solve card.
   shot('23_solver_fast', (t) async {
     await _show(
@@ -639,25 +652,6 @@ void main() {
     // The 360 degree victory spin, then the dialog and its confetti.
     await _advance(t, 40);
   });
-  // After a celebration, when due: the in-app star rating.
-  shot(
-    '42_rating_prompt',
-    (t) => _show(t, const Scaffold(body: Center(child: RatingDialog()))),
-  );
-  // 4x4-6x6 solving after the free first solve: a 24 h rewarded unlock.
-  shot('24_bigcube_unlock', (t) async {
-    await _prefs.setBool('reward.bigCubeFreeUsed', true);
-    await _show(
-      t,
-      Solver3DScreen(
-        size: 4,
-        initialCube: CubeState.solved(4)
-            .applyAll(MoveNotation.parseSequence("R U Rw' F2 2U", 4)),
-      ),
-      solver: FakeCubeSolver(plan: _guidedSolver.plan, bigCubes: true),
-    );
-    await _tap(t, 'solve', 16);
-  });
   shot('10_playground', (t) async {
     await _show(
       t,
@@ -692,12 +686,27 @@ void main() {
     await _startLesson(t);
     await _tap(t, 'lesson-next', 20);
   });
+  // The end of the first white-cross example: "Does your real cube
+  // match?" before the next part.
+  shot('48_match_check', (t) async {
+    await _show(t, LessonScreen(lesson: lesson));
+    await _startLesson(t);
+    await _tap(t, 'lesson-next', 12);
+    await _tap(t, 'lesson-next', 20);
+    await _tap(t, 'lesson-next', 20);
+    await _tap(t, 'lesson-next', 12);
+  });
   shot('14_lesson_complete', (t) async {
     await _show(t, LessonScreen(lesson: lesson));
     await _startLesson(t);
     for (var i = 0; i < 80; i++) {
       if (find.byKey(const ValueKey('lesson-complete')).evaluate().isNotEmpty) {
         break;
+      }
+      // Each finished part asks "Does your real cube match?": yes.
+      if (find.byKey(const ValueKey('match-check-yes')).evaluate().isNotEmpty) {
+        await _tap(t, 'match-check-yes', 14);
+        continue;
       }
       await _tap(t, 'lesson-next', 14);
     }
@@ -721,7 +730,14 @@ void main() {
     );
     await _startLesson(t);
     await _tap(t, 'lesson-stage-1', 20);
+    // The move chips live behind the coach's "?".
+    await _tap(t, 'lesson-coach-info', 6);
     for (var i = 0; i < 4; i++) {
+      // Each finished part asks "Does your real cube match?": yes.
+      if (find.byKey(const ValueKey('match-check-yes')).evaluate().isNotEmpty) {
+        await _tap(t, 'match-check-yes', 14);
+        continue;
+      }
       await _tap(t, 'lesson-next', 14);
     }
     await _advance(t, 20);
@@ -739,9 +755,16 @@ void main() {
     await _show(t, LessonScreen(lesson: lesson));
     await _startLesson(t);
     await _tap(t, 'lesson-stage-2', 20);
+    // The bonus badge sits in the coach's "?" details.
+    await _tap(t, 'lesson-coach-info', 6);
     for (var i = 0; i < 80; i++) {
       if (find.byKey(const ValueKey('lesson-bonus')).evaluate().isNotEmpty) {
         break;
+      }
+      // Each finished part asks "Does your real cube match?": yes.
+      if (find.byKey(const ValueKey('match-check-yes')).evaluate().isNotEmpty) {
+        await _tap(t, 'match-check-yes', 14);
+        continue;
       }
       await _tap(t, 'lesson-next', 14);
     }

@@ -624,7 +624,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get trackCfop => 'CFOP 입문';
 
   @override
-  String get trackTwoByTwo => '2×2 초보자 & Ortega';
+  String get trackTwoByTwo => '초보자를 위한 2×2';
 
   @override
   String get trackBigCubes => '큰 큐브: 리덕션과 패리티';
@@ -919,7 +919,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      '노란색을 위, 초록색을 앞으로 잡으세요. 먼저 흰색 엣지 네 개를 흰색이 위로 가게 노란 센터 둘레에 꽃잎처럼 모아요: 이게 데이지예요. 그다음 꽃잎을 하나씩 흰색 센터로 내리고, 옆면 색을 옆 센터에 맞춰요.';
+      '노란색을 위, 초록색을 앞으로 잡으세요. 먼저 흰색 엣지 네 개를 흰색이 위로 가게 노란 센터 둘레에 꽃잎처럼 모아요. 그다음 하나씩 흰색 센터로 내리고, 옆면 색을 옆 센터에 맞춰요.';
 
   @override
   String get stepCrossTop => '위에 있는 엣지';
@@ -1070,7 +1070,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '코너가 다 맞으면 U-퍼뮤테이션으로 엣지 세 개를 돌립니다. 완성된 면을 뒤쪽에 두세요.';
 
   @override
-  String get lessonTwoFirst => '2×2 첫 번째 층';
+  String get lessonTwoFirst => '흰색 면 만들기';
 
   @override
   String get lessonTwoFirstDesc => '코너 색이 맞는 한 면을 만드세요.';
@@ -1090,10 +1090,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '3×3 흰색 코너와 같아요: 코너를 오른쪽 앞 빈자리 위로 가져와 넣어요. 여기선 U R U\' R\', 또는 흰색이 아래를 볼 때까지 R U R\' U\' 반복. 옆면 색을 이웃과 비교해 보세요.';
 
   @override
-  String get lessonTwoOll => '윗면 방향 맞추기';
+  String get lessonTwoOll => '윗면을 노랗게';
 
   @override
-  String get lessonTwoOllDesc => '수네를 이용한 Ortega OLL.';
+  String get lessonTwoOllDesc => '뒤집은 다음, 윗면이 모두 노래질 때까지 재미있는 동작 하나를 반복해요.';
 
   @override
   String get stepTwoSune => '다시 수네';
@@ -1103,10 +1103,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '위를 보는 노란 스티커를 세요. 노란색이 위인 유일한 코너를 왼쪽 앞에 두고 Sune(R U R\' U R U2 R\')을 해요. 다시 세고 다시 잡아요. Sune은 최대 3번, 사이에는 윗층만 돌려요.';
 
   @override
-  String get lessonTwoPbl => '두 층 위치 맞추기';
+  String get lessonTwoPbl => '마지막 코너 바꾸기';
 
   @override
-  String get lessonTwoPblDesc => '코너를 바꿔 완성하세요.';
+  String get lessonTwoPblDesc => '바꾸는 동작 하나로 큐브 완성!';
 
   @override
   String get stepTwoAdjacent => '이웃한 코너 교환';
@@ -1290,7 +1290,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      '흰색 엣지를 흰색이 위로 가게 윗층으로 올려 노란 센터를 둘러싸요: 이게 데이지예요.\n윗층을 돌려 꽃잎의 옆면 색을 같은 색 센터 위에 맞춰요.\n그 면을 두 번 돌려 내리고, 네 개 모두 똑같이 해요.';
+      '흰색 엣지를 흰색이 위로 가게 윗층으로 올려 꽃잎처럼 노란 센터를 둘러싸요.\n윗층을 돌려 꽃잎의 옆면 색을 같은 색 센터 위에 맞춰요.\n그 면을 두 번 돌려 내리고, 네 개 모두 똑같이 해요.';
 
   @override
   String get introHoldCross =>
@@ -2082,29 +2082,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsPrivacyAdsError => '개인정보 옵션을 열 수 없어요. 잠시 후 다시 시도해 주세요.';
 
   @override
-  String get nicknamePromptTitle => '어떻게 불러 드릴까요?';
-
-  @override
-  String get nicknamePromptBody => '큐브를 맞출 때마다 이름을 불러 응원할게요.';
-
-  @override
-  String get nicknameHint => '이름 또는 닉네임';
-
-  @override
-  String get nicknameSave => '저장';
-
-  @override
-  String get settingsNickname => '이름';
-
-  @override
-  String get settingsNicknameNotSet => '설정 안 됨 — 탭해서 추가';
-
-  @override
-  String celebrateNamed(String name) {
-    return '$name님, 잘했어요!';
-  }
-
-  @override
   String get celebrateAnon => '잘했어요!';
 
   @override
@@ -2122,9 +2099,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String fastSolveRatioTooltip(int limit) {
     return '어떤 스크램블도 $limit수 이내로 맞출 수 있어요';
   }
-
-  @override
-  String get patternsWatchVideo => '동영상 보기';
 
   @override
   String get patternsNotNow => '나중에';
@@ -2292,20 +2266,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => '잠김';
-
-  @override
-  String get unlockedLabel => '열림';
-
-  @override
-  String get bigCubeUnlockTitle => '큰 큐브 풀기';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return '4×4–6×6 무료 풀이를 이미 사용했어요. 짧은 동영상 1개를 보면 앞으로 $hours시간 동안 큰 큐브를 풀 수 있어요.';
-  }
-
-  @override
   String get doubleTurnBadge => '두 번 돌리기 · 180°';
 
   @override
@@ -2379,7 +2339,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lessonStagePractice => '실전';
 
   @override
-  String get lessonStageNext => '다음 / 자유';
+  String get lessonStageNext => '해냈어요!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -2974,29 +2934,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get celebrationContinue => '최고예요!';
 
   @override
-  String get rateTitle => 'CubeMentor가 마음에 드세요?';
-
-  @override
-  String get rateBody => '별을 탭해 사용 경험을 평가해 주세요.';
-
-  @override
-  String get rateFollowUpTitle => '사용 경험이 나아졌나요?';
-
-  @override
-  String get rateFollowUpBody => '전에는 낮은 평점을 주셨어요. 지금은 더 좋아졌다면 평점을 바꿀 수 있어요.';
-
-  @override
-  String get rateSend => '평점 보내기';
-
-  @override
-  String get rateThanksLow => '고마워요! CubeMentor를 계속 더 좋게 만들게요.';
-
-  @override
-  String rateStars(int count) {
-    return '별 $count개';
-  }
-
-  @override
   String get homePlay3d => '3D로 플레이';
 
   @override
@@ -3284,7 +3221,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'CubeMentor에서 동영상을 볼 때마다 레벨이 오르고 큐브의 다음 비밀이 공개돼요. 몇 개나 모을 수 있을까요?';
+      'CubeMentor에서 동영상을 끝까지 볼 때마다 큐브의 새로운 비밀이 하나씩 공개돼요. 몇 개나 발견할까요?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3717,4 +3654,54 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String get coachMessyBottom => '아랫층이 엉망처럼 보여도 괜찮아요. 계속하면 저절로 맞춰져요!';
+
+  @override
+  String get coachYellowDone => '노란 면 완성!';
+
+  @override
+  String get matchCheckTitle => '진짜 큐브도 똑같나요?';
+
+  @override
+  String get matchCheckYes => '네!';
+
+  @override
+  String get matchCheckAgain => '다시 보여 주세요';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return '진짜 큐브 풀이 $number / $total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return '진짜 큐브를 풀 때마다 별을 눌러요: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => '5번 모두 성공! 진짜 큐버예요!';
+
+  @override
+  String get holdFlipYellowTitle => '노란색이 위로 오게 뒤집어요';
+
+  @override
+  String get holdFlipYellowBody =>
+      '큐브 전체를 돌려 노란 센터가 위, 흰색이 아래로 오게 해요. 아카데미에서처럼 끝까지 이렇게 잡아요.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => '발견한 비밀';
+
+  @override
+  String get stepTwoFlip => '뒤집어요';
+
+  @override
+  String get stepTwoFlipBody =>
+      '흰색 면이 완성됐어요! 큐브를 뒤집어 흰색은 아래, 노란색은 위로 해요. 이제 노란색이 위를 보는 코너를 세어 봐요: 0개, 1개 또는 2개. 다음엔 모두 노랗게 만드는 재미있는 동작이 나와요.';
 }

@@ -676,7 +676,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trackCfop => 'مقدمة إلى CFOP';
 
   @override
-  String get trackTwoByTwo => '2×2 للمبتدئين وطريقة Ortega';
+  String get trackTwoByTwo => '2×2 للمبتدئين';
 
   @override
   String get trackBigCubes => 'المكعبات الكبيرة: الاختزال والتكافؤ';
@@ -980,7 +980,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'أمسك الأصفر في الأعلى والأخضر مواجهًا لك. اجمع أولًا الحواف البيضاء الأربع حول المركز الأصفر، والأبيض للأعلى، كالبتلات: هذه زهرة الأقحوان. ثم تنزل كل بتلة إلى المركز الأبيض ولونها الجانبي يطابق المركز المجاور.';
+      'أمسك الأصفر في الأعلى والأخضر مواجهًا لك. اجمع أولًا الحواف البيضاء الأربع حول المركز الأصفر، والأبيض للأعلى، كبتلات زهرة. ثم تنزل كل حافة إلى المركز الأبيض ولونها الجانبي يطابق المركز المجاور.';
 
   @override
   String get stepCrossTop => 'حافة في الأعلى';
@@ -1133,7 +1133,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'بعد ترتيب الزوايا، تنقل خوارزمية U-perm ثلاث حواف دوريًا. أبقِ الجانب المكتمل في الخلف.';
 
   @override
-  String get lessonTwoFirst => 'الطبقة الأولى في 2×2';
+  String get lessonTwoFirst => 'ابنِ الجانب الأبيض';
 
   @override
   String get lessonTwoFirstDesc => 'كوّن وجهًا بزوايا متطابقة.';
@@ -1153,10 +1153,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'مثل الزوايا البيضاء في 3×3: أحضر زاوية فوق مكانها الفارغ في الأمام يمينًا وأدخلها، هنا بـ⁦U R U\' R\'⁩ أو بتكرار ⁦R U R\' U\'⁩ حتى يتجه الأبيض للأسفل. قارن ألوانها الجانبية بجارتها.';
 
   @override
-  String get lessonTwoOll => 'وجّه الوجه العلوي';
+  String get lessonTwoOll => 'اجعل الوجه العلوي أصفر';
 
   @override
-  String get lessonTwoOllDesc => 'OLL بطريقة Ortega مع Sune.';
+  String get lessonTwoOllDesc =>
+      'اقلب المكعب، ثم حركة ممتعة واحدة حتى يصبح الوجه العلوي أصفر بالكامل.';
 
   @override
   String get stepTwoSune => 'Sune مرة أخرى';
@@ -1166,10 +1167,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'عُدّ الملصقات الصفراء المتجهة للأعلى. أمسك الزاوية الوحيدة ذات الأصفر العلوي في الأمام يسارًا ونفّذ ⁦Sune⁩ ‏(⁦R U R\' U R U2 R\'⁩). عُدّ وأعِد الإمساك؛ ثلاث مرات على الأكثر. بينها أدر الطبقة العليا فقط.';
 
   @override
-  String get lessonTwoPbl => 'رتّب الطبقتين';
+  String get lessonTwoPbl => 'بدّل الزوايا الأخيرة';
 
   @override
-  String get lessonTwoPblDesc => 'بدّل الزوايا لإنهاء الحل.';
+  String get lessonTwoPblDesc => 'حركة تبديل واحدة تُنهي المكعب كله.';
 
   @override
   String get stepTwoAdjacent => 'تبديل متجاور';
@@ -1368,7 +1369,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'اصعد بكل حافة بيضاء إلى الأعلى، والأبيض للأعلى، حول المركز الأصفر: هذه زهرة الأقحوان.\nأدر الطبقة العليا حتى يصبح لون جانب البتلة فوق مركزه المطابق.\nأدر ذلك الوجه 180° لتنزل، وكرر ذلك للأربع.';
+      'اصعد بكل حافة بيضاء إلى الأعلى، والأبيض للأعلى، حول المركز الأصفر، كبتلات زهرة.\nأدر الطبقة العليا حتى يصبح لون جانب البتلة فوق مركزه المطابق.\nأدر ذلك الوجه 180° لتنزل، وكرر ذلك للأربع.';
 
   @override
   String get introHoldCross =>
@@ -2217,29 +2218,6 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر فتح خيارات الخصوصية. حاول مرة أخرى لاحقًا.';
 
   @override
-  String get nicknamePromptTitle => 'بماذا نناديك؟';
-
-  @override
-  String get nicknamePromptBody => 'سنشجّعك باسمك في كل مرة تحل فيها المكعب.';
-
-  @override
-  String get nicknameHint => 'اسمك أو لقبك';
-
-  @override
-  String get nicknameSave => 'حفظ';
-
-  @override
-  String get settingsNickname => 'اسمك';
-
-  @override
-  String get settingsNicknameNotSet => 'غير محدد — اضغط للإضافة';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'أحسنت يا ⁨$name⁩!';
-  }
-
-  @override
   String get celebrateAnon => 'أحسنت!';
 
   @override
@@ -2277,9 +2255,6 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get patternsWatchVideo => 'شاهد الفيديو';
 
   @override
   String get patternsNotNow => 'ليس الآن';
@@ -2463,34 +2438,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'مقفل';
-
-  @override
-  String get unlockedLabel => 'مفتوح';
-
-  @override
-  String get bigCubeUnlockTitle => 'حلّ المكعبات الكبيرة';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'لقد استخدمت حلّك المجاني لمكعبات ⁦4×4–6×6⁩. شاهد فيديو قصيرًا واحدًا لحلّ المكعبات الكبيرة خلال الـ$hours ساعة القادمة.',
-      many:
-          'لقد استخدمت حلّك المجاني لمكعبات ⁦4×4–6×6⁩. شاهد فيديو قصيرًا واحدًا لحلّ المكعبات الكبيرة خلال الـ$hours ساعة القادمة.',
-      few:
-          'لقد استخدمت حلّك المجاني لمكعبات ⁦4×4–6×6⁩. شاهد فيديو قصيرًا واحدًا لحلّ المكعبات الكبيرة خلال الـ$hours ساعات القادمة.',
-      two: 'لقد استخدمت حلّك المجاني لمكعبات ⁦4×4–6×6⁩. شاهد فيديو قصيرًا واحدًا لحلّ المكعبات الكبيرة خلال الساعتين القادمتين.',
-      one: 'لقد استخدمت حلّك المجاني لمكعبات ⁦4×4–6×6⁩. شاهد فيديو قصيرًا واحدًا لحلّ المكعبات الكبيرة خلال الساعة القادمة.',
-      zero:
-          'لقد استخدمت حلّك المجاني لمكعبات ⁦4×4–6×6⁩. شاهد فيديو قصيرًا واحدًا لحلّ المكعبات الكبيرة خلال الـ$hours ساعة القادمة.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get doubleTurnBadge => 'دوران مزدوج · 180°';
 
   @override
@@ -2568,7 +2515,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lessonStagePractice => 'تدريب عملي';
 
   @override
-  String get lessonStageNext => 'التالي / حر';
+  String get lessonStageNext => 'لقد نجحت!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3196,40 +3143,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get celebrationContinue => 'رائع!';
 
   @override
-  String get rateTitle => 'هل يعجبك CubeMentor؟';
-
-  @override
-  String get rateBody => 'انقر على النجوم لتقييم تجربتك.';
-
-  @override
-  String get rateFollowUpTitle => 'هل تحسّنت تجربتك؟';
-
-  @override
-  String get rateFollowUpBody =>
-      'منحتنا سابقًا تقييمًا منخفضًا. إن أصبحت الأمور أفضل الآن، يمكنك تحديثه.';
-
-  @override
-  String get rateSend => 'إرسال التقييم';
-
-  @override
-  String get rateThanksLow => 'شكرًا لك! سنواصل تحسين CubeMentor.';
-
-  @override
-  String rateStars(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count نجمة',
-      many: '$count نجمة',
-      few: '$count نجوم',
-      two: 'نجمتان',
-      one: 'نجمة واحدة',
-      zero: '$count نجمة',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get homePlay3d => 'العب بالأبعاد الثلاثية';
 
   @override
@@ -3536,7 +3449,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'كل فيديو تشاهده في CubeMentor يرفع مستواك ويكشف السرّ التالي للمكعب. كم سرًّا يمكنك أن تجمع؟';
+      'كل فيديو تشاهده حتى النهاية في CubeMentor يكشف سرًّا جديدًا للمكعب. كم سرًّا ستكتشف؟';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3971,4 +3884,55 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count من $total';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'الطبقة السفلى تبدو مبعثرة — تابع، ستعود مرتبة وحدها!';
+
+  @override
+  String get coachYellowDone => 'اكتمل الوجه الأصفر!';
+
+  @override
+  String get matchCheckTitle => 'هل يطابق مكعبك الحقيقي ما تراه؟';
+
+  @override
+  String get matchCheckYes => 'نعم!';
+
+  @override
+  String get matchCheckAgain => 'أرني مرة أخرى';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'حل حقيقي $number من $total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'ضع نجمة بعد كل حل حقيقي: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => 'أنجزت الخمسة! أنت محترف مكعبات حقيقي!';
+
+  @override
+  String get holdFlipYellowTitle => 'اقلب الأصفر إلى الأعلى';
+
+  @override
+  String get holdFlipYellowBody =>
+      'أدر المكعب كله حتى يصبح المركز الأصفر في الأعلى والأبيض في الأسفل. أبقه هكذا طوال الحل، تمامًا كما في الأكاديمية.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'الأسرار المكتشفة';
+
+  @override
+  String get stepTwoFlip => 'اقلب المكعب';
+
+  @override
+  String get stepTwoFlipBody =>
+      'اكتمل جانبك الأبيض! اقلب المكعب: الأبيض في الأسفل والأصفر في الأعلى. الآن عُدّ الزوايا التي يتجه أصفرها للأعلى: لا شيء أو واحدة أو اثنتان. بعد ذلك تأتي حركة ممتعة واحدة تجعلها كلها صفراء.';
 }

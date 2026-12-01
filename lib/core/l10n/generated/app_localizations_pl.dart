@@ -680,7 +680,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get trackCfop => 'Wprowadzenie do CFOP';
 
   @override
-  String get trackTwoByTwo => '2×2 dla początkujących i Ortega';
+  String get trackTwoByTwo => '2×2 dla początkujących';
 
   @override
   String get trackBigCubes => 'Duże kostki: redukcja i parity';
@@ -985,7 +985,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'Trzymaj żółty na górze i zielony do siebie. Najpierw zbierz cztery białe krawędzie wokół żółtego środka, białym do góry, jak płatki. Potem każda schodzi do białego środka, a jej kolor boczny pasuje do środka obok.';
+      'Trzymaj żółty na górze i zielony do siebie. Najpierw zbierz cztery białe krawędzie wokół żółtego środka, białym do góry, jak płatki kwiatu. Potem każda schodzi do białego środka, a jej kolor boczny pasuje do środka obok.';
 
   @override
   String get stepCrossTop => 'Krawędź na górze';
@@ -1138,7 +1138,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Gdy rogi są gotowe, U-perm przestawia cyklicznie trzy krawędzie. Trzymaj ułożoną stronę z tyłu.';
 
   @override
-  String get lessonTwoFirst => 'Pierwsza warstwa 2×2';
+  String get lessonTwoFirst => 'Ułóż białą stronę';
 
   @override
   String get lessonTwoFirstDesc => 'Ułóż jedną ścianę z pasującymi rogami.';
@@ -1158,10 +1158,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Jak białe rogi w 3×3: przenieś róg nad puste miejsce z przodu po prawej i wsuń go, tu ruchami U R U\' R\' albo powtarzając R U R\' U\', aż biały będzie na dole. Sprawdź kolory boczne z sąsiadem.';
 
   @override
-  String get lessonTwoOll => 'Orientacja góry';
+  String get lessonTwoOll => 'Żółta góra';
 
   @override
-  String get lessonTwoOllDesc => 'OLL metodą Ortega z Sune.';
+  String get lessonTwoOllDesc =>
+      'Odwróć kostkę i powtarzaj jeden fajny ruch, aż góra będzie cała żółta.';
 
   @override
   String get stepTwoSune => 'Znowu Sune';
@@ -1171,10 +1172,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Policz żółte naklejki skierowane w górę. Jedyny róg z żółtym do góry trzymaj z przodu po lewej i zrób Sune (R U R\' U R U2 R\'). Policz i chwyć od nowa; najwyżej trzy Sune. Pomiędzy kręć tylko górą.';
 
   @override
-  String get lessonTwoPbl => 'Permutacja obu warstw';
+  String get lessonTwoPbl => 'Zamień ostatnie rogi';
 
   @override
-  String get lessonTwoPblDesc => 'Zamień rogi, aby skończyć.';
+  String get lessonTwoPblDesc => 'Jeden ruch zamiany kończy całą kostkę.';
 
   @override
   String get stepTwoAdjacent => 'Zamiana sąsiednich';
@@ -1375,7 +1376,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'Wynieś każdą białą krawędź na górę, białym do góry, wokół żółtego środka.\nKręć górną warstwą, aż kolor boczny krawędzi stanie nad pasującym środkiem.\nObróć tę ścianę o 180°, by sprowadzić ją w dół; tak ze wszystkimi czterema.';
+      'Wynieś każdą białą krawędź na górę, białym do góry, wokół żółtego środka, jak płatki kwiatu.\nKręć górną warstwą, aż kolor boczny krawędzi stanie nad pasującym środkiem.\nObróć tę ścianę o 180°, by sprowadzić ją w dół; tak ze wszystkimi czterema.';
 
   @override
   String get introHoldCross =>
@@ -2229,30 +2230,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się otworzyć opcji prywatności. Spróbuj ponownie później.';
 
   @override
-  String get nicknamePromptTitle => 'Jak mamy się do ciebie zwracać?';
-
-  @override
-  String get nicknamePromptBody =>
-      'Będziemy kibicować ci po imieniu za każdym razem, gdy ułożysz kostkę.';
-
-  @override
-  String get nicknameHint => 'Twoje imię lub pseudonim';
-
-  @override
-  String get nicknameSave => 'Zapisz';
-
-  @override
-  String get settingsNickname => 'Twoje imię';
-
-  @override
-  String get settingsNicknameNotSet => 'Nie ustawiono — stuknij, aby dodać';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'Brawo, $name!';
-  }
-
-  @override
   String get celebrateAnon => 'Brawo!';
 
   @override
@@ -2286,9 +2263,6 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get patternsWatchVideo => 'Obejrzyj film';
 
   @override
   String get patternsNotNow => 'Nie teraz';
@@ -2470,31 +2444,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'Zablokowane';
-
-  @override
-  String get unlockedLabel => 'Odblokowane';
-
-  @override
-  String get bigCubeUnlockTitle => 'Układanie dużych kostek';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Darmowe ułożenie kostki 4×4–6×6 zostało już wykorzystane. Obejrzyj 1 krótki film, aby układać duże kostki przez następne $hours godziny.',
-      many:
-          'Darmowe ułożenie kostki 4×4–6×6 zostało już wykorzystane. Obejrzyj 1 krótki film, aby układać duże kostki przez następne $hours godzin.',
-      few:
-          'Darmowe ułożenie kostki 4×4–6×6 zostało już wykorzystane. Obejrzyj 1 krótki film, aby układać duże kostki przez następne $hours godziny.',
-      one: 'Darmowe ułożenie kostki 4×4–6×6 zostało już wykorzystane. Obejrzyj 1 krótki film, aby układać duże kostki przez następną godzinę.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get doubleTurnBadge => 'Podwójny obrót · 180°';
 
   @override
@@ -2572,7 +2521,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get lessonStagePractice => 'Praktyka';
 
   @override
-  String get lessonStageNext => 'Dalej / sam';
+  String get lessonStageNext => 'Udało się!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3205,38 +3154,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get celebrationContinue => 'Super!';
 
   @override
-  String get rateTitle => 'Podoba ci się CubeMentor?';
-
-  @override
-  String get rateBody => 'Stuknij gwiazdki, aby ocenić aplikację.';
-
-  @override
-  String get rateFollowUpTitle => 'Czy jest już lepiej?';
-
-  @override
-  String get rateFollowUpBody =>
-      'Wcześniej dałeś nam niską ocenę. Jeśli teraz jest lepiej, możesz ją zmienić.';
-
-  @override
-  String get rateSend => 'Wyślij ocenę';
-
-  @override
-  String get rateThanksLow => 'Dziękujemy! Będziemy dalej ulepszać CubeMentor.';
-
-  @override
-  String rateStars(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count gwiazdki',
-      many: '$count gwiazdek',
-      few: '$count gwiazdki',
-      one: '1 gwiazdka',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get homePlay3d => 'Graj w 3D';
 
   @override
@@ -3542,7 +3459,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'Każdy film obejrzany w CubeMentor podnosi twój poziom i odkrywa kolejny sekret kostki. Ile uda ci się zebrać?';
+      'Każdy film obejrzany do końca w CubeMentor odkrywa nowy sekret kostki. Ile ich odkryjesz?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3978,4 +3895,56 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count z $total';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'Dół wygląda na pomieszany — kręć dalej, sam się naprawi!';
+
+  @override
+  String get coachYellowDone => 'Żółta ściana gotowa!';
+
+  @override
+  String get matchCheckTitle => 'Czy twoja prawdziwa kostka wygląda tak samo?';
+
+  @override
+  String get matchCheckYes => 'Tak!';
+
+  @override
+  String get matchCheckAgain => 'Pokaż jeszcze raz';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'Prawdziwe ułożenie $number z $total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'Zaznacz gwiazdkę po każdym prawdziwym ułożeniu: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone =>
+      'Wszystkie 5 zrobione! Jesteś prawdziwym kostkarzem!';
+
+  @override
+  String get holdFlipYellowTitle => 'Obróć: żółty na górę';
+
+  @override
+  String get holdFlipYellowBody =>
+      'Obróć całą kostkę tak, by żółty środek był na górze, a biały na dole. Trzymaj ją tak przez całe układanie, tak jak w Akademii.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'Odkryte sekrety';
+
+  @override
+  String get stepTwoFlip => 'Odwróć kostkę';
+
+  @override
+  String get stepTwoFlipBody =>
+      'Biała strona gotowa! Odwróć kostkę: biały na dole, żółty na górze. Teraz policz rogi z żółtym do góry: zero, jeden lub dwa. Dalej poznasz jeden fajny ruch, który zrobi je wszystkie żółtymi.';
 }

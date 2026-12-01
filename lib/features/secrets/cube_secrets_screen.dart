@@ -40,6 +40,17 @@ class CubeSecretsScreen extends ConsumerWidget {
                   const _AllFoundCard()
                 else
                   _MysteryCard(number: secrets.next),
+                // The secrets found so far, celebrated with their count.
+                if (secrets.unlocked > 0)
+                  SectionHeader(
+                    key: const ValueKey('secrets-discovered-header'),
+                    title: l10n.cubeSecretsDiscoveredTitle,
+                    trailing: AppPill(
+                      label: l10n.cubeSecretsDiscovered(secrets.unlocked),
+                      color: AppColors.gold,
+                    ),
+                    top: AppSpace.lg,
+                  ),
                 for (var n = secrets.unlocked; n >= 1; n--) ...[
                   const SizedBox(height: AppSpace.sm),
                   _SecretCard(key: ValueKey('secret-card-$n'), number: n),
@@ -53,7 +64,7 @@ class CubeSecretsScreen extends ConsumerWidget {
   }
 }
 
-/// "Every video you watch levels you up..." with a sparkle.
+/// "Every video you watch to the end reveals..." with a sparkle.
 class _ExplainerBanner extends StatelessWidget {
   const _ExplainerBanner();
 

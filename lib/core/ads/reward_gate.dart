@@ -10,10 +10,6 @@ import 'ad_service.dart';
 
 /// Features gated behind a rewarded video ad.
 enum RewardFeature {
-  /// The 4x4 to 6x6 solvers: the first solve is free, then one ad unlocks
-  /// them for [AdConfig.itemUnlockDuration].
-  bigCubeSolver,
-
   /// Hints for the daily challenge (unlocked for the rest of the day).
   dailyHint,
 }
@@ -50,18 +46,7 @@ abstract interface class RewardGate {
 /// Unlock bookkeeping; widgets watch it to refresh lock badges.
 @immutable
 class RewardUnlocks {
-  const RewardUnlocks({
-    this.bigCubeUntil,
-    this.bigCubeFreeUsed = false,
-    this.hintDay,
-    this.sessionPasses = const {},
-  });
-
-  /// When the 4x4-6x6 solver unlock expires.
-  final DateTime? bigCubeUntil;
-
-  /// The one free 4x4-6x6 solve has been used.
-  final bool bigCubeFreeUsed;
+  const RewardUnlocks({this.hintDay, this.sessionPasses = const {}});
 
   /// The day (yyyy-mm-dd) daily hints are unlocked for.
   final String? hintDay;
@@ -69,39 +54,23 @@ class RewardUnlocks {
   /// Free passes granted when no ad was available, for this session only.
   final Set<String> sessionPasses;
 
-  RewardUnlocks copyWith({
-    DateTime? bigCubeUntil,
-    bool? bigCubeFreeUsed,
-    String? hintDay,
-    Set<String>? sessionPasses,
-  }) => RewardUnlocks(
-    bigCubeUntil: bigCubeUntil ?? this.bigCubeUntil,
-    bigCubeFreeUsed: bigCubeFreeUsed ?? this.bigCubeFreeUsed,
+  RewardUnlocks copyWith({String? hintDay, Set<String>? sessionPasses}) =>
+      RewardUnlocks(
     hintDay: hintDay ?? this.hintDay,
     sessionPasses: sessionPasses ?? this.sessionPasses,
   );
 }
 
 /// [RewardGate] backed by AdMob rewarded video ads (through
-/// [adServiceProvider]). Unlocks persist in shared preferences with their
-/// expiry; where the platform has no ads (desktop) everything is open.
+/// [adServiceProvider]). Unlocks persist in shared preferences for their
+/// day; where the platform has no ads (desktop) everything is open.
 class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
-  static const _bigCubeKey = 'reward.bigCubeUntil';
-  static const _bigCubeFreeKey = 'reward.bigCubeFreeUsed';
   static const _hintDayKey = 'reward.hintDay';
 
   @override
-  RewardUnlocks build() {
-    final prefs = ref.watch(sharedPreferencesProvider);
-    final until = prefs.getInt(_bigCubeKey);
-    return RewardUnlocks(
-      bigCubeUntil: until == null
-          ? null
-          : DateTime.fromMillisecondsSinceEpoch(until),
-      bigCubeFreeUsed: prefs.getBool(_bigCubeFreeKey) ?? false,
-      hintDay: prefs.getString(_hintDayKey),
-    );
-  }
+  RewardUnlocks build() => RewardUnlocks(
+    hintDay: ref.watch(sharedPreferencesProvider).getString(_hintDayKey),
+  );
 
   DateTime get _now => ref.read(clockProvider)();
 
@@ -113,43 +82,14 @@ class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
   static String _key(RewardFeature feature, String? item) =>
       '${feature.name}:${item ?? ''}';
 
-  /// When the timed unlock of [feature] / [item] expires; null for
-  /// features that are not timed or were never unlocked.
-  DateTime? _until(RewardFeature feature, String? item) => switch (feature) {
-    RewardFeature.bigCubeSolver => state.bigCubeUntil,
-    RewardFeature.dailyHint => null,
-  };
-
   @override
   bool isUnlocked(RewardFeature feature, {String? item}) {
     if (ref.read(adsTestingBypassProvider)) return true;
     if (!ref.read(adServiceProvider).supported) return true;
     if (state.sessionPasses.contains(_key(feature, item))) return true;
-    if (feature == RewardFeature.dailyHint) {
-      return state.hintDay == _day(_now);
-    }
-    final until = _until(feature, item);
-    return until != null && _now.isBefore(until);
-  }
-
-  /// Time left on the timed unlock of [feature] / [item]; null when none is
-  /// running (never watched, expired, a free pass, or no ads here).
-  Duration? timeLeft(RewardFeature feature, {String? item}) {
-    if (ref.read(adsTestingBypassProvider)) return null;
-    if (!ref.read(adServiceProvider).supported) return null;
-    final until = _until(feature, item);
-    if (until == null) return null;
-    final left = until.difference(_now);
-    return left > Duration.zero ? left : null;
-  }
-
-  /// Uses the one free 4x4-6x6 solve. Returns false when it was already
-  /// used (the solve then needs the rewarded unlock).
-  Future<bool> takeFreeBigCubeSolve() async {
-    if (state.bigCubeFreeUsed) return false;
-    state = state.copyWith(bigCubeFreeUsed: true);
-    await ref.read(sharedPreferencesProvider).setBool(_bigCubeFreeKey, true);
-    return true;
+    return switch (feature) {
+      RewardFeature.dailyHint => state.hintDay == _day(_now),
+    };
   }
 
   @override
@@ -188,11 +128,7 @@ class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
 
   Future<void> _grant(RewardFeature feature, String? item) async {
     final prefs = ref.read(sharedPreferencesProvider);
-    final until = _now.add(AdConfig.itemUnlockDuration);
     switch (feature) {
-      case RewardFeature.bigCubeSolver:
-        state = state.copyWith(bigCubeUntil: until);
-        await prefs.setInt(_bigCubeKey, until.millisecondsSinceEpoch);
       case RewardFeature.dailyHint:
         final day = _day(_now);
         state = state.copyWith(hintDay: day);

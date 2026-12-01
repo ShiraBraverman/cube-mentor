@@ -2,8 +2,6 @@ import 'package:cube_mentor/core/secrets/cube_secrets.dart';
 import 'package:cube_mentor/features/secrets/cube_secrets_screen.dart';
 import 'package:cube_mentor/features/secrets/secret_reveal_sheet.dart';
 import 'package:cube_mentor/app.dart';
-import 'package:cube_mentor/core/review/rating_prompt.dart';
-import 'package:cube_mentor/core/ads/reward_prompt.dart';
 import 'package:cube_mentor/core/celebration/celebration.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
@@ -24,7 +22,6 @@ import 'package:cube_mentor/features/academy/model/lesson_catalog.dart';
 import 'package:cube_mentor/features/daily/daily_screen.dart';
 import 'package:cube_mentor/core/notifications/daily_reminder.dart';
 import 'package:cube_mentor/features/home/home_screen.dart';
-import 'package:cube_mentor/features/home/nickname_prompt.dart';
 import 'package:cube_mentor/features/home/onboarding_screen.dart';
 import 'package:cube_mentor/features/home/privacy_policy_screen.dart';
 import 'package:cube_mentor/features/home/root_shell.dart';
@@ -336,8 +333,6 @@ void main() {
       _smallPhone(tester);
       SharedPreferences.setMockInitialValues({
         'app_locale': language.tag,
-        // A long name for the celebration cards.
-        'user_nickname': 'Maximiliana Alexandra',
         // A few revealed cube secrets for the album and the home chip.
         CubeSecrets.key: 3,
       });
@@ -427,6 +422,11 @@ void main() {
         expect(find.byKey(const ValueKey('lesson-stages')), findsOneWidget);
         await _startLesson(tester);
         expect(find.byKey(const ValueKey('lesson-part')), findsOneWidget);
+        // One crisp line per move first, then the "?" details.
+        expect(find.byKey(const ValueKey('lesson-coach-crisp')), findsOneWidget);
+        expect(tester.takeException(), isNull, reason: 'crisp coach $id');
+        await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
+        await _advance(tester, 4);
         expect(find.byKey(const ValueKey('lesson-cue')), findsOneWidget);
         expect(tester.takeException(), isNull, reason: 'lesson $id');
         // Stage 3 (a walkthrough with a bonus case) and stage 4.
@@ -439,8 +439,34 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('lesson-stage-3')));
         await _advance(tester, 4);
         expect(find.byKey(const ValueKey('lesson-complete')), findsOneWidget);
+        // All five real-cube challenge stars ticked (the longest line).
+        final star = find.byKey(const ValueKey('challenge-star-5'));
+        await tester.ensureVisible(star);
+        await tester.tap(star);
+        await _advance(tester, 4);
+        expect(find.byKey(const ValueKey('challenge-progress')), findsOneWidget);
         expect(tester.takeException(), isNull, reason: 'complete $id');
       }
+      // The first white-cross example: the daisy words appear where the
+      // petal is on the cube; at its end, "Does your real cube match?".
+      await show(
+        LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'cross')),
+        scroll: false,
+      );
+      await _startLesson(tester);
+      final next = find.byKey(const ValueKey('lesson-next'));
+      await tester.tap(next);
+      await _advance(tester, 8);
+      expect(find.byKey(const ValueKey('lesson-new-word')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'cross new word');
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(next);
+        await _advance(tester, 20);
+      }
+      await tester.tap(next);
+      await _advance(tester, 8);
+      expect(find.byKey(const ValueKey('match-check')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'match check');
       // The 6x6 four-or-two wing rule (a concept page with its picture
       // card) and the compact big-cube instruction card.
       await show(
@@ -582,11 +608,6 @@ void main() {
         scroll: false,
       );
       await show(const Scaffold(body: RescanPromptDialog()), scroll: false);
-      await show(const Scaffold(body: RatingDialog()), scroll: false);
-      await show(
-        const Scaffold(body: RatingDialog(followUp: true)),
-        scroll: false,
-      );
       // "Hold your cube like this": after a camera scan (with the flip
       // back from the bottom face) and on an even cube (no centers).
       await show(
@@ -604,6 +625,22 @@ void main() {
       await show(
         const Scaffold(body: HoldCubeDialog(flipBack: true)),
         scroll: false,
+      );
+      // After a scan, the guided solve's one "Flip yellow to the top".
+      await show(
+        const Scaffold(
+          body: HoldCubeDialog(
+            top: StickerColor.yellow,
+            front: StickerColor.orange,
+            bottom: StickerColor.blue,
+            flipYellowFrom: StickerColor.white,
+          ),
+        ),
+        scroll: false,
+      );
+      expect(
+        find.byKey(const ValueKey('hold-cube-flip-yellow-body')),
+        findsOneWidget,
       );
       // A scanned cube in the solver: Solve title, hold prompt first, the
       // Reset view button, then the guided solve to its "Solved!" card.
@@ -702,28 +739,6 @@ void main() {
       await _advance(tester, 8);
       expect(find.byKey(const ValueKey('pattern-play')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'pattern preview');
-      // The big-cube unlock sheet (the longest body).
-      for (final big in [true]) {
-        await show(
-          Scaffold(
-            body: Align(
-              alignment: Alignment.bottomCenter,
-              child: Builder(
-                builder: (context) {
-                  final l10n = AppLocalizations.of(context);
-                  return RewardUnlockSheet(
-                    title: big
-                        ? l10n.bigCubeUnlockTitle
-                        : lessonTitle(l10n, 'yellowCorners'),
-                    body: l10n.bigCubeUnlockBody(24),
-                  );
-                },
-              ),
-            ),
-          ),
-          scroll: false,
-        );
-      }
       // The double-turn pill above the cube, on a guided R2.
       await show(
         Solver3DScreen(
@@ -739,10 +754,7 @@ void main() {
       );
       expect(find.byKey(const ValueKey('double-turn-badge')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'double-turn badge');
-      // The Settings nickname dialog.
-      await show(const Scaffold(body: NicknameDialog()), scroll: false);
-      expect(find.byKey(const ValueKey('nickname-prompt')), findsOneWidget);
-      // Celebration cards with a long name, full size and compact.
+      // Celebration cards, full size and compact.
       for (final compact in [false, true]) {
         await show(
           Scaffold(

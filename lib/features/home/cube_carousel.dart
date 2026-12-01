@@ -5,6 +5,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/settings/preferences.dart';
@@ -160,6 +161,26 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
 
   /// A tap on the hero opens the free 3D Playground on the selected size
   /// (the cube shown, or the one the carousel is sliding to).
+  /// A tap on the cube: a playful wobble and spin with a click and a light
+  /// haptic, then the 3D Playground opens.
+  bool _tapPending = false;
+
+  void _onCubeTap() {
+    if (_tapPending) return;
+    _tapPending = true;
+    ref.read(feedbackProvider).turn();
+    // Play the wiggle right now and kick the turntable into a quick spin.
+    _idle = _nudgePeriod - _nudgeLength;
+    _inertia += const Offset(9, 0);
+    Future<void>.delayed(_tapDelay, () {
+      _tapPending = false;
+      if (mounted) _openPlayground();
+    });
+  }
+
+  /// How long the tap's wobble plays before the Playground opens.
+  static const Duration _tapDelay = Duration(milliseconds: 320);
+
   void _openPlayground() {
     _dismissCoach();
     final size = ref.read(selectedCubeSizeProvider);
@@ -303,7 +324,7 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
                           GestureRecognizerFactoryWithHandlers<
                             TapGestureRecognizer
                           >(TapGestureRecognizer.new, (r) {
-                            r.onTap = _openPlayground;
+                            r.onTap = _onCubeTap;
                           }),
                       EagerPanGestureRecognizer:
                           GestureRecognizerFactoryWithHandlers<

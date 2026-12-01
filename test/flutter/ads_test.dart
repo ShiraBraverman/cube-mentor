@@ -12,7 +12,6 @@ import 'package:cube_mentor/core/solver/solve_step.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
 import 'package:cube_mentor/core/settings/clock.dart';
-import 'package:cube_mentor/core/settings/first_launch.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/core/solver/cube_solver.dart';
 import 'package:cube_mentor/core/theme/app_theme.dart';
@@ -36,8 +35,6 @@ import 'test_app.dart';
 Future<SharedPreferences> _prefs([Map<String, Object> values = const {}]) {
   SharedPreferences.setMockInitialValues({
     'onboarding_done': true,
-    // An established install: past the ad-free first day.
-    FirstLaunch.key: DateTime(2026).millisecondsSinceEpoch,
     ...values,
   });
   return SharedPreferences.getInstance();
@@ -167,12 +164,8 @@ void main() {
       final c = bypassed(await _prefs(), ads);
       final gate = c.read(rewardGateProvider.notifier);
       for (final feature in RewardFeature.values) {
-        expect(gate.isUnlocked(feature, item: 'oll'), isTrue);
-        expect(gate.timeLeft(feature, item: 'oll'), isNull);
-        expect(
-          await gate.unlock(feature, item: 'oll'),
-          UnlockResult.alreadyUnlocked,
-        );
+        expect(gate.isUnlocked(feature), isTrue);
+        expect(await gate.unlock(feature), UnlockResult.alreadyUnlocked);
       }
       expect(ads.rewardedShown, 0);
     });
@@ -181,9 +174,10 @@ void main() {
       final ads = FakeAdService();
       final c = bypassed(await _prefs(), ads);
       final pacer = c.read(interstitialPacerProvider.notifier);
-      for (var i = 0; i < AdConfig.solvesPerInterstitial * 2; i++) {
-        await pacer.recordSolve();
+      for (var i = 0; i < 10; i++) {
+        await pacer.recordSolve(3);
       }
+      await pacer.recordSolve(5);
       expect(await pacer.maybeShow(), isFalse);
       expect(ads.interstitialsShown, 0);
       await c.read(adsProvider.notifier).start();
@@ -211,87 +205,43 @@ void main() {
     });
   });
 
-  group('AdMobRewardGate', () {
-    test('an earned reward unlocks big-cube solving for 24 hours', () async {
-      final prefs = await _prefs();
-      final ads = FakeAdService();
-      var now = DateTime(2026, 11, 20, 9);
-      final c = _container(prefs, ads, clock: () => now);
-      final gate = c.read(rewardGateProvider.notifier);
-
-      expect(gate.isUnlocked(RewardFeature.bigCubeSolver), false);
-      final result = await gate.unlock(RewardFeature.bigCubeSolver);
-      expect(result, UnlockResult.rewarded);
-      expect(ads.rewardedShown, 1);
+  group('pacing rule', () {
+    test('2 grace, then 2 free / 1 ad: the 5th, 8th, 11th... event', () {
       expect(
-        gate.timeLeft(RewardFeature.bigCubeSolver),
-        const Duration(hours: 24),
+        [for (var n = 1; n <= 14; n++) AdConfig.adDueAt(n)],
+        [
+          false, false, // grace
+          false, false, true, // 2 free, 1 ad
+          false, false, true,
+          false, false, true,
+          false, false, true,
+        ],
       );
-      // Already unlocked: no second ad.
-      expect(
-        await gate.unlock(RewardFeature.bigCubeSolver),
-        UnlockResult.alreadyUnlocked,
-      );
-      expect(ads.rewardedShown, 1);
     });
+  });
 
-    test('closing the video early keeps big cubes locked', () async {
+  group('AdMobRewardGate', () {
+    test('closing the video early keeps hints locked', () async {
       final prefs = await _prefs();
       final ads = FakeAdService(outcome: RewardOutcome.dismissed);
       final gate = _container(prefs, ads).read(rewardGateProvider.notifier);
-      final result = await gate.unlock(RewardFeature.bigCubeSolver);
+      final result = await gate.unlock(RewardFeature.dailyHint);
       expect(result, UnlockResult.declined);
       expect(result.granted, isFalse);
-      expect(gate.isUnlocked(RewardFeature.bigCubeSolver), false);
+      expect(gate.isUnlocked(RewardFeature.dailyHint), false);
     });
 
     test('no ad available (offline) unlocks for this session only', () async {
       final prefs = await _prefs();
       final ads = FakeAdService(outcome: RewardOutcome.unavailable);
       final gate = _container(prefs, ads).read(rewardGateProvider.notifier);
-      final result = await gate.unlock(RewardFeature.bigCubeSolver);
+      final result = await gate.unlock(RewardFeature.dailyHint);
       expect(result, UnlockResult.freePass);
       expect(result.granted, isTrue);
-      expect(gate.isUnlocked(RewardFeature.bigCubeSolver), true);
+      expect(gate.isUnlocked(RewardFeature.dailyHint), true);
       // Not persisted: the next launch offers the ad again.
       final next = _container(prefs, ads).read(rewardGateProvider.notifier);
-      expect(next.isUnlocked(RewardFeature.bigCubeSolver), false);
-    });
-
-    test('the first big-cube solve is free, once', () async {
-      final prefs = await _prefs();
-      final gate = _container(
-        prefs,
-        FakeAdService(),
-      ).read(rewardGateProvider.notifier);
-      expect(await gate.takeFreeBigCubeSolve(), isTrue);
-      expect(await gate.takeFreeBigCubeSolve(), isFalse);
-      final next = _container(
-        prefs,
-        FakeAdService(),
-      ).read(rewardGateProvider.notifier);
-      expect(await next.takeFreeBigCubeSolve(), isFalse);
-    });
-
-    test('an interstitial at most once every 3 finished solves', () async {
-      final prefs = await _prefs();
-      final ads = FakeAdService();
-      final c = _container(prefs, ads);
-      final pacer = c.read(interstitialPacerProvider.notifier);
-      for (var solve = 1; solve <= 2; solve++) {
-        await pacer.recordSolve();
-        expect(await pacer.maybeShow(), isFalse);
-      }
-      await pacer.recordSolve();
-      // No ad ready: the count is kept for the next exit.
-      ads.interstitialReady = false;
-      expect(await pacer.maybeShow(), isFalse);
-      ads.interstitialReady = true;
-      expect(await pacer.maybeShow(), isTrue);
-      expect(ads.interstitialsShown, 1);
-      // Counting starts over.
-      expect(await pacer.maybeShow(), isFalse);
-      expect(prefs.getInt('ads.solvesSinceInterstitial'), 0);
+      expect(next.isUnlocked(RewardFeature.dailyHint), false);
     });
 
     test('platforms without ads have everything unlocked', () async {
@@ -301,77 +251,102 @@ void main() {
         const NoAdService(),
       ).read(rewardGateProvider.notifier);
       for (final feature in RewardFeature.values) {
-        expect(gate.isUnlocked(feature, item: 'x'), isTrue);
+        expect(gate.isUnlocked(feature), isTrue);
       }
     });
 
-    test('big-cube solvers unlock for 24 hours, hints for the day', () async {
+    test('hints unlock for the day', () async {
       final prefs = await _prefs();
       final ads = FakeAdService();
       var now = DateTime(2026, 11, 20, 9);
       final c = _container(prefs, ads, clock: () => now);
       final gate = c.read(rewardGateProvider.notifier);
 
-      await gate.unlock(RewardFeature.bigCubeSolver);
-      await gate.unlock(RewardFeature.dailyHint);
-      expect(gate.isUnlocked(RewardFeature.bigCubeSolver), isTrue);
+      expect(await gate.unlock(RewardFeature.dailyHint), UnlockResult.rewarded);
       expect(gate.isUnlocked(RewardFeature.dailyHint), isTrue);
-
       now = DateTime(2026, 11, 21, 8);
-      expect(gate.isUnlocked(RewardFeature.bigCubeSolver), isTrue);
       expect(gate.isUnlocked(RewardFeature.dailyHint), isFalse);
+    });
+  });
 
-      now = DateTime(2026, 11, 21, 9, 1);
-      expect(gate.isUnlocked(RewardFeature.bigCubeSolver), isFalse);
+  group('solve interstitials', () {
+    test('from the first launch: 2 grace solves, then 2 free / 1 ad', () async {
+      final prefs = await _prefs();
+      final ads = FakeAdService();
+      final pacer = _container(
+        prefs,
+        ads,
+      ).read(interstitialPacerProvider.notifier);
+      final shown = <bool>[];
+      for (var solve = 1; solve <= 8; solve++) {
+        await pacer.recordSolve(3);
+        shown.add(await pacer.maybeShow());
+      }
+      expect(shown, [false, false, false, false, true, false, false, true]);
+      expect(ads.interstitialsShown, 2);
+    });
+
+    test('no ad ready: the earned ad waits for the next exit', () async {
+      final prefs = await _prefs();
+      final ads = FakeAdService();
+      final c = _container(prefs, ads);
+      final pacer = c.read(interstitialPacerProvider.notifier);
+      for (var solve = 1; solve <= 5; solve++) {
+        await pacer.recordSolve(2);
+      }
+      ads.interstitialReady = false;
+      expect(await pacer.maybeShow(), isFalse);
+      // Kept across a restart too.
+      final again = _container(
+        prefs,
+        ads,
+      ).read(interstitialPacerProvider.notifier);
+      ads.interstitialReady = true;
+      expect(await again.maybeShow(), isTrue);
+      expect(await again.maybeShow(), isFalse);
+    });
+
+    test('every finished 4x4-6x6 solve earns a direct interstitial', () async {
+      final prefs = await _prefs();
+      final ads = FakeAdService();
+      final pacer = _container(
+        prefs,
+        ads,
+      ).read(interstitialPacerProvider.notifier);
+      for (final size in [4, 5, 6]) {
+        await pacer.recordSolve(size);
+        expect(await pacer.maybeShow(), isTrue);
+      }
+      expect(ads.interstitialsShown, 3);
     });
   });
 
   group('free entries (Academy & Patterns)', () {
-    test('the first 24 hours are completely free', () async {
-      var now = DateTime(2026, 11, 20, 9);
-      final prefs = await _prefs({
-        FirstLaunch.key: DateTime(2026, 11, 20, 8).millisecondsSinceEpoch,
-      });
-      final ads = FakeAdService();
-      final c = _container(prefs, ads, clock: () => now);
-      final entries = c.read(freeEntriesProvider.notifier);
-      for (var i = 0; i < 12; i++) {
-        expect(await entries.take(), isFalse);
-      }
-      // Not even counted.
-      expect(c.read(freeEntriesProvider), kFreeEntriesPerCycle);
-      expect(prefs.getInt(FreeEntries.key), isNull);
-
-      // No interstitial after solves either.
-      final pacer = c.read(interstitialPacerProvider.notifier);
-      for (var i = 0; i < 3; i++) {
-        await pacer.recordSolve();
-      }
-      expect(await pacer.maybeShow(), isFalse);
-      expect(ads.interstitialsShown, 0);
-
-      // Day 2: the solve interstitial is back.
-      now = DateTime(2026, 11, 21, 8, 1);
-      expect(await pacer.maybeShow(), isTrue);
-    });
-
-    test('after day one: 4 free entries, then 1 ad, then 4 more', () async {
+    test('from the first launch: 2 grace, then 2 free / 1 ad', () async {
       final prefs = await _prefs();
       final c = _container(prefs, FakeAdService());
       final entries = c.read(freeEntriesProvider.notifier);
-      final ads = <bool>[for (var i = 0; i < 10; i++) await entries.take()];
-      expect(ads, [
-        false, false, false, false, true, //
-        false, false, false, false, true,
-      ]);
-      expect(c.read(freeEntriesProvider), kFreeEntriesPerCycle);
+      final ads = <bool>[
+        for (var i = 0; i < 8; i++) await entries.take(item: 'lesson:$i'),
+      ];
+      expect(ads, [false, false, false, false, true, false, false, true]);
       // Survives a restart.
-      await entries.take();
-      expect(prefs.getInt(FreeEntries.key), kFreeEntriesPerCycle - 1);
-      expect(
-        _container(prefs, FakeAdService()).read(freeEntriesProvider),
-        kFreeEntriesPerCycle - 1,
-      );
+      expect(prefs.getInt(FreeEntries.key), 8);
+      expect(_container(prefs, FakeAdService()).read(freeEntriesProvider), 8);
+    });
+
+    test('re-opening the same item within 10 minutes is free', () async {
+      var now = DateTime(2026, 11, 20, 9);
+      final prefs = await _prefs();
+      final c = _container(prefs, FakeAdService(), clock: () => now);
+      final entries = c.read(freeEntriesProvider.notifier);
+      await entries.take(item: 'lesson:cross');
+      now = now.add(const Duration(minutes: 9));
+      await entries.take(item: 'lesson:cross');
+      expect(c.read(freeEntriesProvider), 1);
+      now = now.add(const Duration(minutes: 11));
+      await entries.take(item: 'lesson:cross');
+      expect(c.read(freeEntriesProvider), 2);
     });
 
     test('desktop (no ads) never counts', () async {
@@ -586,22 +561,64 @@ void main() {
       expect(ads.interstitialsShown, 0);
     });
 
-    testWidgets('the 5th entry plays an interstitial with a toast, then '
-        'opens the lesson', (tester) async {
+    testWidgets('the 5th entry plays an interstitial with a toast, then its '
+        'secret, then the lesson', (tester) async {
       final ads = await pumpAcademy(tester, FakeAdService());
       for (final id in ['cross', 'corners', 'middle', 'f2l']) {
         await openAndBack(tester, id);
       }
       expect(ads.interstitialsShown, 0);
-      await openAndBack(tester, 'oll');
+      final tile = find.byKey(const ValueKey('lesson-oll'));
+      await reveal(tester, tile);
+      await tester.tap(tile);
+      await _advance(tester, 4);
       expect(ads.interstitialsShown, 1);
-      expect(find.byKey(const ValueKey('free-entries-toast')), findsOneWidget);
       expect(
-        find.text('Unlocking 4 more free lessons & patterns…'),
-        findsOneWidget,
+        find.text('Unlocking 2 more free lessons & patterns…'),
+        findsWidgets,
       );
-      // The next four are free again.
+      await _advance(tester, 8);
+      // The "Secret Unlocked!" sheet comes first, never over the lesson.
+      expect(find.byKey(const ValueKey('secret-reveal-sheet')), findsOneWidget);
+      expect(find.byType(LessonScreen), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('secret-awesome')));
+      await _advance(tester, 12);
+      expect(find.byType(LessonScreen), findsOneWidget);
+      expect(find.byKey(const ValueKey('secret-reveal-sheet')), findsNothing);
+      await tester.pageBack();
+      await _advance(tester, 16);
+      // The next two are free again.
       await openAndBack(tester, 'pll');
+      expect(ads.interstitialsShown, 1);
+    });
+
+    testWidgets('"Meet the cube" and re-opening a lesson never count', (
+      tester,
+    ) async {
+      final ads = await pumpAcademy(
+        tester,
+        FakeAdService(),
+        prefs: {FreeEntries.key: 4},
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(AcademyScreen)),
+      );
+      await openAndBack(tester, 'basics');
+      expect(container.read(freeEntriesProvider), 4);
+      // The 5th counted entry: the ad, its secret, then the lesson.
+      final cross = find.byKey(const ValueKey('lesson-cross'));
+      await reveal(tester, cross);
+      await tester.tap(cross);
+      await _advance(tester, 12);
+      await tester.tap(find.byKey(const ValueKey('secret-awesome')));
+      await _advance(tester, 12);
+      expect(find.byType(LessonScreen), findsOneWidget);
+      await tester.pageBack();
+      await _advance(tester, 16);
+      expect(ads.interstitialsShown, 1);
+      expect(container.read(freeEntriesProvider), 5);
+      await openAndBack(tester, 'cross');
+      expect(container.read(freeEntriesProvider), 5);
       expect(ads.interstitialsShown, 1);
     });
 
@@ -609,16 +626,15 @@ void main() {
       tester,
     ) async {
       final ads = FakeAdService()..interstitialReady = false;
-      await pumpAcademy(tester, ads, prefs: {FreeEntries.key: 0});
+      await pumpAcademy(tester, ads, prefs: {FreeEntries.key: 4});
       await openAndBack(tester, 'oll');
       expect(ads.interstitialsShown, 0);
     });
   });
 
   group('big-cube solves', () {
-    testWidgets('the first 4x4 solve is free, then a video unlocks 24 h', (
-      tester,
-    ) async {
+    testWidgets('never gated; leaving a finished 4x4 solve plays an '
+        'interstitial', (tester) async {
       _phone(tester);
       final ads = FakeAdService();
       final solver = FakeCubeSolver(
@@ -653,28 +669,26 @@ void main() {
       );
       await _advance(tester, 4);
 
-      // Free solve: no sheet, no ad.
       await tester.tap(find.byKey(const ValueKey('solve')));
       await _advance(tester, 8);
       expect(solver.calls, hasLength(1));
+      // No unlock sheet, no rewarded video: solving is never gated.
       expect(find.byKey(const ValueKey('reward-unlock-sheet')), findsNothing);
       expect(ads.rewardedShown, 0);
-
-      // Back to free play on a scrambled cube; the next solve asks first.
-      await tester.tap(find.byKey(const ValueKey('guide-exit')));
+      // Play the solution to the end: nothing plays during the solve.
+      await tester.tap(find.byKey(const ValueKey('playback-next')));
+      await _advance(tester, 20);
+      expect(ads.interstitialsShown, 0);
+      // Leaving it ("Solve again" on the Solved! card) plays the
+      // interstitial, then its secret, before the next solve.
+      expect(find.byKey(const ValueKey('guided-solved')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('guided-solved-again')));
       await _advance(tester, 8);
-      await tester.tap(find.byKey(const ValueKey('solve')));
-      await _advance(tester, 8);
-      expect(find.byKey(const ValueKey('reward-unlock-sheet')), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('reward-sheet-not-now')));
-      await _advance(tester, 8);
+      expect(ads.interstitialsShown, 1);
+      expect(find.byKey(const ValueKey('secret-reveal-sheet')), findsOneWidget);
       expect(solver.calls, hasLength(1));
-
-      await tester.tap(find.byKey(const ValueKey('solve')));
-      await _advance(tester, 8);
-      await tester.tap(find.byKey(const ValueKey('reward-sheet-watch')));
-      await _advance(tester, 8);
-      expect(ads.rewardedShown, 1);
+      await tester.tap(find.byKey(const ValueKey('secret-awesome')));
+      await _advance(tester, 12);
       expect(solver.calls, hasLength(2));
     });
   });

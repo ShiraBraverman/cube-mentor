@@ -9,13 +9,13 @@ import '../../core/cube/cube_move.dart';
 import '../../core/cube/cube_state.dart';
 import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
-import '../../core/review/rating_prompt.dart';
-import '../../core/review/review_service.dart';
+import '../../core/settings/preferences.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/sticker_palette.dart';
 import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/game_glyphs.dart';
+import '../../shared/widgets/sticker_burst.dart';
 import '../solver_3d/model/cube_session.dart';
 import '../solver_3d/solver_3d_screen.dart';
 import '../solver_3d/widgets/cube_viewport.dart';
@@ -31,8 +31,8 @@ import 'model/move_chunks.dart';
 import 'model/walkthrough.dart';
 import 'widgets/glossary_note.dart';
 import 'widgets/hold_prompt.dart';
+import 'widgets/crisp_coach.dart';
 import 'widgets/fit_text.dart';
-import 'widgets/lesson_coach.dart';
 import 'widgets/lesson_intro.dart';
 import 'widgets/wing_parity_rule.dart';
 
@@ -212,9 +212,6 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   Future<void> _complete() async {
     ref.read(feedbackProvider).success();
     await ref.read(academyProgressProvider.notifier).complete(_lesson.id);
-    if (!mounted) return;
-    // A finished lesson is a genuine success (the prompt is rate limited).
-    unawaited(maybeAskForRating(context, ref, ReviewMoment.lesson));
   }
 
   /// [action] preceded by the soft step-complete tick.
@@ -234,7 +231,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     return _page > 0 ? _ticked(() => _goTo(_page - 1)) : null;
   }
 
-  /// Next move of this page's demo, else the next page.
+  /// Next move of this page's demo, else the next page. A finished example
+  /// or walkthrough first asks whether the real cube matches.
   VoidCallback? _next(CubeSession session) {
     if (session.isHandTurning || session.isPreviewing) return null;
     if (_current.hasDemo && session.hasPlayback && session.canStepForward) {
@@ -242,7 +240,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         ref.read(cubeSessionProvider(_lesson.size).notifier).stepForward,
       );
     }
-    return _page + 1 < _pages.length ? _ticked(() => _goTo(_page + 1)) : null;
+    if (_page + 1 >= _pages.length) return null;
+    if (_current.hasDemo && session.hasPlayback) return _checkpoint;
+    return _ticked(() => _goTo(_page + 1));
   }
 
   String _pageLabel(AppLocalizations l10n, _Page page) => switch (page.stage) {
@@ -257,6 +257,61 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   /// The groups of moves of [beat].
   List<MoveChunk> _chunksOf(WalkBeat beat) =>
       _chunks.putIfAbsent(beat.moves, () => chunkMoves(beat.moves));
+
+  /// The coach's "?" details (notation chips, longer caption) are open.
+  bool _details = false;
+
+  /// Bumped when the top turns all yellow during a demonstration: the
+  /// celebratory sticker burst over the cube.
+  int _yellowBursts = 0;
+
+  /// Lessons whose job is the all-yellow top: finishing it bursts.
+  static const _yellowFaceLessons = {'twistCorners', 'twoOll', 'oll'};
+
+  /// Triggers whose repetitions get a counter and a chant.
+  static const _triggers = {
+    ChunkKind.rightTrigger,
+    ChunkKind.leftTrigger,
+    ChunkKind.downTrigger,
+  };
+
+  /// The chunk on screen of [beat], and the move inside it.
+  (MoveChunk?, int) _chunkOnScreen(CubeSession session, WalkBeat? beat) {
+    if (beat == null) return (null, 0);
+    final playing = session.hasPlayback && session.currentStep != null;
+    final index = session.currentStepIndex;
+    final local = playing ? index - beat.start : beat.end - beat.start;
+    final chunk = chunkAt(_chunksOf(beat), playing ? local : local - 1);
+    return (chunk, chunk == null ? local : local - chunk.start);
+  }
+
+  /// A corner twist is under way: the bottom layer looks scrambled until
+  /// the last repetition lands.
+  bool _messyBottom(CubeSession session, WalkBeat? beat) {
+    final (chunk, inside) = _chunkOnScreen(session, beat);
+    if (chunk == null || chunk.kind != ChunkKind.downTrigger) return false;
+    if (!session.hasPlayback || session.currentStep == null) return false;
+    // Before the very first move nothing is messy yet.
+    return chunk.repeat > 1 || inside > 0;
+  }
+
+  /// "Does your real cube match?" after a demonstration, before the next
+  /// page: Yes moves on, Show me again replays this page.
+  Future<void> _checkpoint() async {
+    final again = await showModalBottomSheet<bool>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (_) => const _MatchCheckSheet(),
+    );
+    if (!mounted) return;
+    if (again == true) {
+      ref.read(feedbackProvider).step();
+      _load(_current);
+    } else if (again == false) {
+      ref.read(feedbackProvider).success();
+      _goTo(_page + 1);
+    }
+  }
 
   /// The phase panel (what is happening now, as a rhythm of moves) and the
   /// micro-caption (why), both of fixed height.
@@ -292,25 +347,26 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
               ? cueText(l10n, beat, scheme: scheme)
               : chunkCaption(l10n, beat, chunk, chunks, scheme: scheme));
     final hint = session.stepHint;
-    return Column(
-      children: [
-        LessonPhasePanel(
-          title: named.isEmpty ? fallback : named,
-          moves: moves,
-          active: active,
-          size: size,
-          bonus: beat?.bonus ?? false,
-          current: playing
-              ? (session.guideMove ?? session.playback[index])
-              : null,
-        ),
-        const SizedBox(height: 6),
-        MicroCaption(
-          text: caption,
-          bonus: beat?.bonus ?? false,
-          leading: hint == null ? null : StepHintText(hint: hint),
-        ),
-      ],
+    final trigger = chunk != null && _triggers.contains(chunk.kind);
+    final repeat = chunk != null && trigger && chunk.repeats > 1
+        ? (chunk.repeat, chunk.repeats)
+        : null;
+    return LessonCoach(
+      details: _details,
+      onToggleDetails: () => setState(() => _details = !_details),
+      title: named.isEmpty ? fallback : named,
+      moves: moves,
+      active: active,
+      size: size,
+      bonus: beat?.bonus ?? false,
+      current: playing
+          ? (session.guideMove ?? session.playback[index])
+          : null,
+      caption: caption,
+      captionLeading: hint == null ? null : StepHintText(hint: hint),
+      repeat: repeat,
+      chant: trigger ? moves : const [],
+      chantActive: active,
     );
   }
 
@@ -329,6 +385,21 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final page = _current;
     final beats = _beatsOf(_page);
     final beat = _beatAt(beats, session);
+
+    // The top turned all yellow during a demonstration (not on a page
+    // load): a celebratory burst over the cube.
+    ref.listen(
+      cubeSessionProvider(size).select(
+        (s) => (s.epoch, _yellowTop(s.cube)),
+      ),
+      (previous, next) {
+        if (previous == null || previous.$1 != next.$1) return;
+        if (!_yellowFaceLessons.contains(_lesson.id)) return;
+        if (!previous.$2 && next.$2 && _current.hasDemo) {
+          setState(() => _yellowBursts++);
+        }
+      },
+    );
 
     final Widget body;
     if (page.isIntro) {
@@ -421,6 +492,44 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             end: 0,
             child: Center(child: DoubleTurnBadge(size: size)),
           ),
+          // Cubing words appear where the cube shows them: the daisy's
+          // petal is on top in the first white-cross example.
+          if (page.step?.id == 'crossTop')
+            PositionedDirectional(
+              bottom: AppSpace.xxs,
+              start: 0,
+              end: 0,
+              child: IgnorePointer(
+                child: Container(
+                  key: const ValueKey('lesson-new-word'),
+                  padding: const EdgeInsetsDirectional.fromSTEB(8, 2, 10, 4),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                    color: AppColors.surface.withValues(alpha: 0.85),
+                    border: Border.all(
+                      color: AppColors.gold.withValues(alpha: 0.6),
+                    ),
+                  ),
+                  child: GlossaryNote(lessonId: _lesson.id, compact: true),
+                ),
+              ),
+            ),
+          // Corner twists scramble the bottom for a while: reassure.
+          if (page.hasDemo && _messyBottom(session, beat))
+            const PositionedDirectional(
+              bottom: AppSpace.xs,
+              start: AppSpace.xs,
+              end: AppSpace.xs,
+              child: IgnorePointer(
+                child: Center(child: MessyBottomBanner()),
+              ),
+            ),
+          if (_yellowBursts > 0)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: _YellowDoneBurst(key: ValueKey(_yellowBursts)),
+              ),
+            ),
         ],
       );
       final nav = _LessonNav(
@@ -442,7 +551,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             _coach(l10n, session, beat, scheme)
           else
             SizedBox(
-              height: kPhasePanelHeight + 6 + kCaptionHeight,
+              height: kCoachHeight,
               child: _Explanation(lesson: _lesson, page: page),
             ),
           const SizedBox(height: AppSpace.xs),
@@ -606,7 +715,7 @@ class LessonStageBar extends StatelessWidget {
                                     ),
                             ),
                             const SizedBox(height: 3),
-                            // One line in every language ("Next / free"
+                            // One line in every language ("You did it!"
                             // must not break in two): long names shrink a
                             // little instead.
                             FittedBox(
@@ -768,7 +877,6 @@ class _ExplanationState extends State<_Explanation> {
                   lessonStepBody(l10n, step.id),
                   style: compact ? textTheme.bodySmall : textTheme.bodyMedium,
                 ),
-                GlossaryNote(lessonId: widget.lesson.id, compact: compact),
                 if (step.id == 'sixWingRule') ...[
                   const SizedBox(height: 8),
                   const WingParityRule(),
@@ -839,6 +947,7 @@ class _NextStage extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpace.md),
           _ChallengeCard(
+            lessonId: lesson.id,
             text: _moveLessons.contains(lesson.id)
                 ? l10n.lessonChallengeIntro
                 : l10n.lessonChallenge(lessonName(l10n, lesson.id)),
@@ -938,62 +1047,293 @@ class _ChoiceCard extends StatelessWidget {
   }
 }
 
-/// The real-cube challenge of a finished lesson: a big "×5" and one
-/// encouraging, action-oriented sentence.
-class _ChallengeCard extends StatelessWidget {
-  const _ChallengeCard({required this.text});
+/// How many real-cube challenge stars a lesson has: tick one per solve.
+const int kChallengeStars = 5;
 
+/// The real-cube challenge of a finished lesson: five stars to tick, one
+/// per real-cube try, kept on the device per lesson, and one encouraging,
+/// action-oriented sentence. All five ticked: a burst and a cheer.
+class _ChallengeCard extends ConsumerStatefulWidget {
+  const _ChallengeCard({required this.lessonId, required this.text});
+
+  final String lessonId;
   final String text;
+
+  @override
+  ConsumerState<_ChallengeCard> createState() => _ChallengeCardState();
+}
+
+class _ChallengeCardState extends ConsumerState<_ChallengeCard> {
+  String get _key => 'challengeStars.${widget.lessonId}';
+
+  late int _stars = (ref.read(sharedPreferencesProvider).getInt(_key) ?? 0)
+      .clamp(0, kChallengeStars);
+
+  /// Bumped when the fifth star is ticked: the sticker burst.
+  int _bursts = 0;
+
+  Future<void> _tap(int star) async {
+    // Tapping the last ticked star unticks it (a mis-tap is easy to undo).
+    final next = star == _stars ? star - 1 : star;
+    final feedback = ref.read(feedbackProvider);
+    if (next == kChallengeStars && _stars < kChallengeStars) {
+      feedback.success();
+      _bursts++;
+    } else {
+      feedback.tap();
+    }
+    setState(() => _stars = next);
+    await ref.read(sharedPreferencesProvider).setInt(_key, next);
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    return GlassCard(
+    final done = _stars >= kChallengeStars;
+    final card = GlassCard(
       key: const ValueKey('lesson-challenge'),
       selected: true,
       accent: AppColors.gold,
       padding: const EdgeInsetsDirectional.all(AppSpace.md),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            width: 56,
-            height: 56,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.gold.withValues(alpha: 0.18),
-              border: Border.all(color: AppColors.gold.withValues(alpha: 0.8)),
+          Row(
+            children: [
+              Container(
+                width: 48,
+                height: 48,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.gold.withValues(alpha: 0.18),
+                  border: Border.all(
+                    color: AppColors.gold.withValues(alpha: 0.8),
+                  ),
+                ),
+                child: const Text(
+                  '×5',
+                  textDirection: TextDirection.ltr,
+                  style: TextStyle(
+                    color: AppColors.gold,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+              ),
+              const SizedBox(width: AppSpace.md),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.lessonChallengeTitle,
+                      style: textTheme.titleMedium?.copyWith(
+                        color: AppColors.gold,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      widget.text,
+                      key: const ValueKey('lesson-challenge-text'),
+                      style: textTheme.bodyMedium,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpace.sm),
+          // Stars fill from the reading start, like progress everywhere.
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 1; i <= kChallengeStars; i++)
+                Semantics(
+                  button: true,
+                  checked: i <= _stars,
+                  label: l10n.challengeStarLabel(i, kChallengeStars),
+                  excludeSemantics: true,
+                  child: InkResponse(
+                    key: ValueKey('challenge-star-$i'),
+                    radius: 26,
+                    onTap: () => _tap(i),
+                    child: SizedBox.square(
+                      dimension: 48,
+                      child: AnimatedScale(
+                        scale: i <= _stars ? 1.15 : 1,
+                        duration: const Duration(milliseconds: 220),
+                        curve: Curves.elasticOut,
+                        child: Icon(
+                          i <= _stars
+                              ? Icons.star_rounded
+                              : Icons.star_outline_rounded,
+                          size: 36,
+                          color: AppColors.gold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          Text(
+            done
+                ? l10n.challengeAllDone
+                : l10n.challengeProgress(_stars, kChallengeStars),
+            key: const ValueKey('challenge-progress'),
+            textAlign: TextAlign.center,
+            style: textTheme.labelLarge?.copyWith(
+              color: done ? AppColors.gold : AppColors.textSecondary,
+              fontWeight: done ? FontWeight.w800 : FontWeight.w600,
             ),
-            child: const Text(
-              '×5',
-              textDirection: TextDirection.ltr,
-              style: TextStyle(
-                color: AppColors.gold,
-                fontSize: 22,
+          ),
+        ],
+      ),
+    );
+    if (_bursts == 0) return card;
+    return StickerBurst(key: ValueKey('challenge-burst-$_bursts'), child: card);
+  }
+}
+
+/// Whether the top face of [cube] is all yellow.
+bool _yellowTop(CubeState cube) =>
+    cube.faceColors(kNormalUp).every((c) => c == StickerColor.yellow);
+
+/// "Yellow face done!": a sticker burst and a cheer over the cube.
+class _YellowDoneBurst extends StatefulWidget {
+  const _YellowDoneBurst({super.key});
+
+  @override
+  State<_YellowDoneBurst> createState() => _YellowDoneBurstState();
+}
+
+class _YellowDoneBurstState extends State<_YellowDoneBurst> {
+  bool _visible = true;
+  Timer? _hide;
+
+  @override
+  void initState() {
+    super.initState();
+    _hide = Timer(kStickerBurstDuration, () {
+      if (mounted) setState(() => _visible = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _hide?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (!_visible) return const SizedBox.shrink();
+    return StickerBurst(
+      child: Center(
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0.6, end: 1),
+          duration: const Duration(milliseconds: 480),
+          curve: Curves.elasticOut,
+          builder: (context, scale, child) =>
+              Transform.scale(scale: scale, child: child),
+          child: Container(
+            key: const ValueKey('lesson-yellow-done'),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+              color: AppColors.gold,
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.gold.withValues(alpha: 0.5),
+                  blurRadius: 20,
+                ),
+              ],
+            ),
+            child: Text(
+              l10n.coachYellowDone,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: AppColors.onAccent,
                 fontWeight: FontWeight.w900,
               ),
             ),
           ),
-          const SizedBox(width: AppSpace.md),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.lessonChallengeTitle,
-                  style: textTheme.titleMedium?.copyWith(color: AppColors.gold),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  text,
-                  key: const ValueKey('lesson-challenge-text'),
-                  style: textTheme.bodyMedium,
-                ),
-              ],
-            ),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Does your real cube match?" with Yes! and Show me again. Resolves to
+/// false for Yes (move on), true for Show me again, null when dismissed.
+class _MatchCheckSheet extends StatelessWidget {
+  const _MatchCheckSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 12),
+        child: GlassCard(
+          key: const ValueKey('match-check'),
+          blur: 28,
+          selected: true,
+          accent: AppColors.accentSecondary,
+          borderRadius: AppRadius.lg,
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpace.gutter,
+            AppSpace.lg,
+            AppSpace.gutter,
+            AppSpace.sm,
           ),
-        ],
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const Center(
+                child: AccentIcon(
+                  icon: Icons.view_in_ar_rounded,
+                  color: AppColors.accentSecondary,
+                  size: 52,
+                  glow: true,
+                ),
+              ),
+              const SizedBox(height: AppSpace.md),
+              Text(
+                l10n.matchCheckTitle,
+                textAlign: TextAlign.center,
+                style: textTheme.titleLarge,
+              ),
+              const SizedBox(height: AppSpace.lg),
+              FilledButton.icon(
+                key: const ValueKey('match-check-yes'),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(52),
+                  backgroundColor: AppColors.accentSecondary,
+                  foregroundColor: AppColors.onAccent,
+                ),
+                onPressed: () => Navigator.of(context).pop(false),
+                icon: const Icon(Icons.check_rounded),
+                label: Text(l10n.matchCheckYes),
+              ),
+              const SizedBox(height: AppSpace.xxs),
+              TextButton.icon(
+                key: const ValueKey('match-check-again'),
+                style: TextButton.styleFrom(
+                  minimumSize: const Size.fromHeight(48),
+                  foregroundColor: AppColors.textPrimary,
+                ),
+                onPressed: () => Navigator.of(context).pop(true),
+                icon: const Icon(Icons.replay_rounded),
+                label: Text(l10n.matchCheckAgain),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

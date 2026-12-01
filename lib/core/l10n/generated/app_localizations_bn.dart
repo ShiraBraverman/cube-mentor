@@ -667,7 +667,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get trackCfop => 'CFOP পরিচিতি';
 
   @override
-  String get trackTwoByTwo => '2×2 শিক্ষানবিশ ও Ortega';
+  String get trackTwoByTwo => 'শিক্ষানবিশদের জন্য 2×2';
 
   @override
   String get trackBigCubes => 'বড় কিউব: রিডাকশন ও প্যারিটি';
@@ -971,7 +971,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'হলুদ উপরে আর সবুজ নিজের দিকে রাখুন। আগে চারটি সাদা কিনারা হলুদ কেন্দ্রের চারপাশে, সাদা উপরে, পাপড়ির মতো জড়ো করুন: এটাই ডেইজি। তারপর প্রতিটি পাপড়ি সাদা কেন্দ্রে নামে, তার পাশের রং পাশের কেন্দ্রের সঙ্গে মিলিয়ে।';
+      'হলুদ উপরে আর সবুজ নিজের দিকে রাখুন। আগে চারটি সাদা কিনারা হলুদ কেন্দ্রের চারপাশে, সাদা উপরে, ফুলের পাপড়ির মতো জড়ো করুন। তারপর প্রতিটি সাদা কেন্দ্রে নামে, তার পাশের রং পাশের কেন্দ্রের সঙ্গে মিলিয়ে।';
 
   @override
   String get stepCrossTop => 'উপরে থাকা কিনারা';
@@ -1124,7 +1124,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'কোণ হয়ে গেলে U-perm তিনটি কিনারা ঘোরায়। শেষ হওয়া পাশটি পেছনে রাখুন।';
 
   @override
-  String get lessonTwoFirst => '2×2-এর প্রথম স্তর';
+  String get lessonTwoFirst => 'সাদা দিক বানান';
 
   @override
   String get lessonTwoFirstDesc => 'মিলে যাওয়া কোণ দিয়ে একটি দিক বানান।';
@@ -1144,10 +1144,11 @@ class AppLocalizationsBn extends AppLocalizations {
       '3×3-এর সাদা কোণের মতো: একটি কোণ সামনে-ডানে খালি জায়গার উপরে এনে বসান, এখানে U R U\' R\' দিয়ে বা সাদা নিচে না আসা পর্যন্ত R U R\' U\' করে। পাশের রং প্রতিবেশীর সঙ্গে মিলিয়ে নিন।';
 
   @override
-  String get lessonTwoOll => 'উপরের দিক ঠিক করুন';
+  String get lessonTwoOll => 'উপরটা হলুদ করুন';
 
   @override
-  String get lessonTwoOllDesc => 'Sune দিয়ে Ortega OLL।';
+  String get lessonTwoOllDesc =>
+      'উল্টে দিন, তারপর একটি মজার চাল যতক্ষণ না উপরটা পুরো হলুদ হয়।';
 
   @override
   String get stepTwoSune => 'আবার Sune';
@@ -1157,10 +1158,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'উপরের দিকে থাকা হলুদ স্টিকার গুনুন। হলুদ-উপরে থাকা একমাত্র কোণটি সামনে-বাঁয়ে রেখে Sune করুন (R U R\' U R U2 R\')। আবার গুনুন আর ধরুন; বড়জোর তিনবার Sune। মাঝে শুধু উপরের স্তর ঘোরান।';
 
   @override
-  String get lessonTwoPbl => 'দুই স্তরই সাজান';
+  String get lessonTwoPbl => 'শেষ কোণগুলো বদলান';
 
   @override
-  String get lessonTwoPblDesc => 'কোণ অদলবদল করে শেষ করুন।';
+  String get lessonTwoPblDesc => 'একটি অদলবদলের চালেই পুরো কিউব শেষ।';
 
   @override
   String get stepTwoAdjacent => 'পাশাপাশি অদলবদল';
@@ -1359,7 +1360,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'প্রতিটি সাদা কিনারা উপরে আনুন, সাদা উপরের দিকে, হলুদ কেন্দ্রের চারপাশে: এটাই ডেইজি।\nউপরের স্তর ঘোরান যতক্ষণ না কোনো পাপড়ির পাশের রং নিজের কেন্দ্রের উপরে আসে।\nসেই দিক দুবার ঘুরিয়ে সেটি নামান; চারটির জন্যই করুন।';
+      'প্রতিটি সাদা কিনারা উপরে আনুন, সাদা উপরের দিকে, হলুদ কেন্দ্রের চারপাশে, ফুলের পাপড়ির মতো।\nউপরের স্তর ঘোরান যতক্ষণ না কোনো পাপড়ির পাশের রং নিজের কেন্দ্রের উপরে আসে।\nসেই দিক দুবার ঘুরিয়ে সেটি নামান; চারটির জন্যই করুন।';
 
   @override
   String get introHoldCross =>
@@ -2208,30 +2209,6 @@ class AppLocalizationsBn extends AppLocalizations {
       'গোপনীয়তার বিকল্পগুলো খোলা যায়নি। পরে আবার চেষ্টা করুন।';
 
   @override
-  String get nicknamePromptTitle => 'আপনাকে কী নামে ডাকব?';
-
-  @override
-  String get nicknamePromptBody =>
-      'প্রতিবার সমাধান করলে আমরা আপনার নাম ধরে উৎসাহ দেব।';
-
-  @override
-  String get nicknameHint => 'আপনার নাম বা ডাকনাম';
-
-  @override
-  String get nicknameSave => 'সংরক্ষণ করুন';
-
-  @override
-  String get settingsNickname => 'আপনার নাম';
-
-  @override
-  String get settingsNicknameNotSet => 'সেট করা নেই — যোগ করতে ট্যাপ করুন';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'দারুণ, $name!';
-  }
-
-  @override
   String get celebrateAnon => 'দারুণ!';
 
   @override
@@ -2249,9 +2226,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String fastSolveRatioTooltip(int limit) {
     return 'যেকোনো স্ক্র্যাম্বল $limitটি বা তার কম চালে সমাধান করা যায়';
   }
-
-  @override
-  String get patternsWatchVideo => 'ভিডিও দেখুন';
 
   @override
   String get patternsNotNow => 'এখন নয়';
@@ -2421,20 +2395,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'লক করা';
-
-  @override
-  String get unlockedLabel => 'আনলক করা';
-
-  @override
-  String get bigCubeUnlockTitle => 'বড় কিউব সমাধান করুন';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return '4×4–6×6-এর বিনামূল্যের সমাধানটি ব্যবহার হয়ে গেছে। পরের $hours ঘণ্টা বড় কিউব সমাধান করতে 1টি ছোট ভিডিও দেখুন।';
-  }
-
-  @override
   String get doubleTurnBadge => 'ডাবল টার্ন · 180°';
 
   @override
@@ -2510,7 +2470,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get lessonStagePractice => 'অনুশীলন';
 
   @override
-  String get lessonStageNext => 'পরের / মুক্ত';
+  String get lessonStageNext => 'আপনি পেরেছেন!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3121,30 +3081,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get celebrationContinue => 'চমৎকার!';
 
   @override
-  String get rateTitle => 'CubeMentor ভালো লাগছে?';
-
-  @override
-  String get rateBody => 'আপনার অভিজ্ঞতা রেট করতে তারায় ট্যাপ করুন।';
-
-  @override
-  String get rateFollowUpTitle => 'আপনার অভিজ্ঞতা কি ভালো হয়েছে?';
-
-  @override
-  String get rateFollowUpBody =>
-      'আগে আপনি কম রেটিং দিয়েছিলেন। এখন ভালো হলে আপনি সেটি আপডেট করতে পারেন।';
-
-  @override
-  String get rateSend => 'রেটিং পাঠান';
-
-  @override
-  String get rateThanksLow => 'ধন্যবাদ! আমরা CubeMentor আরও ভালো করে চলব।';
-
-  @override
-  String rateStars(int count) {
-    return '$countটি তারা';
-  }
-
-  @override
   String get homePlay3d => '3D-তে খেলুন';
 
   @override
@@ -3444,7 +3380,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'CubeMentor-এ আপনি যে ভিডিওই দেখেন, প্রতিটিতে আপনার লেভেল বাড়ে আর কিউবের পরের রহস্য খুলে যায়। আপনি কতগুলো জমাতে পারবেন?';
+      'CubeMentor-এ প্রতিটি ভিডিও শেষ পর্যন্ত দেখলে কিউবের একটি নতুন রহস্য খুলে যায়। আপনি কতগুলো আবিষ্কার করবেন?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3880,4 +3816,55 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$total-এর মধ্যে $count';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'নিচের স্তর এলোমেলো দেখাচ্ছে — চালিয়ে যান, নিজে থেকেই ঠিক হয়ে যাবে!';
+
+  @override
+  String get coachYellowDone => 'হলুদ দিক সম্পূর্ণ!';
+
+  @override
+  String get matchCheckTitle => 'আপনার আসল কিউবটি কি একই রকম?';
+
+  @override
+  String get matchCheckYes => 'হ্যাঁ!';
+
+  @override
+  String get matchCheckAgain => 'আবার দেখান';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'আসল সমাধান $total-এর মধ্যে $number';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'প্রতিটি আসল সমাধানের পর একটি তারা দিন: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => '৫টিই সম্পূর্ণ! আপনি সত্যিকারের কিউবার!';
+
+  @override
+  String get holdFlipYellowTitle => 'হলুদ উপরে উল্টে দিন';
+
+  @override
+  String get holdFlipYellowBody =>
+      'পুরো কিউবটি ঘোরান যাতে হলুদ কেন্দ্র উপরে আর সাদা নিচে থাকে। পুরো সমাধান জুড়ে এভাবেই ধরে রাখুন, ঠিক অ্যাকাডেমির মতো।';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'আবিষ্কৃত রহস্য';
+
+  @override
+  String get stepTwoFlip => 'উল্টে দিন';
+
+  @override
+  String get stepTwoFlipBody =>
+      'আপনার সাদা দিক তৈরি! কিউবটি উল্টে দিন: সাদা নিচে, হলুদ উপরে। এবার গুনুন কতগুলো কোণের হলুদ উপরের দিকে: একটিও না, একটি বা দুটি। এরপর আসছে একটি মজার চাল, যা সবগুলোকে হলুদ করে দেয়।';
 }

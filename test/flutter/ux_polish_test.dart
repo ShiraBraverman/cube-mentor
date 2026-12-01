@@ -212,7 +212,13 @@ void main() {
         }
         for (var move = 0; move < 3; move++) {
           heights.add(tester.getSize(viewport).height);
-          await tester.tap(find.byKey(const ValueKey('lesson-next')));
+          // A finished part asks "Does your real cube match?": yes.
+          final yes = find.byKey(const ValueKey('match-check-yes'));
+          await tester.tap(
+            yes.evaluate().isNotEmpty
+                ? yes
+                : find.byKey(const ValueKey('lesson-next')),
+          );
           await _advance(tester, 12);
         }
       }

@@ -11,10 +11,15 @@ import '../model/cube_session.dart';
 
 /// Three crown badges: finished crowns get a check, the [active] one is lit,
 /// later ones are dim. [active] greater than 3 marks all three finished.
+/// With [done] set, only the crowns in it count as finished (the Academy
+/// shows real progress, never a check the learner has not earned).
 class CrownTracker extends StatelessWidget {
-  const CrownTracker({super.key, required this.active});
+  const CrownTracker({super.key, required this.active, this.done});
 
   final int active;
+  final Set<int>? done;
+
+  bool _isDone(int crown) => done?.contains(crown) ?? crown < active;
 
   @override
   Widget build(BuildContext context) {
@@ -28,15 +33,15 @@ class CrownTracker extends StatelessWidget {
               height: 2,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(1),
-                color: crown <= active ? AppColors.gold : AppColors.glassBorder,
+                color: _isDone(crown - 1) ? AppColors.gold : AppColors.glassBorder,
               ),
             ),
           _CrownBadge(
             key: ValueKey('crown-$crown'),
             crown: crown,
-            state: crown < active
-                ? _CrownState.done
-                : (crown == active ? _CrownState.active : _CrownState.pending),
+            state: crown == active
+                ? _CrownState.active
+                : (_isDone(crown) ? _CrownState.done : _CrownState.pending),
           ),
         ],
       ],

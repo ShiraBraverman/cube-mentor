@@ -510,6 +510,8 @@ void main() {
       await _pumpApp(tester, await _prefs(), solver: solver);
       await _openSolver(tester);
       await _advance(tester);
+      // The home cube's own tap click and haptic are not playground turns.
+      platformCalls.clear();
       return ProviderScope.containerOf(
         tester.element(find.byType(CubeViewport)),
       );

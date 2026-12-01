@@ -680,7 +680,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get trackCfop => 'Введение в CFOP';
 
   @override
-  String get trackTwoByTwo => '2×2: для начинающих и Ortega';
+  String get trackTwoByTwo => '2×2 для начинающих';
 
   @override
   String get trackBigCubes => 'Большие кубики: редукция и паритет';
@@ -985,7 +985,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'Держите жёлтый сверху и зелёный к себе. Сначала соберите четыре белых ребра вокруг жёлтого центра белым вверх, как лепестки: это ромашка. Потом каждый лепесток опускается к белому центру так, чтобы его боковой цвет совпал с центром рядом.';
+      'Держите жёлтый сверху и зелёный к себе. Сначала соберите четыре белых ребра вокруг жёлтого центра белым вверх, как лепестки цветка. Потом каждое опускается к белому центру так, чтобы его боковой цвет совпал с центром рядом.';
 
   @override
   String get stepCrossTop => 'Ребро сверху';
@@ -1138,7 +1138,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Когда углы готовы, U-перм переставляет три ребра по кругу. Держите собранную сторону сзади.';
 
   @override
-  String get lessonTwoFirst => 'Первый слой 2×2';
+  String get lessonTwoFirst => 'Соберите белую сторону';
 
   @override
   String get lessonTwoFirstDesc => 'Соберите грань с совпадающими углами.';
@@ -1158,10 +1158,11 @@ class AppLocalizationsRu extends AppLocalizations {
       'Как белые углы на 3×3: подведите угол к пустому месту спереди справа и вставьте его — здесь ходами U R U\' R\' или повторяя R U R\' U\', пока белый не окажется внизу. Сверьте боковые цвета с соседом.';
 
   @override
-  String get lessonTwoOll => 'Ориентация верха';
+  String get lessonTwoOll => 'Сделайте верх жёлтым';
 
   @override
-  String get lessonTwoOllDesc => 'OLL по Ortega с Суне.';
+  String get lessonTwoOllDesc =>
+      'Переверните кубик и повторяйте один весёлый приём, пока верх не станет жёлтым.';
 
   @override
   String get stepTwoSune => 'Снова Суне';
@@ -1171,10 +1172,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Посчитайте жёлтые стикеры, смотрящие вверх. Единственный угол с жёлтым вверх держите спереди слева и делайте рыбку (R U R\' U R U2 R\'). Пересчитайте и перехватите; максимум три рыбки. Между ними крутите только верх.';
 
   @override
-  String get lessonTwoPbl => 'Перестановка обоих слоёв';
+  String get lessonTwoPbl => 'Поменяйте последние углы';
 
   @override
-  String get lessonTwoPblDesc => 'Поменяйте углы местами, чтобы закончить.';
+  String get lessonTwoPblDesc => 'Один приём-обмен собирает весь кубик.';
 
   @override
   String get stepTwoAdjacent => 'Соседний обмен';
@@ -1374,7 +1375,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'Поднимите каждое белое ребро наверх, белым вверх, вокруг жёлтого центра: это ромашка.\nКрутите верхний слой, пока боковой цвет лепестка не окажется над своим центром.\nПоверните эту грань дважды, чтобы опустить лепесток; так со всеми четырьмя.';
+      'Поднимите каждое белое ребро наверх, белым вверх, вокруг жёлтого центра, как лепестки цветка.\nКрутите верхний слой, пока боковой цвет лепестка не окажется над своим центром.\nПоверните эту грань дважды, чтобы опустить лепесток; так со всеми четырьмя.';
 
   @override
   String get introHoldCross =>
@@ -2230,30 +2231,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось открыть настройки конфиденциальности. Попробуйте позже.';
 
   @override
-  String get nicknamePromptTitle => 'Как к вам обращаться?';
-
-  @override
-  String get nicknamePromptBody =>
-      'Мы будем подбадривать вас по имени после каждой сборки.';
-
-  @override
-  String get nicknameHint => 'Ваше имя или никнейм';
-
-  @override
-  String get nicknameSave => 'Сохранить';
-
-  @override
-  String get settingsNickname => 'Ваше имя';
-
-  @override
-  String get settingsNicknameNotSet => 'Не указано — нажмите, чтобы добавить';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'Так держать, $name!';
-  }
-
-  @override
   String get celebrateAnon => 'Так держать!';
 
   @override
@@ -2287,9 +2264,6 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get patternsWatchVideo => 'Смотреть видео';
 
   @override
   String get patternsNotNow => 'Не сейчас';
@@ -2471,32 +2445,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'Заблокировано';
-
-  @override
-  String get unlockedLabel => 'Открыто';
-
-  @override
-  String get bigCubeUnlockTitle => 'Сборка больших кубиков';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Бесплатная сборка 4×4–6×6 уже использована. Посмотрите 1 короткое видео, чтобы собирать большие кубики ещё $hours часа.',
-      many:
-          'Бесплатная сборка 4×4–6×6 уже использована. Посмотрите 1 короткое видео, чтобы собирать большие кубики ещё $hours часов.',
-      few:
-          'Бесплатная сборка 4×4–6×6 уже использована. Посмотрите 1 короткое видео, чтобы собирать большие кубики ещё $hours часа.',
-      one:
-          'Бесплатная сборка 4×4–6×6 уже использована. Посмотрите 1 короткое видео, чтобы собирать большие кубики ещё $hours час.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get doubleTurnBadge => 'Двойной поворот · 180°';
 
   @override
@@ -2574,7 +2522,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lessonStagePractice => 'Практика';
 
   @override
-  String get lessonStageNext => 'Дальше / сам';
+  String get lessonStageNext => 'Получилось!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3205,38 +3153,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get celebrationContinue => 'Здорово!';
 
   @override
-  String get rateTitle => 'Нравится CubeMentor?';
-
-  @override
-  String get rateBody => 'Нажмите на звёзды, чтобы оценить приложение.';
-
-  @override
-  String get rateFollowUpTitle => 'Стало лучше?';
-
-  @override
-  String get rateFollowUpBody =>
-      'Раньше вы поставили нам низкую оценку. Если сейчас всё лучше, её можно изменить.';
-
-  @override
-  String get rateSend => 'Отправить оценку';
-
-  @override
-  String get rateThanksLow => 'Спасибо! Мы продолжим улучшать CubeMentor.';
-
-  @override
-  String rateStars(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count звезды',
-      many: '$count звёзд',
-      few: '$count звезды',
-      one: '$count звезда',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get homePlay3d => 'Играть в 3D';
 
   @override
@@ -3542,7 +3458,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'Каждое видео, которое вы смотрите в CubeMentor, повышает ваш уровень и открывает следующий секрет кубика. Сколько вы сможете собрать?';
+      'Каждое видео, досмотренное до конца в CubeMentor, открывает новый секрет кубика. Сколько вы откроете?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3978,4 +3894,55 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count из $total';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'Низ выглядит перепутанным — продолжайте, он соберётся сам!';
+
+  @override
+  String get coachYellowDone => 'Жёлтая грань готова!';
+
+  @override
+  String get matchCheckTitle => 'Ваш настоящий кубик выглядит так же?';
+
+  @override
+  String get matchCheckYes => 'Да!';
+
+  @override
+  String get matchCheckAgain => 'Покажите ещё раз';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'Настоящая сборка $number из $total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'Отмечайте звезду после каждой настоящей сборки: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => 'Все 5 готовы! Вы настоящий кубер!';
+
+  @override
+  String get holdFlipYellowTitle => 'Переверните: жёлтый наверх';
+
+  @override
+  String get holdFlipYellowBody =>
+      'Поверните весь кубик так, чтобы жёлтый центр был сверху, а белый снизу. Держите его так всю сборку, как в Академии.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'Открытые секреты';
+
+  @override
+  String get stepTwoFlip => 'Переверните кубик';
+
+  @override
+  String get stepTwoFlipBody =>
+      'Белая сторона готова! Переверните кубик: белый снизу, жёлтый сверху. Теперь посчитайте углы, у которых жёлтый смотрит вверх: ни одного, один или два. Дальше будет один весёлый приём, который сделает их все жёлтыми.';
 }

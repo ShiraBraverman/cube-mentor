@@ -2,17 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/generated/app_localizations.dart';
-import '../settings/nickname.dart';
 import '../../shared/widgets/game_glyphs.dart';
 import '../../shared/widgets/sticker_burst.dart';
 import '../theme/app_colors.dart';
 
-/// "Way to go, Shira!" — or "Way to go!" when no nickname was given.
-String celebrationTitle(AppLocalizations l10n, String? name) =>
-    name == null ? l10n.celebrateAnon : l10n.celebrateNamed(name);
-
 /// Rich celebration card: a glowing gold-to-accent gradient, a trophy-style
-/// badge, the user's name in the headline and what they achieved below.
+/// badge, a cheering headline and what they achieved below.
 /// Pops in with a short bounce and a [StickerBurst] of cube-sticker
 /// confetti. Used inline (solve dock, lesson end) and as
 /// the floating toast of [showCelebration].
@@ -47,7 +42,6 @@ class CelebrationCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final name = ref.watch(nicknameProvider.select((n) => n.name));
     final radius = BorderRadius.circular(AppRadius.md);
     final badge = compact ? 40.0 : 52.0;
     return StickerBurst(
@@ -127,7 +121,7 @@ class CelebrationCard extends ConsumerWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      celebrationTitle(l10n, name),
+                      l10n.celebrateAnon,
                       key: const ValueKey('celebration-title'),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,

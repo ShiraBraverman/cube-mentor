@@ -10,7 +10,6 @@ import '../../core/cube/cube_state.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/l10n/move_words.dart';
 import '../../core/notifications/reminder_ui.dart';
-import '../../core/review/rating_prompt.dart';
 import '../../core/review/review_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
@@ -143,7 +142,7 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
   /// page finished it (timer or 3D cube); its Back returns to this page.
   void _openComplete({required int? millis, required bool newBest}) {
     // A solved challenge is a genuine success (the prompt is rate limited).
-    unawaited(maybeAskForRating(context, ref, ReviewMoment.daily));
+    unawaited(ref.read(reviewProvider).recordSuccess(ReviewMoment.daily));
     final daily = ModalRoute.of(context);
     final state = ref.read(dailyProvider);
     Navigator.of(context).push(
@@ -182,6 +181,8 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
             widget.switcher == null ? l10n.dailyTitle : l10n.homePractice,
           ),
           bottom: widget.switcher,
+          // The streak stays in view while the page scrolls.
+          actions: [_PinnedStreak(streak: state.streak)],
         ),
         body: SafeArea(
           top: false,
@@ -941,4 +942,48 @@ class _ButtonCube extends StatelessWidget {
     opacity: enabled ? 1 : 0.4,
     child: icon(size: 26, animate: enabled),
   );
+}
+
+
+/// The streak flame pinned in the app bar: the day count in a warm pill,
+/// lit while a streak is alive.
+class _PinnedStreak extends StatelessWidget {
+  const _PinnedStreak({required this.streak});
+
+  final int streak;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final lit = streak > 0;
+    final color = lit ? AppColors.accentWarm : AppColors.textTertiary;
+    return Semantics(
+      label: l10n.streakDays(streak),
+      excludeSemantics: true,
+      child: Container(
+        key: const ValueKey('daily-streak-pinned'),
+        margin: const EdgeInsetsDirectional.only(end: AppSpace.sm),
+        padding: const EdgeInsetsDirectional.fromSTEB(8, 4, 12, 4),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(AppRadius.pill),
+          color: color.withValues(alpha: lit ? 0.2 : 0.08),
+          border: Border.all(color: color.withValues(alpha: 0.7)),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.local_fire_department_rounded, size: 20, color: color),
+            const SizedBox(width: 4),
+            Text(
+              '$streak',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: lit ? AppColors.textPrimary : AppColors.textSecondary,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

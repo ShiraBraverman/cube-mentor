@@ -14,7 +14,6 @@ import '../../solver_3d/render/cube_painter.dart';
 import '../model/lesson.dart';
 import '../model/lesson_catalog.dart';
 import '../model/lesson_goal.dart';
-import 'glossary_note.dart';
 
 /// What the goal preview shows.
 enum GoalView {
@@ -377,8 +376,6 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
                         key: const ValueKey('intro-goal'),
                         style: textTheme.bodyLarge,
                       ),
-                      // Cubing words in plain language (e.g. the daisy).
-                      GlossaryNote(lessonId: id),
                       AnimatedSize(
                         duration: const Duration(milliseconds: 200),
                         curve: Curves.easeOutCubic,

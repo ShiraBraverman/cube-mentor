@@ -243,6 +243,9 @@ void main() {
           await _advance(tester, 4);
           await tester.tap(find.byKey(const ValueKey('lesson-stage-1')));
           await _advance(tester, 4);
+          // The notation chips and the caption, behind the coach's "?".
+          await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
+          await _advance(tester, 4);
           // Every move of every example, then the finish screen.
           var guard = 0;
           while (find
@@ -250,6 +253,17 @@ void main() {
                   .evaluate()
                   .isEmpty &&
               guard++ < 400) {
+            // Each finished example asks whether the real cube matches.
+            final yes = find.byKey(const ValueKey('match-check-yes'));
+            if (yes.evaluate().isNotEmpty) {
+              // Let the sheet finish sliding in (or out) first.
+              await tester.pump(const Duration(milliseconds: 400));
+              if (yes.evaluate().isNotEmpty) {
+                await tester.tap(yes);
+                await tester.pump(const Duration(milliseconds: 800));
+              }
+              continue;
+            }
             expect(find.byKey(const ValueKey('lesson-hold')), findsOneWidget);
             expect(find.byKey(const ValueKey('lesson-cue')), findsOneWidget);
             if (find.byKey(const ValueKey('lesson-phase')).evaluate().isEmpty) {

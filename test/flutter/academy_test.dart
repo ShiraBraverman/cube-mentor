@@ -312,7 +312,7 @@ void main() {
     expect(find.text('Concept'), findsOneWidget);
     expect(find.text('Examples'), findsOneWidget);
     expect(find.text('Practice'), findsOneWidget);
-    expect(find.text('Next / free'), findsOneWidget);
+    expect(find.text('You did it!'), findsOneWidget);
     expect(find.byType(GlowProgressBar), findsNothing);
     await tester.tap(find.byKey(const ValueKey('intro-start')));
     await _advance(tester);
@@ -336,8 +336,15 @@ void main() {
     await _advance(tester, 4);
     expect(find.text('Example 1 of 2'), findsOneWidget);
     expect(find.text('Six face letters'), findsOneWidget);
+    // One crisp line per move: a big arrow and a short phrase; the
+    // notation and the longer why wait behind the "?".
+    expect(find.byKey(const ValueKey('lesson-coach-crisp')), findsOneWidget);
     expect(find.text('Right column of the front face — Up'), findsOneWidget);
     expect(find.byKey(const ValueKey('move-arrow-up')), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-rhythm')), findsNothing);
+    expect(find.textContaining('Turn the red face'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
+    await _advance(tester, 4);
     // The micro-caption says why, with the real colors.
     expect(find.textContaining('Turn the red face'), findsOneWidget);
     // Lone moves are counted in the phase header, and the rhythm chips
@@ -380,9 +387,24 @@ void main() {
     expect(session().isComplete, isTrue);
     expect(find.text('Nice! Tap Next to continue.'), findsOneWidget);
 
-    // The demo is done: the same Next opens the second example.
+    // The demo is done: Next first asks whether the real cube matches.
     await tester.tap(find.byKey(const ValueKey('lesson-next')));
-    await _advance(tester, 4);
+    await _advance(tester, 8);
+    expect(find.text('Does your real cube match?'), findsOneWidget);
+    // "Show me again" replays this example from its first move.
+    await tester.tap(find.byKey(const ValueKey('match-check-again')));
+    await _advance(tester, 8);
+    expect(find.text('Example 1 of 2'), findsOneWidget);
+    expect(session().playbackIndex, 0);
+    for (var i = 0; i < 6; i++) {
+      await tester.tap(find.byKey(const ValueKey('lesson-next')));
+      await _advance(tester, 12);
+    }
+    await tester.tap(find.byKey(const ValueKey('lesson-next')));
+    await _advance(tester, 8);
+    // "Yes!" opens the second example.
+    await tester.tap(find.byKey(const ValueKey('match-check-yes')));
+    await _advance(tester, 8);
     expect(find.text('Example 2 of 2'), findsOneWidget);
     // Previous at its first move goes back to the previous example.
     await tester.tap(find.byKey(const ValueKey('lesson-prev')));
@@ -408,7 +430,9 @@ void main() {
     }
     expect(session().cube.isSolved, isTrue);
     await tester.tap(find.byKey(const ValueKey('lesson-next')));
-    await _advance(tester, 4);
+    await _advance(tester, 8);
+    await tester.tap(find.byKey(const ValueKey('match-check-yes')));
+    await _advance(tester, 8);
     expect(find.text('Walkthrough 2 of 2'), findsOneWidget);
     // Its last stretch is a labeled bonus case.
     for (var i = 0; i < 20; i++) {
@@ -423,7 +447,9 @@ void main() {
     }
     expect(find.text('Finish lesson'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('lesson-next')));
-    await _advance(tester, 4);
+    await _advance(tester, 8);
+    await tester.tap(find.byKey(const ValueKey('match-check-yes')));
+    await _advance(tester, 8);
 
     // Stage 4: complete, with the next lesson or free practice.
     expect(find.text('Lesson complete!'), findsOneWidget);
@@ -434,6 +460,16 @@ void main() {
       find.textContaining('try each move from this lesson 5 times'),
       findsOneWidget,
     );
+    // Five tap-to-tick stars track the real-cube tries, per lesson.
+    expect(find.text('Tick a star after each real solve: 0/5'), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('challenge-star-3')));
+    await tester.tap(find.byKey(const ValueKey('challenge-star-3')));
+    await _advance(tester, 4);
+    expect(find.text('Tick a star after each real solve: 3/5'), findsOneWidget);
+    expect(prefs.getInt('challengeStars.basics'), 3);
+    await tester.tap(find.byKey(const ValueKey('challenge-star-5')));
+    await _advance(tester, 4);
+    expect(find.text('All 5 done! You’re a real cuber!'), findsOneWidget);
     expect(find.byKey(const ValueKey('lesson-replay')), findsOneWidget);
     expect(find.byKey(const ValueKey('lesson-next-lesson')), findsOneWidget);
     expect(find.text('Go straight on to 1.1 White cross.'), findsOneWidget);
@@ -485,6 +521,61 @@ void main() {
     );
   });
 
+  testWidgets('corner twists: a "1 of 2" counter, a chant, a messy-bottom '
+      'reassurance and a burst when the top turns yellow', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          cubeSolverProvider.overrideWithValue(FakeCubeSolver()),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LessonScreen(
+            lesson: kLessons.firstWhere((l) => l.id == 'twistCorners'),
+          ),
+        ),
+      ),
+    );
+    await _advance(tester, 4);
+    await tester.tap(find.byKey(const ValueKey('lesson-stage-1')));
+    await _advance(tester, 4);
+    // R' D' R D, twice: the counter and the chant, nothing messy yet.
+    expect(find.text('1 of 2'), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-chant')), findsOneWidget);
+    final chant = tester.widget<RichText>(
+      find.descendant(
+        of: find.byKey(const ValueKey('lesson-chant')),
+        matching: find.byType(RichText),
+      ).last,
+    );
+    expect(chant.text.toPlainText(), 'Down  ·  Left  ·  Up  ·  Right');
+    expect(find.byKey(const ValueKey('lesson-messy-bottom')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('lesson-next')));
+    await _advance(tester, 12);
+    expect(
+      find.text('Bottom looks messy — keep going, it fixes itself!'),
+      findsOneWidget,
+    );
+    var burst = false;
+    for (var i = 0; i < 30 && !burst; i++) {
+      await tester.tap(find.byKey(const ValueKey('lesson-next')));
+      for (var f = 0; f < 12 && !burst; f++) {
+        await tester.pump(const Duration(milliseconds: 50));
+        burst = find.text('Yellow face done!').evaluate().isNotEmpty;
+      }
+    }
+    expect(burst, isTrue);
+    await _advance(tester, 40);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('the stage pills jump straight to the lesson complete stage', (
     tester,
   ) async {
@@ -510,6 +601,8 @@ void main() {
     );
     await _advance(tester, 4);
     await tester.tap(find.byKey(const ValueKey('lesson-stage-1')));
+    await _advance(tester, 4);
+    await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
     await _advance(tester, 4);
     // The first move's micro-caption names the exact piece and centers,
     // under a plain name for the moves on screen.
@@ -603,11 +696,18 @@ void main() {
       // Skip through the 3Rw OLL parity demo to the inner-wing example.
       for (var i = 0; i < 40; i++) {
         if (find.text('Example 2 of 3').evaluate().isNotEmpty) break;
-        await tester.tap(find.byKey(const ValueKey('lesson-next')));
+        final yes = find.byKey(const ValueKey('match-check-yes'));
+        await tester.tap(
+          yes.evaluate().isNotEmpty
+              ? yes
+              : find.byKey(const ValueKey('lesson-next')),
+        );
         await _advance(tester, 12);
       }
       expect(find.text('Example 2 of 3'), findsOneWidget);
       expect(find.text('Two inner wings flipped'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
+      await _advance(tester, 4);
       expect(
         find.textContaining('Inner-wing parity: only the 2'),
         findsOneWidget,

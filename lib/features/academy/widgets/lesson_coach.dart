@@ -28,7 +28,11 @@ class LessonPhasePanel extends StatelessWidget {
     this.current,
     this.bonus = false,
     this.doneText,
+    this.trailing,
   });
+
+  /// After the title (e.g. the "?" that closes the details).
+  final Widget? trailing;
 
   /// Name of the group of moves on screen.
   final String title;
@@ -95,6 +99,7 @@ class LessonPhasePanel extends StatelessWidget {
                         ),
                       ),
                     ),
+                  ?trailing,
                 ],
               ),
             ),

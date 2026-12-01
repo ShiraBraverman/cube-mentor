@@ -192,6 +192,10 @@ class AdMobService implements AdService {
   Future<void> _startSdk() async {
     if (_sdkStarted) return;
     _sdkStarted = true;
+    // Family-safe: every ad request asks for G-rated content only.
+    await MobileAds.instance.updateRequestConfiguration(
+      RequestConfiguration(maxAdContentRating: MaxAdContentRating.g),
+    );
     await MobileAds.instance.initialize();
     _preloadRewarded();
     _preloadInterstitial();

@@ -668,7 +668,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get trackCfop => 'CFOP का परिचय';
 
   @override
-  String get trackTwoByTwo => '2×2 शुरुआती और Ortega';
+  String get trackTwoByTwo => 'शुरुआती लोगों के लिए 2×2';
 
   @override
   String get trackBigCubes => 'बड़े क्यूब: रिडक्शन और पैरिटी';
@@ -978,7 +978,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'पीला ऊपर और हरा अपनी ओर रखें। पहले चारों सफ़ेद एज को पीले केंद्र के चारों ओर, सफ़ेद ऊपर, पंखुड़ियों की तरह इकट्ठा करें: यही डेज़ी है। फिर हर पंखुड़ी सफ़ेद केंद्र पर उतरती है, उसका साइड रंग बगल के केंद्र से मिलता हुआ।';
+      'पीला ऊपर और हरा अपनी ओर रखें। पहले चारों सफ़ेद एज को पीले केंद्र के चारों ओर, सफ़ेद ऊपर, फूल की पंखुड़ियों की तरह इकट्ठा करें। फिर हर एक सफ़ेद केंद्र पर उतरता है, उसका साइड रंग बगल के केंद्र से मिलता हुआ।';
 
   @override
   String get stepCrossTop => 'ऊपर वाला एज';
@@ -1131,7 +1131,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'कोने पूरे होने के बाद U-perm तीन एज को घुमाता है। पूरी हो चुकी साइड को पीछे रखें।';
 
   @override
-  String get lessonTwoFirst => '2×2 की पहली परत';
+  String get lessonTwoFirst => 'सफ़ेद साइड बनाएँ';
 
   @override
   String get lessonTwoFirstDesc => 'मेल खाते कोनों से एक फ़ेस बनाएँ।';
@@ -1151,10 +1151,11 @@ class AppLocalizationsHi extends AppLocalizations {
       '3×3 के सफ़ेद कोनों की तरह: कोने को आगे-दाएँ खाली जगह के ऊपर लाएँ और डालें, यहाँ U R U\' R\' से या R U R\' U\' दोहराकर जब तक सफ़ेद नीचे न आए। उसके साइड रंग पड़ोसी से मिलाएँ।';
 
   @override
-  String get lessonTwoOll => 'ऊपर की दिशा ठीक करें';
+  String get lessonTwoOll => 'ऊपर को पीला करें';
 
   @override
-  String get lessonTwoOllDesc => 'Sune के साथ Ortega OLL।';
+  String get lessonTwoOllDesc =>
+      'क्यूब पलटें, फिर एक मज़ेदार चाल जब तक ऊपर पूरा पीला न हो जाए।';
 
   @override
   String get stepTwoSune => 'फिर से Sune';
@@ -1164,10 +1165,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'ऊपर की ओर वाले पीले स्टिकर गिनें। पीले-ऊपर वाले अकेले कोने को आगे-बाएँ रखें और Sune करें (R U R\' U R U2 R\')। फिर गिनें और दोबारा पकड़ें; ज़्यादा से ज़्यादा तीन Sune। बीच में सिर्फ़ ऊपरी परत घुमाएँ।';
 
   @override
-  String get lessonTwoPbl => 'दोनों परतें सही करें';
+  String get lessonTwoPbl => 'आख़िरी कोने बदलें';
 
   @override
-  String get lessonTwoPblDesc => 'पूरा करने के लिए कोने बदलें।';
+  String get lessonTwoPblDesc => 'एक अदला-बदली चाल पूरा क्यूब हल कर देती है।';
 
   @override
   String get stepTwoAdjacent => 'पास-पास की अदला-बदली';
@@ -1366,7 +1367,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'हर सफ़ेद एज को ऊपर लाएँ, सफ़ेद ऊपर की ओर, पीले केंद्र के चारों ओर: यही डेज़ी है।\nऊपरी परत घुमाएँ जब तक किसी पंखुड़ी का साइड रंग अपने केंद्र के ऊपर न आ जाए।\nउस फ़ेस को दो बार घुमाकर उसे नीचे भेजें; चारों के साथ यही करें।';
+      'हर सफ़ेद एज को ऊपर लाएँ, सफ़ेद ऊपर की ओर, पीले केंद्र के चारों ओर, फूल की पंखुड़ियों की तरह।\nऊपरी परत घुमाएँ जब तक किसी पंखुड़ी का साइड रंग अपने केंद्र के ऊपर न आ जाए।\nउस फ़ेस को दो बार घुमाकर उसे नीचे भेजें; चारों के साथ यही करें।';
 
   @override
   String get introHoldCross =>
@@ -2214,30 +2215,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'निजता विकल्प नहीं खुल सके। बाद में फिर कोशिश करें।';
 
   @override
-  String get nicknamePromptTitle => 'हम आपको क्या कहकर बुलाएँ?';
-
-  @override
-  String get nicknamePromptBody =>
-      'हर बार हल करने पर हम आपका नाम लेकर हौसला बढ़ाएँगे।';
-
-  @override
-  String get nicknameHint => 'आपका नाम या उपनाम';
-
-  @override
-  String get nicknameSave => 'सहेजें';
-
-  @override
-  String get settingsNickname => 'आपका नाम';
-
-  @override
-  String get settingsNicknameNotSet => 'सेट नहीं है — जोड़ने के लिए टैप करें';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'शाबाश, $name!';
-  }
-
-  @override
   String get celebrateAnon => 'शाबाश!';
 
   @override
@@ -2255,9 +2232,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String fastSolveRatioTooltip(int limit) {
     return 'हर स्क्रैम्बल $limit या उससे कम चालों में हल हो सकता है';
   }
-
-  @override
-  String get patternsWatchVideo => 'वीडियो देखें';
 
   @override
   String get patternsNotNow => 'अभी नहीं';
@@ -2429,27 +2403,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'लॉक है';
-
-  @override
-  String get unlockedLabel => 'अनलॉक है';
-
-  @override
-  String get bigCubeUnlockTitle => 'बड़े क्यूब हल करें';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          '4×4–6×6 का आपका मुफ़्त हल इस्तेमाल हो चुका है। अगले $hours घंटों तक बड़े क्यूब हल करने के लिए 1 छोटा वीडियो देखें।',
-      one: '4×4–6×6 का आपका मुफ़्त हल इस्तेमाल हो चुका है। अगले 1 घंटे तक बड़े क्यूब हल करने के लिए 1 छोटा वीडियो देखें।',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get doubleTurnBadge => 'डबल टर्न · 180°';
 
   @override
@@ -2524,7 +2477,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get lessonStagePractice => 'अभ्यास';
 
   @override
-  String get lessonStageNext => 'आगे / खुला';
+  String get lessonStageNext => 'आपने कर दिखाया!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3149,37 +3102,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get celebrationContinue => 'बढ़िया!';
 
   @override
-  String get rateTitle => 'CubeMentor पसंद आ रहा है?';
-
-  @override
-  String get rateBody => 'अपने अनुभव को रेट करने के लिए सितारों पर टैप करें।';
-
-  @override
-  String get rateFollowUpTitle => 'क्या आपका अनुभव बेहतर हुआ?';
-
-  @override
-  String get rateFollowUpBody =>
-      'पहले आपने हमें कम रेटिंग दी थी। अगर अब बेहतर है, तो आप उसे अपडेट कर सकते हैं।';
-
-  @override
-  String get rateSend => 'रेटिंग भेजें';
-
-  @override
-  String get rateThanksLow =>
-      'धन्यवाद! हम CubeMentor को और बेहतर बनाते रहेंगे।';
-
-  @override
-  String rateStars(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count सितारे',
-      one: '1 सितारा',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get homePlay3d => '3D में खेलें';
 
   @override
@@ -3479,7 +3401,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'CubeMentor में आप जो भी वीडियो देखते हैं, उससे आपका लेवल बढ़ता है और क्यूब का अगला राज़ खुलता है। आप कितने जमा कर सकते हैं?';
+      'CubeMentor में आप जो भी वीडियो पूरा देखते हैं, उससे क्यूब का एक नया राज़ खुलता है। आप कितने खोजेंगे?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3915,4 +3837,55 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$total में से $count';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'नीचे की परत बिखरी लग रही है — चलते रहें, यह अपने आप ठीक हो जाएगी!';
+
+  @override
+  String get coachYellowDone => 'पीला फ़ेस पूरा!';
+
+  @override
+  String get matchCheckTitle => 'क्या आपका असली क्यूब ऐसा ही दिखता है?';
+
+  @override
+  String get matchCheckYes => 'हाँ!';
+
+  @override
+  String get matchCheckAgain => 'फिर से दिखाएँ';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'असली हल $total में से $number';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'हर असली हल के बाद एक तारा चुनें: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => 'पाँचों पूरे! आप असली क्यूबर हैं!';
+
+  @override
+  String get holdFlipYellowTitle => 'पीला ऊपर पलटें';
+
+  @override
+  String get holdFlipYellowBody =>
+      'पूरे क्यूब को घुमाएँ ताकि पीला केंद्र ऊपर और सफ़ेद नीचे हो। पूरे हल के दौरान इसे ऐसे ही रखें, बिल्कुल अकादमी की तरह।';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'खोजे गए राज़';
+
+  @override
+  String get stepTwoFlip => 'क्यूब पलटें';
+
+  @override
+  String get stepTwoFlipBody =>
+      'आपकी सफ़ेद साइड तैयार है! क्यूब पलटें: सफ़ेद नीचे, पीला ऊपर। अब गिनें कि कितने कोनों का पीला ऊपर है: कोई नहीं, एक या दो। आगे एक मज़ेदार चाल आती है जो सबको पीला कर देती है।';
 }

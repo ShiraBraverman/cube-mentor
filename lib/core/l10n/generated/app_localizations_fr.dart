@@ -677,7 +677,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get trackCfop => 'Introduction au CFOP';
 
   @override
-  String get trackTwoByTwo => '2×2 débutant et Ortega';
+  String get trackTwoByTwo => '2×2 pour débutants';
 
   @override
   String get trackBigCubes => 'Grands cubes : réduction et parité';
@@ -987,7 +987,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'Tenez le jaune en haut et le vert face à vous. Rassemblez d\'abord les quatre arêtes blanches autour du centre jaune, blanc vers le haut, comme des pétales : c\'est la marguerite. Puis chaque pétale descend sur le centre blanc, sa couleur latérale assortie au centre voisin.';
+      'Tenez le jaune en haut et le vert face à vous. Rassemblez d\'abord les quatre arêtes blanches autour du centre jaune, blanc vers le haut, comme les pétales d\'une fleur. Puis chacune descend sur le centre blanc, sa couleur latérale assortie au centre voisin.';
 
   @override
   String get stepCrossTop => 'Arête en haut';
@@ -1140,7 +1140,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une fois les coins placés, la U-perm fait tourner trois arêtes. Gardez le côté terminé à l\'arrière.';
 
   @override
-  String get lessonTwoFirst => 'Première couche du 2×2';
+  String get lessonTwoFirst => 'Construisez le côté blanc';
 
   @override
   String get lessonTwoFirstDesc => 'Formez une face avec des coins assortis.';
@@ -1160,10 +1160,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Comme les coins blancs du 3×3 : amenez un coin au-dessus de sa place vide devant à droite et insérez-le, ici avec U R U\' R\' ou en répétant R U R\' U\' jusqu\'à ce que le blanc soit en bas. Vérifiez ses côtés avec son voisin.';
 
   @override
-  String get lessonTwoOll => 'Orientez le dessus';
+  String get lessonTwoOll => 'Le dessus tout jaune';
 
   @override
-  String get lessonTwoOllDesc => 'OLL Ortega avec le Sune.';
+  String get lessonTwoOllDesc =>
+      'Retournez-le, puis un mouvement amusant jusqu’à un dessus tout jaune.';
 
   @override
   String get stepTwoSune => 'Encore le Sune';
@@ -1173,10 +1174,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Comptez les stickers jaunes tournés vers le haut. Placez le seul coin jaune en haut devant à gauche et faites Sune (R U R\' U R U2 R\'). Recomptez et repositionnez ; trois Sune au maximum. Entre deux, tournez seulement le dessus.';
 
   @override
-  String get lessonTwoPbl => 'Permutez les deux couches';
+  String get lessonTwoPbl => 'Échangez les derniers coins';
 
   @override
-  String get lessonTwoPblDesc => 'Échangez des coins pour terminer.';
+  String get lessonTwoPblDesc => 'Un mouvement d’échange termine tout le cube.';
 
   @override
   String get stepTwoAdjacent => 'Échange adjacent';
@@ -1377,7 +1378,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'Montez chaque arête blanche en haut, blanc vers le haut, autour du centre jaune : c\'est la marguerite.\nTournez le dessus jusqu\'à ce que la couleur latérale d\'un pétale soit au-dessus de son centre.\nFaites un demi-tour de cette face pour le descendre ; répétez pour les quatre.';
+      'Montez chaque arête blanche en haut, blanc vers le haut, autour du centre jaune, comme les pétales d\'une fleur.\nTournez le dessus jusqu\'à ce que la couleur latérale d\'un pétale soit au-dessus de son centre.\nFaites un demi-tour de cette face pour le descendre ; répétez pour les quatre.';
 
   @override
   String get introHoldCross =>
@@ -2232,30 +2233,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible d\'ouvrir les options de confidentialité. Réessayez plus tard.';
 
   @override
-  String get nicknamePromptTitle => 'Comment devons-nous vous appeler ?';
-
-  @override
-  String get nicknamePromptBody =>
-      'Nous vous encouragerons par votre prénom à chaque résolution.';
-
-  @override
-  String get nicknameHint => 'Votre prénom ou pseudo';
-
-  @override
-  String get nicknameSave => 'Enregistrer';
-
-  @override
-  String get settingsNickname => 'Votre prénom';
-
-  @override
-  String get settingsNicknameNotSet => 'Non défini — touchez pour l\'ajouter';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'Bravo, $name !';
-  }
-
-  @override
   String get celebrateAnon => 'Bravo !';
 
   @override
@@ -2285,9 +2262,6 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get patternsWatchVideo => 'Voir la vidéo';
 
   @override
   String get patternsNotNow => 'Plus tard';
@@ -2465,27 +2439,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'Verrouillé';
-
-  @override
-  String get unlockedLabel => 'Déverrouillé';
-
-  @override
-  String get bigCubeUnlockTitle => 'Résoudre les grands cubes';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'Votre résolution gratuite d’un 4×4–6×6 est utilisée. Regardez 1 courte vidéo pour résoudre les grands cubes pendant les $hours prochaines heures.',
-      one: 'Votre résolution gratuite d’un 4×4–6×6 est utilisée. Regardez 1 courte vidéo pour résoudre les grands cubes pendant l’heure qui vient.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get doubleTurnBadge => 'Demi-tour · 180°';
 
   @override
@@ -2561,7 +2514,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lessonStagePractice => 'Pratique';
 
   @override
-  String get lessonStageNext => 'Suite / libre';
+  String get lessonStageNext => 'Bravo !';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3192,36 +3145,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get celebrationContinue => 'Génial !';
 
   @override
-  String get rateTitle => 'CubeMentor vous plaît ?';
-
-  @override
-  String get rateBody => 'Touchez les étoiles pour noter votre expérience.';
-
-  @override
-  String get rateFollowUpTitle => 'Votre expérience s’est-elle améliorée ?';
-
-  @override
-  String get rateFollowUpBody =>
-      'Vous nous aviez donné une note basse. Si c’est mieux maintenant, vous pouvez la modifier.';
-
-  @override
-  String get rateSend => 'Envoyer la note';
-
-  @override
-  String get rateThanksLow => 'Merci ! Nous continuons d’améliorer CubeMentor.';
-
-  @override
-  String rateStars(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count étoiles',
-      one: '$count étoile',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get homePlay3d => 'Jouer en 3D';
 
   @override
@@ -3523,7 +3446,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'Chaque vidéo que vous regardez dans CubeMentor vous fait monter de niveau et révèle le prochain secret du cube. Combien pourrez-vous en collectionner ?';
+      'Chaque vidéo regardée jusqu’au bout dans CubeMentor révèle un nouveau secret du cube. Combien en découvrirez-vous ?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3959,4 +3882,55 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count sur $total';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'Le bas a l’air en désordre : continuez, il se répare tout seul !';
+
+  @override
+  String get coachYellowDone => 'Face jaune terminée !';
+
+  @override
+  String get matchCheckTitle => 'Votre vrai cube est-il pareil ?';
+
+  @override
+  String get matchCheckYes => 'Oui !';
+
+  @override
+  String get matchCheckAgain => 'Remontrez-moi';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'Vraie résolution $number sur $total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'Cochez une étoile après chaque vraie résolution : $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => 'Les 5 réussies ! Vous êtes un vrai cubeur !';
+
+  @override
+  String get holdFlipYellowTitle => 'Mettez le jaune en haut';
+
+  @override
+  String get holdFlipYellowBody =>
+      'Tournez tout le cube pour que le centre jaune soit en haut et le blanc en bas. Gardez-le ainsi pendant toute la résolution, comme dans l’Académie.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'Secrets découverts';
+
+  @override
+  String get stepTwoFlip => 'Retournez-le';
+
+  @override
+  String get stepTwoFlipBody =>
+      'Votre côté blanc est fini ! Retournez le cube : blanc en bas, jaune en haut. Comptez maintenant les coins avec le jaune vers le haut : aucun, un ou deux. Ensuite vient un mouvement amusant qui les rend tous jaunes.';
 }

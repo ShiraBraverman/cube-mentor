@@ -668,7 +668,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get trackCfop => 'CFOP မိတ်ဆက်';
 
   @override
-  String get trackTwoByTwo => '2×2 အခြေခံနှင့် Ortega';
+  String get trackTwoByTwo => 'အစပြုသူများအတွက် 2×2';
 
   @override
   String get trackBigCubes => 'ကုဗကြီးများ- လျှော့ချနည်းနှင့် parity';
@@ -979,7 +979,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'အဝါကို အပေါ်၊ အစိမ်းကို သင့်ဘက် ကိုင်ပါ။ ပထမ အဖြူအနား လေးခုကို အဖြူ အပေါ်မူ၍ အဝါအလယ်ပတ်လည် ပွင့်ဖတ်များကဲ့သို့ စုပါ- ၎င်းမှာ daisy ဖြစ်သည်။ ထို့နောက် ပွင့်ဖတ်တိုင်းကို အဖြူအလယ်သို့ ချပြီး ဘေးအရောင်ကို ဘေးရှိအလယ်နှင့် ကိုက်ပါ။';
+      'အဝါကို အပေါ်၊ အစိမ်းကို သင့်ဘက် ကိုင်ပါ။ ပထမ အဖြူအနား လေးခုကို အဖြူ အပေါ်မူ၍ အဝါအလယ်ပတ်လည် ပန်းပွင့်ဖတ်များကဲ့သို့ စုပါ။ ထို့နောက် တစ်ခုချင်းကို အဖြူအလယ်သို့ ချပြီး ဘေးအရောင်ကို ဘေးရှိအလယ်နှင့် ကိုက်ပါ။';
 
   @override
   String get stepCrossTop => 'အပေါ်ရှိ အနား';
@@ -1132,7 +1132,7 @@ class AppLocalizationsMy extends AppLocalizations {
       'ထောင့်များ ပြီးလျှင် U-perm က အနားသုံးခုကို လည်ပတ်ရွှေ့သည်။ ပြီးသားဘက်ကို နောက်တွင် ထားပါ။';
 
   @override
-  String get lessonTwoFirst => '2×2 ပထမအလွှာ';
+  String get lessonTwoFirst => 'အဖြူဘက်ကို တည်ဆောက်ပါ';
 
   @override
   String get lessonTwoFirstDesc =>
@@ -1153,10 +1153,11 @@ class AppLocalizationsMy extends AppLocalizations {
       '3×3 ၏ အဖြူထောင့်များကဲ့သို့- ထောင့်ကို ရှေ့-ညာ နေရာလွတ်အပေါ် ယူလာပြီး ထည့်ပါ၊ ဤတွင် U R U\' R\' ဖြင့် သို့မဟုတ် အဖြူ အောက်မူသည်အထိ R U R\' U\' ထပ်လုပ်၍။ ဘေးအရောင်ကို အိမ်နီးချင်းနှင့် တိုက်စစ်ပါ။';
 
   @override
-  String get lessonTwoOll => 'အပေါ်ကို ညှိ';
+  String get lessonTwoOll => 'အပေါ်ကို အဝါဖြစ်အောင်';
 
   @override
-  String get lessonTwoOllDesc => 'Sune ဖြင့် Ortega OLL။';
+  String get lessonTwoOllDesc =>
+      'လှန်ပြီး အပေါ်တစ်ခုလုံး အဝါဖြစ်သည်အထိ ပျော်စရာ လှည့်ကွက်တစ်ခု။';
 
   @override
   String get stepTwoSune => 'Sune ပြန်လာပြီ';
@@ -1166,10 +1167,11 @@ class AppLocalizationsMy extends AppLocalizations {
       'အပေါ်မူသော အဝါစတစ်ကာများကို ရေတွက်ပါ။ အဝါ အပေါ်မူသော တစ်ခုတည်းသောထောင့်ကို ရှေ့-ဘယ်တွင်ထားပြီး Sune (R U R\' U R U2 R\') လုပ်ပါ။ ပြန်ရေ၍ ပြန်ကိုင်ပါ၊ Sune အများဆုံး သုံးကြိမ်၊ ကြားတွင် အပေါ်အလွှာကိုသာ လှည့်ပါ။';
 
   @override
-  String get lessonTwoPbl => 'အလွှာနှစ်ခုလုံးကို နေရာချ';
+  String get lessonTwoPbl => 'နောက်ဆုံးထောင့်များကို လဲပါ';
 
   @override
-  String get lessonTwoPblDesc => 'အပြီးသတ်ရန် ထောင့်များကို နေရာလဲပါ။';
+  String get lessonTwoPblDesc =>
+      'လဲလှယ်သည့် လှည့်ကွက်တစ်ခုဖြင့် ကုဗတစ်ခုလုံး ပြီးသည်။';
 
   @override
   String get stepTwoAdjacent => 'ကပ်လျက် နေရာလဲ';
@@ -1370,7 +1372,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'အဖြူအနားတိုင်းကို အဖြူ အပေါ်မူ၍ အဝါအလယ်ပတ်လည် အပေါ်သို့ တင်ပါ- ၎င်းမှာ daisy (ပန်းပွင့်) ဖြစ်သည်။\nပွင့်ဖတ်တစ်ခု၏ ဘေးအရောင်သည် တူညီသောအလယ်အပေါ် ရောက်သည်အထိ အပေါ်အလွှာကို လှည့်ပါ။\nထိုမျက်နှာကို နှစ်ကြိမ်လှည့်၍ အောက်ချပါ၊ လေးခုလုံး လုပ်ပါ။';
+      'အဖြူအနားတိုင်းကို အဖြူ အပေါ်မူ၍ အဝါအလယ်ပတ်လည် ပန်းပွင့်ဖတ်များကဲ့သို့ အပေါ်သို့ တင်ပါ။\nပွင့်ဖတ်တစ်ခု၏ ဘေးအရောင်သည် တူညီသောအလယ်အပေါ် ရောက်သည်အထိ အပေါ်အလွှာကို လှည့်ပါ။\nထိုမျက်နှာကို နှစ်ကြိမ်လှည့်၍ အောက်ချပါ၊ လေးခုလုံး လုပ်ပါ။';
 
   @override
   String get introHoldCross =>
@@ -2222,29 +2224,6 @@ class AppLocalizationsMy extends AppLocalizations {
       'ကိုယ်ရေးလုံခြုံမှု ရွေးချယ်စရာများကို ဖွင့်၍ မရပါ။ နောက်မှ ထပ်စမ်းပါ။';
 
   @override
-  String get nicknamePromptTitle => 'သင့်ကို ဘယ်လို ခေါ်ရမလဲ။';
-
-  @override
-  String get nicknamePromptBody => 'ဖြေရှင်းတိုင်း သင့်နာမည်ဖြင့် အားပေးပါမည်။';
-
-  @override
-  String get nicknameHint => 'သင့်နာမည် သို့မဟုတ် အမည်ပြောင်';
-
-  @override
-  String get nicknameSave => 'သိမ်း';
-
-  @override
-  String get settingsNickname => 'သင့်နာမည်';
-
-  @override
-  String get settingsNicknameNotSet => 'မသတ်မှတ်ရသေး — ထည့်ရန် နှိပ်ပါ';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'တော်လိုက်တာ $name။';
-  }
-
-  @override
   String get celebrateAnon => 'တော်လိုက်တာ။';
 
   @override
@@ -2273,9 +2252,6 @@ class AppLocalizationsMy extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get patternsWatchVideo => 'ဗီဒီယို ကြည့်';
 
   @override
   String get patternsNotNow => 'ယခု မဟုတ်သေး';
@@ -2446,20 +2422,6 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'သော့ခတ်ထားသည်';
-
-  @override
-  String get unlockedLabel => 'သော့ဖွင့်ထားသည်';
-
-  @override
-  String get bigCubeUnlockTitle => 'ကုဗကြီးများ ဖြေရှင်းရန်';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return '4×4–6×6 အခမဲ့ ဖြေရှင်းခွင့်ကို သုံးပြီးပါပြီ။ နောက် $hours နာရီအတွင်း ကုဗကြီးများ ဖြေရှင်းရန် ဗီဒီယိုတို ၁ ခု ကြည့်ပါ';
-  }
-
-  @override
   String get doubleTurnBadge => 'နှစ်ကြိမ်လှည့် · 180°';
 
   @override
@@ -2534,7 +2496,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lessonStagePractice => 'လက်တွေ့';
 
   @override
-  String get lessonStageNext => 'ရှေ့ / လွတ်လပ်';
+  String get lessonStageNext => 'အောင်မြင်ပြီ!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3151,32 +3113,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get celebrationContinue => 'အရမ်းကောင်း!';
 
   @override
-  String get rateTitle => 'CubeMentor ကို နှစ်သက်ပါသလား။';
-
-  @override
-  String get rateBody =>
-      'သင့်အတွေ့အကြုံကို အဆင့်သတ်မှတ်ရန် ကြယ်များကို တို့ပါ။';
-
-  @override
-  String get rateFollowUpTitle => 'သင့်အတွေ့အကြုံ ပိုကောင်းလာပြီလား။';
-
-  @override
-  String get rateFollowUpBody =>
-      'ယခင်က အဆင့်နိမ့် ပေးခဲ့ပါသည်။ ယခု ပိုကောင်းလာပါက ပြင်ဆင်နိုင်ပါသည်။';
-
-  @override
-  String get rateSend => 'အဆင့်သတ်မှတ်ချက် ပို့ရန်';
-
-  @override
-  String get rateThanksLow =>
-      'ကျေးဇူးတင်ပါသည်! CubeMentor ကို ဆက်လက် ပိုကောင်းအောင် လုပ်ပါမည်။';
-
-  @override
-  String rateStars(int count) {
-    return 'ကြယ် $count ပွင့်';
-  }
-
-  @override
   String get homePlay3d => '3D ဖြင့် ကစားမယ်';
 
   @override
@@ -3474,7 +3410,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'CubeMentor မှာ ဗီဒီယိုတစ်ခု ကြည့်တိုင်း သင့်အဆင့် တက်ပြီး ကုဗရဲ့ နောက်ထပ် လျှို့ဝှက်ချက်တစ်ခု ပေါ်လာပါမယ်။ ဘယ်နှစ်ခု စုဆောင်းနိုင်မလဲ။';
+      'CubeMentor မှာ ဗီဒီယိုတစ်ခုကို အဆုံးထိ ကြည့်တိုင်း ကုဗရဲ့ လျှို့ဝှက်ချက်အသစ်တစ်ခု ပေါ်လာပါမယ်။ ဘယ်နှစ်ခု တွေ့မလဲ။';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3910,4 +3846,56 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$total ခုတွင် $count';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'အောက်အလွှာ ရှုပ်နေသလို မြင်ရပေမယ့် ဆက်လုပ်ပါ၊ သူ့အလိုလို ပြန်မှန်လာမယ်!';
+
+  @override
+  String get coachYellowDone => 'အဝါမျက်နှာ ပြီးပါပြီ!';
+
+  @override
+  String get matchCheckTitle => 'သင့်လက်ထဲက ကုဗ တူရဲ့လား။';
+
+  @override
+  String get matchCheckYes => 'ဟုတ်ကဲ့!';
+
+  @override
+  String get matchCheckAgain => 'နောက်တစ်ခါ ပြပါ';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'အစစ်ဖြေရှင်းမှု $total ခုတွင် $number';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'အစစ်ဖြေပြီးတိုင်း ကြယ်တစ်ပွင့် နှိပ်ပါ- $count/$total';
+  }
+
+  @override
+  String get challengeAllDone =>
+      '၅ ကြိမ်လုံး ပြီးပါပြီ! သင် တကယ့် ကုဗကစားသူပါ!';
+
+  @override
+  String get holdFlipYellowTitle => 'အဝါကို အပေါ်သို့ လှန်ပါ';
+
+  @override
+  String get holdFlipYellowBody =>
+      'အဝါအလယ် အပေါ်၊ အဖြူ အောက်ရောက်အောင် ကုဗတစ်ခုလုံးကို လှည့်ပါ။ Academy ထဲကလိုပဲ ဖြေရှင်းနေစဉ် တစ်လျှောက်လုံး ဒီလို ကိုင်ထားပါ။';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'တွေ့ရှိထားသော လျှို့ဝှက်ချက်များ';
+
+  @override
+  String get stepTwoFlip => 'လှန်လိုက်ပါ';
+
+  @override
+  String get stepTwoFlipBody =>
+      'သင့်အဖြူဘက် ပြီးပါပြီ! ကုဗကို လှန်ပါ- အဖြူ အောက်၊ အဝါ အပေါ်။ အခု အဝါ အပေါ်မူနေသော ထောင့်များကို ရေတွက်ပါ- မရှိ၊ တစ်ခု သို့မဟုတ် နှစ်ခု။ နောက်တွင် အားလုံးကို အဝါဖြစ်စေမည့် ပျော်စရာ လှည့်ကွက်တစ်ခု လာပါမည်။';
 }

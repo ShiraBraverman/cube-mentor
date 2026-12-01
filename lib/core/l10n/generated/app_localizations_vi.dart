@@ -661,7 +661,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get trackCfop => 'Nhập môn CFOP';
 
   @override
-  String get trackTwoByTwo => '2×2 cơ bản & Ortega';
+  String get trackTwoByTwo => '2×2 cho người mới';
 
   @override
   String get trackBigCubes => 'Khối lớn: rút gọn & parity';
@@ -963,7 +963,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'Cầm vàng ở trên và xanh lá hướng về bạn. Trước tiên gom bốn cạnh trắng quanh tâm vàng, trắng hướng lên, như cánh hoa: đó là bông hoa trắng. Sau đó từng cánh hoa đi xuống tâm trắng, màu bên khớp với tâm bên cạnh.';
+      'Cầm vàng ở trên và xanh lá hướng về bạn. Trước tiên gom bốn cạnh trắng quanh tâm vàng, trắng hướng lên, như những cánh hoa. Sau đó từng cạnh đi xuống tâm trắng, màu bên khớp với tâm bên cạnh.';
 
   @override
   String get stepCrossTop => 'Cạnh ở tầng trên';
@@ -1116,7 +1116,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Khi các góc đã xong, U-perm hoán vị vòng ba cạnh. Giữ mặt đã hoàn chỉnh ở phía sau.';
 
   @override
-  String get lessonTwoFirst => 'Tầng một của 2×2';
+  String get lessonTwoFirst => 'Xếp mặt trắng';
 
   @override
   String get lessonTwoFirstDesc => 'Dựng một mặt với các góc khớp nhau.';
@@ -1136,10 +1136,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Giống các góc trắng của 3×3: đưa một góc lên trên ô trống ở trước bên phải rồi đưa vào, ở đây bằng U R U\' R\' hoặc lặp R U R\' U\' đến khi trắng hướng xuống. Kiểm tra màu bên với góc bên cạnh.';
 
   @override
-  String get lessonTwoOll => 'Định hướng mặt trên';
+  String get lessonTwoOll => 'Làm mặt trên màu vàng';
 
   @override
-  String get lessonTwoOllDesc => 'OLL Ortega với Sune.';
+  String get lessonTwoOllDesc =>
+      'Lật khối lại, rồi một bước xoay vui đến khi mặt trên vàng hết.';
 
   @override
   String get stepTwoSune => 'Lại là Sune';
@@ -1149,10 +1150,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Đếm số miếng dán vàng hướng lên. Giữ góc duy nhất có vàng hướng lên ở trước bên trái và làm Sune (R U R\' U R U2 R\'). Đếm lại và cầm lại; tối đa ba lần Sune. Ở giữa chỉ xoay tầng trên.';
 
   @override
-  String get lessonTwoPbl => 'Hoán vị cả hai tầng';
+  String get lessonTwoPbl => 'Đổi chỗ các góc cuối';
 
   @override
-  String get lessonTwoPblDesc => 'Đổi chỗ các góc để hoàn thành.';
+  String get lessonTwoPblDesc => 'Một bước đổi chỗ là xong cả khối.';
 
   @override
   String get stepTwoAdjacent => 'Đổi chỗ kề nhau';
@@ -1353,7 +1354,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'Đưa từng cạnh trắng lên trên, màu trắng hướng lên, quanh tâm vàng: đó là bông hoa trắng.\nXoay tầng trên đến khi màu bên của một cánh hoa nằm trên tâm cùng màu.\nXoay mặt đó 180° để đưa nó xuống; làm vậy với cả bốn.';
+      'Đưa từng cạnh trắng lên trên, màu trắng hướng lên, quanh tâm vàng, như những cánh hoa.\nXoay tầng trên đến khi màu bên của một cánh hoa nằm trên tâm cùng màu.\nXoay mặt đó 180° để đưa nó xuống; làm vậy với cả bốn.';
 
   @override
   String get introHoldCross =>
@@ -2201,30 +2202,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không mở được tùy chọn quyền riêng tư. Hãy thử lại sau.';
 
   @override
-  String get nicknamePromptTitle => 'Chúng tôi nên gọi bạn là gì?';
-
-  @override
-  String get nicknamePromptBody =>
-      'Chúng tôi sẽ cổ vũ bạn bằng tên mỗi lần bạn giải xong.';
-
-  @override
-  String get nicknameHint => 'Tên hoặc biệt danh của bạn';
-
-  @override
-  String get nicknameSave => 'Lưu';
-
-  @override
-  String get settingsNickname => 'Tên của bạn';
-
-  @override
-  String get settingsNicknameNotSet => 'Chưa đặt — chạm để thêm';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'Giỏi lắm, $name!';
-  }
-
-  @override
   String get celebrateAnon => 'Giỏi lắm!';
 
   @override
@@ -2252,9 +2229,6 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get patternsWatchVideo => 'Xem video';
 
   @override
   String get patternsNotNow => 'Để sau';
@@ -2424,20 +2398,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'Đã khóa';
-
-  @override
-  String get unlockedLabel => 'Đã mở khóa';
-
-  @override
-  String get bigCubeUnlockTitle => 'Giải khối lớn';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    return 'Bạn đã dùng lượt giải miễn phí cho 4×4–6×6. Xem 1 video ngắn để giải khối lớn trong $hours giờ tới.';
-  }
-
-  @override
   String get doubleTurnBadge => 'Xoay hai lần · 180°';
 
   @override
@@ -2512,7 +2472,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get lessonStagePractice => 'Thực hành';
 
   @override
-  String get lessonStageNext => 'Tiếp / tự do';
+  String get lessonStageNext => 'Bạn làm được rồi!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3123,31 +3083,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get celebrationContinue => 'Tuyệt vời!';
 
   @override
-  String get rateTitle => 'Bạn có thích CubeMentor không?';
-
-  @override
-  String get rateBody => 'Chạm vào các ngôi sao để đánh giá trải nghiệm.';
-
-  @override
-  String get rateFollowUpTitle => 'Trải nghiệm của bạn đã tốt hơn chưa?';
-
-  @override
-  String get rateFollowUpBody =>
-      'Trước đây bạn đã đánh giá thấp. Nếu giờ đã tốt hơn, bạn có thể cập nhật đánh giá.';
-
-  @override
-  String get rateSend => 'Gửi đánh giá';
-
-  @override
-  String get rateThanksLow =>
-      'Cảm ơn bạn! Chúng tôi sẽ tiếp tục cải thiện CubeMentor.';
-
-  @override
-  String rateStars(int count) {
-    return '$count sao';
-  }
-
-  @override
   String get homePlay3d => 'Chơi 3D';
 
   @override
@@ -3446,7 +3381,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'Mỗi video bạn xem trong CubeMentor giúp bạn lên cấp và hé lộ bí mật tiếp theo của khối lập phương. Bạn sưu tầm được bao nhiêu?';
+      'Mỗi video bạn xem hết trong CubeMentor sẽ hé lộ một bí mật mới về khối lập phương. Bạn sẽ khám phá được bao nhiêu?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3882,4 +3817,55 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count / $total';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'Tầng dưới trông lộn xộn — cứ tiếp tục, nó sẽ tự về chỗ!';
+
+  @override
+  String get coachYellowDone => 'Xong mặt vàng!';
+
+  @override
+  String get matchCheckTitle => 'Khối thật của bạn có giống không?';
+
+  @override
+  String get matchCheckYes => 'Có!';
+
+  @override
+  String get matchCheckAgain => 'Cho xem lại';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'Lần giải thật $number / $total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'Đánh dấu một ngôi sao sau mỗi lần giải thật: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => 'Xong cả 5! Bạn là cuber thật sự!';
+
+  @override
+  String get holdFlipYellowTitle => 'Lật màu vàng lên trên';
+
+  @override
+  String get holdFlipYellowBody =>
+      'Xoay cả khối để tâm vàng ở trên và màu trắng ở dưới. Giữ nguyên như vậy suốt lúc giải, giống như trong Học viện.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'Bí mật đã khám phá';
+
+  @override
+  String get stepTwoFlip => 'Lật khối lại';
+
+  @override
+  String get stepTwoFlipBody =>
+      'Mặt trắng đã xong! Lật khối lại: trắng ở dưới, vàng ở trên. Giờ đếm số góc có màu vàng hướng lên: không, một hoặc hai. Tiếp theo là một bước xoay vui giúp tất cả thành màu vàng.';
 }

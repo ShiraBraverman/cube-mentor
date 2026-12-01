@@ -660,7 +660,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get trackCfop => 'מבוא ל־CFOP';
 
   @override
-  String get trackTwoByTwo => '2×2 למתחילים ואורטגה';
+  String get trackTwoByTwo => '2×2 למתחילים';
 
   @override
   String get trackBigCubes => 'קוביות גדולות: רדוקציה ופריטי';
@@ -962,7 +962,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get stepCrossGoalBody =>
-      'החזיקו צהוב למעלה וירוק מולכם. קודם אוספים את ארבעת הקצוות הלבנים סביב המרכז הצהוב, הלבן כלפי מעלה, כמו עלי כותרת: זו החרצית. אחר כך כל עלה יורד אל המרכז הלבן, וצבע הצד שלו תואם את המרכז שלידו.';
+      'החזיקו צהוב למעלה וירוק מולכם. קודם אוספים את ארבעת הקצוות הלבנים סביב המרכז הצהוב, הלבן כלפי מעלה, כמו עלי כותרת של פרח. אחר כך כל אחד יורד אל המרכז הלבן, וצבע הצד שלו תואם את המרכז שלידו.';
 
   @override
   String get stepCrossTop => 'קצה למעלה';
@@ -1115,7 +1115,7 @@ class AppLocalizationsHe extends AppLocalizations {
       'כשהפינות מסודרות, ה־⁦U-perm⁩ מסובב שלושה קצוות. השאירו את הצד הגמור מאחור.';
 
   @override
-  String get lessonTwoFirst => 'השכבה הראשונה ב־2×2';
+  String get lessonTwoFirst => 'בונים את הצד הלבן';
 
   @override
   String get lessonTwoFirstDesc => 'בונים צד אחד עם פינות תואמות.';
@@ -1135,10 +1135,11 @@ class AppLocalizationsHe extends AppLocalizations {
       'כמו הפינות הלבנות ב־3×3: מביאים פינה מעל המקום הריק שלה קדימה מימין ומכניסים אותה, כאן עם ⁦U R U\' R\'⁩ או בחזרה על ⁦R U R\' U\'⁩ עד שהלבן למטה. בדקו את צבעי הצד שלה מול השכנה.';
 
   @override
-  String get lessonTwoOll => 'מכוונים את הפאה העליונה';
+  String get lessonTwoOll => 'צובעים את הפאה העליונה בצהוב';
 
   @override
-  String get lessonTwoOllDesc => 'OLL של אורטגה עם סון.';
+  String get lessonTwoOllDesc =>
+      'הופכים את הקובייה, ואז מהלך כיפי אחד עד שכל הפאה העליונה צהובה.';
 
   @override
   String get stepTwoSune => 'שוב סון';
@@ -1148,10 +1149,10 @@ class AppLocalizationsHe extends AppLocalizations {
       'ספרו כמה מדבקות צהובות פונות למעלה. החזיקו את הפינה היחידה עם צהוב למעלה קדימה משמאל ובצעו Sune ‏(⁦R U R\' U R U2 R\'⁩). ספרו שוב והחזיקו מחדש; לכל היותר שלושה Sune. ביניהם מסובבים רק את השכבה העליונה.';
 
   @override
-  String get lessonTwoPbl => 'מסדרים את שתי השכבות';
+  String get lessonTwoPbl => 'מחליפים את הפינות האחרונות';
 
   @override
-  String get lessonTwoPblDesc => 'מחליפים פינות כדי לסיים.';
+  String get lessonTwoPblDesc => 'מהלך החלפה אחד מסיים את כל הקובייה.';
 
   @override
   String get stepTwoAdjacent => 'החלפה סמוכה';
@@ -1351,7 +1352,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get introHowCross =>
-      'מעלים כל קצה לבן למעלה, הלבן כלפי מעלה, סביב המרכז הצהוב: זו החרצית.\nמסובבים את השורה העליונה עד שצבע הצד של עלה הכותרת נמצא מעל המרכז התואם.\nמסובבים את הפאה הזו פעמיים כדי להוריד אותו; חוזרים על זה לכל הארבעה.';
+      'מעלים כל קצה לבן למעלה, הלבן כלפי מעלה, סביב המרכז הצהוב, כמו עלי כותרת של פרח.\nמסובבים את השורה העליונה עד שצבע הצד של עלה הכותרת נמצא מעל המרכז התואם.\nמסובבים את הפאה הזו פעמיים כדי להוריד אותו; חוזרים על זה לכל הארבעה.';
 
   @override
   String get introHoldCross =>
@@ -2197,29 +2198,6 @@ class AppLocalizationsHe extends AppLocalizations {
       'לא ניתן לפתוח את אפשרויות הפרטיות. נסו שוב מאוחר יותר.';
 
   @override
-  String get nicknamePromptTitle => 'איך נקרא לכם?';
-
-  @override
-  String get nicknamePromptBody => 'נריע לכם בשמכם בכל פעם שתפתרו.';
-
-  @override
-  String get nicknameHint => 'השם או הכינוי שלכם';
-
-  @override
-  String get nicknameSave => 'שמירה';
-
-  @override
-  String get settingsNickname => 'השם שלכם';
-
-  @override
-  String get settingsNicknameNotSet => 'לא הוגדר — הקישו כדי להוסיף';
-
-  @override
-  String celebrateNamed(String name) {
-    return 'כל הכבוד, ⁨$name⁩!';
-  }
-
-  @override
   String get celebrateAnon => 'כל הכבוד!';
 
   @override
@@ -2249,9 +2227,6 @@ class AppLocalizationsHe extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get patternsWatchVideo => 'צפייה בסרטון';
 
   @override
   String get patternsNotNow => 'לא עכשיו';
@@ -2425,28 +2400,6 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String get lockedLabel => 'נעול';
-
-  @override
-  String get unlockedLabel => 'פתוח';
-
-  @override
-  String get bigCubeUnlockTitle => 'פתרון קוביות גדולות';
-
-  @override
-  String bigCubeUnlockBody(int hours) {
-    String _temp0 = intl.Intl.pluralLogic(
-      hours,
-      locale: localeName,
-      other:
-          'הפתרון החינמי שלכם ל־⁦4×4–6×6⁩ נוצל. צפו בסרטון קצר אחד כדי לפתור קוביות גדולות ב־$hours השעות הקרובות.',
-      two: 'הפתרון החינמי שלכם ל־⁦4×4–6×6⁩ נוצל. צפו בסרטון קצר אחד כדי לפתור קוביות גדולות בשעתיים הקרובות.',
-      one: 'הפתרון החינמי שלכם ל־⁦4×4–6×6⁩ נוצל. צפו בסרטון קצר אחד כדי לפתור קוביות גדולות בשעה הקרובה.',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get doubleTurnBadge => 'סיבוב כפול · 180°';
 
   @override
@@ -2522,7 +2475,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get lessonStagePractice => 'תרגול מעשי';
 
   @override
-  String get lessonStageNext => 'המשך / חופשי';
+  String get lessonStageNext => 'הצלחתם!';
 
   @override
   String lessonStageOf(int index, int total, String name) {
@@ -3144,36 +3097,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get celebrationContinue => 'מעולה!';
 
   @override
-  String get rateTitle => 'נהנים מ־CubeMentor?';
-
-  @override
-  String get rateBody => 'הקישו על הכוכבים כדי לדרג את החוויה.';
-
-  @override
-  String get rateFollowUpTitle => 'החוויה השתפרה?';
-
-  @override
-  String get rateFollowUpBody =>
-      'בעבר נתתם לנו דירוג נמוך. אם עכשיו טוב יותר, אפשר לעדכן אותו.';
-
-  @override
-  String get rateSend => 'שליחת הדירוג';
-
-  @override
-  String get rateThanksLow => 'תודה! נמשיך לשפר את CubeMentor.';
-
-  @override
-  String rateStars(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count כוכבים',
-      one: 'כוכב אחד',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get homePlay3d => 'שחקו בתלת־ממד';
 
   @override
@@ -3473,7 +3396,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get cubeSecretsExplainer =>
-      'כל סרטון שאתם צופים בו ב־CubeMentor מעלה אתכם רמה וחושף את הסוד הבא של הקובייה. כמה סודות תצליחו לאסוף?';
+      'כל סרטון שאתם צופים בו עד הסוף ב־CubeMentor חושף סוד חדש של הקובייה. כמה תגלו?';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3906,4 +3829,55 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get cubeSecret100 =>
       'אפשר לפתור קובייה מכל צד שרוצים: הצבעים של המרכזים תמיד מראים לאן כל חלק שייך.';
+
+  @override
+  String coachRepeatOf(int count, int total) {
+    return '$count מתוך $total';
+  }
+
+  @override
+  String get coachMessyBottom =>
+      'השכבה התחתונה נראית מבולגנת — ממשיכים, היא מסתדרת לבד!';
+
+  @override
+  String get coachYellowDone => 'הפאה הצהובה מוכנה!';
+
+  @override
+  String get matchCheckTitle => 'הקובייה האמיתית שלכם נראית אותו דבר?';
+
+  @override
+  String get matchCheckYes => 'כן!';
+
+  @override
+  String get matchCheckAgain => 'תראו לי שוב';
+
+  @override
+  String challengeStarLabel(int number, int total) {
+    return 'פתרון אמיתי $number מתוך $total';
+  }
+
+  @override
+  String challengeProgress(int count, int total) {
+    return 'מסמנים כוכב אחרי כל פתרון אמיתי: $count/$total';
+  }
+
+  @override
+  String get challengeAllDone => 'כל ה־5 הושלמו! אתם קיובר אמיתי!';
+
+  @override
+  String get holdFlipYellowTitle => 'הופכים את הצהוב למעלה';
+
+  @override
+  String get holdFlipYellowBody =>
+      'מסובבים את כל הקובייה כך שהמרכז הצהוב למעלה והלבן למטה. מחזיקים כך לאורך כל הפתרון, בדיוק כמו באקדמיה.';
+
+  @override
+  String get cubeSecretsDiscoveredTitle => 'סודות שגיליתם';
+
+  @override
+  String get stepTwoFlip => 'הופכים את הקובייה';
+
+  @override
+  String get stepTwoFlipBody =>
+      'הצד הלבן מוכן! הופכים את הקובייה: לבן למטה, צהוב למעלה. עכשיו סופרים כמה פינות מראות צהוב למעלה: אף אחת, אחת או שתיים. עכשיו מגיע מהלך כיפי אחד שהופך את כולן לצהובות.';
 }
