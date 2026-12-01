@@ -3253,4 +3253,273 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Oben: $top · Vorne: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Obere Ebene drehen';
+
+  @override
+  String get chunkCubeTurn => 'Ganzen Würfel drehen';
+
+  @override
+  String get chunkRightTrigger => 'Rechter Trigger';
+
+  @override
+  String get chunkLeftTrigger => 'Linker Trigger';
+
+  @override
+  String get chunkDownTrigger => 'Unterer Trigger';
+
+  @override
+  String get chunkTuckIn => 'Einsetzen';
+
+  @override
+  String get chunkHalfTurn => 'Doppeldrehung';
+
+  @override
+  String get chunkYellowCross => 'Gelbes-Kreuz-Zug';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Kantentausch';
+
+  @override
+  String get chunkCornerCycle => 'Eckenkreisel';
+
+  @override
+  String get chunkEdgeRight => 'Kante nach rechts';
+
+  @override
+  String get chunkEdgeLeft => 'Kante nach links';
+
+  @override
+  String get chunkTPerm => 'T-Perm';
+
+  @override
+  String get chunkUPerm => 'U-Perm';
+
+  @override
+  String get chunkYPerm => 'Y-Perm';
+
+  @override
+  String get chunkCenterCycle => 'Mittelteiltausch';
+
+  @override
+  String get chunkCenterBar => 'Balken schieben';
+
+  @override
+  String get chunkEdgePair => 'Kanten paaren';
+
+  @override
+  String get chunkEdgeLast => 'Zug für die letzten Kanten';
+
+  @override
+  String get chunkParity => 'Paritätskorrektur';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index von $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Dreh den ganzen Würfel wie der Pfeil zeigt: Die Ebenen bleiben, wie sie sind.';
+
+  @override
+  String get capTopTurn =>
+      'Dreh nur die obere Ebene, um den nächsten Zug vorzubereiten.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Dreh nur oben, bis die Kante $piece genau über dem Mittelteil $center steht.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Dreh die Seite $center zweimal: Die Kante fällt neben das weiße Mittelteil.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Falscher Platz! Dreh diese Seite zweimal, um die Kante $piece nach oben zu holen.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Hol die Kante $piece nach oben: Seite hoch, oben drehen, Seite wieder runter.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'Die Kante $piece steht verkehrt herum. Dreh die Vorderseite einmal, um sie herauszuholen.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Dreh nur oben, bis die Ecke $piece über ihrem Platz steht, zwischen $a und $b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Einsetzen: rechte Seite hoch, oben weg, rechte Seite runter. Weiß landet unten.';
+
+  @override
+  String get capCornerRepeat =>
+      'Noch mal derselbe Trigger: Jeder dreht die Ecke ein Stück. Lass den Platz vorne rechts.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'Die Ecke $piece steckt in ihrem Platz fest. Dieser erste Trigger holt sie nach oben.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Letzter Trigger: Die Ecke $piece rutscht mit Weiß nach unten rein!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Dreh nur oben, bis die vordere Farbe der Kante $piece zum Mittelteil $center passt.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Teil 1: Die Kante $piece wegdrehen und die Ecke des Platzes nach oben holen.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Teil 2: Die Ecke wieder runterbringen, und die Kante rutscht in den Platz $a-$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'Die Kante $piece steckt in ihrem Platz fest. Setz irgendeine obere Kante dort ein, um sie herauszudrücken.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'Jetzt ist die Kante $piece oben: ausrichten und wie vorher einsetzen.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Dreh nur oben, bis das gelbe L nach hinten links zeigt.';
+
+  @override
+  String get capYellowAimLine =>
+      'Dreh nur oben, bis die gelbe Linie von links nach rechts läuft.';
+
+  @override
+  String get capYellowDot =>
+      'Punkt: nur das gelbe Mittelteil. Eine Runde macht daraus ein L.';
+
+  @override
+  String get capYellowL => 'L-Form: Diese Runde macht daraus eine Linie.';
+
+  @override
+  String get capYellowLine =>
+      'Linie: Noch eine letzte Runde, und das gelbe Kreuz ist fertig!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Dreh nur oben, bis zwei Kanten passen, wie die Kante $piece auf $center. Zwei passen, super!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Die hintere und die rechte Kante passen schon: Der Tausch tauscht vorne und links.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Nur gegenüberliegende Kanten passen. Tausch einmal von hier, dann passen zwei Nachbarn.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'Die Ecke $piece ist schon zu Hause. Lass sie vorne rechts, während die anderen drei wandern.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Noch keine gelbe Ecke ist zu Hause. Ein Kreisel von hier bringt eine nach Hause.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Unterer Trigger, zweimal: Die Ecke $piece dreht sich einen Schritt. In Paaren wiederholen, bis Gelb oben ist.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Weiter so! Unten sieht es jetzt chaotisch aus; das richtet sich mit der letzten Ecke von selbst.';
+
+  @override
+  String get capTwistDone => 'Gelb ist oben: Diese Ecke ist fertig!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'Die Kante $piece ist unten, aber am falschen Platz. Hol sie nach oben, richte sie über dem Mittelteil $center aus und bring sie runter.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Kante am falschen Platz';
+
+  @override
+  String get stepCrossFlipped => 'Kante verkehrt am Platz';
+
+  @override
+  String get stepCornersFacing => 'Weiß schaut zu dir';
+
+  @override
+  String get stepCornersStuck => 'Ecke steckt unten fest';
+
+  @override
+  String get stepMiddleStuck => 'Kante steckt im Platz fest';
+
+  @override
+  String get stepYellowLine => 'Fall: Linie';
+
+  @override
+  String get stepYellowL => 'Fall: L-Form';
+
+  @override
+  String get stepYellowDot => 'Fall: Punkt';
+
+  @override
+  String get stepEdgesAdjacent => 'Zwei Nachbarn passen';
+
+  @override
+  String get stepEdgesOpposite => 'Gegenüberliegende passen';
+
+  @override
+  String get stepCornersTwice => 'Zweimal kreiseln';
+
+  @override
+  String get stepCornersNoneHome => 'Noch keine Ecke zu Hause';
+
+  @override
+  String get stepTwistMore => 'Eine Ecke braucht vier';
+
+  @override
+  String get stepTwoSuneTwice => 'Zwei Sunes';
+
+  @override
+  String get lessonChallengeTitle => 'Echter-Würfel-Challenge';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Verdreh deinen eigenen Würfel und löse ihn 5-mal bis „$stage“, bevor du zur nächsten Lektion gehst!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Schnapp dir deinen Würfel und probier jeden Zug dieser Lektion 5-mal, bis deine Hände ihn auswendig können.';
+
+  @override
+  String get lessonReplay => 'Lektion wiederholen';
 }

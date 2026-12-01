@@ -3228,4 +3228,272 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Top: $top · Front: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Turn the top';
+
+  @override
+  String get chunkCubeTurn => 'Turn the whole cube';
+
+  @override
+  String get chunkRightTrigger => 'Right trigger';
+
+  @override
+  String get chunkLeftTrigger => 'Left trigger';
+
+  @override
+  String get chunkDownTrigger => 'Down trigger';
+
+  @override
+  String get chunkTuckIn => 'Tuck-in';
+
+  @override
+  String get chunkHalfTurn => 'Double turn';
+
+  @override
+  String get chunkYellowCross => 'Yellow-cross move';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Edge swap';
+
+  @override
+  String get chunkCornerCycle => 'Corner cycle';
+
+  @override
+  String get chunkEdgeRight => 'Edge to the right';
+
+  @override
+  String get chunkEdgeLeft => 'Edge to the left';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Center swap';
+
+  @override
+  String get chunkCenterBar => 'Slide a bar';
+
+  @override
+  String get chunkEdgePair => 'Edge pairing';
+
+  @override
+  String get chunkEdgeLast => 'Last-edges move';
+
+  @override
+  String get chunkParity => 'Parity fix';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index of $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Turn the whole cube the way the arrow shows: the layers stay as they are.';
+
+  @override
+  String get capTopTurn => 'Turn only the top layer to set up the next move.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Turn only the top until the $piece edge sits right above the $center center.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Turn the $center side twice: the edge drops down next to the white center.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Wrong spot! Turn that side twice to lift the $piece edge up to the top.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Lift the $piece edge to the top: side up, top turns, side back down.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'The $piece edge is upside down. Turn the front once to pop it out.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Turn only the top until the $piece corner sits above its slot, between $a and $b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Tuck it in: right side up, top away, right side down. White ends up on the bottom.';
+
+  @override
+  String get capCornerRepeat =>
+      'Same trigger again: each one turns the corner a little. Keep the slot at the front right.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'The $piece corner is stuck in its slot. This first trigger pops it out to the top.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Last trigger: the $piece corner drops in with white facing down!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Turn only the top until the $piece edge\'s front color matches the $center center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Part 1: move the $piece edge away and lift the slot\'s corner up to the top.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Part 2: bring the corner back down, and the edge drops into the $a–$b slot.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'The $piece edge is stuck in its slot. Send any top edge in to push it out.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'The $piece edge is on top now: line it up and send it in like before.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Turn only the top so the yellow L points to the back left.';
+
+  @override
+  String get capYellowAimLine =>
+      'Turn only the top so the yellow line runs from left to right.';
+
+  @override
+  String get capYellowDot =>
+      'Dot: only the yellow center. One round turns it into an L.';
+
+  @override
+  String get capYellowL => 'L-shape: this round turns it into a line.';
+
+  @override
+  String get capYellowLine =>
+      'Line: one last round and the yellow cross is done!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Turn only the top until two edges match, like the $piece edge on $center. Two match, yes!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'The back and right edges already match: the edge swap trades the front and left ones.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Only opposite edges match. Swap once from here, then two neighbors will match.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'The $piece corner is already home. Keep it at the front right while the other three move around.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'No yellow corner is home yet. One cycle from here puts one home.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Down trigger, twice: the $piece corner twists a step. Repeat in pairs until yellow is up.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Keep going! The bottom looks messy now; it fixes itself with the last corner.';
+
+  @override
+  String get capTwistDone => 'Yellow is up: this corner is done!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'The $piece edge is down but in the wrong spot. Lift it to the top, line it up above the $center center and bring it down.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Edge in the wrong spot';
+
+  @override
+  String get stepCrossFlipped => 'Edge flipped in place';
+
+  @override
+  String get stepCornersFacing => 'White facing you';
+
+  @override
+  String get stepCornersStuck => 'Corner stuck below';
+
+  @override
+  String get stepMiddleStuck => 'Edge stuck in its slot';
+
+  @override
+  String get stepYellowLine => 'Case: line';
+
+  @override
+  String get stepYellowL => 'Case: L-shape';
+
+  @override
+  String get stepYellowDot => 'Case: dot';
+
+  @override
+  String get stepEdgesAdjacent => 'Two neighbors match';
+
+  @override
+  String get stepEdgesOpposite => 'Opposite edges match';
+
+  @override
+  String get stepCornersTwice => 'Cycle twice';
+
+  @override
+  String get stepCornersNoneHome => 'No corner home yet';
+
+  @override
+  String get stepTwistMore => 'A corner needing four';
+
+  @override
+  String get stepTwoSuneTwice => 'Two Sunes';
+
+  @override
+  String get lessonChallengeTitle => 'Real-cube challenge';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Scramble your own cube and solve it up to “$stage” 5 times before the next lesson!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Grab your cube and try each move from this lesson 5 times, until your hands know them by heart.';
+
+  @override
+  String get lessonReplay => 'Replay lesson';
 }

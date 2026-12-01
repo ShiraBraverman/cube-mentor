@@ -2976,6 +2976,262 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return '顶面：$top · 前面：$front';
+  }
+
+  @override
+  String get chunkTopTurn => '转顶层';
+
+  @override
+  String get chunkCubeTurn => '转动整个魔方';
+
+  @override
+  String get chunkRightTrigger => '右手公式';
+
+  @override
+  String get chunkLeftTrigger => '左手公式';
+
+  @override
+  String get chunkDownTrigger => '下层公式';
+
+  @override
+  String get chunkTuckIn => '塞入';
+
+  @override
+  String get chunkHalfTurn => '转两下';
+
+  @override
+  String get chunkYellowCross => '黄色十字公式';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => '交换棱块';
+
+  @override
+  String get chunkCornerCycle => '角块轮换';
+
+  @override
+  String get chunkEdgeRight => '棱块向右';
+
+  @override
+  String get chunkEdgeLeft => '棱块向左';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => '交换中心块';
+
+  @override
+  String get chunkCenterBar => '滑入一条';
+
+  @override
+  String get chunkEdgePair => '棱块配对';
+
+  @override
+  String get chunkEdgeLast => '最后棱块公式';
+
+  @override
+  String get chunkParity => '修复奇偶';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · 第 $index/$count 次';
+  }
+
+  @override
+  String get capCubeTurn => '按箭头转动整个魔方：各层保持不变。';
+
+  @override
+  String get capTopTurn => '只转顶层，为下一步做准备。';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return '只转顶层，直到$piece棱块正好在$center中心块上方。';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return '把$center面转两下：棱块落到白色中心块旁边。';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return '位置不对！把那一面转两下，把$piece棱块提到顶层。';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return '把$piece棱块提到顶层：侧面向上，转顶层，侧面向下。';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return '$piece棱块方向反了。转一下前面把它拿出来。';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return '只转顶层，直到$piece角块在它的位置上方，位于$a和$b之间。';
+  }
+
+  @override
+  String get capCornerTuck => '塞入：右面向上，顶层让开，右面向下。白色就到了底部。';
+
+  @override
+  String get capCornerRepeat => '再做一次同样的公式：每次角块都会转一点。位置保持在右前方。';
+
+  @override
+  String capCornerPop(String piece) {
+    return '$piece角块卡在自己的位置里。第一遍公式先把它拿到顶层。';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return '最后一遍：$piece角块白色朝下归位！';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return '只转顶层，直到$piece棱块的前面颜色和$center中心块一致。';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return '第 1 部分：把$piece棱块移开，把位置上的角块提到顶层。';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return '第 2 部分：把角块放回去，棱块就落进$a和$b之间的位置。';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return '$piece棱块卡在自己的位置里。随便塞一个顶层棱块进去，把它顶出来。';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return '现在$piece棱块在顶层：对齐后像刚才一样塞进去。';
+  }
+
+  @override
+  String get capYellowAimL => '只转顶层，让黄色 L 形指向左后方。';
+
+  @override
+  String get capYellowAimLine => '只转顶层，让黄色一字从左到右。';
+
+  @override
+  String get capYellowDot => '点：只有黄色中心块。做一遍会变成 L 形。';
+
+  @override
+  String get capYellowL => 'L 形：这一遍会变成一字。';
+
+  @override
+  String get capYellowLine => '一字：最后一遍，黄色十字就完成了！';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return '只转顶层，直到有两个棱块对上，比如$piece棱块对上$center。两个对上了，太棒了！';
+  }
+
+  @override
+  String get capEdgesSwap => '后面和右边的棱块已经对上：交换棱块会把前面和左边的互换。';
+
+  @override
+  String get capEdgesOpposite => '只有相对的棱块对上。从这里交换一次，之后就会有两个相邻的对上。';
+
+  @override
+  String capCornersHome(String piece) {
+    return '$piece角块已经在正确位置。把它放在右前方，其他三个一起移动。';
+  }
+
+  @override
+  String get capCornersNone => '还没有黄色角块在正确位置。从这里轮换一次就能放好一个。';
+
+  @override
+  String capTwist(String piece) {
+    return '下层公式做两遍：$piece角块转一格。两遍一组重复，直到黄色朝上。';
+  }
+
+  @override
+  String get capTwistKeepGoing => '继续！底下现在看起来乱了，做完最后一个角块会自己复原。';
+
+  @override
+  String get capTwistDone => '黄色朝上：这个角块完成了！';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return '$piece棱块在底层，但位置不对。把它提到顶层，对准$center中心块上方，再放下来。';
+  }
+
+  @override
+  String get stepCrossWrongSlot => '棱块位置不对';
+
+  @override
+  String get stepCrossFlipped => '棱块在原位但反了';
+
+  @override
+  String get stepCornersFacing => '白色朝向你';
+
+  @override
+  String get stepCornersStuck => '角块卡在下面';
+
+  @override
+  String get stepMiddleStuck => '棱块卡在原位';
+
+  @override
+  String get stepYellowLine => '情况：一字';
+
+  @override
+  String get stepYellowL => '情况：L 形';
+
+  @override
+  String get stepYellowDot => '情况：点';
+
+  @override
+  String get stepEdgesAdjacent => '两个相邻的对上';
+
+  @override
+  String get stepEdgesOpposite => '两个相对的对上';
+
+  @override
+  String get stepCornersTwice => '轮换两次';
+
+  @override
+  String get stepCornersNoneHome => '没有角块归位';
+
+  @override
+  String get stepTwistMore => '需要四遍的角块';
+
+  @override
+  String get stepTwoSuneTwice => '两次 Sune';
+
+  @override
+  String get lessonChallengeTitle => '真魔方挑战';
+
+  @override
+  String lessonChallenge(String stage) {
+    return '打乱你自己的魔方，在下一课之前还原到“$stage”5 次！';
+  }
+
+  @override
+  String get lessonChallengeIntro => '拿起魔方，把这一课的每个动作做 5 遍，直到手能记住。';
+
+  @override
+  String get lessonReplay => '重学本课';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -5963,4 +6219,260 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return '頂面：$top · 前面：$front';
+  }
+
+  @override
+  String get chunkTopTurn => '轉頂層';
+
+  @override
+  String get chunkCubeTurn => '轉動整顆方塊';
+
+  @override
+  String get chunkRightTrigger => '右手公式';
+
+  @override
+  String get chunkLeftTrigger => '左手公式';
+
+  @override
+  String get chunkDownTrigger => '下層公式';
+
+  @override
+  String get chunkTuckIn => '塞入';
+
+  @override
+  String get chunkHalfTurn => '轉兩下';
+
+  @override
+  String get chunkYellowCross => '黃色十字公式';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => '交換邊塊';
+
+  @override
+  String get chunkCornerCycle => '角塊輪換';
+
+  @override
+  String get chunkEdgeRight => '邊塊向右';
+
+  @override
+  String get chunkEdgeLeft => '邊塊向左';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => '交換中心塊';
+
+  @override
+  String get chunkCenterBar => '滑入一條';
+
+  @override
+  String get chunkEdgePair => '邊塊配對';
+
+  @override
+  String get chunkEdgeLast => '最後邊塊公式';
+
+  @override
+  String get chunkParity => '修正奇偶';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · 第 $index/$count 次';
+  }
+
+  @override
+  String get capCubeTurn => '照箭頭轉動整顆方塊：各層保持不變。';
+
+  @override
+  String get capTopTurn => '只轉頂層，為下一步做準備。';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return '只轉頂層，直到$piece邊塊正好在$center中心塊上方。';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return '把$center面轉兩下：邊塊落到白色中心塊旁邊。';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return '位置不對！把那一面轉兩下，把$piece邊塊提到頂層。';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return '把$piece邊塊提到頂層：側面向上，轉頂層，側面向下。';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return '$piece邊塊方向反了。轉一下前面把它拿出來。';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return '只轉頂層，直到$piece角塊在它的位置上方，位於$a和$b之間。';
+  }
+
+  @override
+  String get capCornerTuck => '塞入：右面向上，頂層讓開，右面向下。白色就到了底部。';
+
+  @override
+  String get capCornerRepeat => '再做一次同樣的公式：每次角塊都會轉一點。位置保持在右前方。';
+
+  @override
+  String capCornerPop(String piece) {
+    return '$piece角塊卡在自己的位置裡。第一遍公式先把它拿到頂層。';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return '最後一遍：$piece角塊白色朝下歸位！';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return '只轉頂層，直到$piece邊塊的前面顏色和$center中心塊一致。';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return '第 1 部分：把$piece邊塊移開，把位置上的角塊提到頂層。';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return '第 2 部分：把角塊放回去，邊塊就落進$a和$b之間的位置。';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return '$piece邊塊卡在自己的位置裡。隨便塞一個頂層邊塊進去，把它頂出來。';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return '現在$piece邊塊在頂層：對齊後像剛才一樣塞進去。';
+  }
+
+  @override
+  String get capYellowAimL => '只轉頂層，讓黃色 L 形指向左後方。';
+
+  @override
+  String get capYellowAimLine => '只轉頂層，讓黃色一字從左到右。';
+
+  @override
+  String get capYellowDot => '點：只有黃色中心塊。做一遍會變成 L 形。';
+
+  @override
+  String get capYellowL => 'L 形：這一遍會變成一字。';
+
+  @override
+  String get capYellowLine => '一字：最後一遍，黃色十字就完成了！';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return '只轉頂層，直到有兩個邊塊對上，例如$piece邊塊對上$center。兩個對上了，太棒了！';
+  }
+
+  @override
+  String get capEdgesSwap => '後面和右邊的邊塊已經對上：交換邊塊會把前面和左邊的互換。';
+
+  @override
+  String get capEdgesOpposite => '只有相對的邊塊對上。從這裡交換一次，之後就會有兩個相鄰的對上。';
+
+  @override
+  String capCornersHome(String piece) {
+    return '$piece角塊已經在正確位置。把它放在右前方，其他三個一起移動。';
+  }
+
+  @override
+  String get capCornersNone => '還沒有黃色角塊在正確位置。從這裡輪換一次就能放好一個。';
+
+  @override
+  String capTwist(String piece) {
+    return '下層公式做兩遍：$piece角塊轉一格。兩遍一組重複，直到黃色朝上。';
+  }
+
+  @override
+  String get capTwistKeepGoing => '繼續！底下現在看起來亂了，做完最後一個角塊會自己復原。';
+
+  @override
+  String get capTwistDone => '黃色朝上：這個角塊完成了！';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return '$piece邊塊在底層，但位置不對。把它提到頂層，對準$center中心塊上方，再放下來。';
+  }
+
+  @override
+  String get stepCrossWrongSlot => '邊塊位置不對';
+
+  @override
+  String get stepCrossFlipped => '邊塊在原位但反了';
+
+  @override
+  String get stepCornersFacing => '白色朝向你';
+
+  @override
+  String get stepCornersStuck => '角塊卡在下面';
+
+  @override
+  String get stepMiddleStuck => '邊塊卡在原位';
+
+  @override
+  String get stepYellowLine => '情況：一字';
+
+  @override
+  String get stepYellowL => '情況：L 形';
+
+  @override
+  String get stepYellowDot => '情況：點';
+
+  @override
+  String get stepEdgesAdjacent => '兩個相鄰的對上';
+
+  @override
+  String get stepEdgesOpposite => '兩個相對的對上';
+
+  @override
+  String get stepCornersTwice => '輪換兩次';
+
+  @override
+  String get stepCornersNoneHome => '沒有角塊歸位';
+
+  @override
+  String get stepTwistMore => '需要四遍的角塊';
+
+  @override
+  String get stepTwoSuneTwice => '兩次 Sune';
+
+  @override
+  String get lessonChallengeTitle => '真方塊挑戰';
+
+  @override
+  String lessonChallenge(String stage) {
+    return '打亂你自己的方塊，在下一課之前還原到「$stage」5 次！';
+  }
+
+  @override
+  String get lessonChallengeIntro => '拿起方塊，把這一課的每個動作做 5 遍，直到手能記住。';
+
+  @override
+  String get lessonReplay => '重學本課';
 }

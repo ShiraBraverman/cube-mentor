@@ -40,6 +40,7 @@ class CubeViewport extends ConsumerStatefulWidget {
     required this.size,
     this.showResetView = false,
     this.muted = const {},
+    this.faded = const {},
     this.victorySpin = 0,
     this.onVictorySpinDone,
   });
@@ -56,6 +57,9 @@ class CubeViewport extends ConsumerStatefulWidget {
   /// Cubie ids drawn in plain gray, so the pieces a lesson talks about
   /// stand out.
   final Set<int> muted;
+
+  /// Cubie ids drawn in softened colors, so the rest stands out.
+  final Set<int> faded;
 
   /// Shows a visible "Reset view" button in the top corner (double-tap
   /// keeps working either way).
@@ -238,6 +242,7 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
       orbit: _orbit.value,
       turn: turn,
       muted: widget.muted,
+      faded: widget.faded,
       xray: session.xray,
     );
   }
@@ -479,6 +484,7 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
                     orbit: _orbit.value,
                     turn: turn,
                     muted: widget.muted,
+                    faded: widget.faded,
                     xray: session.xray,
                   ),
                   // Hidden while a layer is held or turning.

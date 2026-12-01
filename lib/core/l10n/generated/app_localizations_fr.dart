@@ -3251,4 +3251,273 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Haut : $top · Face : $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Tourne le haut';
+
+  @override
+  String get chunkCubeTurn => 'Tourne tout le cube';
+
+  @override
+  String get chunkRightTrigger => 'Trigger droit';
+
+  @override
+  String get chunkLeftTrigger => 'Trigger gauche';
+
+  @override
+  String get chunkDownTrigger => 'Trigger du bas';
+
+  @override
+  String get chunkTuckIn => 'Rentrer la pièce';
+
+  @override
+  String get chunkHalfTurn => 'Double tour';
+
+  @override
+  String get chunkYellowCross => 'Mouvement de la croix jaune';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Échange d’arêtes';
+
+  @override
+  String get chunkCornerCycle => 'Cycle de coins';
+
+  @override
+  String get chunkEdgeRight => 'Arête vers la droite';
+
+  @override
+  String get chunkEdgeLeft => 'Arête vers la gauche';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Échange de centres';
+
+  @override
+  String get chunkCenterBar => 'Glisser une barre';
+
+  @override
+  String get chunkEdgePair => 'Appairer les arêtes';
+
+  @override
+  String get chunkEdgeLast => 'Mouvement des dernières arêtes';
+
+  @override
+  String get chunkParity => 'Correction de parité';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index sur $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Tourne tout le cube comme la flèche l’indique : les couches restent telles quelles.';
+
+  @override
+  String get capTopTurn =>
+      'Tourne seulement la couche du haut pour préparer le mouvement suivant.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Tourne seulement le haut jusqu’à ce que l’arête $piece soit juste au-dessus du centre $center.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Tourne le côté $center deux fois : l’arête descend à côté du centre blanc.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Mauvaise place ! Tourne ce côté deux fois pour remonter l’arête $piece en haut.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Remonte l’arête $piece en haut : côté vers le haut, le haut tourne, côté vers le bas.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'L’arête $piece est à l’envers. Tourne la face avant une fois pour la sortir.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Tourne seulement le haut jusqu’à ce que le coin $piece soit au-dessus de sa place, entre $a et $b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Rentre-le : côté droit en haut, le haut s’écarte, côté droit en bas. Le blanc finit en bas.';
+
+  @override
+  String get capCornerRepeat =>
+      'Encore le même trigger : chacun tourne un peu le coin. Garde la place devant à droite.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'Le coin $piece est coincé à sa place. Ce premier trigger le fait sortir en haut.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Dernier trigger : le coin $piece rentre avec le blanc en bas !';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Tourne seulement le haut jusqu’à ce que la couleur avant de l’arête $piece corresponde au centre $center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Partie 1 : écarte l’arête $piece et remonte le coin de la place en haut.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Partie 2 : redescends le coin, et l’arête rentre dans la place $a-$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'L’arête $piece est coincée à sa place. Envoies-y n’importe quelle arête du haut pour la pousser dehors.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'L’arête $piece est en haut maintenant : aligne-la et rentre-la comme avant.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Tourne seulement le haut pour que le L jaune pointe en arrière à gauche.';
+
+  @override
+  String get capYellowAimLine =>
+      'Tourne seulement le haut pour que la ligne jaune aille de gauche à droite.';
+
+  @override
+  String get capYellowDot =>
+      'Point : seulement le centre jaune. Un tour le transforme en L.';
+
+  @override
+  String get capYellowL => 'Forme en L : ce tour la transforme en ligne.';
+
+  @override
+  String get capYellowLine =>
+      'Ligne : un dernier tour et la croix jaune est finie !';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Tourne seulement le haut jusqu’à ce que deux arêtes correspondent, comme l’arête $piece sur $center. Deux qui vont, bravo !';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Les arêtes de derrière et de droite vont déjà : l’échange permute celles de devant et de gauche.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Seules des arêtes opposées vont. Échange une fois d’ici, puis deux voisines iront.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'Le coin $piece est déjà chez lui. Garde-le devant à droite pendant que les trois autres bougent.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Aucun coin jaune n’est encore chez lui. Un cycle d’ici en place un.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Trigger du bas, deux fois : le coin $piece tourne d’un cran. Répète par paires jusqu’au jaune en haut.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Continue ! Le bas a l’air en désordre ; il se répare tout seul avec le dernier coin.';
+
+  @override
+  String get capTwistDone => 'Le jaune est en haut : ce coin est fini !';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'L’arête $piece est en bas mais pas à sa place. Remonte-la, aligne-la au-dessus du centre $center et redescends-la.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Arête à la mauvaise place';
+
+  @override
+  String get stepCrossFlipped => 'Arête retournée à sa place';
+
+  @override
+  String get stepCornersFacing => 'Le blanc face à toi';
+
+  @override
+  String get stepCornersStuck => 'Coin coincé en bas';
+
+  @override
+  String get stepMiddleStuck => 'Arête coincée à sa place';
+
+  @override
+  String get stepYellowLine => 'Cas : ligne';
+
+  @override
+  String get stepYellowL => 'Cas : forme en L';
+
+  @override
+  String get stepYellowDot => 'Cas : point';
+
+  @override
+  String get stepEdgesAdjacent => 'Deux voisines vont';
+
+  @override
+  String get stepEdgesOpposite => 'Arêtes opposées qui vont';
+
+  @override
+  String get stepCornersTwice => 'Cycle deux fois';
+
+  @override
+  String get stepCornersNoneHome => 'Aucun coin chez lui';
+
+  @override
+  String get stepTwistMore => 'Un coin qui en demande quatre';
+
+  @override
+  String get stepTwoSuneTwice => 'Deux Sunes';
+
+  @override
+  String get lessonChallengeTitle => 'Défi sur un vrai cube';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Mélange ton propre cube et résous-le jusqu’à « $stage » 5 fois avant la leçon suivante !';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Prends ton cube et essaie chaque mouvement de cette leçon 5 fois, jusqu’à ce que tes mains les connaissent par cœur.';
+
+  @override
+  String get lessonReplay => 'Rejouer la leçon';
 }

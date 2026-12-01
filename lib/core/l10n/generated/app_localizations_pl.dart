@@ -3268,4 +3268,273 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Góra: $top · Przód: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Obrót góry';
+
+  @override
+  String get chunkCubeTurn => 'Obrót całej kostki';
+
+  @override
+  String get chunkRightTrigger => 'Prawy trigger';
+
+  @override
+  String get chunkLeftTrigger => 'Lewy trigger';
+
+  @override
+  String get chunkDownTrigger => 'Dolny trigger';
+
+  @override
+  String get chunkTuckIn => 'Wsunięcie';
+
+  @override
+  String get chunkHalfTurn => 'Podwójny obrót';
+
+  @override
+  String get chunkYellowCross => 'Ruch żółtego krzyża';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Zamiana krawędzi';
+
+  @override
+  String get chunkCornerCycle => 'Cykl rogów';
+
+  @override
+  String get chunkEdgeRight => 'Krawędź w prawo';
+
+  @override
+  String get chunkEdgeLeft => 'Krawędź w lewo';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Zamiana środków';
+
+  @override
+  String get chunkCenterBar => 'Przesuń pasek';
+
+  @override
+  String get chunkEdgePair => 'Parowanie krawędzi';
+
+  @override
+  String get chunkEdgeLast => 'Ruch ostatnich krawędzi';
+
+  @override
+  String get chunkParity => 'Naprawa parzystości';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index z $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Obróć całą kostkę tak, jak pokazuje strzałka: warstwy zostają bez zmian.';
+
+  @override
+  String get capTopTurn =>
+      'Obróć tylko górną warstwę, aby przygotować następny ruch.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Obracaj tylko górę, aż krawędź w kolorach $piece znajdzie się tuż nad środkiem w kolorze $center.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Obróć stronę w kolorze $center dwa razy: krawędź opadnie obok białego środka.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Złe miejsce! Obróć tę stronę dwa razy, aby wynieść krawędź w kolorach $piece na górę.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Wynieś krawędź w kolorach $piece na górę: strona w górę, obrót góry, strona w dół.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'Krawędź w kolorach $piece jest odwrócona. Obróć przód raz, aby ją wyjąć.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Obracaj tylko górę, aż róg w kolorach $piece będzie nad swoim miejscem, między $a i $b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Wsuń go: prawa strona w górę, góra w bok, prawa strona w dół. Biały ląduje na dole.';
+
+  @override
+  String get capCornerRepeat =>
+      'Znowu ten sam trigger: każdy trochę obraca róg. Miejsce zostaje z przodu po prawej.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'Róg w kolorach $piece utknął na swoim miejscu. Ten pierwszy trigger wyjmuje go na górę.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Ostatni trigger: róg w kolorach $piece wskakuje białym w dół!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Obracaj tylko górę, aż przedni kolor krawędzi $piece zgra się ze środkiem w kolorze $center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Część 1: odsuń krawędź w kolorach $piece i wynieś róg miejsca na górę.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Część 2: sprowadź róg z powrotem, a krawędź wskoczy w miejsce $a-$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'Krawędź w kolorach $piece utknęła na swoim miejscu. Wsuń tam dowolną górną krawędź, aby ją wypchnąć.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'Teraz krawędź w kolorach $piece jest na górze: ustaw ją i wsuń jak wcześniej.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Obracaj tylko górę, aż żółte L wskaże do tyłu w lewo.';
+
+  @override
+  String get capYellowAimLine =>
+      'Obracaj tylko górę, aż żółta linia będzie biec od lewej do prawej.';
+
+  @override
+  String get capYellowDot =>
+      'Kropka: tylko żółty środek. Jedna runda zmienia ją w L.';
+
+  @override
+  String get capYellowL => 'Kształt L: ta runda zmienia go w linię.';
+
+  @override
+  String get capYellowLine =>
+      'Linia: jeszcze jedna ostatnia runda i żółty krzyż gotowy!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Obracaj tylko górę, aż dwie krawędzie będą pasować, jak krawędź $piece do koloru $center. Dwie pasują, hura!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Tylna i prawa krawędź już pasują: zamiana zamienia przednią z lewą.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Pasują tylko przeciwległe krawędzie. Zrób zamianę raz stąd, a potem będą pasować dwie sąsiednie.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'Róg w kolorach $piece jest już na miejscu. Trzymaj go z przodu po prawej, gdy pozostałe trzy się przesuwają.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Żaden żółty róg nie jest jeszcze na miejscu. Jeden cykl stąd ustawi jeden.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Dolny trigger dwa razy: róg w kolorach $piece obraca się o krok. Powtarzaj parami, aż żółty będzie na górze.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Dalej! Dół wygląda teraz na pomieszany; sam się ułoży przy ostatnim rogu.';
+
+  @override
+  String get capTwistDone => 'Żółty na górze: ten róg gotowy!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'Krawędź w kolorach $piece jest na dole, ale w złym miejscu. Wynieś ją na górę, ustaw nad środkiem w kolorze $center i opuść.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Krawędź w złym miejscu';
+
+  @override
+  String get stepCrossFlipped => 'Krawędź odwrócona na miejscu';
+
+  @override
+  String get stepCornersFacing => 'Biały patrzy na ciebie';
+
+  @override
+  String get stepCornersStuck => 'Róg utknął na dole';
+
+  @override
+  String get stepMiddleStuck => 'Krawędź utknęła na miejscu';
+
+  @override
+  String get stepYellowLine => 'Przypadek: linia';
+
+  @override
+  String get stepYellowL => 'Przypadek: kształt L';
+
+  @override
+  String get stepYellowDot => 'Przypadek: kropka';
+
+  @override
+  String get stepEdgesAdjacent => 'Pasują dwie sąsiednie';
+
+  @override
+  String get stepEdgesOpposite => 'Pasują przeciwległe';
+
+  @override
+  String get stepCornersTwice => 'Cykl dwa razy';
+
+  @override
+  String get stepCornersNoneHome => 'Żaden róg nie jest na miejscu';
+
+  @override
+  String get stepTwistMore => 'Róg potrzebuje czterech';
+
+  @override
+  String get stepTwoSuneTwice => 'Dwa Sune';
+
+  @override
+  String get lessonChallengeTitle => 'Wyzwanie na prawdziwej kostce';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Pomieszaj swoją kostkę i ułóż ją do etapu „$stage” 5 razy przed następną lekcją!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Weź kostkę i powtórz każdy ruch z tej lekcji 5 razy, aż ręce zapamiętają go na pamięć.';
+
+  @override
+  String get lessonReplay => 'Powtórz lekcję';
 }

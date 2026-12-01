@@ -5349,6 +5349,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Unlocking 1 more free lesson or pattern…} other{Unlocking {count} more free lessons & patterns…}}'**
   String freeEntriesUnlocking(int count);
+
+  /// Fixed badge above the lesson cube: which center color is on top and which faces the learner.
+  ///
+  /// In en, this message translates to:
+  /// **'Top: {top} · Front: {front}'**
+  String holdPill(String top, String front);
+
+  /// Name of a group of moves that only turns the top layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the top'**
+  String get chunkTopTurn;
+
+  /// No description provided for @chunkCubeTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the whole cube'**
+  String get chunkCubeTurn;
+
+  /// Name of R U R' U' (up, left, down, right).
+  ///
+  /// In en, this message translates to:
+  /// **'Right trigger'**
+  String get chunkRightTrigger;
+
+  /// Name of L' U' L U.
+  ///
+  /// In en, this message translates to:
+  /// **'Left trigger'**
+  String get chunkLeftTrigger;
+
+  /// Name of R' D' R D, used to twist yellow corners.
+  ///
+  /// In en, this message translates to:
+  /// **'Down trigger'**
+  String get chunkDownTrigger;
+
+  /// A side up, the top turns, the side back down (e.g. R U' R').
+  ///
+  /// In en, this message translates to:
+  /// **'Tuck-in'**
+  String get chunkTuckIn;
+
+  /// One face turned twice (e.g. F2).
+  ///
+  /// In en, this message translates to:
+  /// **'Double turn'**
+  String get chunkHalfTurn;
+
+  /// Name of F R U R' U' F'.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow-cross move'**
+  String get chunkYellowCross;
+
+  /// Algorithm name; keep the cubing term.
+  ///
+  /// In en, this message translates to:
+  /// **'Sune'**
+  String get chunkSune;
+
+  /// No description provided for @chunkEdgeSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge swap'**
+  String get chunkEdgeSwap;
+
+  /// No description provided for @chunkCornerCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Corner cycle'**
+  String get chunkCornerCycle;
+
+  /// No description provided for @chunkEdgeRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge to the right'**
+  String get chunkEdgeRight;
+
+  /// No description provided for @chunkEdgeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge to the left'**
+  String get chunkEdgeLeft;
+
+  /// Algorithm name; keep the cubing term.
+  ///
+  /// In en, this message translates to:
+  /// **'T-perm'**
+  String get chunkTPerm;
+
+  /// Algorithm name; keep the cubing term.
+  ///
+  /// In en, this message translates to:
+  /// **'U-perm'**
+  String get chunkUPerm;
+
+  /// Algorithm name; keep the cubing term.
+  ///
+  /// In en, this message translates to:
+  /// **'Y-perm'**
+  String get chunkYPerm;
+
+  /// No description provided for @chunkCenterCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Center swap'**
+  String get chunkCenterCycle;
+
+  /// No description provided for @chunkCenterBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Slide a bar'**
+  String get chunkCenterBar;
+
+  /// No description provided for @chunkEdgePair.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge pairing'**
+  String get chunkEdgePair;
+
+  /// No description provided for @chunkEdgeLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last-edges move'**
+  String get chunkEdgeLast;
+
+  /// No description provided for @chunkParity.
+  ///
+  /// In en, this message translates to:
+  /// **'Parity fix'**
+  String get chunkParity;
+
+  /// A repeated group of moves: its name, which repetition is playing and how many there are.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {index} of {count}'**
+  String chunkRepeat(String name, int index, int count);
+
+  /// No description provided for @capCubeTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the whole cube the way the arrow shows: the layers stay as they are.'**
+  String get capCubeTurn;
+
+  /// No description provided for @capTopTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn only the top layer to set up the next move.'**
+  String get capTopTurn;
+
+  /// No description provided for @capCrossLineUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn only the top until the {piece} edge sits right above the {center} center.'**
+  String capCrossLineUp(String piece, String center);
+
+  /// No description provided for @capCrossDrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the {center} side twice: the edge drops down next to the white center.'**
+  String capCrossDrop(String center);
+
+  /// No description provided for @capCrossLift.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong spot! Turn that side twice to lift the {piece} edge up to the top.'**
+  String capCrossLift(String piece);
+
+  /// No description provided for @capCrossOutOfMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lift the {piece} edge to the top: side up, top turns, side back down.'**
+  String capCrossOutOfMiddle(String piece);
+
+  /// No description provided for @capCrossPopFlipped.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} edge is upside down. Turn the front once to pop it out.'**
+  String capCrossPopFlipped(String piece);
+
+  /// No description provided for @capCornerLineUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn only the top until the {piece} corner sits above its slot, between {a} and {b}.'**
+  String capCornerLineUp(String piece, String a, String b);
+
+  /// No description provided for @capCornerTuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuck it in: right side up, top away, right side down. White ends up on the bottom.'**
+  String get capCornerTuck;
+
+  /// No description provided for @capCornerRepeat.
+  ///
+  /// In en, this message translates to:
+  /// **'Same trigger again: each one turns the corner a little. Keep the slot at the front right.'**
+  String get capCornerRepeat;
+
+  /// No description provided for @capCornerPop.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} corner is stuck in its slot. This first trigger pops it out to the top.'**
+  String capCornerPop(String piece);
+
+  /// No description provided for @capCornerLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last trigger: the {piece} corner drops in with white facing down!'**
+  String capCornerLast(String piece);
+
+  /// No description provided for @capMiddleLineUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn only the top until the {piece} edge\'s front color matches the {center} center.'**
+  String capMiddleLineUp(String piece, String center);
+
+  /// No description provided for @capMiddleHalf1.
+  ///
+  /// In en, this message translates to:
+  /// **'Part 1: move the {piece} edge away and lift the slot\'s corner up to the top.'**
+  String capMiddleHalf1(String piece);
+
+  /// No description provided for @capMiddleHalf2.
+  ///
+  /// In en, this message translates to:
+  /// **'Part 2: bring the corner back down, and the edge drops into the {a}–{b} slot.'**
+  String capMiddleHalf2(String a, String b);
+
+  /// No description provided for @capMiddlePopOut.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} edge is stuck in its slot. Send any top edge in to push it out.'**
+  String capMiddlePopOut(String piece);
+
+  /// No description provided for @capMiddleAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} edge is on top now: line it up and send it in like before.'**
+  String capMiddleAgain(String piece);
+
+  /// No description provided for @capYellowAimL.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn only the top so the yellow L points to the back left.'**
+  String get capYellowAimL;
+
+  /// No description provided for @capYellowAimLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn only the top so the yellow line runs from left to right.'**
+  String get capYellowAimLine;
+
+  /// No description provided for @capYellowDot.
+  ///
+  /// In en, this message translates to:
+  /// **'Dot: only the yellow center. One round turns it into an L.'**
+  String get capYellowDot;
+
+  /// No description provided for @capYellowL.
+  ///
+  /// In en, this message translates to:
+  /// **'L-shape: this round turns it into a line.'**
+  String get capYellowL;
+
+  /// No description provided for @capYellowLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line: one last round and the yellow cross is done!'**
+  String get capYellowLine;
+
+  /// No description provided for @capEdgesTwoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn only the top until two edges match, like the {piece} edge on {center}. Two match, yes!'**
+  String capEdgesTwoMatch(String piece, String center);
+
+  /// No description provided for @capEdgesSwap.
+  ///
+  /// In en, this message translates to:
+  /// **'The back and right edges already match: the edge swap trades the front and left ones.'**
+  String get capEdgesSwap;
+
+  /// No description provided for @capEdgesOpposite.
+  ///
+  /// In en, this message translates to:
+  /// **'Only opposite edges match. Swap once from here, then two neighbors will match.'**
+  String get capEdgesOpposite;
+
+  /// No description provided for @capCornersHome.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} corner is already home. Keep it at the front right while the other three move around.'**
+  String capCornersHome(String piece);
+
+  /// No description provided for @capCornersNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No yellow corner is home yet. One cycle from here puts one home.'**
+  String get capCornersNone;
+
+  /// No description provided for @capTwist.
+  ///
+  /// In en, this message translates to:
+  /// **'Down trigger, twice: the {piece} corner twists a step. Repeat in pairs until yellow is up.'**
+  String capTwist(String piece);
+
+  /// No description provided for @capTwistKeepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going! The bottom looks messy now; it fixes itself with the last corner.'**
+  String get capTwistKeepGoing;
+
+  /// No description provided for @capTwistDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow is up: this corner is done!'**
+  String get capTwistDone;
+
+  /// No description provided for @cueCrossWrongSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} edge is down but in the wrong spot. Lift it to the top, line it up above the {center} center and bring it down.'**
+  String cueCrossWrongSlot(String piece, String center);
+
+  /// No description provided for @stepCrossWrongSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge in the wrong spot'**
+  String get stepCrossWrongSlot;
+
+  /// No description provided for @stepCrossFlipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge flipped in place'**
+  String get stepCrossFlipped;
+
+  /// No description provided for @stepCornersFacing.
+  ///
+  /// In en, this message translates to:
+  /// **'White facing you'**
+  String get stepCornersFacing;
+
+  /// No description provided for @stepCornersStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Corner stuck below'**
+  String get stepCornersStuck;
+
+  /// No description provided for @stepMiddleStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge stuck in its slot'**
+  String get stepMiddleStuck;
+
+  /// No description provided for @stepYellowLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Case: line'**
+  String get stepYellowLine;
+
+  /// No description provided for @stepYellowL.
+  ///
+  /// In en, this message translates to:
+  /// **'Case: L-shape'**
+  String get stepYellowL;
+
+  /// No description provided for @stepYellowDot.
+  ///
+  /// In en, this message translates to:
+  /// **'Case: dot'**
+  String get stepYellowDot;
+
+  /// No description provided for @stepEdgesAdjacent.
+  ///
+  /// In en, this message translates to:
+  /// **'Two neighbors match'**
+  String get stepEdgesAdjacent;
+
+  /// No description provided for @stepEdgesOpposite.
+  ///
+  /// In en, this message translates to:
+  /// **'Opposite edges match'**
+  String get stepEdgesOpposite;
+
+  /// No description provided for @stepCornersTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle twice'**
+  String get stepCornersTwice;
+
+  /// No description provided for @stepCornersNoneHome.
+  ///
+  /// In en, this message translates to:
+  /// **'No corner home yet'**
+  String get stepCornersNoneHome;
+
+  /// No description provided for @stepTwistMore.
+  ///
+  /// In en, this message translates to:
+  /// **'A corner needing four'**
+  String get stepTwistMore;
+
+  /// No description provided for @stepTwoSuneTwice.
+  ///
+  /// In en, this message translates to:
+  /// **'Two Sunes'**
+  String get stepTwoSuneTwice;
+
+  /// No description provided for @lessonChallengeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-cube challenge'**
+  String get lessonChallengeTitle;
+
+  /// Practice challenge at the end of a lesson; {stage} is the lesson name.
+  ///
+  /// In en, this message translates to:
+  /// **'Scramble your own cube and solve it up to “{stage}” 5 times before the next lesson!'**
+  String lessonChallenge(String stage);
+
+  /// No description provided for @lessonChallengeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab your cube and try each move from this lesson 5 times, until your hands know them by heart.'**
+  String get lessonChallengeIntro;
+
+  /// No description provided for @lessonReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay lesson'**
+  String get lessonReplay;
 }
 
 class _AppLocalizationsDelegate

@@ -3174,4 +3174,271 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'উপরে: $top · সামনে: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'উপরের স্তর ঘোরান';
+
+  @override
+  String get chunkCubeTurn => 'পুরো কিউব ঘোরান';
+
+  @override
+  String get chunkRightTrigger => 'ডান ট্রিগার';
+
+  @override
+  String get chunkLeftTrigger => 'বাম ট্রিগার';
+
+  @override
+  String get chunkDownTrigger => 'নিচের ট্রিগার';
+
+  @override
+  String get chunkTuckIn => 'ভেতরে ঢোকান';
+
+  @override
+  String get chunkHalfTurn => 'দুবার ঘোরানো';
+
+  @override
+  String get chunkYellowCross => 'হলুদ ক্রসের চাল';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'কিনারা বদল';
+
+  @override
+  String get chunkCornerCycle => 'কোণের চক্র';
+
+  @override
+  String get chunkEdgeRight => 'কিনারা ডানে';
+
+  @override
+  String get chunkEdgeLeft => 'কিনারা বাঁয়ে';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'কেন্দ্র বদল';
+
+  @override
+  String get chunkCenterBar => 'একটি সারি সরান';
+
+  @override
+  String get chunkEdgePair => 'কিনারা জোড়া';
+
+  @override
+  String get chunkEdgeLast => 'শেষ কিনারার চাল';
+
+  @override
+  String get chunkParity => 'প্যারিটি ঠিক করা';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $countটির মধ্যে $index';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'তীরের মতো পুরো কিউব ঘোরান: স্তরগুলো যেমন আছে তেমনই থাকে।';
+
+  @override
+  String get capTopTurn => 'পরের চালের জন্য শুধু উপরের স্তর ঘোরান।';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'শুধু উপরের স্তর ঘোরান যতক্ষণ না $piece কিনারা $center কেন্দ্রের ঠিক উপরে আসে।';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return '$center দিকটি দুবার ঘোরান: কিনারা সাদা কেন্দ্রের পাশে নেমে যায়।';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'ভুল জায়গা! $piece কিনারা উপরে তুলতে সেই দিকটি দুবার ঘোরান।';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return '$piece কিনারা উপরে তুলুন: পাশ উপরে, উপরের স্তর ঘোরে, পাশ আবার নিচে।';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return '$piece কিনারা উল্টো। বের করতে সামনের দিক একবার ঘোরান।';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'শুধু উপরের স্তর ঘোরান যতক্ষণ না $piece কোণ তার জায়গার উপরে, $a আর $b-এর মাঝে আসে।';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'ভেতরে ঢোকান: ডান দিক উপরে, উপরের স্তর সরান, ডান দিক নিচে। সাদা নিচে চলে যায়।';
+
+  @override
+  String get capCornerRepeat =>
+      'আবার একই ট্রিগার: প্রতিবার কোণ একটু ঘোরে। জায়গাটি সামনে-ডানে রাখুন।';
+
+  @override
+  String capCornerPop(String piece) {
+    return '$piece কোণ নিজের জায়গায় আটকে আছে। প্রথম ট্রিগার এটিকে উপরে বের করে।';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'শেষ ট্রিগার: $piece কোণ সাদা নিচে রেখে ঢুকে যায়!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'শুধু উপরের স্তর ঘোরান যতক্ষণ না $piece কিনারার সামনের রং $center কেন্দ্রের সাথে মেলে।';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'অংশ ১: $piece কিনারা সরিয়ে জায়গার কোণটি উপরে তুলুন।';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'অংশ ২: কোণটি আবার নামান, আর কিনারা $a-$b জায়গায় ঢুকে যায়।';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return '$piece কিনারা নিজের জায়গায় আটকে আছে। এটিকে ঠেলে বের করতে উপরের যেকোনো কিনারা সেখানে ঢোকান।';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'এখন $piece কিনারা উপরে: সারিবদ্ধ করে আগের মতো ঢোকান।';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'শুধু উপরের স্তর ঘোরান যাতে হলুদ L পেছনে-বাঁয়ে নির্দেশ করে।';
+
+  @override
+  String get capYellowAimLine =>
+      'শুধু উপরের স্তর ঘোরান যাতে হলুদ রেখা বাঁ থেকে ডানে যায়।';
+
+  @override
+  String get capYellowDot =>
+      'বিন্দু: শুধু হলুদ কেন্দ্র। একবারে এটি L হয়ে যায়।';
+
+  @override
+  String get capYellowL => 'L আকার: এবার এটি রেখা হয়ে যায়।';
+
+  @override
+  String get capYellowLine => 'রেখা: শেষ আর একবার, তাহলেই হলুদ ক্রস তৈরি!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'শুধু উপরের স্তর ঘোরান যতক্ষণ না দুটি কিনারা মেলে, যেমন $piece কিনারা $center-এর সাথে। দুটি মিলেছে, দারুণ!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'পেছন আর ডানের কিনারা আগেই মিলেছে: কিনারা বদল সামনের আর বাঁয়ের কিনারা অদলবদল করে।';
+
+  @override
+  String get capEdgesOpposite =>
+      'শুধু বিপরীত কিনারা মিলেছে। এখান থেকে একবার বদলান, তারপর পাশাপাশি দুটি মিলবে।';
+
+  @override
+  String capCornersHome(String piece) {
+    return '$piece কোণ ইতিমধ্যে সঠিক জায়গায়। বাকি তিনটি ঘোরার সময় এটিকে সামনে-ডানে রাখুন।';
+  }
+
+  @override
+  String get capCornersNone =>
+      'এখনো কোনো হলুদ কোণ সঠিক জায়গায় নেই। এখান থেকে একটি চক্র একটিকে জায়গায় আনে।';
+
+  @override
+  String capTwist(String piece) {
+    return 'নিচের ট্রিগার, দুবার: $piece কোণ এক ধাপ ঘোরে। হলুদ উপরে না আসা পর্যন্ত জোড়ায় জোড়ায় করুন।';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'চালিয়ে যান! নিচটা এখন এলোমেলো দেখায়; শেষ কোণের সাথে নিজে থেকেই ঠিক হয়ে যাবে।';
+
+  @override
+  String get capTwistDone => 'হলুদ উপরে: এই কোণ শেষ!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return '$piece কিনারা নিচে আছে কিন্তু ভুল জায়গায়। এটিকে উপরে তুলুন, $center কেন্দ্রের উপরে সারিবদ্ধ করুন, তারপর নামান।';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'ভুল জায়গায় কিনারা';
+
+  @override
+  String get stepCrossFlipped => 'জায়গায় উল্টো কিনারা';
+
+  @override
+  String get stepCornersFacing => 'সাদা আপনার দিকে';
+
+  @override
+  String get stepCornersStuck => 'নিচে আটকে থাকা কোণ';
+
+  @override
+  String get stepMiddleStuck => 'জায়গায় আটকে থাকা কিনারা';
+
+  @override
+  String get stepYellowLine => 'কেস: রেখা';
+
+  @override
+  String get stepYellowL => 'কেস: L আকার';
+
+  @override
+  String get stepYellowDot => 'কেস: বিন্দু';
+
+  @override
+  String get stepEdgesAdjacent => 'পাশাপাশি দুটি মেলে';
+
+  @override
+  String get stepEdgesOpposite => 'বিপরীত দুটি মেলে';
+
+  @override
+  String get stepCornersTwice => 'দুবার চক্র';
+
+  @override
+  String get stepCornersNoneHome => 'কোনো কোণ জায়গায় নেই';
+
+  @override
+  String get stepTwistMore => 'চারবার লাগে এমন কোণ';
+
+  @override
+  String get stepTwoSuneTwice => 'দুবার Sune';
+
+  @override
+  String get lessonChallengeTitle => 'আসল কিউবে চ্যালেঞ্জ';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'নিজের কিউব এলোমেলো করুন আর পরের পাঠের আগে “$stage” পর্যন্ত ৫ বার সমাধান করুন!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'কিউব হাতে নিন আর এই পাঠের প্রতিটি চাল ৫ বার করুন, যতক্ষণ না হাত মুখস্থ করে ফেলে।';
+
+  @override
+  String get lessonReplay => 'পাঠ আবার দেখুন';
 }

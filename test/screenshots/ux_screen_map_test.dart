@@ -666,6 +666,20 @@ void main() {
 
   // Academy.
   shot('11_academy', (t) => _show(t, const AcademyScreen(initialSize: 3)));
+  // The 3x3 lesson cards: big step numbers and stage pictures.
+  shot('44_academy_lessons', (t) async {
+    await _show(t, const AcademyScreen(initialSize: 3));
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('lesson-cross')),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    // The first layer's header at the top, its steps below it.
+    await Scrollable.ensureVisible(
+      t.element(find.byKey(const ValueKey('academy-crown-1'))),
+    );
+    await _advance(t, 6);
+  });
   final lesson = kLessons.firstWhere((l) => l.id == 'cross');
   shot('12_lesson_goal', (t) => _show(t, LessonScreen(lesson: lesson)));
   shot('13_lesson_part', (t) async {

@@ -22,9 +22,7 @@ class _Demo {
 List<_Demo> _demos() => [
   for (final lesson in kLessons) ...[
     for (final (i, step) in lesson.examples.indexed)
-      _Demo(lesson, '${lesson.id} example ${i + 1}', step.setup, [
-        WalkSegment(step.demo, step.cue),
-      ]),
+      _Demo(lesson, '${lesson.id} example ${i + 1}', step.setup, step.segments),
     for (final (i, walk) in lesson.practice.indexed)
       _Demo(
         lesson,
@@ -233,6 +231,11 @@ void main() {
             if (beat.cue == WalkCue.f2lPair) {
               expect(beat.edge, isNotEmpty, reason: why);
             }
+          case WalkCue.crossWrongSlot:
+            // Down in the white layer, but not in its own spot.
+            final piece = _pieceBefore(f);
+            expect(piece.position.$2, -max, reason: why);
+            expect(_atHome(piece, f.homeBefore), isFalse, reason: why);
           case WalkCue.crossMiddle:
             final piece = _pieceBefore(f);
             expect(piece.position.$2.abs() < max, isTrue, reason: why);

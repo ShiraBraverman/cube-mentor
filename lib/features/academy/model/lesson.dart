@@ -24,6 +24,7 @@ class LessonStep {
     required this.front,
     this.cue,
     this.extra = false,
+    this.parts = const [],
   });
 
   /// Text key (see `lessonStepTitle` / `lessonStepBody`).
@@ -37,8 +38,16 @@ class LessonStep {
   /// left out of the goal preview.
   final bool extra;
 
+  /// A demonstration told in several called-out stretches (e.g. dot, then
+  /// L, then line): when set, it replaces [demo] and [cue].
+  final List<WalkSegment> parts;
+
+  /// The demonstration's stretches, each with its own callout.
+  List<WalkSegment> get segments =>
+      parts.isNotEmpty ? parts : [WalkSegment(demo, cue)];
+
   /// Whether this part is a guided example rather than a concept.
-  bool get isExample => demo.isNotEmpty;
+  bool get isExample => demo.isNotEmpty || parts.isNotEmpty;
 
   /// Moves applied instantly first, e.g. `z2` to hold yellow on top.
   final String setup;
@@ -50,8 +59,11 @@ class LessonStep {
   final StickerColor top;
   final StickerColor front;
 
-  List<CubeMove> demoMoves(int size) =>
-      demo.isEmpty ? const [] : MoveNotation.parseSequence(demo, size);
+  List<CubeMove> demoMoves(int size) => [
+    for (final segment in segments)
+      if (segment.moves.isNotEmpty)
+        ...MoveNotation.parseSequence(segment.moves, size),
+  ];
 
   /// The cube before the demonstration.
   CubeState startCube(int size) {

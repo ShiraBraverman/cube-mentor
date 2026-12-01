@@ -204,18 +204,17 @@ void main() {
       final heights = <double>{};
       final viewport = find.byKey(const ValueKey('lesson-cube-viewport'));
       // Concept, example and practice pages with texts of every length,
-      // with the instruction card open and folded.
+      // and on every move: the coaching panels have fixed heights.
       for (final stage in [null, 1, 2]) {
         if (stage != null) {
           await tester.tap(find.byKey(ValueKey('lesson-stage-$stage')));
           await _advance(tester, 8);
         }
-        heights.add(tester.getSize(viewport).height);
-        await tester.tap(find.byKey(const ValueKey('lesson-collapse')));
-        await _advance(tester, 8);
-        heights.add(tester.getSize(viewport).height);
-        await tester.tap(find.byKey(const ValueKey('lesson-collapse')));
-        await _advance(tester, 8);
+        for (var move = 0; move < 3; move++) {
+          heights.add(tester.getSize(viewport).height);
+          await tester.tap(find.byKey(const ValueKey('lesson-next')));
+          await _advance(tester, 12);
+        }
       }
       expect(heights, hasLength(1), reason: id);
       // A generous share of a 360 x 780 phone.

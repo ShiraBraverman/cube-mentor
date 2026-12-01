@@ -4,11 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/celebration/celebration.dart';
+import '../../core/cube/color_scheme.dart';
 import '../../core/cube/cube_move.dart';
 import '../../core/cube/cube_state.dart';
 import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
-import '../../core/l10n/move_words.dart';
 import '../../core/review/rating_prompt.dart';
 import '../../core/review/review_service.dart';
 import '../../core/theme/app_colors.dart';
@@ -20,7 +20,6 @@ import '../solver_3d/model/cube_session.dart';
 import '../solver_3d/solver_3d_screen.dart';
 import '../solver_3d/widgets/cube_viewport.dart';
 import '../solver_3d/widgets/double_turn_badge.dart';
-import '../solver_3d/widgets/move_instruction.dart';
 import '../solver_3d/widgets/solve_banner.dart';
 import 'academy_screen.dart';
 import 'model/academy_progress.dart';
@@ -28,9 +27,12 @@ import 'model/cue_text.dart';
 import 'model/lesson.dart';
 import 'model/lesson_catalog.dart';
 import 'model/lesson_goal.dart';
+import 'model/move_chunks.dart';
 import 'model/walkthrough.dart';
 import 'widgets/glossary_note.dart';
 import 'widgets/hold_prompt.dart';
+import 'widgets/fit_text.dart';
+import 'widgets/lesson_coach.dart';
 import 'widgets/lesson_intro.dart';
 import 'widgets/wing_parity_rule.dart';
 
@@ -120,7 +122,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     widget.lesson.id,
     CubeState.solved(widget.lesson.size),
   ).muted;
+
+  /// Every visible piece, so a stretch can soften all but its targets.
+  late final Set<int> _surface = {
+    for (final c in CubeState.solved(widget.lesson.size).cubies)
+      if (c.stickers.isNotEmpty) c.id,
+  };
   final Map<int, List<WalkBeat>> _beats = {};
+  final Map<String, List<MoveChunk>> _chunks = {};
   int _page = 0;
 
   Lesson get _lesson => widget.lesson;
@@ -154,7 +163,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     return analyzeBeats(
       size: _lesson.size,
       setup: step.setup,
-      segments: [WalkSegment(step.demo, step.cue)],
+      segments: step.segments,
       target: target,
     );
   });
@@ -245,6 +254,72 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     _ => l10n.lessonPartOf(page.index + 1, page.count),
   };
 
+  /// The groups of moves of [beat].
+  List<MoveChunk> _chunksOf(WalkBeat beat) =>
+      _chunks.putIfAbsent(beat.moves, () => chunkMoves(beat.moves));
+
+  /// The phase panel (what is happening now, as a rhythm of moves) and the
+  /// micro-caption (why), both of fixed height.
+  Widget _coach(
+    AppLocalizations l10n,
+    CubeSession session,
+    WalkBeat? beat,
+    CubeColorScheme scheme,
+  ) {
+    final size = _lesson.size;
+    final playing = session.hasPlayback && session.currentStep != null;
+    final index = session.currentStepIndex;
+    final chunks = beat == null ? const <MoveChunk>[] : _chunksOf(beat);
+    // Inside the beat: the move on screen, or one past the last.
+    final local = beat == null
+        ? 0
+        : (playing ? index - beat.start : beat.end - beat.start);
+    final chunk = chunkAt(chunks, playing ? local : local - 1);
+    final beatMoves = beat == null
+        ? const <CubeMove>[]
+        : MoveNotation.parseSequence(beat.moves, size);
+    final moves = chunk == null
+        ? beatMoves
+        : beatMoves.sublist(chunk.start, chunk.end);
+    final active = chunk == null ? local : local - chunk.start;
+    // Lone moves (notation, slices) are counted instead of named.
+    final total = beat == null ? 0 : beat.end - beat.start;
+    final fallback = l10n.lessonMoveOf(local.clamp(0, total - 1) + 1, total);
+    final named = chunk == null ? '' : chunkTitle(l10n, chunk);
+    final caption = beat == null
+        ? l10n.lessonLookAround
+        : (chunk == null
+              ? cueText(l10n, beat, scheme: scheme)
+              : chunkCaption(l10n, beat, chunk, chunks, scheme: scheme));
+    final hint = session.stepHint;
+    return Column(
+      children: [
+        LessonPhasePanel(
+          title: named.isEmpty ? fallback : named,
+          moves: moves,
+          active: active,
+          size: size,
+          bonus: beat?.bonus ?? false,
+          current: playing
+              ? (session.guideMove ?? session.playback[index])
+              : null,
+        ),
+        const SizedBox(height: 6),
+        MicroCaption(
+          text: caption,
+          bonus: beat?.bonus ?? false,
+          leading: hint == null ? null : StepHintText(hint: hint),
+        ),
+      ],
+    );
+  }
+
+  /// The name of what is on screen: the concept or case, or the lesson
+  /// itself in a walkthrough.
+  String _caseTitle(AppLocalizations l10n, _Page page) => page.step != null
+      ? lessonStepTitle(l10n, page.step!.id)
+      : lessonName(l10n, _lesson.id);
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -263,83 +338,116 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         onStart: _ticked(() => _goTo(1)),
       );
     } else if (page.isDone) {
-      body = _NextStage(lesson: _lesson);
+      body = _NextStage(lesson: _lesson, onReplay: _ticked(() => _goTo(0)));
     } else {
-      // The cube keeps one generous height on every page (concept, demo,
-      // practice, parity...): long texts scroll inside the card below and
-      // never squeeze it.
-      body = LayoutBuilder(
-        builder: (context, constraints) {
-          final cubeHeight =
-              constraints.maxHeight * (isBigCube(size) ? 0.56 : 0.5);
-          return Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      _pageLabel(l10n, page),
-                      key: const ValueKey('lesson-part'),
-                      style: textTheme.labelLarge?.copyWith(
-                        color: AppColors.accent,
+      final scheme = StickerPalette.schemeOf(context);
+      // How to hold the cube: as the current stretch starts (walkthroughs
+      // turn the whole cube between slots), else as the part says.
+      final top = beat?.top ?? page.step?.top ?? StickerColor.white;
+      final front = beat?.front ?? page.step?.front ?? StickerColor.green;
+      // Two fixed rows: the hold anchor and where we are, then the name of
+      // the case (or concept) on screen.
+      final header = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 34,
+            child: Row(
+              children: [
+                Flexible(
+                  flex: 3,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: HoldPill(
+                      key: const ValueKey('lesson-hold'),
+                      top: top,
+                      front: front,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpace.xs),
+                Flexible(
+                  flex: 2,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        _pageLabel(l10n, page),
+                        key: const ValueKey('lesson-part'),
+                        maxLines: 1,
+                        style: textTheme.labelLarge?.copyWith(
+                          color: AppColors.accent,
+                        ),
                       ),
                     ),
                   ),
-                  if (beat?.bonus ?? false)
-                    AppPill(
-                      key: const ValueKey('lesson-bonus'),
-                      label: l10n.lessonBonusCase,
-                      icon: Icons.auto_awesome_rounded,
-                      color: AppColors.gold,
-                      filled: true,
-                    ),
-                ],
-              ),
-              SizedBox(
-                key: const ValueKey('lesson-cube-viewport'),
-                height: cubeHeight,
-                child: Stack(
-                  children: [
-                    const Positioned.fill(child: CubeStage(intensity: 0.7)),
-                    Positioned.fill(
-                      child: CubeViewport(
-                        size: size,
-                        muted:
-                            page.stage == LessonStage.concept && !page.hasDemo
-                            ? _conceptMuted
-                            : const {},
-                      ),
-                    ),
-                    PositionedDirectional(
-                      top: AppSpace.xs,
-                      start: 0,
-                      end: 0,
-                      child: Center(child: DoubleTurnBadge(size: size)),
-                    ),
-                  ],
                 ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
+          SizedBox(
+            height: 24,
+            child: FitText(
+              _caseTitle(l10n, page),
+              key: const ValueKey('lesson-case-title'),
+              maxLines: 1,
+              style: textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
               ),
-              // Under the cube, never over it; it takes the room left and
-              // scrolls inside.
-              Expanded(
-                child: Align(
-                  alignment: Alignment.topCenter,
-                  child: _Explanation(lesson: _lesson, page: page, beat: beat),
-                ),
-              ),
-              SizedBox(height: isBigCube(size) ? 4 : 8),
-              _LessonNav(
-                onPrevious: _previous(session),
-                onNext: _next(session),
-                stepsMove:
-                    page.hasDemo &&
-                    session.hasPlayback &&
-                    session.canStepForward,
-                last: _pages[_page + 1].isDone,
-              ),
-            ],
-          );
-        },
+            ),
+          ),
+        ],
+      );
+      // Pieces that do not matter yet are gray on every page; while a
+      // stretch plays, the pieces it brings home are the only ones in
+      // full color.
+      final muted = _conceptMuted;
+      final targets = beat?.targets ?? const <int>{};
+      final faded = page.hasDemo && targets.isNotEmpty
+          ? _surface.difference(targets).difference(muted)
+          : const <int>{};
+      final viewport = Stack(
+        key: const ValueKey('lesson-cube-viewport'),
+        children: [
+          const Positioned.fill(child: CubeStage(intensity: 0.7)),
+          Positioned.fill(
+            child: CubeViewport(size: size, muted: muted, faded: faded),
+          ),
+          PositionedDirectional(
+            top: AppSpace.xs,
+            start: 0,
+            end: 0,
+            child: Center(child: DoubleTurnBadge(size: size)),
+          ),
+        ],
+      );
+      final nav = _LessonNav(
+        onPrevious: _previous(session),
+        onNext: _next(session),
+        stepsMove:
+            page.hasDemo && session.hasPlayback && session.canStepForward,
+        last: _pages[_page + 1].isDone,
+      );
+      // The cube takes all the room the fixed-height panels under it leave,
+      // the same on every page and every move.
+      body = Column(
+        children: [
+          header,
+          const SizedBox(height: 6),
+          Expanded(child: viewport),
+          const SizedBox(height: 6),
+          if (page.hasDemo)
+            _coach(l10n, session, beat, scheme)
+          else
+            SizedBox(
+              height: kPhasePanelHeight + 6 + kCaptionHeight,
+              child: _Explanation(lesson: _lesson, page: page),
+            ),
+          const SizedBox(height: AppSpace.xs),
+          nav,
+        ],
       );
     }
 
@@ -607,26 +715,19 @@ class _LessonNav extends StatelessWidget {
   }
 }
 
-/// The move on screen as an arrow and plain words, always visible, over
-/// the stretch's color-specific callout and the part's explanation, which
-/// fold away so the cube keeps its room.
-class _Explanation extends ConsumerStatefulWidget {
-  const _Explanation({
-    required this.lesson,
-    required this.page,
-    required this.beat,
-  });
+/// A concept part's title and explanation, scrolling inside its fixed
+/// box (a scrollbar and a soft fade show there is more).
+class _Explanation extends StatefulWidget {
+  const _Explanation({required this.lesson, required this.page});
 
   final Lesson lesson;
   final _Page page;
-  final WalkBeat? beat;
 
   @override
-  ConsumerState<_Explanation> createState() => _ExplanationState();
+  State<_Explanation> createState() => _ExplanationState();
 }
 
-class _ExplanationState extends ConsumerState<_Explanation> {
-  bool _expanded = true;
+class _ExplanationState extends State<_Explanation> {
   final ScrollController _scroll = ScrollController();
 
   @override
@@ -639,391 +740,66 @@ class _ExplanationState extends ConsumerState<_Explanation> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
-    final scheme = StickerPalette.schemeOf(context);
-    final size = widget.lesson.size;
-    // Big cubes: a tighter card, so the cube gets the room its small
-    // stickers need.
-    final compact = isBigCube(size);
-    final page = widget.page;
-    final step = page.step;
-    final beat = widget.beat;
-    final session = ref.watch(cubeSessionProvider(size));
-    final current = session.currentStep;
-    final secondary = textTheme.bodySmall?.copyWith(
-      color: AppColors.textSecondary,
-    );
-    final body = compact ? textTheme.bodySmall : textTheme.bodyMedium;
-    // How to hold the cube: as the current stretch starts (walkthroughs
-    // turn the whole cube between slots), else as the part says.
-    final top = beat?.top ?? step?.top ?? StickerColor.white;
-    final front = beat?.front ?? step?.front ?? StickerColor.green;
-    final hold = holdPrompt(l10n, top, front, scheme: scheme);
-    final cue = beat == null ? '' : cueText(l10n, beat, scheme: scheme);
-    // Multi-move algorithms (parity fixes, triggers) get a tracker that
-    // stays visible above the folding text: "Move 5 / 15" and the
-    // sequence with the move on screen lit.
-    final tokens = beat == null
-        ? const <String>[]
-        : beat.moves.trim().split(RegExp(r'\s+'));
-    final tracked =
-        beat != null &&
-        session.hasPlayback &&
-        tokens.length > 1 &&
-        tokens.length == beat.end - beat.start;
-
-    final Widget move;
-    if (!session.hasPlayback || current == null) {
-      move = Text(
-        session.hasPlayback ? l10n.lessonDemoDone : l10n.lessonLookAround,
-        key: const ValueKey('lesson-move-words'),
-        style: textTheme.bodyMedium?.copyWith(
-          color: AppColors.accentSecondary,
-          fontWeight: FontWeight.w600,
-        ),
-      );
-    } else {
-      // Half made by hand: what is left of the move.
-      final shown =
-          session.guideMove ?? session.playback[session.currentStepIndex];
-      move = MoveInstructionTile(
-        key: ValueKey('lesson-move-${session.currentStepIndex}'),
-        move: shown,
-        size: size,
-        badgeSize: compact ? 38 : 44,
-      );
-    }
-
+    final compact = isBigCube(widget.lesson.size);
+    final step = widget.page.step;
+    if (step == null) return const SizedBox.shrink();
     return GlassCard(
       key: const ValueKey('lesson-explanation'),
-      padding: compact
-          ? const EdgeInsetsDirectional.fromSTEB(10, 3, 4, 3)
-          : const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
-      child: AnimatedSize(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
-        alignment: Alignment.topCenter,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 0),
+      child: ShaderMask(
+        blendMode: BlendMode.dstIn,
+        shaderCallback: (rect) => LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: const [Colors.white, Colors.white, Colors.transparent],
+          stops: [0, 1 - 14 / rect.height.clamp(28, double.infinity), 1],
+        ).createShader(rect),
+        child: Scrollbar(
+          controller: _scroll,
+          thumbVisibility: true,
+          child: SingleChildScrollView(
+            controller: _scroll,
+            padding: const EdgeInsetsDirectional.only(end: 8, bottom: 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                // How to hold the cube, at a glance; the sentence is in the
-                // details below.
-                Tooltip(
-                  message: hold,
-                  child: HoldSwatch(
-                    key: const ValueKey('lesson-hold'),
-                    top: top,
-                    front: front,
-                  ),
+                Text(
+                  lessonStepBody(l10n, step.id),
+                  style: compact ? textTheme.bodySmall : textTheme.bodyMedium,
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 180),
-                    child: move,
-                  ),
-                ),
-                IconButton(
-                  key: const ValueKey('lesson-collapse'),
-                  tooltip: _expanded ? l10n.solveCollapse : l10n.solveExpand,
-                  visualDensity: VisualDensity.compact,
-                  onPressed: () => setState(() => _expanded = !_expanded),
-                  icon: Icon(
-                    _expanded
-                        ? Icons.keyboard_arrow_down_rounded
-                        : Icons.keyboard_arrow_up_rounded,
-                  ),
-                ),
+                GlossaryNote(lessonId: widget.lesson.id, compact: compact),
+                if (step.id == 'sixWingRule') ...[
+                  const SizedBox(height: 8),
+                  const WingParityRule(),
+                ],
               ],
             ),
-            // The algorithm tracker and the step hint open the scrolling
-            // part (also while folded), so on short phones and in tall
-            // scripts the card shrinks into the room left under the
-            // fixed-height cube instead of overflowing it.
-            if (tracked || session.stepHint != null || _expanded)
-              // Long translations scroll inside the card (it takes the room
-              // under the fixed-height cube) instead of squeezing the cube.
-              // A visible scrollbar and a soft fade at the bottom edge show
-              // there is more, so a cut line never reads as clipped text.
-              Flexible(
-                child: ShaderMask(
-                  blendMode: BlendMode.dstIn,
-                  shaderCallback: (rect) => LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: const [
-                      Colors.white,
-                      Colors.white,
-                      Colors.transparent,
-                    ],
-                    stops: [
-                      0,
-                      1 - 14 / rect.height.clamp(28, double.infinity),
-                      1,
-                    ],
-                  ).createShader(rect),
-                  child: Scrollbar(
-                    controller: _scroll,
-                    thumbVisibility: true,
-                    child: SingleChildScrollView(
-                      controller: _scroll,
-                      padding: EdgeInsetsDirectional.only(
-                        top: compact ? 4 : 8,
-                        end: 8,
-                        bottom: 14,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (tracked) ...[
-                            AlgorithmTracker(
-                              tokens: tokens,
-                              // The move on screen, counted inside this
-                              // algorithm.
-                              index: session.currentStepIndex - beat.start,
-                              accent: beat.bonus
-                                  ? AppColors.gold
-                                  : AppColors.accentSecondary,
-                              compact: compact,
-                            ),
-                            SizedBox(height: compact ? 4 : 6),
-                          ],
-                          if (session.stepHint case final hint?) ...[
-                            StepHintText(hint: hint),
-                            const SizedBox(height: 6),
-                          ],
-                          if (_expanded) ...[
-                            if (cue.isNotEmpty) ...[
-                              _CueCallout(
-                                text: cue,
-                                // The tracker above already lists the moves.
-                                moves: tracked ? '' : beat!.moves,
-                                size: size,
-                                bonus: beat.bonus,
-                                compact: compact,
-                              ),
-                              SizedBox(height: compact ? 4 : 8),
-                            ],
-                            // Said once: skipped when the part's own text
-                            // already opens with how to hold the cube.
-                            if (step == null ||
-                                !kStepsSayingHold.contains(step.id)) ...[
-                              Text(
-                                hold,
-                                key: const ValueKey('lesson-hold-text'),
-                                style: secondary,
-                              ),
-                              const SizedBox(height: 6),
-                            ],
-                            if (step != null) ...[
-                              Text(
-                                lessonStepTitle(l10n, step.id),
-                                key: const ValueKey('lesson-step-title'),
-                                style: compact
-                                    ? textTheme.titleSmall
-                                    : textTheme.titleMedium,
-                              ),
-                              const SizedBox(height: 4),
-                              Text(lessonStepBody(l10n, step.id), style: body),
-                              if (page.stage == LessonStage.concept)
-                                GlossaryNote(
-                                  lessonId: widget.lesson.id,
-                                  compact: compact,
-                                ),
-                              if (step.id == 'sixWingRule') ...[
-                                const SizedBox(height: 8),
-                                const WingParityRule(),
-                              ],
-                            ] else
-                              // Stage 3 goes straight to the coaching: how this
-                              // step is solved, in the lesson's own words.
-                              Text(
-                                introHowText(l10n, widget.lesson.id),
-                                key: const ValueKey('lesson-practice-coach'),
-                                style: body,
-                              ),
-                            if (session.guideMove != null &&
-                                session.stepHint == null) ...[
-                              const SizedBox(height: 6),
-                              Text(l10n.lessonTryIt, style: secondary),
-                            ],
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
+          ),
         ),
       ),
     );
   }
 }
 
-/// The color-specific callout of the current stretch, with its moves in
-/// notation (always left to right).
-class _CueCallout extends StatelessWidget {
-  const _CueCallout({
-    required this.text,
-    required this.moves,
-    required this.size,
-    required this.bonus,
-    this.compact = false,
-  });
+/// Lessons about pieces and notation: their challenge is to practice the
+/// moves, not to solve up to a stage.
+const Set<String> _moveLessons = {
+  'basics',
+  'bigIntro',
+  'fiveIntro',
+  'sixIntro',
+};
 
-  final String text;
-  final String moves;
-  final int size;
-  final bool bonus;
-
-  /// Big cubes: tighter padding and smaller text.
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    final accent = bonus ? AppColors.gold : AppColors.accentSecondary;
-    // Only whole-notation moves are shown; a parse failure would be a
-    // catalogue bug, caught by the tests.
-    final count = MoveNotation.parseSequence(moves, size).length;
-    return Container(
-      key: const ValueKey('lesson-cue'),
-      width: double.infinity,
-      padding: compact
-          ? const EdgeInsetsDirectional.fromSTEB(8, 5, 8, 5)
-          : const EdgeInsetsDirectional.fromSTEB(10, 8, 10, 8),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-        color: accent.withValues(alpha: 0.1),
-        border: BorderDirectional(start: BorderSide(color: accent, width: 3)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            text,
-            style: (compact ? textTheme.bodySmall : textTheme.bodyMedium)
-                ?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
-          ),
-          if (count > 0 && moves.trim().isNotEmpty) ...[
-            SizedBox(height: compact ? 3 : 6),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Text(
-                moves,
-                key: const ValueKey('lesson-cue-moves'),
-                style: textTheme.labelLarge?.copyWith(
-                  color: accent,
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: 0.4,
-                ),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// A multi-move algorithm as a row of moves: done ones dimmed, the one on
-/// screen lit, the rest plain, under "Move 5 / 15". Notation always reads
-/// left to right and wraps instead of being cut off.
-class AlgorithmTracker extends StatelessWidget {
-  const AlgorithmTracker({
-    super.key,
-    required this.tokens,
-    required this.index,
-    required this.accent,
-    this.compact = false,
-  });
-
-  /// The algorithm's moves in notation.
-  final List<String> tokens;
-
-  /// The move on screen, from 0; [tokens.length] or more once all are done.
-  final int index;
-  final Color accent;
-  final bool compact;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final total = tokens.length;
-    final shown = index.clamp(0, total - 1) + 1;
-    final done = index >= total;
-    final style = (compact ? textTheme.labelMedium : textTheme.labelLarge)
-        ?.copyWith(fontWeight: FontWeight.w800, letterSpacing: 0.3);
-    return Column(
-      key: const ValueKey('lesson-algorithm'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          l10n.lessonMoveOf(done ? total : shown, total),
-          key: const ValueKey('lesson-move-count'),
-          style: textTheme.labelSmall?.copyWith(
-            color: accent,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        SizedBox(height: compact ? 2 : 4),
-        Directionality(
-          textDirection: TextDirection.ltr,
-          child: Wrap(
-            spacing: 3,
-            runSpacing: 3,
-            children: [
-              for (final (i, token) in tokens.indexed)
-                AnimatedContainer(
-                  key: i == index && !done
-                      ? const ValueKey('lesson-algorithm-active')
-                      : null,
-                  duration: const Duration(milliseconds: 160),
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 5,
-                    vertical: compact ? 1 : 2,
-                  ),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    color: i == index && !done
-                        ? accent
-                        : accent.withValues(alpha: 0.08),
-                  ),
-                  child: Text(
-                    token,
-                    style: style?.copyWith(
-                      color: i == index && !done
-                          ? AppColors.onAccent
-                          : (i < index
-                                ? AppColors.textTertiary
-                                : AppColors.textPrimary),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-/// Stage 4: the lesson is complete; go on to the next lesson or practice
-/// freely on a scrambled cube.
+/// Stage 4: the lesson is complete. A real-cube challenge for this stage,
+/// then the next lesson, a replay or free practice on a scrambled cube.
 class _NextStage extends ConsumerWidget {
-  const _NextStage({required this.lesson});
+  const _NextStage({required this.lesson, required this.onReplay});
 
   final Lesson lesson;
+
+  /// Plays the lesson again from its goal card.
+  final VoidCallback onReplay;
 
   void _freePractice(BuildContext context, AppLocalizations l10n) {
     final size = lesson.size;
@@ -1062,6 +838,12 @@ class _NextStage extends ConsumerWidget {
             ),
           ),
           const SizedBox(height: AppSpace.md),
+          _ChallengeCard(
+            text: _moveLessons.contains(lesson.id)
+                ? l10n.lessonChallengeIntro
+                : l10n.lessonChallenge(lessonName(l10n, lesson.id)),
+          ),
+          const SizedBox(height: AppSpace.md),
           if (next != null) ...[
             _ChoiceCard(
               key: const ValueKey('lesson-next-lesson'),
@@ -1080,6 +862,14 @@ class _NextStage extends ConsumerWidget {
             title: l10n.lessonFreePractice,
             description: l10n.lessonFreePracticeDesc,
             onTap: () => _freePractice(context, l10n),
+          ),
+          const SizedBox(height: AppSpace.sm),
+          OutlinedButton.icon(
+            key: const ValueKey('lesson-replay'),
+            style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+            onPressed: onReplay,
+            icon: const Icon(Icons.replay_rounded, size: 20),
+            label: Text(l10n.lessonReplay),
           ),
           const SizedBox(height: AppSpace.xs),
           TextButton(
@@ -1141,6 +931,67 @@ class _ChoiceCard extends StatelessWidget {
           const Icon(
             Icons.chevron_right_rounded,
             color: AppColors.textTertiary,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The real-cube challenge of a finished lesson: a big "×5" and one
+/// encouraging, action-oriented sentence.
+class _ChallengeCard extends StatelessWidget {
+  const _ChallengeCard({required this.text});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    return GlassCard(
+      key: const ValueKey('lesson-challenge'),
+      selected: true,
+      accent: AppColors.gold,
+      padding: const EdgeInsetsDirectional.all(AppSpace.md),
+      child: Row(
+        children: [
+          Container(
+            width: 56,
+            height: 56,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: AppColors.gold.withValues(alpha: 0.18),
+              border: Border.all(color: AppColors.gold.withValues(alpha: 0.8)),
+            ),
+            child: const Text(
+              '×5',
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                color: AppColors.gold,
+                fontSize: 22,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+          ),
+          const SizedBox(width: AppSpace.md),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.lessonChallengeTitle,
+                  style: textTheme.titleMedium?.copyWith(color: AppColors.gold),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  text,
+                  key: const ValueKey('lesson-challenge-text'),
+                  style: textTheme.bodyMedium,
+                ),
+              ],
+            ),
           ),
         ],
       ),

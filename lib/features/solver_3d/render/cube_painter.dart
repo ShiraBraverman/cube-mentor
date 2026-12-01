@@ -35,6 +35,9 @@ class CubePainter extends CustomPainter {
   static const Color _mutedSticker = Color(0xFF3A3F4B);
   static const double _cornerRound = 0.2;
 
+  /// How far a faded sticker blends toward the muted gray.
+  static const double _fade = 0.5;
+
   final Paint _fill = Paint()..isAntiAlias = true;
   final Paint _stroke = Paint()
     ..isAntiAlias = true
@@ -57,19 +60,21 @@ class CubePainter extends CustomPainter {
   }
 
   void _paintOpaque(Canvas canvas, List<ProjectedFace> faces) {
-    // Every sticker is drawn in its own clear color: no glow, outline or
-    // dimming. Guidance comes from the move arrow and the text instead.
+    // No glow or outline: pieces that do not matter are gray (muted) or
+    // softened (faded), so the ones a lesson talks about stand out.
     for (final face in faces) {
       _fill.color = _shaded(AppColors.cubeBody, face.shade);
       canvas.drawPath(_polygon(face.quad), _fill);
 
       final color = face.color;
       if (color == null) continue;
-      final muted = frame.muted.contains(face.cubie.id);
-      _fill.color = _shaded(
-        muted ? _mutedSticker : palette[color]!,
-        face.shade,
-      );
+      final id = face.cubie.id;
+      final sticker = frame.muted.contains(id)
+          ? _mutedSticker
+          : (frame.faded.contains(id)
+                ? Color.lerp(palette[color]!, _mutedSticker, _fade)!
+                : palette[color]!);
+      _fill.color = _shaded(sticker, face.shade);
       canvas.drawPath(_roundedSticker(face.quad), _fill);
     }
   }

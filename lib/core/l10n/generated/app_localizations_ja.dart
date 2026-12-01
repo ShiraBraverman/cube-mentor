@@ -3014,4 +3014,261 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return '上：$top・手前：$front';
+  }
+
+  @override
+  String get chunkTopTurn => '上の層を回す';
+
+  @override
+  String get chunkCubeTurn => 'キューブ全体を持ち替え';
+
+  @override
+  String get chunkRightTrigger => '右手トリガー';
+
+  @override
+  String get chunkLeftTrigger => '左手トリガー';
+
+  @override
+  String get chunkDownTrigger => '下トリガー';
+
+  @override
+  String get chunkTuckIn => '差し込み';
+
+  @override
+  String get chunkHalfTurn => '2回転';
+
+  @override
+  String get chunkYellowCross => '黄色十字の手順';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'エッジ交換';
+
+  @override
+  String get chunkCornerCycle => 'コーナー回し';
+
+  @override
+  String get chunkEdgeRight => 'エッジを右へ';
+
+  @override
+  String get chunkEdgeLeft => 'エッジを左へ';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'センター交換';
+
+  @override
+  String get chunkCenterBar => 'バーをスライド';
+
+  @override
+  String get chunkEdgePair => 'エッジペアリング';
+
+  @override
+  String get chunkEdgeLast => '最後のエッジの手順';
+
+  @override
+  String get chunkParity => 'パリティ修正';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name・$count回中$index回目';
+  }
+
+  @override
+  String get capCubeTurn => '矢印のとおりにキューブ全体を持ち替えます。層はそのままです。';
+
+  @override
+  String get capTopTurn => '次の手順の準備として、上の層だけを回します。';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return '$pieceのエッジが$centerのセンターの真上に来るまで、上だけを回します。';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return '$centerの面を2回回します。エッジが白のセンターのとなりに下ります。';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return '場所がちがいます！その面を2回回して、$pieceのエッジを上に上げます。';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return '$pieceのエッジを上に上げます：横の面を上へ、上を回し、横の面を下へ。';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return '$pieceのエッジが逆向きです。前の面を1回回して取り出します。';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return '$pieceのコーナーが$aと$bの間の場所の上に来るまで、上だけを回します。';
+  }
+
+  @override
+  String get capCornerTuck => '差し込み：右の面を上へ、上をよけて、右の面を下へ。白が下になります。';
+
+  @override
+  String get capCornerRepeat => 'もう一度同じトリガー。1回ごとにコーナーが少し回ります。場所は右手前のまま。';
+
+  @override
+  String capCornerPop(String piece) {
+    return '$pieceのコーナーが自分の場所にはまっています。最初のトリガーで上に取り出します。';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return '最後のトリガー：$pieceのコーナーが白を下にして入ります！';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return '$pieceのエッジの手前の色が$centerのセンターとそろうまで、上だけを回します。';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'パート1：$pieceのエッジをよけて、場所のコーナーを上に上げます。';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'パート2：コーナーを下に戻すと、エッジが$aと$bの間に入ります。';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return '$pieceのエッジが自分の場所にはまっています。上のエッジをどれか入れて押し出します。';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return '$pieceのエッジが上に来ました。そろえて、さっきと同じように入れます。';
+  }
+
+  @override
+  String get capYellowAimL => '黄色のL字が左奥を向くように、上だけを回します。';
+
+  @override
+  String get capYellowAimLine => '黄色の線が左右に通るように、上だけを回します。';
+
+  @override
+  String get capYellowDot => '点：黄色のセンターだけ。1回でL字になります。';
+
+  @override
+  String get capYellowL => 'L字：この1回で一直線になります。';
+
+  @override
+  String get capYellowLine => '一直線：あと1回で黄色の十字が完成！';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return '$pieceのエッジと$centerのように、2つのエッジがそろうまで上だけを回します。2つそろった、やった！';
+  }
+
+  @override
+  String get capEdgesSwap => '奥と右のエッジはもうそろっています。エッジ交換で手前と左を入れかえます。';
+
+  @override
+  String get capEdgesOpposite =>
+      '向かい合うエッジだけがそろっています。ここから1回交換すると、となり合う2つがそろいます。';
+
+  @override
+  String capCornersHome(String piece) {
+    return '$pieceのコーナーはもう正しい場所です。右手前に置いたまま、ほかの3つを動かします。';
+  }
+
+  @override
+  String get capCornersNone => '正しい場所にある黄色のコーナーはまだありません。ここから1回回すと1つそろいます。';
+
+  @override
+  String capTwist(String piece) {
+    return '下トリガーを2回：$pieceのコーナーが1段回ります。黄色が上になるまで2回ずつくり返します。';
+  }
+
+  @override
+  String get capTwistKeepGoing => 'そのまま続けて！下がくずれて見えますが、最後のコーナーで元にもどります。';
+
+  @override
+  String get capTwistDone => '黄色が上に：このコーナーは完成！';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return '$pieceのエッジは下にありますが、場所がちがいます。上に上げて$centerのセンターの上にそろえ、下ろします。';
+  }
+
+  @override
+  String get stepCrossWrongSlot => '場所ちがいのエッジ';
+
+  @override
+  String get stepCrossFlipped => '向きが逆のエッジ';
+
+  @override
+  String get stepCornersFacing => '白が手前を向いている';
+
+  @override
+  String get stepCornersStuck => '下にはまったコーナー';
+
+  @override
+  String get stepMiddleStuck => '場所にはまったエッジ';
+
+  @override
+  String get stepYellowLine => 'ケース：一直線';
+
+  @override
+  String get stepYellowL => 'ケース：L字';
+
+  @override
+  String get stepYellowDot => 'ケース：点';
+
+  @override
+  String get stepEdgesAdjacent => 'となり合う2つがそろう';
+
+  @override
+  String get stepEdgesOpposite => '向かい合う2つがそろう';
+
+  @override
+  String get stepCornersTwice => '2回回す';
+
+  @override
+  String get stepCornersNoneHome => '正しいコーナーがない';
+
+  @override
+  String get stepTwistMore => '4回必要なコーナー';
+
+  @override
+  String get stepTwoSuneTwice => 'Sune 2回';
+
+  @override
+  String get lessonChallengeTitle => '本物のキューブでチャレンジ';
+
+  @override
+  String lessonChallenge(String stage) {
+    return '自分のキューブをくずして、次のレッスンの前に「$stage」まで5回そろえてみよう！';
+  }
+
+  @override
+  String get lessonChallengeIntro => 'キューブを持って、このレッスンの動きを手が覚えるまで5回ずつやってみよう。';
+
+  @override
+  String get lessonReplay => 'もう一度レッスン';
 }

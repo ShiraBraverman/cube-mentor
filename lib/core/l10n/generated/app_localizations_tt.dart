@@ -3173,4 +3173,272 @@ class AppLocalizationsTt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Өстә: $top · Алда: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Өске катламны бору';
+
+  @override
+  String get chunkCubeTurn => 'Бөтен кубны бору';
+
+  @override
+  String get chunkRightTrigger => 'Уң триггер';
+
+  @override
+  String get chunkLeftTrigger => 'Сул триггер';
+
+  @override
+  String get chunkDownTrigger => 'Аскы триггер';
+
+  @override
+  String get chunkTuckIn => 'Кертеп кую';
+
+  @override
+  String get chunkHalfTurn => 'Ике тапкыр бору';
+
+  @override
+  String get chunkYellowCross => 'Сары тәре хәрәкәте';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Кырларны алыштыру';
+
+  @override
+  String get chunkCornerCycle => 'Почмаклар әйләнеше';
+
+  @override
+  String get chunkEdgeRight => 'Кыр уңга';
+
+  @override
+  String get chunkEdgeLeft => 'Кыр сулга';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Үзәкләрне алыштыру';
+
+  @override
+  String get chunkCenterBar => 'Рәтне шудыру';
+
+  @override
+  String get chunkEdgePair => 'Кырларны парлау';
+
+  @override
+  String get chunkEdgeLast => 'Соңгы кырлар хәрәкәте';
+
+  @override
+  String get chunkParity => 'Паритетны төзәтү';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $count тапкырдан $index';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Бөтен кубны ук күрсәткәнчә борыгыз: катламнар үзгәрми.';
+
+  @override
+  String get capTopTurn =>
+      'Киләсе хәрәкәткә әзерләнү өчен өске катламны гына борыгыз.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return '$piece кыры $center үзәкнең нәкъ өстенә килгәнче өсне генә борыгыз.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return '$center якны ике тапкыр борыгыз: кыр ак үзәк янына төшә.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Урын дөрес түгел! $piece кырын өскә күтәрү өчен шул якны ике тапкыр борыгыз.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return '$piece кырын өскә күтәрегез: як өскә, өс борыла, як кире аска.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return '$piece кыры әйләнгән. Аны чыгару өчен алгы якны бер тапкыр борыгыз.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return '$piece почмагы $a һәм $b арасындагы үз урыны өстенә килгәнче өсне генә борыгыз.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Кертегез: уң як өскә, өс читкә, уң як аска. Ак аска төшә.';
+
+  @override
+  String get capCornerRepeat =>
+      'Шул ук триггер тагын: һәр тапкыр почмак бераз борыла. Урынны алгы уңда калдырыгыз.';
+
+  @override
+  String capCornerPop(String piece) {
+    return '$piece почмагы үз урынында кысылып калган. Беренче триггер аны өскә чыгара.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Соңгы триггер: $piece почмагы ак ягы белән аска карап керә!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return '$piece кырының алгы төсе $center үзәк белән туры килгәнче өсне генә борыгыз.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return '1 нче өлеш: $piece кырын читкә алыгыз һәм урынның почмагын өскә күтәрегез.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return '2 нче өлеш: почмакны кире төшерегез, кыр $a-$b урынына керә.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return '$piece кыры үз урынында кысылып калган. Аны этеп чыгару өчен анда өстән теләсә нинди кырны кертегез.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'Хәзер $piece кыры өстә: аны тигезләгез һәм элеккечә кертегез.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Сары L арткы сулга күрсәтсен өчен өсне генә борыгыз.';
+
+  @override
+  String get capYellowAimLine =>
+      'Сары сызык сулдан уңга сузылсын өчен өсне генә борыгыз.';
+
+  @override
+  String get capYellowDot => 'Нокта: сары үзәк кенә. Бер әйләнеш аны L итә.';
+
+  @override
+  String get capYellowL => 'L формасы: бу әйләнеш аны сызыкка әйләндерә.';
+
+  @override
+  String get capYellowLine =>
+      'Сызык: тагын бер соңгы әйләнеш, һәм сары тәре әзер!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Ике кыр туры килгәнче өсне генә борыгыз, мәсәлән $piece кыры $center белән. Икесе туры килде, булдырдыгыз!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Арткы һәм уң кырлар инде туры килә: кырларны алыштыру алгы белән сулны алыштыра.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Каршы кырлар гына туры килә. Моннан бер тапкыр алыштырыгыз, аннары ике күрше туры килер.';
+
+  @override
+  String capCornersHome(String piece) {
+    return '$piece почмагы инде үз урынында. Калган өчесе хәрәкәтләнгәндә аны алгы уңда тотыгыз.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Үз урынында сары почмак әлегә юк. Моннан бер әйләнеш берсен урынына куя.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Аскы триггер, ике тапкыр: $piece почмагы бер адымга борыла. Сары өскә чыкканчы парлап кабатлагыз.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Дәвам итегез! Аскы өлеш хәзер чуалган кебек; соңгы почмак белән үзе төзәлә.';
+
+  @override
+  String get capTwistDone => 'Сары өстә: бу почмак әзер!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return '$piece кыры аста, ләкин дөрес булмаган урында. Аны өскә күтәрегез, $center үзәк өстенә тигезләгез һәм төшерегез.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Ялгыш урындагы кыр';
+
+  @override
+  String get stepCrossFlipped => 'Урынында әйләнгән кыр';
+
+  @override
+  String get stepCornersFacing => 'Ак сезгә карый';
+
+  @override
+  String get stepCornersStuck => 'Аста кысылган почмак';
+
+  @override
+  String get stepMiddleStuck => 'Урынында кысылган кыр';
+
+  @override
+  String get stepYellowLine => 'Очрак: сызык';
+
+  @override
+  String get stepYellowL => 'Очрак: L формасы';
+
+  @override
+  String get stepYellowDot => 'Очрак: нокта';
+
+  @override
+  String get stepEdgesAdjacent => 'Ике күрше туры килә';
+
+  @override
+  String get stepEdgesOpposite => 'Каршы кырлар туры килә';
+
+  @override
+  String get stepCornersTwice => 'Ике тапкыр әйләндерү';
+
+  @override
+  String get stepCornersNoneHome => 'Урынында почмак юк';
+
+  @override
+  String get stepTwistMore => 'Дүртне сорый торган почмак';
+
+  @override
+  String get stepTwoSuneTwice => 'Ике Sune';
+
+  @override
+  String get lessonChallengeTitle => 'Чын куб белән бирем';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Үз кубыгызны бутагыз һәм киләсе дәрескә кадәр аны «$stage» адымына кадәр 5 тапкыр җыегыз!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Кубыгызны алыгыз һәм бу дәреснең һәр хәрәкәтен куллар ятлаганчы 5 тапкыр эшләп карагыз.';
+
+  @override
+  String get lessonReplay => 'Дәресне кабатлау';
 }

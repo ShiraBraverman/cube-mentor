@@ -17,6 +17,17 @@ Interactive, localized lessons (Milestone 4).
   "layer" (never "crown", except French *couronne*), one 2x2 finish route
   (Sune, then T-perm or Y-perm), a single 5x5 edge parity, and every
   algorithm named in a text matches the lesson's 3D demonstration.
+- `model/move_chunks.dart`: splits every demonstration stretch into the
+  groups a learner thinks in (top turn, right trigger, tuck-in, yellow-cross
+  move, T-perm...). `cue_text.dart` names each group (`chunkTitle`) and says
+  why it is played now (`chunkCaption`, with the real piece colors).
+- `widgets/lesson_coach.dart`: the fixed-height phase panel (group name,
+  Up / Left / Down / Right chips, the move in words) and micro-caption;
+  `widgets/stage_cube.dart`: the per-lesson stage picture on the list.
+- Examples cover every real-cube case of a step (e.g. yellow cross: line,
+  L, dot), each a labeled `LessonStep` whose `parts` play as called-out
+  stretches; `test/flutter/walkthrough_test.dart` checks every callout
+  against the cube.
 - `lesson_screen.dart`: plays a lesson on the shared 3D session with the
   guided-playback arrows; "Show me" animates the demo, swipes follow it.
 

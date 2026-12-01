@@ -3176,4 +3176,272 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Trên: $top · Trước: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Xoay tầng trên';
+
+  @override
+  String get chunkCubeTurn => 'Xoay cả khối';
+
+  @override
+  String get chunkRightTrigger => 'Trigger phải';
+
+  @override
+  String get chunkLeftTrigger => 'Trigger trái';
+
+  @override
+  String get chunkDownTrigger => 'Trigger dưới';
+
+  @override
+  String get chunkTuckIn => 'Đưa vào';
+
+  @override
+  String get chunkHalfTurn => 'Xoay kép';
+
+  @override
+  String get chunkYellowCross => 'Bước dấu cộng vàng';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Đổi cạnh';
+
+  @override
+  String get chunkCornerCycle => 'Xoay vòng góc';
+
+  @override
+  String get chunkEdgeRight => 'Cạnh sang phải';
+
+  @override
+  String get chunkEdgeLeft => 'Cạnh sang trái';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Đổi tâm';
+
+  @override
+  String get chunkCenterBar => 'Trượt một thanh';
+
+  @override
+  String get chunkEdgePair => 'Ghép cạnh';
+
+  @override
+  String get chunkEdgeLast => 'Bước các cạnh cuối';
+
+  @override
+  String get chunkParity => 'Sửa parity';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index/$count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Xoay cả khối theo mũi tên: các tầng vẫn giữ nguyên.';
+
+  @override
+  String get capTopTurn => 'Chỉ xoay tầng trên để chuẩn bị bước tiếp theo.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Chỉ xoay tầng trên đến khi cạnh $piece nằm ngay trên tâm $center.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Xoay mặt $center hai lần: cạnh rơi xuống cạnh tâm trắng.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Sai chỗ rồi! Xoay mặt đó hai lần để đưa cạnh $piece lên trên.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Đưa cạnh $piece lên trên: mặt bên lên, xoay trên, mặt bên xuống.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'Cạnh $piece bị ngược. Xoay mặt trước một lần để lấy nó ra.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Chỉ xoay tầng trên đến khi góc $piece nằm trên chỗ của nó, giữa $a và $b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Đưa vào: mặt phải lên, trên xoay đi, mặt phải xuống. Màu trắng nằm ở dưới.';
+
+  @override
+  String get capCornerRepeat =>
+      'Lại trigger đó: mỗi lần góc xoay thêm một chút. Giữ chỗ ở trước bên phải.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'Góc $piece bị kẹt ở chỗ của nó. Trigger đầu tiên này đẩy nó lên trên.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Trigger cuối: góc $piece vào chỗ với màu trắng hướng xuống!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Chỉ xoay tầng trên đến khi màu phía trước của cạnh $piece khớp với tâm $center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Phần 1: đưa cạnh $piece ra xa và nâng góc của chỗ lên trên.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Phần 2: đưa góc xuống lại, cạnh rơi vào chỗ $a-$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'Cạnh $piece bị kẹt ở chỗ của nó. Đưa một cạnh bất kỳ từ trên vào để đẩy nó ra.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'Giờ cạnh $piece ở trên: căn nó rồi đưa vào như trước.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Chỉ xoay tầng trên để chữ L vàng chỉ về sau bên trái.';
+
+  @override
+  String get capYellowAimLine =>
+      'Chỉ xoay tầng trên để đường vàng chạy từ trái sang phải.';
+
+  @override
+  String get capYellowDot =>
+      'Chấm: chỉ có tâm vàng. Một lượt biến nó thành chữ L.';
+
+  @override
+  String get capYellowL => 'Hình chữ L: lượt này biến nó thành đường thẳng.';
+
+  @override
+  String get capYellowLine =>
+      'Đường thẳng: thêm một lượt cuối là xong dấu cộng vàng!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Chỉ xoay tầng trên đến khi hai cạnh khớp, như cạnh $piece với $center. Hai cạnh khớp rồi, tuyệt!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Cạnh sau và cạnh phải đã khớp: bước đổi cạnh hoán đổi cạnh trước và cạnh trái.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Chỉ các cạnh đối diện khớp. Đổi một lần từ đây, rồi hai cạnh kề nhau sẽ khớp.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'Góc $piece đã về đúng chỗ. Giữ nó ở trước bên phải trong khi ba góc kia di chuyển.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Chưa có góc vàng nào đúng chỗ. Một vòng từ đây sẽ đưa một góc về.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Trigger dưới, hai lần: góc $piece xoay một bước. Lặp theo cặp đến khi màu vàng ở trên.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Tiếp tục! Phía dưới trông lộn xộn; nó tự về khi xong góc cuối.';
+
+  @override
+  String get capTwistDone => 'Vàng đã ở trên: góc này xong rồi!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'Cạnh $piece ở dưới nhưng sai chỗ. Đưa nó lên trên, căn trên tâm $center rồi đưa xuống.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Cạnh sai chỗ';
+
+  @override
+  String get stepCrossFlipped => 'Cạnh bị ngược tại chỗ';
+
+  @override
+  String get stepCornersFacing => 'Màu trắng hướng về bạn';
+
+  @override
+  String get stepCornersStuck => 'Góc kẹt ở dưới';
+
+  @override
+  String get stepMiddleStuck => 'Cạnh kẹt tại chỗ';
+
+  @override
+  String get stepYellowLine => 'Trường hợp: đường thẳng';
+
+  @override
+  String get stepYellowL => 'Trường hợp: hình L';
+
+  @override
+  String get stepYellowDot => 'Trường hợp: chấm';
+
+  @override
+  String get stepEdgesAdjacent => 'Hai cạnh kề khớp';
+
+  @override
+  String get stepEdgesOpposite => 'Cạnh đối diện khớp';
+
+  @override
+  String get stepCornersTwice => 'Xoay vòng hai lần';
+
+  @override
+  String get stepCornersNoneHome => 'Chưa góc nào đúng chỗ';
+
+  @override
+  String get stepTwistMore => 'Góc cần bốn lần';
+
+  @override
+  String get stepTwoSuneTwice => 'Hai lần Sune';
+
+  @override
+  String get lessonChallengeTitle => 'Thử thách với khối thật';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Hãy xáo khối của bạn và giải đến bước “$stage” 5 lần trước bài tiếp theo!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Cầm khối của bạn và thử mỗi bước trong bài này 5 lần, đến khi tay bạn thuộc lòng.';
+
+  @override
+  String get lessonReplay => 'Học lại bài';
 }

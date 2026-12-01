@@ -97,6 +97,10 @@ const Map<String, LessonGoal> _goals = {
     target: {PieceGroup.yellowCorners},
     done: {PieceGroup.whiteCorners},
   ),
+  'twoPbl': LessonGoal(
+    target: {PieceGroup.yellowCorners},
+    done: {PieceGroup.whiteCorners},
+  ),
   'bigCenters': LessonGoal(target: {PieceGroup.centers}),
   'bigEdges': LessonGoal(
     target: {

@@ -3268,4 +3268,273 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Сверху: «$top» · Спереди: «$front»';
+  }
+
+  @override
+  String get chunkTopTurn => 'Поворот верха';
+
+  @override
+  String get chunkCubeTurn => 'Поворот всего кубика';
+
+  @override
+  String get chunkRightTrigger => 'Правый триггер';
+
+  @override
+  String get chunkLeftTrigger => 'Левый триггер';
+
+  @override
+  String get chunkDownTrigger => 'Нижний триггер';
+
+  @override
+  String get chunkTuckIn => 'Вставка';
+
+  @override
+  String get chunkHalfTurn => 'Двойной поворот';
+
+  @override
+  String get chunkYellowCross => 'Ход жёлтого креста';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Обмен рёбер';
+
+  @override
+  String get chunkCornerCycle => 'Цикл углов';
+
+  @override
+  String get chunkEdgeRight => 'Ребро вправо';
+
+  @override
+  String get chunkEdgeLeft => 'Ребро влево';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Обмен центров';
+
+  @override
+  String get chunkCenterBar => 'Сдвиг полоски';
+
+  @override
+  String get chunkEdgePair => 'Сборка рёбер';
+
+  @override
+  String get chunkEdgeLast => 'Ход последних рёбер';
+
+  @override
+  String get chunkParity => 'Исправление паритета';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index из $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Поверните весь кубик по стрелке: слои остаются как есть.';
+
+  @override
+  String get capTopTurn =>
+      'Поверните только верхний слой, чтобы подготовить следующий ход.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Вращайте только верх, пока ребро «$piece» не окажется прямо над центром «$center».';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Поверните сторону «$center» дважды: ребро опустится рядом с белым центром.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Не то место! Поверните эту сторону дважды, чтобы поднять ребро «$piece» наверх.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Поднимите ребро «$piece» наверх: сторону вверх, верх поворачивается, сторону вниз.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'Ребро «$piece» перевёрнуто. Поверните переднюю грань один раз, чтобы его вынуть.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Вращайте только верх, пока угол «$piece» не окажется над своим местом, между «$a» и «$b».';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Вставляем: правую сторону вверх, верх в сторону, правую сторону вниз. Белый окажется внизу.';
+
+  @override
+  String get capCornerRepeat =>
+      'Тот же триггер ещё раз: каждый немного поворачивает угол. Место остаётся спереди справа.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'Угол «$piece» застрял на своём месте. Первый триггер выталкивает его наверх.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Последний триггер: угол «$piece» встаёт белым вниз!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Вращайте только верх, пока передний цвет ребра «$piece» не совпадёт с центром «$center».';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Часть 1: уводим ребро «$piece» в сторону и поднимаем угол места наверх.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Часть 2: возвращаем угол вниз, и ребро встаёт между «$a» и «$b».';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'Ребро «$piece» застряло на своём месте. Вставьте туда любое верхнее ребро, чтобы вытолкнуть его.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'Теперь ребро «$piece» наверху: выровняйте его и вставьте, как раньше.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Вращайте только верх, чтобы жёлтый уголок смотрел назад влево.';
+
+  @override
+  String get capYellowAimLine =>
+      'Вращайте только верх, чтобы жёлтая линия шла слева направо.';
+
+  @override
+  String get capYellowDot =>
+      'Точка: только жёлтый центр. Один круг превратит её в уголок.';
+
+  @override
+  String get capYellowL => 'Уголок: этот круг превратит его в линию.';
+
+  @override
+  String get capYellowLine =>
+      'Линия: ещё один последний круг, и жёлтый крест готов!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Вращайте только верх, пока два ребра не совпадут, как ребро «$piece» с «$center». Два совпали, ура!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Заднее и правое рёбра уже совпадают: обмен меняет местами переднее и левое.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Совпадают только противоположные рёбра. Сделайте обмен один раз отсюда, и совпадут два соседних.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'Угол «$piece» уже на месте. Держите его спереди справа, пока остальные три двигаются.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Ни один жёлтый угол ещё не на месте. Один цикл отсюда поставит один угол.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Нижний триггер дважды: угол «$piece» поворачивается на шаг. Повторяйте парами, пока жёлтый не окажется сверху.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Продолжайте! Низ сейчас выглядит разобранным, он соберётся сам с последним углом.';
+
+  @override
+  String get capTwistDone => 'Жёлтый сверху: этот угол готов!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'Ребро «$piece» внизу, но не на своём месте. Поднимите его наверх, выровняйте над центром «$center» и опустите.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Ребро не на своём месте';
+
+  @override
+  String get stepCrossFlipped => 'Ребро перевёрнуто на месте';
+
+  @override
+  String get stepCornersFacing => 'Белый смотрит на вас';
+
+  @override
+  String get stepCornersStuck => 'Угол застрял внизу';
+
+  @override
+  String get stepMiddleStuck => 'Ребро застряло на месте';
+
+  @override
+  String get stepYellowLine => 'Случай: линия';
+
+  @override
+  String get stepYellowL => 'Случай: уголок';
+
+  @override
+  String get stepYellowDot => 'Случай: точка';
+
+  @override
+  String get stepEdgesAdjacent => 'Совпадают два соседних';
+
+  @override
+  String get stepEdgesOpposite => 'Совпадают противоположные';
+
+  @override
+  String get stepCornersTwice => 'Цикл дважды';
+
+  @override
+  String get stepCornersNoneHome => 'Ни одного угла на месте';
+
+  @override
+  String get stepTwistMore => 'Углу нужно четыре';
+
+  @override
+  String get stepTwoSuneTwice => 'Два Sune';
+
+  @override
+  String get lessonChallengeTitle => 'Задание на настоящем кубике';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Перемешайте свой кубик и соберите его до этапа «$stage» 5 раз перед следующим уроком!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Возьмите кубик и повторите каждый ход этого урока 5 раз, пока руки не запомнят его наизусть.';
+
+  @override
+  String get lessonReplay => 'Пройти урок снова';
 }

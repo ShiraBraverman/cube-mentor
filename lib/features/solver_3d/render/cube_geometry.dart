@@ -144,6 +144,7 @@ class CubeFrame {
     required this.orbit,
     this.turn,
     this.muted = const {},
+    this.faded = const {},
     this.xray = false,
   });
 
@@ -156,6 +157,10 @@ class CubeFrame {
   /// Cubie ids drawn in plain gray: pieces that do not matter for a goal.
   final Set<int> muted;
 
+  /// Cubie ids drawn in softened colors, so the others (the pieces a
+  /// lesson stretch is about) stand out while these stay recognizable.
+  final Set<int> faded;
+
   /// Semi-transparent rendering that reveals hidden faces.
   final bool xray;
 
@@ -165,6 +170,7 @@ class CubeFrame {
         orbit: orbit,
         turn: clearTurn ? null : (turn ?? this.turn),
         muted: muted,
+        faded: faded,
         xray: xray ?? this.xray,
       );
 
@@ -175,6 +181,7 @@ class CubeFrame {
       other.orbit == orbit &&
       other.turn == turn &&
       setEquals(other.muted, muted) &&
+      setEquals(other.faded, faded) &&
       other.xray == xray;
 
   @override

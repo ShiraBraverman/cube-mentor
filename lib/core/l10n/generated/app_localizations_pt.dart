@@ -3243,6 +3243,275 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Em cima: $top · Frente: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Roda a camada de cima';
+
+  @override
+  String get chunkCubeTurn => 'Roda o cubo inteiro';
+
+  @override
+  String get chunkRightTrigger => 'Gatilho direito';
+
+  @override
+  String get chunkLeftTrigger => 'Gatilho esquerdo';
+
+  @override
+  String get chunkDownTrigger => 'Gatilho de baixo';
+
+  @override
+  String get chunkTuckIn => 'Encaixar a peça';
+
+  @override
+  String get chunkHalfTurn => 'Rotação dupla';
+
+  @override
+  String get chunkYellowCross => 'Movimento da cruz amarela';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Troca de arestas';
+
+  @override
+  String get chunkCornerCycle => 'Ciclo de cantos';
+
+  @override
+  String get chunkEdgeRight => 'Aresta para a direita';
+
+  @override
+  String get chunkEdgeLeft => 'Aresta para a esquerda';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Troca de centros';
+
+  @override
+  String get chunkCenterBar => 'Deslizar uma barra';
+
+  @override
+  String get chunkEdgePair => 'Emparelhar arestas';
+
+  @override
+  String get chunkEdgeLast => 'Movimento das últimas arestas';
+
+  @override
+  String get chunkParity => 'Correção de paridade';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index de $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Roda o cubo inteiro como a seta indica: as camadas ficam como estão.';
+
+  @override
+  String get capTopTurn =>
+      'Roda só a camada de cima para preparar o próximo movimento.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Roda só a camada de cima até a aresta $piece ficar mesmo por cima do centro $center.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Roda o lado $center duas vezes: a aresta desce junto ao centro branco.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Sítio errado! Roda esse lado duas vezes para levar a aresta $piece para cima.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Leva a aresta $piece para cima: lado para cima, roda o topo, lado para baixo.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'A aresta $piece está ao contrário. Roda a frente uma vez para a tirar.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Roda só a camada de cima até o canto $piece ficar por cima do seu lugar, entre $a e $b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Encaixa: lado direito para cima, topo para o lado, lado direito para baixo. O branco fica em baixo.';
+
+  @override
+  String get capCornerRepeat =>
+      'O mesmo gatilho outra vez: cada um roda um pouco o canto. Mantém o lugar à frente à direita.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'O canto $piece está preso no seu lugar. Este primeiro gatilho tira-o para cima.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Último gatilho: o canto $piece entra com o branco para baixo!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Roda só a camada de cima até a cor da frente da aresta $piece combinar com o centro $center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Parte 1: afasta a aresta $piece e leva o canto do lugar para cima.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Parte 2: traz o canto de volta e a aresta entra no lugar $a-$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'A aresta $piece está presa no seu lugar. Mete lá qualquer aresta de cima para a empurrar para fora.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'Agora a aresta $piece está em cima: alinha-a e encaixa-a como antes.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Roda só a camada de cima para o L amarelo apontar para trás à esquerda.';
+
+  @override
+  String get capYellowAimLine =>
+      'Roda só a camada de cima para a linha amarela ir da esquerda para a direita.';
+
+  @override
+  String get capYellowDot =>
+      'Ponto: só o centro amarelo. Uma ronda transforma-o num L.';
+
+  @override
+  String get capYellowL => 'Forma de L: esta ronda transforma-a numa linha.';
+
+  @override
+  String get capYellowLine =>
+      'Linha: só mais uma ronda e a cruz amarela fica pronta!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Roda só a camada de cima até duas arestas combinarem, como a aresta $piece com $center. Duas combinam, boa!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'As arestas de trás e da direita já combinam: a troca troca a da frente com a da esquerda.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Só arestas opostas combinam. Faz a troca uma vez daqui e depois duas vizinhas vão combinar.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'O canto $piece já está no lugar. Mantém-no à frente à direita enquanto os outros três se movem.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Ainda nenhum canto amarelo está no lugar. Um ciclo daqui põe um no lugar.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Gatilho de baixo, duas vezes: o canto $piece roda um passo. Repete aos pares até o amarelo ficar em cima.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Continua! Em baixo parece desarrumado; arruma-se sozinho com o último canto.';
+
+  @override
+  String get capTwistDone => 'O amarelo está em cima: este canto está pronto!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'A aresta $piece está em baixo, mas no sítio errado. Leva-a para cima, alinha-a sobre o centro $center e desce-a.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Aresta no sítio errado';
+
+  @override
+  String get stepCrossFlipped => 'Aresta virada no lugar';
+
+  @override
+  String get stepCornersFacing => 'Branco virado para ti';
+
+  @override
+  String get stepCornersStuck => 'Canto preso em baixo';
+
+  @override
+  String get stepMiddleStuck => 'Aresta presa no lugar';
+
+  @override
+  String get stepYellowLine => 'Caso: linha';
+
+  @override
+  String get stepYellowL => 'Caso: forma de L';
+
+  @override
+  String get stepYellowDot => 'Caso: ponto';
+
+  @override
+  String get stepEdgesAdjacent => 'Duas vizinhas combinam';
+
+  @override
+  String get stepEdgesOpposite => 'Arestas opostas combinam';
+
+  @override
+  String get stepCornersTwice => 'Ciclo duas vezes';
+
+  @override
+  String get stepCornersNoneHome => 'Nenhum canto no lugar';
+
+  @override
+  String get stepTwistMore => 'Um canto que precisa de quatro';
+
+  @override
+  String get stepTwoSuneTwice => 'Dois Sunes';
+
+  @override
+  String get lessonChallengeTitle => 'Desafio no cubo real';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Baralha o teu cubo e resolve-o até «$stage» 5 vezes antes da próxima lição!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Pega no teu cubo e experimenta cada movimento desta lição 5 vezes, até as tuas mãos os saberem de cor.';
+
+  @override
+  String get lessonReplay => 'Repetir lição';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -6477,4 +6746,273 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Em cima: $top · Frente: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Gire a camada de cima';
+
+  @override
+  String get chunkCubeTurn => 'Gire o cubo inteiro';
+
+  @override
+  String get chunkRightTrigger => 'Gatilho direito';
+
+  @override
+  String get chunkLeftTrigger => 'Gatilho esquerdo';
+
+  @override
+  String get chunkDownTrigger => 'Gatilho de baixo';
+
+  @override
+  String get chunkTuckIn => 'Encaixar a peça';
+
+  @override
+  String get chunkHalfTurn => 'Giro duplo';
+
+  @override
+  String get chunkYellowCross => 'Movimento da cruz amarela';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Troca de meios';
+
+  @override
+  String get chunkCornerCycle => 'Ciclo de quinas';
+
+  @override
+  String get chunkEdgeRight => 'Meio para a direita';
+
+  @override
+  String get chunkEdgeLeft => 'Meio para a esquerda';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Troca de centros';
+
+  @override
+  String get chunkCenterBar => 'Deslizar uma barra';
+
+  @override
+  String get chunkEdgePair => 'Emparelhar meios';
+
+  @override
+  String get chunkEdgeLast => 'Movimento dos últimos meios';
+
+  @override
+  String get chunkParity => 'Correção de paridade';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index de $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Gire o cubo inteiro como a seta mostra: as camadas ficam como estão.';
+
+  @override
+  String get capTopTurn =>
+      'Gire só a camada de cima para preparar o próximo movimento.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Gire só a camada de cima até o meio $piece ficar bem em cima do centro $center.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Gire o lado $center duas vezes: o meio desce ao lado do centro branco.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Lugar errado! Gire esse lado duas vezes para levar o meio $piece para cima.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Leve o meio $piece para cima: lado para cima, gira o topo, lado para baixo.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'O meio $piece está invertido. Gire a frente uma vez para tirá-lo.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Gire só a camada de cima até a quina $piece ficar sobre o seu lugar, entre $a e $b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Encaixe: lado direito para cima, topo de lado, lado direito para baixo. O branco fica embaixo.';
+
+  @override
+  String get capCornerRepeat =>
+      'O mesmo gatilho de novo: cada um gira um pouco a quina. Mantenha o lugar na frente à direita.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'A quina $piece está presa no lugar. Este primeiro gatilho a leva para cima.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Último gatilho: a quina $piece entra com o branco para baixo!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Gire só a camada de cima até a cor da frente do meio $piece combinar com o centro $center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Parte 1: afaste o meio $piece e leve a quina do lugar para cima.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Parte 2: traga a quina de volta e o meio entra no lugar $a-$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'O meio $piece está preso no lugar. Coloque qualquer meio de cima ali para empurrá-lo para fora.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'Agora o meio $piece está em cima: alinhe e encaixe como antes.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Gire só a camada de cima para o L amarelo apontar para trás à esquerda.';
+
+  @override
+  String get capYellowAimLine =>
+      'Gire só a camada de cima para a linha amarela ir da esquerda para a direita.';
+
+  @override
+  String get capYellowDot =>
+      'Ponto: só o centro amarelo. Uma rodada vira um L.';
+
+  @override
+  String get capYellowL => 'Formato de L: esta rodada vira uma linha.';
+
+  @override
+  String get capYellowLine =>
+      'Linha: mais uma rodada e a cruz amarela fica pronta!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Gire só a camada de cima até dois meios combinarem, como o meio $piece com $center. Dois combinam, isso!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Os meios de trás e da direita já combinam: a troca muda o da frente com o da esquerda.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Só meios opostos combinam. Troque uma vez daqui e depois dois vizinhos vão combinar.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'A quina $piece já está no lugar. Mantenha-a na frente à direita enquanto as outras três se movem.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Nenhuma quina amarela está no lugar ainda. Um ciclo daqui coloca uma.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Gatilho de baixo, duas vezes: a quina $piece gira um passo. Repita em pares até o amarelo ficar em cima.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Continue! Embaixo parece bagunçado agora; se arruma sozinho com a última quina.';
+
+  @override
+  String get capTwistDone => 'O amarelo está em cima: esta quina está pronta!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'O meio $piece está embaixo, mas no lugar errado. Leve-o para cima, alinhe sobre o centro $center e desça-o.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Meio no lugar errado';
+
+  @override
+  String get stepCrossFlipped => 'Meio invertido no lugar';
+
+  @override
+  String get stepCornersFacing => 'Branco virado para você';
+
+  @override
+  String get stepCornersStuck => 'Quina presa embaixo';
+
+  @override
+  String get stepMiddleStuck => 'Meio preso no lugar';
+
+  @override
+  String get stepYellowLine => 'Caso: linha';
+
+  @override
+  String get stepYellowL => 'Caso: formato de L';
+
+  @override
+  String get stepYellowDot => 'Caso: ponto';
+
+  @override
+  String get stepEdgesAdjacent => 'Dois vizinhos combinam';
+
+  @override
+  String get stepEdgesOpposite => 'Meios opostos combinam';
+
+  @override
+  String get stepCornersTwice => 'Ciclo duas vezes';
+
+  @override
+  String get stepCornersNoneHome => 'Nenhuma quina no lugar';
+
+  @override
+  String get stepTwistMore => 'Uma quina que precisa de quatro';
+
+  @override
+  String get stepTwoSuneTwice => 'Dois Sunes';
+
+  @override
+  String get lessonChallengeTitle => 'Desafio no cubo de verdade';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Embaralhe o seu cubo e resolva até “$stage” 5 vezes antes da próxima aula!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Pegue o seu cubo e faça cada movimento desta aula 5 vezes, até suas mãos decorarem.';
+
+  @override
+  String get lessonReplay => 'Repetir aula';
 }

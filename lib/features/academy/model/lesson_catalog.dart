@@ -8,26 +8,28 @@
 import '../../../core/cube/cube_state.dart';
 import '../../../core/l10n/crown_words.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
+import 'algorithms.dart';
 import 'lesson.dart';
 import 'walkthrough.dart';
 
-// Algorithms shared by several lessons.
-const _sexy = "R U R' U'";
+// Algorithms shared by several lessons (see `algorithms.dart`).
+const _sexy = kRightTrigger;
 const _sexy3 = "$_sexy $_sexy $_sexy";
-const _middleRight = "U R U' R' U' F' U F";
-const _middleLeft = "U' L' U L U F U' F'";
-const _yellowCross = "F R U R' U' F'";
-const _sune = "R U R' U R U2 R'";
-const _edgeSwap = "R U R' U R U2 R' U";
-const _cornerCycle = "U R U' L' U R' U' L";
-const _twist2 = "R' D' R D R' D' R D";
+const _sexy5 = "$_sexy3 $_sexy $_sexy";
+const _middleRight = kMiddleRight;
+const _middleLeft = kMiddleLeft;
+const _yellowCross = kYellowCross;
+const _sune = kSune;
+const _edgeSwap = kEdgeSwap;
+const _cornerCycle = kCornerCycle;
+const _twist2 = "$kDownTrigger $kDownTrigger";
 const _twist4 = "$_twist2 $_twist2";
-const _tPerm = "R U R' U' R' F R2 U' R' U' R U R' F'";
-const _uPerm = "R U' R U R U R U' R' U' R2";
-const _diagonalSwap = "F R U' R' U' R U R' F' R U R' U' R' F R F'";
-const _centerCycle = "2R U' 2L' U 2R' U' 2L U";
-const _edgePair = "Uw' R U R' F R' F' R Uw";
-const _edgeLast = "Dw R F' U R' F Dw'";
+const _tPerm = kTPerm;
+const _uPerm = kUPerm;
+const _diagonalSwap = kYPerm;
+const _centerCycle = kCenterCycle;
+const _edgePair = kEdgePair;
+const _edgeLast = kEdgeLast;
 
 // Scrambles of everything a step has not reached yet. Each keeps the
 // earlier steps solved: the cross (conjugated top turns), the first layer
@@ -84,10 +86,27 @@ LessonStep _example(
   id,
   setup: setup,
   demo: demo,
-  top: setup == "z2" ? _yellow : _white,
+  top: setup.startsWith("z2") ? _yellow : _white,
   front: _green,
   cue: cue,
   extra: extra,
+);
+
+/// An example played in several called-out stretches, one real-cube case
+/// from start to finish (e.g. dot, then L, then line).
+LessonStep _case(
+  String id,
+  List<WalkSegment> parts, {
+  String setup = "z2",
+  bool extra = true,
+}) => LessonStep(
+  id,
+  setup: setup,
+  top: setup.startsWith("z2") ? _yellow : _white,
+  front: _green,
+  cue: parts.first.cue,
+  extra: extra,
+  parts: parts,
 );
 
 /// Every lesson, in teaching order.
@@ -132,6 +151,20 @@ final List<Lesson> kLessons = List.unmodifiable([
       const LessonStep('crossGoal', setup: "z2", top: _yellow, front: _green),
       _example('crossTop', "U F2", WalkCue.crossTop),
       _example('crossMiddle', "R U R' F2", WalkCue.crossMiddle),
+      // Lifting the stray edge also drops the red one home; the callout
+      // names the edge that lands last, the one this case is about.
+      _example(
+        'crossWrongSlot',
+        "R2 U F2",
+        WalkCue.crossWrongSlot,
+        extra: true,
+      ),
+      _example(
+        'crossFlipped',
+        "F' R U R' F2",
+        WalkCue.crossFlipped,
+        extra: true,
+      ),
     ],
     practice: const [
       Walkthrough(
@@ -163,6 +196,13 @@ final List<Lesson> kLessons = List.unmodifiable([
     steps: [
       _example('cornersInsert', "U R U' R'", WalkCue.cornerTop),
       _example('cornersRepeat', _sexy3, WalkCue.cornerTop),
+      _example('cornersFacing', "U2 $_sexy5", WalkCue.cornerTop, extra: true),
+      _example(
+        'cornersStuck',
+        "$_sexy $_sexy",
+        WalkCue.cornerTwisted,
+        extra: true,
+      ),
     ],
     practice: const [
       Walkthrough(
@@ -184,6 +224,12 @@ final List<Lesson> kLessons = List.unmodifiable([
     steps: [
       _example('middleRight', _middleRight, WalkCue.middleRight),
       _example('middleLeft', _middleLeft, WalkCue.middleLeft),
+      _example(
+        'middleStuck',
+        "L' U L U F U' F' U L' U L U F U' F'",
+        WalkCue.middleFlipped,
+        extra: true,
+      ),
     ],
     practice: const [
       Walkthrough(
@@ -219,13 +265,16 @@ final List<Lesson> kLessons = List.unmodifiable([
     crown: 3,
     subStep: 1,
     steps: [
-      _example('yellowCross', _yellowCross, WalkCue.yellowLine),
-      _example(
-        'yellowCross',
-        "U $_yellowCross",
-        WalkCue.yellowLine,
-        extra: true,
-      ),
+      _example('yellowLine', _yellowCross, WalkCue.yellowLine),
+      _case('yellowL', const [
+        WalkSegment("U $_yellowCross", WalkCue.yellowL),
+        WalkSegment(_yellowCross, WalkCue.yellowLine),
+      ]),
+      _case('yellowDot', const [
+        WalkSegment(_yellowCross, WalkCue.yellowDot),
+        WalkSegment("U2 $_yellowCross", WalkCue.yellowL),
+        WalkSegment(_yellowCross, WalkCue.yellowLine),
+      ]),
     ],
     practice: const [
       Walkthrough(
@@ -252,8 +301,15 @@ final List<Lesson> kLessons = List.unmodifiable([
     crown: 3,
     subStep: 2,
     steps: [
-      _example('yellowEdges', _edgeSwap, WalkCue.edgesSwap),
-      _example('yellowEdges', "U2 $_edgeSwap", WalkCue.edgesSwap, extra: true),
+      _case('edgesAdjacent', const [
+        WalkSegment("U'", WalkCue.edgesMatch),
+        WalkSegment(_edgeSwap, WalkCue.edgesSwap),
+      ], extra: false),
+      _case('edgesOpposite', const [
+        WalkSegment(_edgeSwap, WalkCue.edgesOpposite),
+        WalkSegment('U2', WalkCue.edgesMatch),
+        WalkSegment(_edgeSwap, WalkCue.edgesSwap),
+      ]),
     ],
     practice: const [
       Walkthrough(
@@ -281,12 +337,15 @@ final List<Lesson> kLessons = List.unmodifiable([
     subStep: 3,
     steps: [
       _example('placeCorners', _cornerCycle, WalkCue.cornersCycle),
-      _example(
-        'placeCorners',
-        "$_cornerCycle $_cornerCycle",
-        WalkCue.cornersCycle,
-        extra: true,
-      ),
+      _case('cornersTwice', const [
+        WalkSegment(_cornerCycle, WalkCue.cornersCycle),
+        WalkSegment(_cornerCycle, WalkCue.cornersCycle),
+      ]),
+      _case('cornersNoneHome', const [
+        WalkSegment(_cornerCycle, WalkCue.cornersNone),
+        WalkSegment('y', _y),
+        WalkSegment(_cornerCycle, WalkCue.cornersCycle),
+      ], setup: "z2 y"),
     ],
     practice: const [
       Walkthrough(
@@ -313,13 +372,18 @@ final List<Lesson> kLessons = List.unmodifiable([
     crown: 3,
     subStep: 4,
     steps: [
-      _example('twistCorners', "$_twist2 U $_twist4 U'", WalkCue.twistCorner),
-      _example(
-        'twistCorners',
-        "$_twist4 U2 $_twist2 U2",
-        WalkCue.twistFour,
-        extra: true,
-      ),
+      _case('twistCorners', const [
+        WalkSegment(_twist2, WalkCue.twistCorner),
+        WalkSegment('U', WalkCue.twistNext),
+        WalkSegment(_twist4, WalkCue.twistFour),
+        WalkSegment("U'", WalkCue.alignTop),
+      ], extra: false),
+      _case('twistMore', const [
+        WalkSegment(_twist4, WalkCue.twistFour),
+        WalkSegment('U2', WalkCue.twistNext),
+        WalkSegment(_twist2, WalkCue.twistCorner),
+        WalkSegment('U2', WalkCue.alignTop),
+      ]),
     ],
     practice: const [
       Walkthrough(
@@ -479,6 +543,7 @@ final List<Lesson> kLessons = List.unmodifiable([
       const LessonStep('twoIntro', top: _white, front: _green),
       _example('twoCorner', "U R U' R'", WalkCue.cornerTop),
       _example('twoCorner', _sexy3, WalkCue.cornerTop, extra: true),
+      _example('cornersFacing', "U2 $_sexy5", WalkCue.cornerTop, extra: true),
     ],
     practice: const [
       Walkthrough(setup: "z2 $_sune U $_tPerm y'", segments: _cornerSlots),
@@ -494,7 +559,10 @@ final List<Lesson> kLessons = List.unmodifiable([
     size: 2,
     steps: [
       _example('twoSune', _sune, WalkCue.ollSune),
-      _example('twoSune', "U2 $_sune", WalkCue.ollSune, extra: true),
+      _case('twoSuneTwice', const [
+        WalkSegment(_sune, WalkCue.ollSune),
+        WalkSegment("U2 $_sune", WalkCue.ollSuneAgain),
+      ]),
     ],
     practice: const [
       Walkthrough(
@@ -946,39 +1014,42 @@ final List<Lesson> kLessons = List.unmodifiable([
   ),
 ]);
 
-const _bigOllParity =
-    "Rw U2 x Rw U2 Rw U2 Rw' U2 Lw U2 Rw' U2 Rw U2 Rw' U2 Rw'";
-const _bigPllParity = "2R2 U2 2R2 Uw2 2R2 2U2";
-
-/// Edge parity with inner slices only (also the 4x4 OLL parity without
-/// whole-cube turns).
-const _fiveParity = "2R2 B2 U2 2L U2 2R' U2 2R U2 F2 2R F2 2L' B2 2R2";
-const _sixCenterCycle = "3R U' 3L' U 3R' U' 3L U";
-const _sixEdgePair = "3Uw' R U R' F R' F' R 3Uw";
-const _sixEdgeLast = "3Dw R F' U R' F 3Dw'";
-const _sixOllParity =
-    "3Rw U2 x 3Rw U2 3Rw U2 3Rw' U2 3Lw U2 3Rw' U2 3Rw U2 3Rw' U2 3Rw'";
-const _sixPllParity = "2-3Rw2 U2 2-3Rw2 3Uw2 2-3Rw2 2-3Uw2";
-
-/// Inner-wing parity: only the two inner wings of the front top edge are
-/// flipped (the outer wings are fine), so only the third slice turns.
-const _sixInnerWingParity = "3R2 B2 U2 3L U2 3R' U2 3R U2 F2 3R F2 3L' B2 3R2";
+const _bigOllParity = kBigOllParity;
+const _bigPllParity = kBigPllParity;
+const _fiveParity = kFiveParity;
+const _sixCenterCycle = kSixCenterCycle;
+const _sixEdgePair = kSixEdgePair;
+const _sixEdgeLast = kSixEdgeLast;
+const _sixOllParity = kSixOllParity;
+const _sixPllParity = kSixPllParity;
+const _sixInnerWingParity = kSixInnerWingParity;
 
 /// [_sixInnerWingParity] undone: a solved cube with the two inner wings of
 /// the front top edge flipped.
 const _sixInnerWingParityInverse =
     "3R2 B2 3L F2 3R' F2 U2 3R' U2 3R U2 3L' U2 B2 3R2";
 
-/// OLL parity without whole-cube turns (inner slices only), for the
-/// walkthroughs: the cube stays in hand the whole time.
-const _sixPureParity =
-    "2-3Rw2 B2 U2 2-3Lw U2 2-3Rw' U2 2-3Rw U2 F2 2-3Rw F2 2-3Lw' B2 2-3Rw2";
+const _sixPureParity = kSixPureParity;
 
 Lesson? _lessonById(String id) {
   for (final lesson in kLessons) {
     if (lesson.id == id) return lesson;
   }
   return null;
+}
+
+/// The big step number of [lesson] in its track (1, 2, 3...): the 3x3
+/// beginner's method counts its 7 sub-steps, other tracks every lesson.
+/// Zero for the beginner warm-up ("Meet the cube"), which has no step.
+int lessonStepNumber(Lesson lesson) {
+  if (lesson.track == LessonTrack.beginner && lesson.crown == 0) return 0;
+  final peers = [
+    for (final l in kLessons)
+      if (l.track == lesson.track &&
+          (lesson.track != LessonTrack.beginner || l.crown > 0))
+        l,
+  ];
+  return peers.indexOf(lesson) + 1;
 }
 
 /// The beginner lesson teaching sub-step [crown].[subStep], if any.
@@ -1262,6 +1333,20 @@ String lessonStepTitle(AppLocalizations l10n, String id) => switch (id) {
   'sixOllParity' => l10n.stepSixOllParity,
   'sixInnerWingParity' => l10n.stepSixInnerWingParity,
   'sixPllParity' => l10n.stepSixPllParity,
+  'crossWrongSlot' => l10n.stepCrossWrongSlot,
+  'crossFlipped' => l10n.stepCrossFlipped,
+  'cornersFacing' => l10n.stepCornersFacing,
+  'cornersStuck' => l10n.stepCornersStuck,
+  'middleStuck' => l10n.stepMiddleStuck,
+  'yellowLine' => l10n.stepYellowLine,
+  'yellowL' => l10n.stepYellowL,
+  'yellowDot' => l10n.stepYellowDot,
+  'edgesAdjacent' => l10n.stepEdgesAdjacent,
+  'edgesOpposite' => l10n.stepEdgesOpposite,
+  'cornersTwice' => l10n.stepCornersTwice,
+  'cornersNoneHome' => l10n.stepCornersNoneHome,
+  'twistMore' => l10n.stepTwistMore,
+  'twoSuneTwice' => l10n.stepTwoSuneTwice,
   _ => id,
 };
 
@@ -1319,6 +1404,20 @@ String lessonStepBody(AppLocalizations l10n, String id) => switch (id) {
   'sixOllParity' => l10n.stepSixOllParityBody,
   'sixInnerWingParity' => l10n.stepSixInnerWingParityBody,
   'sixPllParity' => l10n.stepSixPllParityBody,
+  'crossWrongSlot' => l10n.stepCrossMiddleBody,
+  'crossFlipped' => l10n.stepCrossMiddleBody,
+  'cornersFacing' => l10n.stepCornersRepeatBody,
+  'cornersStuck' => l10n.stepCornersRepeatBody,
+  'middleStuck' => l10n.stepMiddleLeftBody,
+  'yellowLine' => l10n.stepYellowCrossBody,
+  'yellowL' => l10n.stepYellowCrossBody,
+  'yellowDot' => l10n.stepYellowCrossBody,
+  'edgesAdjacent' => l10n.stepYellowEdgesBody,
+  'edgesOpposite' => l10n.stepYellowEdgesBody,
+  'cornersTwice' => l10n.stepPlaceCornersBody,
+  'cornersNoneHome' => l10n.stepPlaceCornersBody,
+  'twistMore' => l10n.stepTwistCornersBody,
+  'twoSuneTwice' => l10n.stepTwoSuneBody,
   _ => id,
 };
 

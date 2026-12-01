@@ -15,6 +15,7 @@ import 'lesson_screen.dart';
 import 'model/academy_progress.dart';
 import 'model/lesson.dart';
 import 'model/lesson_catalog.dart';
+import 'widgets/stage_cube.dart';
 
 /// Opens [lesson], fully: no padlocks and no unlock prompts. The entry goes
 /// through the shared silent free-entry cycle ([passFreeEntry]), which may
@@ -156,7 +157,8 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
                         ),
                         child: _LessonTile(
                           lesson: lesson,
-                          number: lessonIndex(lesson.id) + 1,
+                          number: lessonStepNumber(lesson),
+                          showSize: _size == null,
                           done: progress.isDone(lesson.id),
                           next: lesson.id == nextId,
                         ),
@@ -305,16 +307,24 @@ class _ProgressHero extends StatelessWidget {
   }
 }
 
+/// One lesson: a big step number, a short title and a little cube showing
+/// the stage the lesson builds. No descriptions: the picture says it.
 class _LessonTile extends ConsumerWidget {
   const _LessonTile({
     required this.lesson,
     required this.number,
+    required this.showSize,
     required this.done,
     required this.next,
   });
 
   final Lesson lesson;
+
+  /// Step number in its track; 0 for the warm-up lesson.
   final int number;
+
+  /// Every size is listed: each tile names its cube size.
+  final bool showSize;
   final bool done;
 
   /// The lesson to continue with: lit so the path forward is obvious.
@@ -326,82 +336,142 @@ class _LessonTile extends ConsumerWidget {
     final textTheme = Theme.of(context).textTheme;
     final accent = done
         ? AppColors.accentSecondary
-        : (next ? AppColors.accent : AppColors.textTertiary);
+        : (next ? AppColors.accent : AppColors.textSecondary);
     return GlassCard(
       key: ValueKey('lesson-${lesson.id}'),
       selected: next,
       onTap: () => openLesson(context, ref, lesson),
       padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpace.md,
-        AppSpace.md,
         AppSpace.sm,
-        AppSpace.md,
+        AppSpace.sm,
+        AppSpace.sm,
+        AppSpace.sm,
       ),
       child: Row(
         children: [
-          Container(
-            width: 44,
-            height: 44,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: done ? accent : accent.withValues(alpha: 0.14),
-              border: Border.all(color: accent.withValues(alpha: 0.7)),
-            ),
-            child: done
-                ? const Icon(
-                    Icons.check_rounded,
-                    color: AppColors.onAccent,
-                    size: 24,
-                  )
-                : Text(
-                    // One numbering system: beginner's-method lessons use
-                    // their sub-step ("1.1"), like the guided solver.
-                    lesson.crown > 0 ? lesson.subStepLabel : '$number',
-                    textDirection: TextDirection.ltr,
-                    style: TextStyle(
-                      color: next ? AppColors.textPrimary : accent,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 15,
-                    ),
-                  ),
-          ),
-          const SizedBox(width: AppSpace.md),
+          _StepNumber(number: number, done: done, accent: accent),
+          const SizedBox(width: AppSpace.sm),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(lessonName(l10n, lesson.id), style: textTheme.titleMedium),
-                const SizedBox(height: 2),
                 Text(
-                  lessonDescription(l10n, lesson.id),
-                  style: textTheme.bodySmall,
+                  lessonName(l10n, lesson.id),
+                  key: ValueKey('lesson-title-${lesson.id}'),
+                  style: textTheme.titleMedium,
                 ),
-                const SizedBox(height: AppSpace.xs),
-                Wrap(
-                  spacing: AppSpace.xs,
-                  runSpacing: AppSpace.xxs,
-                  children: [
-                    AppPill(
-                      label: l10n.cubeSizeLabel(lesson.size),
-                      icon: Icons.view_in_ar_rounded,
-                    ),
-                    if (lesson.advanced)
-                      AppPill(
-                        label: l10n.lessonAdvanced,
-                        color: AppColors.accentWarm,
-                      ),
-                  ],
-                ),
+                if (showSize || lesson.advanced) ...[
+                  const SizedBox(height: AppSpace.xxs),
+                  Wrap(
+                    spacing: AppSpace.xs,
+                    runSpacing: AppSpace.xxs,
+                    children: [
+                      if (showSize)
+                        AppPill(
+                          label: l10n.cubeSizeLabel(lesson.size),
+                          icon: Icons.view_in_ar_rounded,
+                        ),
+                      if (lesson.advanced)
+                        AppPill(
+                          label: l10n.lessonAdvanced,
+                          color: AppColors.accentWarm,
+                        ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
           const SizedBox(width: AppSpace.xs),
-          Icon(
-            next ? Icons.play_circle_fill_rounded : Icons.chevron_right_rounded,
-            color: next ? AppColors.accent : AppColors.textTertiary,
-            size: next ? 32 : 24,
+          // The stage the lesson builds, with a play badge on the lesson
+          // to continue with.
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              StageCube(lesson: lesson, dimension: 80),
+              if (next)
+                const PositionedDirectional(
+                  bottom: -2,
+                  end: -2,
+                  child: Icon(
+                    Icons.play_circle_fill_rounded,
+                    color: AppColors.accent,
+                    size: 26,
+                  ),
+                ),
+            ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A big step number in a ring (a cap for the warm-up lesson); a finished
+/// lesson keeps its number and gets a small check badge.
+class _StepNumber extends StatelessWidget {
+  const _StepNumber({
+    required this.number,
+    required this.done,
+    required this.accent,
+  });
+
+  final int number;
+  final bool done;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 52,
+      height: 52,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned.fill(
+            child: Container(
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: accent.withValues(alpha: 0.14),
+                border: Border.all(
+                  color: accent.withValues(alpha: 0.8),
+                  width: 2,
+                ),
+              ),
+              child: number == 0
+                  ? Icon(Icons.school_rounded, color: accent, size: 26)
+                  : Text(
+                      '$number',
+                      textDirection: TextDirection.ltr,
+                      style: TextStyle(
+                        color: accent,
+                        fontSize: 28,
+                        height: 1,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+            ),
+          ),
+          if (done)
+            PositionedDirectional(
+              top: -2,
+              end: -2,
+              child: Container(
+                key: const ValueKey('lesson-done-badge'),
+                width: 20,
+                height: 20,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.accentSecondary,
+                ),
+                child: const Icon(
+                  Icons.check_rounded,
+                  color: AppColors.onAccent,
+                  size: 14,
+                ),
+              ),
+            ),
         ],
       ),
     );

@@ -3187,4 +3187,273 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Atas: $top · Depan: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Putar lapisan atas';
+
+  @override
+  String get chunkCubeTurn => 'Putar seluruh kubus';
+
+  @override
+  String get chunkRightTrigger => 'Trigger kanan';
+
+  @override
+  String get chunkLeftTrigger => 'Trigger kiri';
+
+  @override
+  String get chunkDownTrigger => 'Trigger bawah';
+
+  @override
+  String get chunkTuckIn => 'Masukkan';
+
+  @override
+  String get chunkHalfTurn => 'Putaran ganda';
+
+  @override
+  String get chunkYellowCross => 'Gerakan silang kuning';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Tukar edge';
+
+  @override
+  String get chunkCornerCycle => 'Putar sudut';
+
+  @override
+  String get chunkEdgeRight => 'Edge ke kanan';
+
+  @override
+  String get chunkEdgeLeft => 'Edge ke kiri';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Tukar center';
+
+  @override
+  String get chunkCenterBar => 'Geser satu batang';
+
+  @override
+  String get chunkEdgePair => 'Pasangkan edge';
+
+  @override
+  String get chunkEdgeLast => 'Gerakan edge terakhir';
+
+  @override
+  String get chunkParity => 'Perbaikan parity';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index dari $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Putar seluruh kubus sesuai panah: lapisannya tetap seperti semula.';
+
+  @override
+  String get capTopTurn =>
+      'Putar hanya lapisan atas untuk menyiapkan gerakan berikutnya.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Putar hanya bagian atas sampai edge $piece tepat di atas center $center.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Putar sisi $center dua kali: edge turun di samping center putih.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Salah tempat! Putar sisi itu dua kali untuk mengangkat edge $piece ke atas.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Angkat edge $piece ke atas: sisi naik, atas berputar, sisi turun lagi.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'Edge $piece terbalik. Putar depan sekali untuk mengeluarkannya.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Putar hanya bagian atas sampai sudut $piece di atas slotnya, di antara $a dan $b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Masukkan: sisi kanan naik, atas menyingkir, sisi kanan turun. Putih berakhir di bawah.';
+
+  @override
+  String get capCornerRepeat =>
+      'Trigger yang sama lagi: setiap kali sudutnya berputar sedikit. Biarkan slotnya di depan kanan.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'Sudut $piece tersangkut di slotnya. Trigger pertama ini mengeluarkannya ke atas.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Trigger terakhir: sudut $piece masuk dengan putih menghadap ke bawah!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Putar hanya bagian atas sampai warna depan edge $piece cocok dengan center $center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Bagian 1: jauhkan edge $piece dan angkat sudut slot ke atas.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Bagian 2: turunkan lagi sudutnya, dan edge masuk ke slot $a-$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'Edge $piece tersangkut di slotnya. Masukkan edge mana saja dari atas untuk mendorongnya keluar.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'Sekarang edge $piece di atas: sejajarkan dan masukkan seperti tadi.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Putar hanya bagian atas agar L kuning menunjuk ke belakang kiri.';
+
+  @override
+  String get capYellowAimLine =>
+      'Putar hanya bagian atas agar garis kuning membentang dari kiri ke kanan.';
+
+  @override
+  String get capYellowDot =>
+      'Titik: hanya center kuning. Satu putaran mengubahnya jadi L.';
+
+  @override
+  String get capYellowL => 'Bentuk L: putaran ini mengubahnya jadi garis.';
+
+  @override
+  String get capYellowLine =>
+      'Garis: satu putaran terakhir dan silang kuning selesai!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Putar hanya bagian atas sampai dua edge cocok, seperti edge $piece dengan $center. Dua cocok, hore!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Edge belakang dan kanan sudah cocok: tukar edge menukar yang depan dan kiri.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Hanya edge yang berseberangan yang cocok. Tukar sekali dari sini, lalu dua yang bersebelahan akan cocok.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'Sudut $piece sudah di tempatnya. Biarkan di depan kanan selagi tiga lainnya berpindah.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Belum ada sudut kuning di tempatnya. Satu putaran dari sini menempatkan satu.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Trigger bawah, dua kali: sudut $piece berputar satu langkah. Ulangi berpasangan sampai kuning di atas.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Terus! Bagian bawah terlihat berantakan sekarang; nanti beres sendiri di sudut terakhir.';
+
+  @override
+  String get capTwistDone => 'Kuning di atas: sudut ini selesai!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'Edge $piece ada di bawah tapi di tempat yang salah. Angkat ke atas, sejajarkan di atas center $center, lalu turunkan.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Edge di tempat yang salah';
+
+  @override
+  String get stepCrossFlipped => 'Edge terbalik di tempatnya';
+
+  @override
+  String get stepCornersFacing => 'Putih menghadap kamu';
+
+  @override
+  String get stepCornersStuck => 'Sudut tersangkut di bawah';
+
+  @override
+  String get stepMiddleStuck => 'Edge tersangkut di slotnya';
+
+  @override
+  String get stepYellowLine => 'Kasus: garis';
+
+  @override
+  String get stepYellowL => 'Kasus: bentuk L';
+
+  @override
+  String get stepYellowDot => 'Kasus: titik';
+
+  @override
+  String get stepEdgesAdjacent => 'Dua bersebelahan cocok';
+
+  @override
+  String get stepEdgesOpposite => 'Edge berseberangan cocok';
+
+  @override
+  String get stepCornersTwice => 'Putar sudut dua kali';
+
+  @override
+  String get stepCornersNoneHome => 'Belum ada sudut di tempat';
+
+  @override
+  String get stepTwistMore => 'Sudut yang butuh empat';
+
+  @override
+  String get stepTwoSuneTwice => 'Dua Sune';
+
+  @override
+  String get lessonChallengeTitle => 'Tantangan kubus asli';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Acak kubusmu sendiri dan selesaikan sampai “$stage” 5 kali sebelum pelajaran berikutnya!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Ambil kubusmu dan coba setiap gerakan dari pelajaran ini 5 kali, sampai tanganmu hafal.';
+
+  @override
+  String get lessonReplay => 'Ulangi pelajaran';
 }

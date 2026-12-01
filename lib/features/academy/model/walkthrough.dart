@@ -25,6 +25,7 @@ enum WalkCue {
   crossMiddle,
   crossFlipped,
   crossBottom,
+  crossWrongSlot,
 
   // 1.2 First-crown corners (also 2x2 and big cubes solved as a 3x3).
   cornerTop,
@@ -299,7 +300,37 @@ List<WalkBeat> analyzeBeats({
         fixed.add(cubie);
       }
     }
-    fixed.sort((a, b) => b.stickers.length.compareTo(a.stickers.length));
+    // The piece the stretch builds lands last (a lift may bring another
+    // one home on the way): bigger pieces first, then the latest to land.
+    final landed = <int, int>{};
+    if (fixed.length > 1) {
+      var step = before;
+      for (var k = 0; k < moves.length; k++) {
+        final wasHere = piecesByPosition(step);
+        final wasHome = piecesByPosition(
+          homeAt(goal, all.sublist(index + k), size),
+        );
+        final previous = step;
+        step = step.apply(moves[k]);
+        final isHere = piecesByPosition(step);
+        final isHome = piecesByPosition(
+          homeAt(goal, all.sublist(index + k + 1), size),
+        );
+        for (final cubie in fixed) {
+          final from = previous.cubies[cubie.id].position;
+          final to = step.cubies[cubie.id].position;
+          if (!looksHome(wasHere, wasHome, from) &&
+              looksHome(isHere, isHome, to)) {
+            landed[cubie.id] = k;
+          }
+        }
+      }
+    }
+    fixed.sort((a, b) {
+      final bySize = b.stickers.length.compareTo(a.stickers.length);
+      if (bySize != 0) return bySize;
+      return (landed[b.id] ?? -1).compareTo(landed[a.id] ?? -1);
+    });
     final pair = fixed.length > 1 && fixed[0].stickers.length == 3
         ? fixed.where((c) => c.stickers.length == 2).firstOrNull
         : null;

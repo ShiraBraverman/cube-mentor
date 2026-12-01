@@ -3025,4 +3025,261 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return '위: $top · 앞: $front';
+  }
+
+  @override
+  String get chunkTopTurn => '윗층 돌리기';
+
+  @override
+  String get chunkCubeTurn => '큐브 전체 돌리기';
+
+  @override
+  String get chunkRightTrigger => '오른손 트리거';
+
+  @override
+  String get chunkLeftTrigger => '왼손 트리거';
+
+  @override
+  String get chunkDownTrigger => '아래 트리거';
+
+  @override
+  String get chunkTuckIn => '끼워 넣기';
+
+  @override
+  String get chunkHalfTurn => '두 번 돌리기';
+
+  @override
+  String get chunkYellowCross => '노란 십자 공식';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => '엣지 바꾸기';
+
+  @override
+  String get chunkCornerCycle => '코너 돌리기';
+
+  @override
+  String get chunkEdgeRight => '엣지를 오른쪽으로';
+
+  @override
+  String get chunkEdgeLeft => '엣지를 왼쪽으로';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => '센터 바꾸기';
+
+  @override
+  String get chunkCenterBar => '막대 밀어 넣기';
+
+  @override
+  String get chunkEdgePair => '엣지 짝 맞추기';
+
+  @override
+  String get chunkEdgeLast => '마지막 엣지 공식';
+
+  @override
+  String get chunkParity => '패리티 고치기';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $count번 중 $index번째';
+  }
+
+  @override
+  String get capCubeTurn => '화살표대로 큐브 전체를 돌려요. 층은 그대로예요.';
+
+  @override
+  String get capTopTurn => '다음 동작을 준비하려고 윗층만 돌려요.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return '$piece 엣지가 $center 센터 바로 위에 올 때까지 윗층만 돌려요.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return '$center 면을 두 번 돌려요. 엣지가 흰색 센터 옆으로 내려가요.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return '자리가 틀렸어요! 그 면을 두 번 돌려서 $piece 엣지를 위로 올려요.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return '$piece 엣지를 위로 올려요: 옆면 위로, 윗층 돌리고, 옆면 아래로.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return '$piece 엣지가 뒤집혀 있어요. 앞면을 한 번 돌려서 빼내요.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return '$piece 코너가 $a와 $b 사이 자기 자리 위에 올 때까지 윗층만 돌려요.';
+  }
+
+  @override
+  String get capCornerTuck => '끼워 넣기: 오른쪽 면 위로, 윗층 비키고, 오른쪽 면 아래로. 흰색이 아래로 가요.';
+
+  @override
+  String get capCornerRepeat =>
+      '같은 트리거를 한 번 더! 할 때마다 코너가 조금씩 돌아요. 자리는 앞 오른쪽에 두세요.';
+
+  @override
+  String capCornerPop(String piece) {
+    return '$piece 코너가 자리에 끼어 있어요. 첫 트리거로 위로 빼내요.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return '마지막 트리거: $piece 코너가 흰색을 아래로 하고 쏙 들어가요!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return '$piece 엣지의 앞 색이 $center 센터와 맞을 때까지 윗층만 돌려요.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return '1부: $piece 엣지를 비켜 두고 자리의 코너를 위로 올려요.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return '2부: 코너를 다시 내리면 엣지가 $a-$b 자리로 들어가요.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return '$piece 엣지가 자리에 끼어 있어요. 위에 있는 아무 엣지나 넣어서 밀어내요.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return '이제 $piece 엣지가 위에 있어요. 맞추고 아까처럼 넣어요.';
+  }
+
+  @override
+  String get capYellowAimL => '노란 L이 왼쪽 뒤를 가리키도록 윗층만 돌려요.';
+
+  @override
+  String get capYellowAimLine => '노란 선이 왼쪽에서 오른쪽으로 놓이도록 윗층만 돌려요.';
+
+  @override
+  String get capYellowDot => '점: 노란 센터만 있어요. 한 번 하면 L 모양이 돼요.';
+
+  @override
+  String get capYellowL => 'L 모양: 이번에 하면 일자가 돼요.';
+
+  @override
+  String get capYellowLine => '일자: 마지막 한 번이면 노란 십자 완성!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return '$piece 엣지와 $center처럼 엣지 두 개가 맞을 때까지 윗층만 돌려요. 두 개 맞았다, 야호!';
+  }
+
+  @override
+  String get capEdgesSwap => '뒤와 오른쪽 엣지는 이미 맞아요. 엣지 바꾸기로 앞과 왼쪽을 바꿔요.';
+
+  @override
+  String get capEdgesOpposite => '마주 보는 엣지만 맞아요. 여기서 한 번 바꾸면 이웃한 두 개가 맞아요.';
+
+  @override
+  String capCornersHome(String piece) {
+    return '$piece 코너는 이미 제자리예요. 앞 오른쪽에 두고 나머지 세 개를 움직여요.';
+  }
+
+  @override
+  String get capCornersNone => '아직 제자리인 노란 코너가 없어요. 여기서 한 번 돌리면 하나가 제자리에 와요.';
+
+  @override
+  String capTwist(String piece) {
+    return '아래 트리거 두 번: $piece 코너가 한 칸 돌아요. 노란색이 위로 올 때까지 두 번씩 반복해요.';
+  }
+
+  @override
+  String get capTwistKeepGoing => '계속해요! 아래가 지금은 엉망 같지만 마지막 코너에서 저절로 돌아와요.';
+
+  @override
+  String get capTwistDone => '노란색이 위로: 이 코너 완성!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return '$piece 엣지가 아래에 있지만 자리가 틀렸어요. 위로 올려서 $center 센터 위에 맞춘 다음 내려요.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => '자리가 틀린 엣지';
+
+  @override
+  String get stepCrossFlipped => '제자리에서 뒤집힌 엣지';
+
+  @override
+  String get stepCornersFacing => '흰색이 나를 볼 때';
+
+  @override
+  String get stepCornersStuck => '아래에 낀 코너';
+
+  @override
+  String get stepMiddleStuck => '자리에 낀 엣지';
+
+  @override
+  String get stepYellowLine => '경우: 일자';
+
+  @override
+  String get stepYellowL => '경우: L 모양';
+
+  @override
+  String get stepYellowDot => '경우: 점';
+
+  @override
+  String get stepEdgesAdjacent => '이웃한 두 개가 맞을 때';
+
+  @override
+  String get stepEdgesOpposite => '마주 보는 두 개가 맞을 때';
+
+  @override
+  String get stepCornersTwice => '두 번 돌리기';
+
+  @override
+  String get stepCornersNoneHome => '제자리 코너가 없을 때';
+
+  @override
+  String get stepTwistMore => '네 번 필요한 코너';
+
+  @override
+  String get stepTwoSuneTwice => 'Sune 두 번';
+
+  @override
+  String get lessonChallengeTitle => '진짜 큐브 도전';
+
+  @override
+  String lessonChallenge(String stage) {
+    return '내 큐브를 섞고 다음 수업 전에 “$stage”까지 5번 맞춰 보세요!';
+  }
+
+  @override
+  String get lessonChallengeIntro => '큐브를 들고 이 수업의 동작을 손이 외울 때까지 5번씩 해 보세요.';
+
+  @override
+  String get lessonReplay => '수업 다시 보기';
 }

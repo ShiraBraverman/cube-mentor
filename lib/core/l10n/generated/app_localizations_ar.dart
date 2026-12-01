@@ -3262,4 +3262,271 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'الأعلى: $top · الأمام: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'أدر الطبقة العليا';
+
+  @override
+  String get chunkCubeTurn => 'أدر المكعب كله';
+
+  @override
+  String get chunkRightTrigger => 'حركة اليد اليمنى';
+
+  @override
+  String get chunkLeftTrigger => 'حركة اليد اليسرى';
+
+  @override
+  String get chunkDownTrigger => 'الحركة السفلية';
+
+  @override
+  String get chunkTuckIn => 'إدخال';
+
+  @override
+  String get chunkHalfTurn => 'دورة مزدوجة';
+
+  @override
+  String get chunkYellowCross => 'حركة الصليب الأصفر';
+
+  @override
+  String get chunkSune => '⁦Sune⁩';
+
+  @override
+  String get chunkEdgeSwap => 'تبديل الحواف';
+
+  @override
+  String get chunkCornerCycle => 'تدوير الزوايا';
+
+  @override
+  String get chunkEdgeRight => 'حافة إلى اليمين';
+
+  @override
+  String get chunkEdgeLeft => 'حافة إلى اليسار';
+
+  @override
+  String get chunkTPerm => '⁦T-perm⁩';
+
+  @override
+  String get chunkUPerm => '⁦U-perm⁩';
+
+  @override
+  String get chunkYPerm => '⁦Y-perm⁩';
+
+  @override
+  String get chunkCenterCycle => 'تبديل المراكز';
+
+  @override
+  String get chunkCenterBar => 'انزلاق شريط';
+
+  @override
+  String get chunkEdgePair => 'إقران الحواف';
+
+  @override
+  String get chunkEdgeLast => 'حركة الحواف الأخيرة';
+
+  @override
+  String get chunkParity => 'إصلاح التكافؤ';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index من $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'أدر المكعب كله كما يشير السهم: تبقى الطبقات كما هي.';
+
+  @override
+  String get capTopTurn => 'أدر الطبقة العليا فقط لتجهيز الحركة التالية.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'أدر الطبقة العليا فقط حتى تصبح الحافة $piece فوق المركز $center مباشرة.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'أدر الجانب $center مرتين: تنزل الحافة بجوار المركز الأبيض.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'مكان خاطئ! أدر ذلك الجانب مرتين لرفع الحافة $piece إلى الأعلى.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'ارفع الحافة $piece إلى الأعلى: الجانب لأعلى، ثم الطبقة العليا، ثم الجانب لأسفل.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'الحافة $piece مقلوبة. أدر الوجه الأمامي مرة واحدة لإخراجها.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'أدر الطبقة العليا فقط حتى تصبح الزاوية $piece فوق مكانها، بين $a و$b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'أدخلها: الجانب الأيمن لأعلى، الطبقة العليا جانبًا، الجانب الأيمن لأسفل. يصبح الأبيض في الأسفل.';
+
+  @override
+  String get capCornerRepeat =>
+      'الحركة نفسها مرة أخرى: كل مرة تلف الزاوية قليلًا. أبقِ المكان في الأمام يمينًا.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'الزاوية $piece عالقة في مكانها. هذه الحركة الأولى تخرجها إلى الأعلى.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'الحركة الأخيرة: تدخل الزاوية $piece والأبيض إلى الأسفل!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'أدر الطبقة العليا فقط حتى يطابق اللون الأمامي للحافة $piece المركز $center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'الجزء 1: أبعد الحافة $piece وارفع زاوية المكان إلى الأعلى.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'الجزء 2: أعد الزاوية إلى الأسفل، فتنزل الحافة في المكان بين $a و$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'الحافة $piece عالقة في مكانها. أدخل أي حافة من الأعلى لدفعها إلى الخارج.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'الحافة $piece في الأعلى الآن: اضبطها وأدخلها كما فعلت من قبل.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'أدر الطبقة العليا فقط ليشير شكل ⁦L⁩ الأصفر إلى الخلف يسارًا.';
+
+  @override
+  String get capYellowAimLine =>
+      'أدر الطبقة العليا فقط ليمتد الخط الأصفر من اليسار إلى اليمين.';
+
+  @override
+  String get capYellowDot =>
+      'نقطة: المركز الأصفر فقط. جولة واحدة تحولها إلى ⁦L⁩.';
+
+  @override
+  String get capYellowL => 'شكل ⁦L⁩: هذه الجولة تحوله إلى خط.';
+
+  @override
+  String get capYellowLine => 'خط: جولة أخيرة واحدة ويكتمل الصليب الأصفر!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'أدر الطبقة العليا فقط حتى تتطابق حافتان، مثل الحافة $piece مع $center. تطابقت اثنتان، رائع!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'الحافتان الخلفية واليمنى متطابقتان بالفعل: تبديل الحواف يبدّل الأمامية واليسرى.';
+
+  @override
+  String get capEdgesOpposite =>
+      'تتطابق الحواف المتقابلة فقط. بدّل مرة واحدة من هنا، ثم ستتطابق حافتان متجاورتان.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'الزاوية $piece في مكانها بالفعل. أبقها في الأمام يمينًا بينما تتحرك الثلاث الأخرى.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'لا توجد زاوية صفراء في مكانها بعد. تدوير واحد من هنا يضع واحدة في مكانها.';
+
+  @override
+  String capTwist(String piece) {
+    return 'الحركة السفلية مرتين: تلتف الزاوية $piece خطوة. كرر في أزواج حتى يصبح الأصفر في الأعلى.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'استمر! الأسفل يبدو مبعثرًا الآن، وسيعود بنفسه مع الزاوية الأخيرة.';
+
+  @override
+  String get capTwistDone => 'الأصفر في الأعلى: انتهت هذه الزاوية!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'الحافة $piece في الأسفل لكن في المكان الخطأ. ارفعها إلى الأعلى، واضبطها فوق المركز $center ثم أنزلها.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'حافة في المكان الخطأ';
+
+  @override
+  String get stepCrossFlipped => 'حافة مقلوبة في مكانها';
+
+  @override
+  String get stepCornersFacing => 'الأبيض مواجه لك';
+
+  @override
+  String get stepCornersStuck => 'زاوية عالقة في الأسفل';
+
+  @override
+  String get stepMiddleStuck => 'حافة عالقة في مكانها';
+
+  @override
+  String get stepYellowLine => 'حالة: خط';
+
+  @override
+  String get stepYellowL => 'حالة: شكل ⁦L⁩';
+
+  @override
+  String get stepYellowDot => 'حالة: نقطة';
+
+  @override
+  String get stepEdgesAdjacent => 'تتطابق حافتان متجاورتان';
+
+  @override
+  String get stepEdgesOpposite => 'تتطابق حافتان متقابلتان';
+
+  @override
+  String get stepCornersTwice => 'تدوير مرتين';
+
+  @override
+  String get stepCornersNoneHome => 'لا زاوية في مكانها بعد';
+
+  @override
+  String get stepTwistMore => 'زاوية تحتاج أربعًا';
+
+  @override
+  String get stepTwoSuneTwice => 'مرتان ⁦Sune⁩';
+
+  @override
+  String get lessonChallengeTitle => 'تحدٍّ على مكعب حقيقي';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'الآن اخلط مكعبك وحلّه حتى مرحلة «$stage» 5 مرات قبل الدرس التالي!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'أمسك مكعبك وجرّب كل حركة من هذا الدرس 5 مرات حتى تحفظها يداك.';
+
+  @override
+  String get lessonReplay => 'أعد الدرس';
 }

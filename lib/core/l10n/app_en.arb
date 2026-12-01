@@ -2447,5 +2447,283 @@
         "type": "int"
       }
     }
-  }
+  },
+  "holdPill": "Top: {top} · Front: {front}",
+  "@holdPill": {
+    "description": "Fixed badge above the lesson cube: which center color is on top and which faces the learner.",
+    "placeholders": {
+      "top": {
+        "type": "String"
+      },
+      "front": {
+        "type": "String"
+      }
+    }
+  },
+  "chunkTopTurn": "Turn the top",
+  "@chunkTopTurn": {
+    "description": "Name of a group of moves that only turns the top layer."
+  },
+  "chunkCubeTurn": "Turn the whole cube",
+  "chunkRightTrigger": "Right trigger",
+  "@chunkRightTrigger": {
+    "description": "Name of R U R' U' (up, left, down, right)."
+  },
+  "chunkLeftTrigger": "Left trigger",
+  "@chunkLeftTrigger": {
+    "description": "Name of L' U' L U."
+  },
+  "chunkDownTrigger": "Down trigger",
+  "@chunkDownTrigger": {
+    "description": "Name of R' D' R D, used to twist yellow corners."
+  },
+  "chunkTuckIn": "Tuck-in",
+  "@chunkTuckIn": {
+    "description": "A side up, the top turns, the side back down (e.g. R U' R')."
+  },
+  "chunkHalfTurn": "Double turn",
+  "@chunkHalfTurn": {
+    "description": "One face turned twice (e.g. F2)."
+  },
+  "chunkYellowCross": "Yellow-cross move",
+  "@chunkYellowCross": {
+    "description": "Name of F R U R' U' F'."
+  },
+  "chunkSune": "Sune",
+  "@chunkSune": {
+    "description": "Algorithm name; keep the cubing term."
+  },
+  "chunkEdgeSwap": "Edge swap",
+  "chunkCornerCycle": "Corner cycle",
+  "chunkEdgeRight": "Edge to the right",
+  "chunkEdgeLeft": "Edge to the left",
+  "chunkTPerm": "T-perm",
+  "@chunkTPerm": {
+    "description": "Algorithm name; keep the cubing term."
+  },
+  "chunkUPerm": "U-perm",
+  "@chunkUPerm": {
+    "description": "Algorithm name; keep the cubing term."
+  },
+  "chunkYPerm": "Y-perm",
+  "@chunkYPerm": {
+    "description": "Algorithm name; keep the cubing term."
+  },
+  "chunkCenterCycle": "Center swap",
+  "chunkCenterBar": "Slide a bar",
+  "chunkEdgePair": "Edge pairing",
+  "chunkEdgeLast": "Last-edges move",
+  "chunkParity": "Parity fix",
+  "chunkRepeat": "{name} · {index} of {count}",
+  "@chunkRepeat": {
+    "description": "A repeated group of moves: its name, which repetition is playing and how many there are.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "capCubeTurn": "Turn the whole cube the way the arrow shows: the layers stay as they are.",
+  "capTopTurn": "Turn only the top layer to set up the next move.",
+  "capCrossLineUp": "Turn only the top until the {piece} edge sits right above the {center} center.",
+  "@capCrossLineUp": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "center": {
+        "type": "String"
+      }
+    }
+  },
+  "capCrossDrop": "Turn the {center} side twice: the edge drops down next to the white center.",
+  "@capCrossDrop": {
+    "placeholders": {
+      "center": {
+        "type": "String"
+      }
+    }
+  },
+  "capCrossLift": "Wrong spot! Turn that side twice to lift the {piece} edge up to the top.",
+  "@capCrossLift": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capCrossOutOfMiddle": "Lift the {piece} edge to the top: side up, top turns, side back down.",
+  "@capCrossOutOfMiddle": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capCrossPopFlipped": "The {piece} edge is upside down. Turn the front once to pop it out.",
+  "@capCrossPopFlipped": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capCornerLineUp": "Turn only the top until the {piece} corner sits above its slot, between {a} and {b}.",
+  "@capCornerLineUp": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "capCornerTuck": "Tuck it in: right side up, top away, right side down. White ends up on the bottom.",
+  "capCornerRepeat": "Same trigger again: each one turns the corner a little. Keep the slot at the front right.",
+  "capCornerPop": "The {piece} corner is stuck in its slot. This first trigger pops it out to the top.",
+  "@capCornerPop": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capCornerLast": "Last trigger: the {piece} corner drops in with white facing down!",
+  "@capCornerLast": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capMiddleLineUp": "Turn only the top until the {piece} edge's front color matches the {center} center.",
+  "@capMiddleLineUp": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "center": {
+        "type": "String"
+      }
+    }
+  },
+  "capMiddleHalf1": "Part 1: move the {piece} edge away and lift the slot's corner up to the top.",
+  "@capMiddleHalf1": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capMiddleHalf2": "Part 2: bring the corner back down, and the edge drops into the {a}–{b} slot.",
+  "@capMiddleHalf2": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "capMiddlePopOut": "The {piece} edge is stuck in its slot. Send any top edge in to push it out.",
+  "@capMiddlePopOut": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capMiddleAgain": "The {piece} edge is on top now: line it up and send it in like before.",
+  "@capMiddleAgain": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capYellowAimL": "Turn only the top so the yellow L points to the back left.",
+  "capYellowAimLine": "Turn only the top so the yellow line runs from left to right.",
+  "capYellowDot": "Dot: only the yellow center. One round turns it into an L.",
+  "capYellowL": "L-shape: this round turns it into a line.",
+  "capYellowLine": "Line: one last round and the yellow cross is done!",
+  "capEdgesTwoMatch": "Turn only the top until two edges match, like the {piece} edge on {center}. Two match, yes!",
+  "@capEdgesTwoMatch": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "center": {
+        "type": "String"
+      }
+    }
+  },
+  "capEdgesSwap": "The back and right edges already match: the edge swap trades the front and left ones.",
+  "capEdgesOpposite": "Only opposite edges match. Swap once from here, then two neighbors will match.",
+  "capCornersHome": "The {piece} corner is already home. Keep it at the front right while the other three move around.",
+  "@capCornersHome": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capCornersNone": "No yellow corner is home yet. One cycle from here puts one home.",
+  "capTwist": "Down trigger, twice: the {piece} corner twists a step. Repeat in pairs until yellow is up.",
+  "@capTwist": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capTwistKeepGoing": "Keep going! The bottom looks messy now; it fixes itself with the last corner.",
+  "capTwistDone": "Yellow is up: this corner is done!",
+  "cueCrossWrongSlot": "The {piece} edge is down but in the wrong spot. Lift it to the top, line it up above the {center} center and bring it down.",
+  "@cueCrossWrongSlot": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "center": {
+        "type": "String"
+      }
+    }
+  },
+  "stepCrossWrongSlot": "Edge in the wrong spot",
+  "stepCrossFlipped": "Edge flipped in place",
+  "stepCornersFacing": "White facing you",
+  "stepCornersStuck": "Corner stuck below",
+  "stepMiddleStuck": "Edge stuck in its slot",
+  "stepYellowLine": "Case: line",
+  "stepYellowL": "Case: L-shape",
+  "stepYellowDot": "Case: dot",
+  "stepEdgesAdjacent": "Two neighbors match",
+  "stepEdgesOpposite": "Opposite edges match",
+  "stepCornersTwice": "Cycle twice",
+  "stepCornersNoneHome": "No corner home yet",
+  "stepTwistMore": "A corner needing four",
+  "stepTwoSuneTwice": "Two Sunes",
+  "lessonChallengeTitle": "Real-cube challenge",
+  "lessonChallenge": "Scramble your own cube and solve it up to “{stage}” 5 times before the next lesson!",
+  "@lessonChallenge": {
+    "description": "Practice challenge at the end of a lesson; {stage} is the lesson name.",
+    "placeholders": {
+      "stage": {
+        "type": "String"
+      }
+    }
+  },
+  "lessonChallengeIntro": "Grab your cube and try each move from this lesson 5 times, until your hands know them by heart.",
+  "lessonReplay": "Replay lesson"
 }

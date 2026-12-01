@@ -3203,4 +3203,271 @@ class AppLocalizationsHe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'למעלה: $top · מקדימה: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'סיבוב השורה העליונה';
+
+  @override
+  String get chunkCubeTurn => 'סיבוב כל הקובייה';
+
+  @override
+  String get chunkRightTrigger => 'טריגר ימין';
+
+  @override
+  String get chunkLeftTrigger => 'טריגר שמאל';
+
+  @override
+  String get chunkDownTrigger => 'טריגר למטה';
+
+  @override
+  String get chunkTuckIn => 'הכנסה פנימה';
+
+  @override
+  String get chunkHalfTurn => 'סיבוב כפול';
+
+  @override
+  String get chunkYellowCross => 'מהלך הצלב הצהוב';
+
+  @override
+  String get chunkSune => '⁦Sune⁩';
+
+  @override
+  String get chunkEdgeSwap => 'החלפת קצוות';
+
+  @override
+  String get chunkCornerCycle => 'סבב פינות';
+
+  @override
+  String get chunkEdgeRight => 'קצה ימינה';
+
+  @override
+  String get chunkEdgeLeft => 'קצה שמאלה';
+
+  @override
+  String get chunkTPerm => '⁦T-perm⁩';
+
+  @override
+  String get chunkUPerm => '⁦U-perm⁩';
+
+  @override
+  String get chunkYPerm => '⁦Y-perm⁩';
+
+  @override
+  String get chunkCenterCycle => 'החלפת מרכזים';
+
+  @override
+  String get chunkCenterBar => 'החלקת פס';
+
+  @override
+  String get chunkEdgePair => 'זיווג קצוות';
+
+  @override
+  String get chunkEdgeLast => 'מהלך הקצוות האחרונים';
+
+  @override
+  String get chunkParity => 'תיקון פריטי';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index מתוך $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'סובבו את כל הקובייה לכיוון החץ: השכבות נשארות כמו שהן.';
+
+  @override
+  String get capTopTurn => 'סובבו רק את השכבה העליונה כדי להתכונן למהלך הבא.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'סובבו רק את השורה העליונה עד שהקצה בצבעי $piece נמצא בדיוק מעל המרכז ה$center.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'סובבו את הצד ה$center פעמיים: הקצה יורד למטה ליד המרכז הלבן.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'מקום לא נכון! סובבו את הצד הזה פעמיים כדי להרים את הקצה בצבעי $piece למעלה.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'מרימים את הקצה בצבעי $piece למעלה: צד למעלה, השורה העליונה מסתובבת, הצד חוזר למטה.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'הקצה בצבעי $piece הפוך. סובבו את החזית פעם אחת כדי להוציא אותו.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'סובבו רק את השורה העליונה עד שהפינה בצבעי $piece מעל המקום שלה, בין ה$a ל$b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'מכניסים: צד ימין למעלה, העליונה הצידה, צד ימין למטה. הלבן מגיע למטה.';
+
+  @override
+  String get capCornerRepeat =>
+      'שוב אותו טריגר: כל פעם הפינה מסתובבת עוד קצת. השאירו את המקום בקדמי־ימני.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'הפינה בצבעי $piece תקועה במקום שלה. הטריגר הראשון מוציא אותה למעלה.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'טריגר אחרון: הפינה בצבעי $piece נכנסת כשהלבן למטה!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'סובבו רק את השורה העליונה עד שהצבע הקדמי של הקצה בצבעי $piece תואם למרכז ה$center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'חלק 1: מזיזים את הקצה בצבעי $piece הצידה ומרימים את פינת המקום למעלה.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'חלק 2: מחזירים את הפינה למטה, והקצה נכנס למקום שבין ה$a ל$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'הקצה בצבעי $piece תקוע במקום שלו. שלחו לשם קצה כלשהו מלמעלה כדי לדחוף אותו החוצה.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'עכשיו הקצה בצבעי $piece למעלה: יישרו אותו ושלחו אותו פנימה כמו קודם.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'סובבו רק את השורה העליונה כך שה־⁦L⁩ הצהוב יצביע אחורה־שמאלה.';
+
+  @override
+  String get capYellowAimLine =>
+      'סובבו רק את השורה העליונה כך שהקו הצהוב יעבור משמאל לימין.';
+
+  @override
+  String get capYellowDot =>
+      'נקודה: רק המרכז הצהוב. סיבוב אחד הופך אותה ל־⁦L⁩.';
+
+  @override
+  String get capYellowL => 'צורת ⁦L⁩: הסיבוב הזה הופך אותה לקו.';
+
+  @override
+  String get capYellowLine => 'קו: עוד סיבוב אחד אחרון והצלב הצהוב מוכן!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'סובבו רק את השורה העליונה עד ששני קצוות תואמים, כמו הקצה בצבעי $piece על ה$center. שניים תואמים, יש!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'הקצוות שמאחור ומימין כבר תואמים: החלפת הקצוות מחליפה בין הקדמי לשמאלי.';
+
+  @override
+  String get capEdgesOpposite =>
+      'רק קצוות נגדיים תואמים. מחליפים פעם אחת מכאן, ואז שני קצוות שכנים יתאימו.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'הפינה בצבעי $piece כבר בבית. השאירו אותה בקדמי־ימני בזמן ששלוש האחרות זזות.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'אף פינה צהובה עוד לא בבית. סבב אחד מכאן מכניס אחת הביתה.';
+
+  @override
+  String capTwist(String piece) {
+    return 'טריגר למטה, פעמיים: הפינה בצבעי $piece מסתובבת צעד. חזרו בזוגות עד שהצהוב למעלה.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'ממשיכים! למטה נראה מבולגן עכשיו, זה מסתדר לבד עם הפינה האחרונה.';
+
+  @override
+  String get capTwistDone => 'הצהוב למעלה: הפינה הזו מוכנה!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'הקצה בצבעי $piece למטה אבל במקום הלא נכון. הרימו אותו למעלה, יישרו אותו מעל המרכז ה$center והורידו אותו.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'קצה במקום הלא נכון';
+
+  @override
+  String get stepCrossFlipped => 'קצה הפוך במקומו';
+
+  @override
+  String get stepCornersFacing => 'הלבן מולכם';
+
+  @override
+  String get stepCornersStuck => 'פינה תקועה למטה';
+
+  @override
+  String get stepMiddleStuck => 'קצה תקוע במקומו';
+
+  @override
+  String get stepYellowLine => 'מקרה: קו';
+
+  @override
+  String get stepYellowL => 'מקרה: צורת ⁦L⁩';
+
+  @override
+  String get stepYellowDot => 'מקרה: נקודה';
+
+  @override
+  String get stepEdgesAdjacent => 'שני שכנים תואמים';
+
+  @override
+  String get stepEdgesOpposite => 'קצוות נגדיים תואמים';
+
+  @override
+  String get stepCornersTwice => 'סבב פעמיים';
+
+  @override
+  String get stepCornersNoneHome => 'אף פינה לא בבית';
+
+  @override
+  String get stepTwistMore => 'פינה שצריכה ארבעה';
+
+  @override
+  String get stepTwoSuneTwice => 'שני ⁦Sune⁩';
+
+  @override
+  String get lessonChallengeTitle => 'אתגר על קובייה אמיתית';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'עכשיו ערבבו את הקובייה שלכם ופתרו עד שלב „$stage” 5 פעמים לפני השיעור הבא!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'קחו את הקובייה ונסו כל מהלך מהשיעור 5 פעמים, עד שהידיים יזכרו אותו בעל פה.';
+
+  @override
+  String get lessonReplay => 'לשיעור מההתחלה';
 }

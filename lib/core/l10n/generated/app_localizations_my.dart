@@ -3205,4 +3205,271 @@ class AppLocalizationsMy extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'အပေါ်: $top · ရှေ့: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'အပေါ်အလွှာ လှည့်';
+
+  @override
+  String get chunkCubeTurn => 'ကုဗတစ်ခုလုံး လှည့်';
+
+  @override
+  String get chunkRightTrigger => 'ညာလက် trigger';
+
+  @override
+  String get chunkLeftTrigger => 'ဘယ်လက် trigger';
+
+  @override
+  String get chunkDownTrigger => 'အောက် trigger';
+
+  @override
+  String get chunkTuckIn => 'ထိုးထည့်';
+
+  @override
+  String get chunkHalfTurn => 'နှစ်ကြိမ်လှည့်';
+
+  @override
+  String get chunkYellowCross => 'အဝါကြက်ခြေ လှုပ်ရှားမှု';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'အနား လဲ';
+
+  @override
+  String get chunkCornerCycle => 'ထောင့် လှည့်ပတ်';
+
+  @override
+  String get chunkEdgeRight => 'အနား ညာဘက်သို့';
+
+  @override
+  String get chunkEdgeLeft => 'အနား ဘယ်ဘက်သို့';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'အလယ် လဲ';
+
+  @override
+  String get chunkCenterBar => 'တန်း ရွှေ့သွင်း';
+
+  @override
+  String get chunkEdgePair => 'အနား တွဲ';
+
+  @override
+  String get chunkEdgeLast => 'နောက်ဆုံးအနား လှုပ်ရှားမှု';
+
+  @override
+  String get chunkParity => 'Parity ပြင်';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $count ကြိမ်တွင် $index';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'မြားပြသည့်အတိုင်း ကုဗတစ်ခုလုံးကို လှည့်ပါ။ အလွှာများ မပြောင်းပါ။';
+
+  @override
+  String get capTopTurn => 'နောက်လှုပ်ရှားမှုအတွက် အပေါ်အလွှာကိုသာ လှည့်ပါ။';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return '$piece အနား $center အလယ်၏ အပေါ်တည့်တည့် ရောက်သည်အထိ အပေါ်ကိုသာ လှည့်ပါ။';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return '$center ဘက်ကို နှစ်ကြိမ်လှည့်ပါ။ အနားသည် အဖြူအလယ်ဘေးသို့ ကျသွားမည်။';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'နေရာမှားနေသည်! $piece အနားကို အပေါ်တင်ရန် ထိုဘက်ကို နှစ်ကြိမ်လှည့်ပါ။';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return '$piece အနားကို အပေါ်တင်ပါ - ဘေး အပေါ်၊ အပေါ်လှည့်၊ ဘေး အောက်။';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return '$piece အနား ပြောင်းပြန်ဖြစ်နေသည်။ ထုတ်ရန် ရှေ့ကို တစ်ကြိမ်လှည့်ပါ။';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return '$piece ထောင့်သည် $a နှင့် $b ကြား ၎င်းနေရာအပေါ် ရောက်သည်အထိ အပေါ်ကိုသာ လှည့်ပါ။';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'ထိုးထည့်ပါ - ညာဘက် အပေါ်၊ အပေါ် ဖယ်၊ ညာဘက် အောက်။ အဖြူ အောက်ရောက်မည်။';
+
+  @override
+  String get capCornerRepeat =>
+      'trigger တူတူ ထပ်လုပ်ပါ - တစ်ခါစီ ထောင့် နည်းနည်းလှည့်သည်။ နေရာကို ရှေ့-ညာတွင် ထားပါ။';
+
+  @override
+  String capCornerPop(String piece) {
+    return '$piece ထောင့် ၎င်းနေရာတွင် ပိတ်မိနေသည်။ ပထမ trigger က အပေါ်သို့ ထုတ်ပေးသည်။';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'နောက်ဆုံး trigger - $piece ထောင့် အဖြူအောက်ဘက်ဖြင့် ဝင်သွားပြီ!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return '$piece အနား၏ ရှေ့အရောင်သည် $center အလယ်နှင့် ကိုက်သည်အထိ အပေါ်ကိုသာ လှည့်ပါ။';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'အပိုင်း ၁ - $piece အနားကို ဖယ်ပြီး နေရာ၏ ထောင့်ကို အပေါ်တင်ပါ။';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'အပိုင်း ၂ - ထောင့်ကို ပြန်ချလိုက်လျှင် အနားသည် $a-$b နေရာသို့ ဝင်သည်။';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return '$piece အနား ၎င်းနေရာတွင် ပိတ်မိနေသည်။ ထုတ်ရန် အပေါ်အနား တစ်ခုခုကို ထိုနေရာ ထည့်ပါ။';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'ယခု $piece အနား အပေါ်ရောက်ပြီ - ချိန်ပြီး ယခင်ကဲ့သို့ ထည့်ပါ။';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'အဝါ L သည် နောက်-ဘယ်ကို ညွှန်စေရန် အပေါ်ကိုသာ လှည့်ပါ။';
+
+  @override
+  String get capYellowAimLine =>
+      'အဝါမျဉ်းသည် ဘယ်မှ ညာသို့ ဖြစ်စေရန် အပေါ်ကိုသာ လှည့်ပါ။';
+
+  @override
+  String get capYellowDot => 'အစက် - အဝါအလယ်သာ။ တစ်ကြိမ်လုပ်လျှင် L ဖြစ်မည်။';
+
+  @override
+  String get capYellowL => 'L ပုံ - ဤတစ်ကြိမ်က မျဉ်းဖြစ်စေမည်။';
+
+  @override
+  String get capYellowLine =>
+      'မျဉ်း - နောက်ဆုံးတစ်ကြိမ်ဖြင့် အဝါကြက်ခြေ ပြီးပြီ!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'အနားနှစ်ခု ကိုက်သည်အထိ အပေါ်ကိုသာ လှည့်ပါ၊ $piece အနားနှင့် $center ကဲ့သို့။ နှစ်ခုကိုက်ပြီ၊ ကောင်းတယ်!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'နောက်နှင့် ညာအနားများ ကိုက်ပြီးသား - အနားလဲခြင်းက ရှေ့နှင့် ဘယ်ကို လဲပေးသည်။';
+
+  @override
+  String get capEdgesOpposite =>
+      'ဆန့်ကျင်ဘက်အနားများသာ ကိုက်သည်။ ဤနေရာမှ တစ်ကြိမ်လဲပါ၊ ထို့နောက် ကပ်လျက်နှစ်ခု ကိုက်မည်။';
+
+  @override
+  String capCornersHome(String piece) {
+    return '$piece ထောင့် နေရာမှန်ရောက်ပြီးသား။ ကျန်သုံးခု ရွေ့နေစဉ် ၎င်းကို ရှေ့-ညာတွင် ထားပါ။';
+  }
+
+  @override
+  String get capCornersNone =>
+      'နေရာမှန်ရောက်သော အဝါထောင့် မရှိသေးပါ။ ဤနေရာမှ တစ်ပတ်လှည့်လျှင် တစ်ခု ရောက်မည်။';
+
+  @override
+  String capTwist(String piece) {
+    return 'အောက် trigger နှစ်ကြိမ် - $piece ထောင့် တစ်ဆင့် လှည့်သည်။ အဝါ အပေါ်ရောက်သည်အထိ နှစ်ကြိမ်စီ ထပ်လုပ်ပါ။';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'ဆက်လုပ်ပါ! အောက်ပိုင်း ရှုပ်နေသလို ထင်ရသော်လည်း နောက်ဆုံးထောင့်တွင် အလိုလို ပြန်မှန်မည်။';
+
+  @override
+  String get capTwistDone => 'အဝါ အပေါ်ရောက်ပြီ - ဤထောင့် ပြီးပြီ!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return '$piece အနား အောက်တွင်ရှိသော်လည်း နေရာမှားနေသည်။ အပေါ်တင်၊ $center အလယ်အပေါ် ချိန်ပြီး ပြန်ချပါ။';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'နေရာမှား အနား';
+
+  @override
+  String get stepCrossFlipped => 'နေရာတွင် ပြောင်းပြန် အနား';
+
+  @override
+  String get stepCornersFacing => 'အဖြူ သင့်ဘက်မူ';
+
+  @override
+  String get stepCornersStuck => 'အောက်တွင် ပိတ်မိ ထောင့်';
+
+  @override
+  String get stepMiddleStuck => 'နေရာတွင် ပိတ်မိ အနား';
+
+  @override
+  String get stepYellowLine => 'အခြေအနေ - မျဉ်း';
+
+  @override
+  String get stepYellowL => 'အခြေအနေ - L ပုံ';
+
+  @override
+  String get stepYellowDot => 'အခြေအနေ - အစက်';
+
+  @override
+  String get stepEdgesAdjacent => 'ကပ်လျက် နှစ်ခု ကိုက်';
+
+  @override
+  String get stepEdgesOpposite => 'ဆန့်ကျင်ဘက် ကိုက်';
+
+  @override
+  String get stepCornersTwice => 'နှစ်ပတ် လှည့်';
+
+  @override
+  String get stepCornersNoneHome => 'နေရာမှန် ထောင့် မရှိ';
+
+  @override
+  String get stepTwistMore => 'လေးကြိမ် လိုသော ထောင့်';
+
+  @override
+  String get stepTwoSuneTwice => 'Sune နှစ်ကြိမ်';
+
+  @override
+  String get lessonChallengeTitle => 'တကယ့်ကုဗ စိန်ခေါ်မှု';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'ကိုယ့်ကုဗကို ရှုပ်ပြီး နောက်သင်ခန်းစာမတိုင်မီ “$stage” အထိ ၅ ကြိမ် ဖြေရှင်းပါ!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'ကုဗကို ကိုင်ပြီး ဤသင်ခန်းစာမှ လှုပ်ရှားမှုတိုင်းကို လက်က အလွတ်ရသည်အထိ ၅ ကြိမ်စီ လုပ်ကြည့်ပါ။';
+
+  @override
+  String get lessonReplay => 'သင်ခန်းစာ ပြန်လုပ်';
 }

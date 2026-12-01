@@ -3205,4 +3205,273 @@ class AppLocalizationsFil extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Itaas: $top · Harap: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Ikot ng itaas';
+
+  @override
+  String get chunkCubeTurn => 'Ikot ng buong cube';
+
+  @override
+  String get chunkRightTrigger => 'Right trigger';
+
+  @override
+  String get chunkLeftTrigger => 'Left trigger';
+
+  @override
+  String get chunkDownTrigger => 'Down trigger';
+
+  @override
+  String get chunkTuckIn => 'Ipasok';
+
+  @override
+  String get chunkHalfTurn => 'Dobleng ikot';
+
+  @override
+  String get chunkYellowCross => 'Galaw ng dilaw na krus';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Palit ng edge';
+
+  @override
+  String get chunkCornerCycle => 'Ikot ng mga kanto';
+
+  @override
+  String get chunkEdgeRight => 'Edge pakanan';
+
+  @override
+  String get chunkEdgeLeft => 'Edge pakaliwa';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Palit ng center';
+
+  @override
+  String get chunkCenterBar => 'Idulas ang bar';
+
+  @override
+  String get chunkEdgePair => 'Pagpares ng edge';
+
+  @override
+  String get chunkEdgeLast => 'Galaw ng huling edge';
+
+  @override
+  String get chunkParity => 'Ayos ng parity';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index sa $count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Paikutin ang buong cube ayon sa arrow: hindi nagbabago ang mga layer.';
+
+  @override
+  String get capTopTurn =>
+      'Paikutin lang ang itaas na layer para ihanda ang susunod na galaw.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'Paikutin lang ang itaas hanggang nasa mismong ibabaw ng $center na center ang edge na $piece.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return 'Paikutin nang dalawang beses ang $center na gilid: bababa ang edge sa tabi ng puting center.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Maling puwesto! Paikutin nang dalawang beses ang gilid na iyon para iakyat ang edge na $piece.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return 'Iakyat ang edge na $piece: gilid pataas, ikot sa itaas, gilid pababa.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return 'Baligtad ang edge na $piece. Paikutin nang isang beses ang harap para alisin ito.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'Paikutin lang ang itaas hanggang nasa ibabaw ng puwesto nito ang kanto na $piece, sa pagitan ng $a at $b.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Ipasok: kanang gilid pataas, itaas palayo, kanang gilid pababa. Mapupunta sa ilalim ang puti.';
+
+  @override
+  String get capCornerRepeat =>
+      'Parehong trigger ulit: bawat isa ay umiikot nang kaunti sa kanto. Panatilihin ang puwesto sa harap-kanan.';
+
+  @override
+  String capCornerPop(String piece) {
+    return 'Naipit ang kanto na $piece sa puwesto nito. Inaakyat ito ng unang trigger na ito.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Huling trigger: papasok ang kanto na $piece nang nakababa ang puti!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'Paikutin lang ang itaas hanggang tumugma ang kulay sa harap ng edge na $piece sa $center na center.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'Bahagi 1: ilayo ang edge na $piece at iakyat ang kanto ng puwesto.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'Bahagi 2: ibalik pababa ang kanto, at papasok ang edge sa puwestong $a-$b.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return 'Naipit ang edge na $piece sa puwesto nito. Magpasok doon ng kahit anong edge mula sa itaas para itulak ito palabas.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'Nasa itaas na ang edge na $piece: ihanay ito at ipasok tulad ng dati.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Paikutin lang ang itaas para tumuro sa likod-kaliwa ang dilaw na L.';
+
+  @override
+  String get capYellowAimLine =>
+      'Paikutin lang ang itaas para mula kaliwa pakanan ang dilaw na linya.';
+
+  @override
+  String get capYellowDot =>
+      'Tuldok: ang dilaw na center lang. Magiging L ito sa isang ikot.';
+
+  @override
+  String get capYellowL => 'Hugis L: magiging linya ito sa ikot na ito.';
+
+  @override
+  String get capYellowLine =>
+      'Linya: isang huling ikot at tapos na ang dilaw na krus!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'Paikutin lang ang itaas hanggang may dalawang edge na tugma, tulad ng edge na $piece sa $center. Dalawa na ang tugma, yehey!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Tugma na ang edge sa likod at sa kanan: pinagpapalit ng edge swap ang nasa harap at kaliwa.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Magkatapat na edge lang ang tugma. Mag-swap nang isang beses dito, saka magtutugma ang dalawang magkatabi.';
+
+  @override
+  String capCornersHome(String piece) {
+    return 'Nasa puwesto na ang kanto na $piece. Panatilihin ito sa harap-kanan habang gumagalaw ang tatlo pa.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Wala pang dilaw na kanto sa puwesto. Isang ikot mula rito ay maglalagay ng isa.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Down trigger, dalawang beses: iikot nang isang hakbang ang kanto na $piece. Ulitin nang tigdalawa hanggang nasa itaas ang dilaw.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Tuloy lang! Mukhang magulo ang ilalim ngayon; aayos ito nang kusa sa huling kanto.';
+
+  @override
+  String get capTwistDone => 'Nasa itaas ang dilaw: tapos na ang kantong ito!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return 'Nasa ibaba ang edge na $piece pero nasa maling puwesto. Iakyat ito, ihanay sa ibabaw ng $center na center, saka ibaba.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Edge sa maling puwesto';
+
+  @override
+  String get stepCrossFlipped => 'Edge na baligtad sa puwesto';
+
+  @override
+  String get stepCornersFacing => 'Nakaharap sa iyo ang puti';
+
+  @override
+  String get stepCornersStuck => 'Kantong naipit sa ibaba';
+
+  @override
+  String get stepMiddleStuck => 'Edge na naipit sa puwesto';
+
+  @override
+  String get stepYellowLine => 'Kaso: linya';
+
+  @override
+  String get stepYellowL => 'Kaso: hugis L';
+
+  @override
+  String get stepYellowDot => 'Kaso: tuldok';
+
+  @override
+  String get stepEdgesAdjacent => 'Tugma ang dalawang magkatabi';
+
+  @override
+  String get stepEdgesOpposite => 'Tugma ang magkatapat';
+
+  @override
+  String get stepCornersTwice => 'Dalawang ikot';
+
+  @override
+  String get stepCornersNoneHome => 'Wala pang kanto sa puwesto';
+
+  @override
+  String get stepTwistMore => 'Kantong kailangan ng apat';
+
+  @override
+  String get stepTwoSuneTwice => 'Dalawang Sune';
+
+  @override
+  String get lessonChallengeTitle => 'Hamon sa totoong cube';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Guluhin ang sarili mong cube at lutasin hanggang “$stage” nang 5 beses bago ang susunod na aralin!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Kunin ang cube mo at subukan ang bawat galaw sa araling ito nang 5 beses, hanggang kabisado na ng mga kamay mo.';
+
+  @override
+  String get lessonReplay => 'Ulitin ang aralin';
 }

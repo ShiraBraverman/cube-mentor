@@ -3209,4 +3209,271 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'ऊपर: $top · सामने: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'ऊपरी परत घुमाएँ';
+
+  @override
+  String get chunkCubeTurn => 'पूरा क्यूब घुमाएँ';
+
+  @override
+  String get chunkRightTrigger => 'दायाँ ट्रिगर';
+
+  @override
+  String get chunkLeftTrigger => 'बायाँ ट्रिगर';
+
+  @override
+  String get chunkDownTrigger => 'नीचे वाला ट्रिगर';
+
+  @override
+  String get chunkTuckIn => 'अंदर डालें';
+
+  @override
+  String get chunkHalfTurn => 'दोहरा घुमाव';
+
+  @override
+  String get chunkYellowCross => 'पीले क्रॉस की चाल';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'एज बदलें';
+
+  @override
+  String get chunkCornerCycle => 'कोनों का चक्र';
+
+  @override
+  String get chunkEdgeRight => 'एज दाईं ओर';
+
+  @override
+  String get chunkEdgeLeft => 'एज बाईं ओर';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'सेंटर बदलें';
+
+  @override
+  String get chunkCenterBar => 'पट्टी खिसकाएँ';
+
+  @override
+  String get chunkEdgePair => 'एज जोड़ना';
+
+  @override
+  String get chunkEdgeLast => 'आखिरी एज की चाल';
+
+  @override
+  String get chunkParity => 'पैरिटी ठीक करें';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $count में से $index';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'तीर के अनुसार पूरा क्यूब घुमाएँ: परतें वैसी ही रहती हैं।';
+
+  @override
+  String get capTopTurn => 'अगली चाल की तैयारी के लिए सिर्फ ऊपरी परत घुमाएँ।';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return 'सिर्फ ऊपरी परत घुमाएँ जब तक $piece एज $center सेंटर के ठीक ऊपर न आ जाए।';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return '$center साइड को दो बार घुमाएँ: एज सफ़ेद सेंटर के पास नीचे आ जाता है।';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'गलत जगह! $piece एज को ऊपर लाने के लिए उस साइड को दो बार घुमाएँ।';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return '$piece एज को ऊपर लाएँ: साइड ऊपर, ऊपरी परत घुमाएँ, साइड वापस नीचे।';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return '$piece एज उल्टा है। उसे बाहर निकालने के लिए सामने वाला हिस्सा एक बार घुमाएँ।';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return 'सिर्फ ऊपरी परत घुमाएँ जब तक $piece कोना अपनी जगह के ऊपर, $a और $b के बीच न आ जाए।';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'अंदर डालें: दायाँ हिस्सा ऊपर, ऊपरी परत हटाएँ, दायाँ हिस्सा नीचे। सफ़ेद नीचे पहुँच जाता है।';
+
+  @override
+  String get capCornerRepeat =>
+      'फिर वही ट्रिगर: हर बार कोना थोड़ा घूमता है। जगह को सामने-दाएँ रखें।';
+
+  @override
+  String capCornerPop(String piece) {
+    return '$piece कोना अपनी जगह में फँसा है। यह पहला ट्रिगर उसे ऊपर निकालता है।';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'आखिरी ट्रिगर: $piece कोना सफ़ेद नीचे करके अंदर चला जाता है!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return 'सिर्फ ऊपरी परत घुमाएँ जब तक $piece एज का सामने वाला रंग $center सेंटर से न मिल जाए।';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return 'भाग 1: $piece एज को हटाएँ और जगह का कोना ऊपर लाएँ।';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return 'भाग 2: कोने को वापस नीचे लाएँ, और एज $a-$b वाली जगह में चला जाता है।';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return '$piece एज अपनी जगह में फँसा है। उसे बाहर धकेलने के लिए ऊपर का कोई भी एज वहाँ डालें।';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return 'अब $piece एज ऊपर है: उसे सीध में लाएँ और पहले की तरह अंदर डालें।';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'सिर्फ ऊपरी परत घुमाएँ ताकि पीला L पीछे-बाएँ की ओर इशारा करे।';
+
+  @override
+  String get capYellowAimLine =>
+      'सिर्फ ऊपरी परत घुमाएँ ताकि पीली रेखा बाएँ से दाएँ जाए।';
+
+  @override
+  String get capYellowDot =>
+      'बिंदु: सिर्फ पीला सेंटर। एक बार में यह L बन जाता है।';
+
+  @override
+  String get capYellowL => 'L आकार: इस बार यह रेखा बन जाता है।';
+
+  @override
+  String get capYellowLine => 'रेखा: एक आखिरी बार और पीला क्रॉस तैयार!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'सिर्फ ऊपरी परत घुमाएँ जब तक दो एज न मिल जाएँ, जैसे $piece एज $center पर। दो मिल गए, वाह!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'पीछे और दाईं ओर के एज पहले से मिले हुए हैं: एज बदलना सामने और बाएँ वाले को आपस में बदलता है।';
+
+  @override
+  String get capEdgesOpposite =>
+      'सिर्फ आमने-सामने के एज मिले हैं। यहाँ से एक बार बदलें, फिर दो पड़ोसी मिल जाएँगे।';
+
+  @override
+  String capCornersHome(String piece) {
+    return '$piece कोना पहले से सही जगह पर है। बाकी तीन घूमें, तब तक इसे सामने-दाएँ रखें।';
+  }
+
+  @override
+  String get capCornersNone =>
+      'अभी कोई पीला कोना सही जगह पर नहीं है। यहाँ से एक चक्र एक को सही जगह ले आता है।';
+
+  @override
+  String capTwist(String piece) {
+    return 'नीचे वाला ट्रिगर, दो बार: $piece कोना एक कदम घूमता है। जोड़ों में दोहराएँ जब तक पीला ऊपर न आ जाए।';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'चलते रहें! नीचे अभी बिखरा दिखता है; आखिरी कोने के साथ अपने आप ठीक हो जाएगा।';
+
+  @override
+  String get capTwistDone => 'पीला ऊपर: यह कोना पूरा!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return '$piece एज नीचे है पर गलत जगह पर। उसे ऊपर लाएँ, $center सेंटर के ऊपर सीध में करें और नीचे लाएँ।';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'गलत जगह पर एज';
+
+  @override
+  String get stepCrossFlipped => 'अपनी जगह पर उल्टा एज';
+
+  @override
+  String get stepCornersFacing => 'सफ़ेद आपकी ओर';
+
+  @override
+  String get stepCornersStuck => 'नीचे फँसा कोना';
+
+  @override
+  String get stepMiddleStuck => 'जगह में फँसा एज';
+
+  @override
+  String get stepYellowLine => 'केस: रेखा';
+
+  @override
+  String get stepYellowL => 'केस: L आकार';
+
+  @override
+  String get stepYellowDot => 'केस: बिंदु';
+
+  @override
+  String get stepEdgesAdjacent => 'दो पड़ोसी मिलते हैं';
+
+  @override
+  String get stepEdgesOpposite => 'आमने-सामने वाले मिलते हैं';
+
+  @override
+  String get stepCornersTwice => 'दो बार चक्र';
+
+  @override
+  String get stepCornersNoneHome => 'कोई कोना सही जगह नहीं';
+
+  @override
+  String get stepTwistMore => 'चार बार वाला कोना';
+
+  @override
+  String get stepTwoSuneTwice => 'दो बार Sune';
+
+  @override
+  String get lessonChallengeTitle => 'असली क्यूब चुनौती';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'अपना क्यूब मिलाएँ और अगले पाठ से पहले “$stage” तक 5 बार हल करें!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'अपना क्यूब उठाएँ और इस पाठ की हर चाल 5 बार करें, जब तक हाथ उसे याद न कर लें।';
+
+  @override
+  String get lessonReplay => 'पाठ फिर से';
 }

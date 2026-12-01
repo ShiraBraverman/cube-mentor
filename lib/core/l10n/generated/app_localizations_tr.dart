@@ -3185,4 +3185,272 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String holdPill(String top, String front) {
+    return 'Üst: $top · Ön: $front';
+  }
+
+  @override
+  String get chunkTopTurn => 'Üstü çevir';
+
+  @override
+  String get chunkCubeTurn => 'Tüm küpü çevir';
+
+  @override
+  String get chunkRightTrigger => 'Sağ tetik';
+
+  @override
+  String get chunkLeftTrigger => 'Sol tetik';
+
+  @override
+  String get chunkDownTrigger => 'Alt tetik';
+
+  @override
+  String get chunkTuckIn => 'İçeri yerleştir';
+
+  @override
+  String get chunkHalfTurn => 'Çift çevirme';
+
+  @override
+  String get chunkYellowCross => 'Sarı artı hamlesi';
+
+  @override
+  String get chunkSune => 'Sune';
+
+  @override
+  String get chunkEdgeSwap => 'Kenar değişimi';
+
+  @override
+  String get chunkCornerCycle => 'Köşe döngüsü';
+
+  @override
+  String get chunkEdgeRight => 'Kenar sağa';
+
+  @override
+  String get chunkEdgeLeft => 'Kenar sola';
+
+  @override
+  String get chunkTPerm => 'T-perm';
+
+  @override
+  String get chunkUPerm => 'U-perm';
+
+  @override
+  String get chunkYPerm => 'Y-perm';
+
+  @override
+  String get chunkCenterCycle => 'Merkez değişimi';
+
+  @override
+  String get chunkCenterBar => 'Çubuğu kaydır';
+
+  @override
+  String get chunkEdgePair => 'Kenar eşleme';
+
+  @override
+  String get chunkEdgeLast => 'Son kenarlar hamlesi';
+
+  @override
+  String get chunkParity => 'Parite düzeltmesi';
+
+  @override
+  String chunkRepeat(String name, int index, int count) {
+    return '$name · $index/$count';
+  }
+
+  @override
+  String get capCubeTurn =>
+      'Tüm küpü okun gösterdiği gibi çevir: katmanlar olduğu gibi kalır.';
+
+  @override
+  String get capTopTurn =>
+      'Sonraki hamleye hazırlanmak için yalnızca üst katmanı çevir.';
+
+  @override
+  String capCrossLineUp(String piece, String center) {
+    return '$piece kenarı $center merkezin tam üstüne gelene kadar yalnızca üstü çevir.';
+  }
+
+  @override
+  String capCrossDrop(String center) {
+    return '$center tarafı iki kez çevir: kenar beyaz merkezin yanına iner.';
+  }
+
+  @override
+  String capCrossLift(String piece) {
+    return 'Yanlış yer! $piece kenarını yukarı çıkarmak için o tarafı iki kez çevir.';
+  }
+
+  @override
+  String capCrossOutOfMiddle(String piece) {
+    return '$piece kenarını yukarı çıkar: taraf yukarı, üst döner, taraf aşağı.';
+  }
+
+  @override
+  String capCrossPopFlipped(String piece) {
+    return '$piece kenarı ters duruyor. Çıkarmak için önü bir kez çevir.';
+  }
+
+  @override
+  String capCornerLineUp(String piece, String a, String b) {
+    return '$piece köşe, $a ile $b arasındaki yerinin üstüne gelene kadar yalnızca üstü çevir.';
+  }
+
+  @override
+  String get capCornerTuck =>
+      'Yerleştir: sağ taraf yukarı, üst kenara, sağ taraf aşağı. Beyaz alta gelir.';
+
+  @override
+  String get capCornerRepeat =>
+      'Yine aynı tetik: her biri köşeyi biraz çevirir. Yeri sağ önde tut.';
+
+  @override
+  String capCornerPop(String piece) {
+    return '$piece köşe yerinde sıkışmış. Bu ilk tetik onu yukarı çıkarır.';
+  }
+
+  @override
+  String capCornerLast(String piece) {
+    return 'Son tetik: $piece köşe beyazı aşağıda olacak şekilde yerine girer!';
+  }
+
+  @override
+  String capMiddleLineUp(String piece, String center) {
+    return '$piece kenarının ön rengi $center merkezle eşleşene kadar yalnızca üstü çevir.';
+  }
+
+  @override
+  String capMiddleHalf1(String piece) {
+    return '1. bölüm: $piece kenarını uzaklaştır ve yerin köşesini yukarı kaldır.';
+  }
+
+  @override
+  String capMiddleHalf2(String a, String b) {
+    return '2. bölüm: köşeyi geri indir; kenar $a-$b yerine girer.';
+  }
+
+  @override
+  String capMiddlePopOut(String piece) {
+    return '$piece kenarı yerinde sıkışmış. Dışarı itmek için oraya üstten herhangi bir kenar gönder.';
+  }
+
+  @override
+  String capMiddleAgain(String piece) {
+    return '$piece kenarı şimdi üstte: hizala ve önceki gibi yerleştir.';
+  }
+
+  @override
+  String get capYellowAimL =>
+      'Sarı L sol arkayı gösterene kadar yalnızca üstü çevir.';
+
+  @override
+  String get capYellowAimLine =>
+      'Sarı çizgi soldan sağa uzanana kadar yalnızca üstü çevir.';
+
+  @override
+  String get capYellowDot =>
+      'Nokta: yalnızca sarı merkez. Bir tur onu L yapar.';
+
+  @override
+  String get capYellowL => 'L şekli: bu tur onu çizgiye çevirir.';
+
+  @override
+  String get capYellowLine => 'Çizgi: son bir tur daha ve sarı artı hazır!';
+
+  @override
+  String capEdgesTwoMatch(String piece, String center) {
+    return 'İki kenar eşleşene kadar yalnızca üstü çevir, $piece kenarının $center ile eşleşmesi gibi. İkisi eşleşti, harika!';
+  }
+
+  @override
+  String get capEdgesSwap =>
+      'Arka ve sağ kenarlar zaten eşleşiyor: kenar değişimi öndekiyle soldakini değiştirir.';
+
+  @override
+  String get capEdgesOpposite =>
+      'Yalnızca karşılıklı kenarlar eşleşiyor. Buradan bir kez değiştir, sonra iki komşu eşleşir.';
+
+  @override
+  String capCornersHome(String piece) {
+    return '$piece köşe zaten yerinde. Diğer üçü dolaşırken onu sağ önde tut.';
+  }
+
+  @override
+  String get capCornersNone =>
+      'Henüz hiçbir sarı köşe yerinde değil. Buradan bir döngü birini yerine koyar.';
+
+  @override
+  String capTwist(String piece) {
+    return 'Alt tetik, iki kez: $piece köşe bir adım döner. Sarı üste gelene kadar çiftler hâlinde tekrarla.';
+  }
+
+  @override
+  String get capTwistKeepGoing =>
+      'Devam! Alt şimdi karışık görünüyor; son köşeyle kendiliğinden düzelir.';
+
+  @override
+  String get capTwistDone => 'Sarı üstte: bu köşe tamam!';
+
+  @override
+  String cueCrossWrongSlot(String piece, String center) {
+    return '$piece kenarı altta ama yanlış yerde. Onu yukarı çıkar, $center merkezin üstüne hizala ve indir.';
+  }
+
+  @override
+  String get stepCrossWrongSlot => 'Yanlış yerdeki kenar';
+
+  @override
+  String get stepCrossFlipped => 'Yerinde ters duran kenar';
+
+  @override
+  String get stepCornersFacing => 'Beyaz sana bakıyor';
+
+  @override
+  String get stepCornersStuck => 'Altta sıkışan köşe';
+
+  @override
+  String get stepMiddleStuck => 'Yerinde sıkışan kenar';
+
+  @override
+  String get stepYellowLine => 'Durum: çizgi';
+
+  @override
+  String get stepYellowL => 'Durum: L şekli';
+
+  @override
+  String get stepYellowDot => 'Durum: nokta';
+
+  @override
+  String get stepEdgesAdjacent => 'İki komşu eşleşiyor';
+
+  @override
+  String get stepEdgesOpposite => 'Karşılıklılar eşleşiyor';
+
+  @override
+  String get stepCornersTwice => 'İki kez döngü';
+
+  @override
+  String get stepCornersNoneHome => 'Hiçbir köşe yerinde değil';
+
+  @override
+  String get stepTwistMore => 'Dört isteyen köşe';
+
+  @override
+  String get stepTwoSuneTwice => 'İki Sune';
+
+  @override
+  String get lessonChallengeTitle => 'Gerçek küp görevi';
+
+  @override
+  String lessonChallenge(String stage) {
+    return 'Kendi küpünü karıştır ve sonraki dersten önce “$stage” aşamasına kadar 5 kez çöz!';
+  }
+
+  @override
+  String get lessonChallengeIntro =>
+      'Küpünü al ve bu dersteki her hamleyi elin ezberleyene kadar 5 kez dene.';
+
+  @override
+  String get lessonReplay => 'Dersi tekrarla';
 }
