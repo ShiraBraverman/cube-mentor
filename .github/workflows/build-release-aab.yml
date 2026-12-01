@@ -55,6 +55,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          # Reuse Gradle downloads between runs: fewer requests to Maven
+          # Central, which rate-limits (HTTP 429) fresh runners.
+          cache: gradle
 
       # The runner image ships the Android SDK (ANDROID_HOME) with
       # cmdline-tools; add NDK r28, CMake and the API 36 platform to it.
