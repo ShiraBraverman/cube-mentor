@@ -621,20 +621,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => 'تابع التعلّم';
-
-  @override
-  String get startLearning => 'ابدأ التعلّم';
-
-  @override
-  String lessonOf(int index, int total) {
-    return 'الدرس $index من $total';
-  }
-
-  @override
-  String get academyAllDone => 'اكتملت كل الدروس!';
-
-  @override
   String get academyTitle => 'الأكاديمية';
 
   @override

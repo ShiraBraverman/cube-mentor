@@ -613,20 +613,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => 'Lanjutkan belajar';
-
-  @override
-  String get startLearning => 'Mulai belajar';
-
-  @override
-  String lessonOf(int index, int total) {
-    return 'Pelajaran $index dari $total';
-  }
-
-  @override
-  String get academyAllDone => 'Semua pelajaran selesai!';
-
-  @override
   String get academyTitle => 'Akademi';
 
   @override

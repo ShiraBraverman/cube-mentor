@@ -13,6 +13,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/glass.dart';
 import '../../../core/theme/sticker_palette.dart';
 import '../../../shared/widgets/game_glyphs.dart';
+import '../../../shared/widgets/info_button.dart';
 import '../model/cube_session.dart';
 import '../../../core/l10n/crown_words.dart';
 import '../../academy/widgets/lesson_intro.dart';
@@ -53,6 +54,10 @@ class SolveBanner extends ConsumerStatefulWidget {
 
 class _SolveBannerState extends ConsumerState<SolveBanner> {
   bool _expanded = true;
+
+  /// How to make a move (swipe or tap Next) is open behind the "?". The
+  /// first step always shows it, so newcomers learn the gesture once.
+  bool _howTo = false;
 
   @override
   Widget build(BuildContext context) {
@@ -345,21 +350,37 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
           StageProgressBar(value: stageProgress),
         ],
         const SizedBox(height: 2),
-        Text(
-          solveExplanation(
-            l10n,
-            step,
-            scheme: StickerPalette.schemeOf(context),
-          ),
-          key: const ValueKey('solve-explanation'),
-          style: compact ? textTheme.bodySmall : textTheme.bodyMedium,
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(top: AppSpace.xs),
+                child: Text(
+                  solveExplanation(
+                    l10n,
+                    step,
+                    scheme: StickerPalette.schemeOf(context),
+                  ),
+                  key: const ValueKey('solve-explanation'),
+                  style: compact ? textTheme.bodySmall : textTheme.bodyMedium,
+                ),
+              ),
+            ),
+            if (index > 0)
+              InfoToggleButton(
+                key: const ValueKey('solve-howto-info'),
+                open: _howTo,
+                onTap: () => setState(() => _howTo = !_howTo),
+              ),
+          ],
         ),
-        const SizedBox(height: 2),
         if (session.stepHint case final hint?)
           StepHintText(hint: hint)
-        else
+        else if (index == 0 || _howTo)
           Text(
             wholeCube ? l10n.guideRotateHint : l10n.guideSwipeHint,
+            key: const ValueKey('solve-howto'),
             style: secondary,
           ),
       ],

@@ -1,7 +1,9 @@
 name: Deploy UX board
 
-# Publishes docs/ (the UX screen map and its screenshots) to GitHub Pages:
-# https://shirabraverman.github.io/cube-mentor/
+# Publishes docs/ to GitHub Pages: the product landing page and llms.txt at
+# https://shirabraverman.github.io/cube-mentor/ and the internal UX screen
+# map (with its screenshots) at
+# https://shirabraverman.github.io/cube-mentor/board/
 on:
   push:
     branches: [main]
@@ -32,7 +34,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check board links
+      - name: Check landing page and board links
         run: python3 tool/update_ux_board.py --check
 
       # Needs Settings -> Pages -> Source: "GitHub Actions" (set once).

@@ -241,14 +241,16 @@ void main() {
       await _advance(tester, 12);
       await _openCard(tester, 'academy');
       expect(find.byType(AcademyScreen), findsOneWidget);
-      final hero = tester.getRect(
-        find.byKey(const ValueKey('continue-learning')),
-      );
+      // A slim progress line on top, the lessons right below it.
+      expect(find.byKey(const ValueKey('continue-learning')), findsNothing);
       final progress = tester.getRect(
         find.byKey(const ValueKey('academy-progress')),
       );
-      expect(hero.top, lessThan(progress.top), reason: 'hero on top');
-      expect(find.text('Continue learning'), findsOneWidget);
+      expect(progress.height, lessThan(56), reason: 'one slim line');
+      final first = tester.getRect(
+        find.byKey(const ValueKey('lesson-twoFirst')),
+      );
+      expect(first.top - progress.bottom, lessThan(200));
       bool selected(String key) =>
           tester.widget<ChoiceChip>(find.byKey(ValueKey(key))).selected;
       expect(selected('academy-size-2'), isTrue);

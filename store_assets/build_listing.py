@@ -1,9 +1,15 @@
-"""Checks the Play limits of store_assets/listing_data.py and writes
-store_assets/PLAY_STORE_LISTING.md.
+"""Checks store_assets/listing_data.py (the single source of truth for the
+Play listing text) and writes store_assets/PLAY_STORE_LISTING.md.
+
+Checks: the Play limits (title <= 30, short <= 80, full <= 4000
+characters), one listing per app locale, no emoji, no third-party
+trademark, no "optimal" claim for the 3x3 (English copy) and the expanded length of
+the priority listings.
 
 Run from the repository root:  python store_assets/build_listing.py
 """
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +19,10 @@ LIMITS = {'title': 30, 'short': 80, 'full': 4000}
 APP_LOCALES = {'en', 'he', 'es', 'pt', 'pt_BR', 'id', 'hi', 'fil', 'ar', 'fr',
                'de', 'ru', 'pl', 'tr', 'ja', 'ko', 'zh', 'zh_TW', 'vi', 'my',
                'bn', 'tt'}
+# Play listings with the full ASO copy (app locale codes).
+PRIORITY = {'en', 'he', 'es', 'pt_BR', 'id', 'hi', 'ru', 'ar'}
+EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u23E9-\u23FA\uFE0F]')
+TRADEMARKS = re.compile(r"rubik|רוביק|روبيك|рубик", re.I)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                    'PLAY_STORE_LISTING.md')
 
@@ -27,6 +37,15 @@ def main():
             n = len(l[field])
             if n > limit:
                 errors.append(f"{l['app']} {field}: {n} > {limit}")
+            if EMOJI.search(l[field]):
+                errors.append(f"{l['app']} {field}: contains an emoji")
+            if TRADEMARKS.search(l[field]):
+                errors.append(f"{l['app']} {field}: third-party trademark")
+        if re.search(r'\boptimal', l['full'], re.I) and l['app'] == 'en':
+            errors.append('en full: do not call the 3x3 solver optimal')
+        if l['app'] in PRIORITY and not 2600 <= len(l['full']) <= 3600:
+            errors.append(f"{l['app']} full: {len(l['full'])} characters, "
+                          'expected about 2,800-3,500 for a priority listing')
     if errors:
         sys.exit('\n'.join(errors))
 
@@ -37,7 +56,9 @@ def main():
            'presence > Main store listing > (language).', '',
            'Limits: app name <= 30, short description <= 80, full description',
            '<= 4,000 characters; the counts below are checked on every build.', '',
-           '**Policy notes.** No third-party trademarks in the metadata; the',
+           'Keyword-first titles; priority listings (en-US, iw-IL, es-ES, pt-BR,',
+           'id, hi-IN, ru-RU, ar) carry the full ASO copy.', '',
+           '**Policy notes.** No third-party trademarks or emoji in the metadata; the',
            'Daily Challenge is personal (streak and best time kept on the',
            'device, no leaderboard, nicknames or sign-in), so the Data safety',
            'form declares no nickname or app user ID. Tatar has no Play listing',
@@ -46,7 +67,11 @@ def main():
            '| Asset | File | Size |', '|---|---|---|',
            '| Hi-res icon | `store_assets/PLAY_ICON_512.png` | 512 x 512 |',
            '| Feature graphic | `store_assets/FEATURE_GRAPHIC.png` | 1024 x 500 |',
-           '| Phone screenshots | `python store_assets/frame_screenshots.py --in <raw> --out <framed> --locale <code>` | 1080 x 1920 |',
+           '| Phone screenshots (en, he) | `python store_assets/generate_play_assets.py` | 1080 x 1920 |',
+           '| Phone screenshots (other languages) | `python store_assets/frame_screenshots.py --in <raw> --out <framed> --locale <code>` | 1080 x 1920 |',
+           '', 'Screenshot order: 1. the 3D solver with arrows and the live move',
+           'counter, 2. the "Solved in N moves!" result, 3. the camera scanner,',
+           '4. the Academy and the speed timer, 5. the pattern library.',
            '', 'Regenerate the icon and feature graphic with',
            '`python tool/generate_app_icon.py` and',
            '`python tool/generate_feature_graphic.py`.', '',

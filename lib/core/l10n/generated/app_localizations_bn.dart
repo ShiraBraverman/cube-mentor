@@ -612,20 +612,6 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => 'শেখা চালিয়ে যান';
-
-  @override
-  String get startLearning => 'শেখা শুরু করুন';
-
-  @override
-  String lessonOf(int index, int total) {
-    return 'পাঠ $index / $total';
-  }
-
-  @override
-  String get academyAllDone => 'সব পাঠ শেষ!';
-
-  @override
   String get academyTitle => 'অ্যাকাডেমি';
 
   @override

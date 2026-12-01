@@ -464,16 +464,19 @@ void main() {
         scroll: false,
       );
       expect(find.byKey(const ValueKey('practice-banner')), findsOneWidget);
-      // The timer with a recorded solve: stat captions, the +2 / DNF /
-      // Delete captions, and the inspection intro.
+      // The timer with a recorded solve: its stats, the open legend and
+      // the inspection intro.
       await prefs.setString(
         'timer_history_3',
         '[{"ms":12345,"s":"","at":0,"p":0}]',
       );
       await prefs.setBool('timer_inspection', true);
       await show(const TimerScreen(size: 3));
-      expect(find.byKey(const ValueKey('timer-dnf-caption')), findsOneWidget);
-      expect(find.byKey(const ValueKey('timer-stat-ao5-sub')), findsOneWidget);
+      // The stats legend (single, averages, +2, DNF) behind the "?".
+      await tester.tap(find.byKey(const ValueKey('timer-stats-info')));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('timer-stats-legend')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'timer legend');
       // The 15-second countdown after a tap.
       await tester.tap(find.byKey(const ValueKey('timer-pad')));
       await tester.pump(const Duration(milliseconds: 100));

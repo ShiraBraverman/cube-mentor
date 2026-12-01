@@ -1,7 +1,7 @@
 # Google Play Data Safety: CubeMentor v1.0.0
 
 Privacy policy URL: https://shirabraverman.github.io/cube-mentor/privacy.html
-(served from docs/privacy.html once it is on main)
+(served from docs/privacy.html; the store listing text lives in store_assets/listing_data.py)
 
 ## Data collection and security
 - Does your app collect or share any of the required user data types? **Yes** (through the Google Mobile Ads SDK only).

@@ -566,20 +566,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => '继续学习';
-
-  @override
-  String get startLearning => '开始学习';
-
-  @override
-  String lessonOf(int index, int total) {
-    return '第 $index 课，共 $total 课';
-  }
-
-  @override
-  String get academyAllDone => '所有课程都已完成！';
-
-  @override
   String get academyTitle => '学院';
 
   @override
@@ -4242,20 +4228,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
-
-  @override
-  String get continueLearning => '繼續學習';
-
-  @override
-  String get startLearning => '開始學習';
-
-  @override
-  String lessonOf(int index, int total) {
-    return '第 $index 課，共 $total 課';
-  }
-
-  @override
-  String get academyAllDone => '所有課程都完成了！';
 
   @override
   String get academyTitle => '學院';

@@ -62,3 +62,55 @@ class InfoToggleButton extends StatelessWidget {
     );
   }
 }
+
+/// A "?" on its own line (at the end side) that reveals [text], a longer
+/// how-to, right under it: the screen stays clean, the help one tap away.
+class InfoHint extends StatefulWidget {
+  const InfoHint({
+    super.key,
+    required this.text,
+    this.color = AppColors.accent,
+  });
+
+  final String text;
+  final Color color;
+
+  @override
+  State<InfoHint> createState() => _InfoHintState();
+}
+
+class _InfoHintState extends State<InfoHint> {
+  bool _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: InfoToggleButton(
+            key: const ValueKey('info-hint-toggle'),
+            open: _open,
+            color: widget.color,
+            onTap: () => setState(() => _open = !_open),
+          ),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 180),
+          alignment: Alignment.topCenter,
+          child: _open
+              ? Text(
+                  widget.text,
+                  key: const ValueKey('info-hint-text'),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: AppColors.textSecondary),
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ],
+    );
+  }
+}

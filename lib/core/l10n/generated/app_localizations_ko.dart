@@ -570,20 +570,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => '이어서 배우기';
-
-  @override
-  String get startLearning => '배우기 시작';
-
-  @override
-  String lessonOf(int index, int total) {
-    return '$total개 중 $index번째 강의';
-  }
-
-  @override
-  String get academyAllDone => '모든 강의를 완료했어요!';
-
-  @override
   String get academyTitle => '아카데미';
 
   @override

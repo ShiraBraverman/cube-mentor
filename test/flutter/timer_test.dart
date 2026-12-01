@@ -383,7 +383,23 @@ void main() {
     await tester.pump();
     // 0.50 plus the 2-second penalty.
     expect(find.text('2.50+'), findsOneWidget);
-    expect(find.text('Did Not Finish'), findsOneWidget);
-    expect(find.text('+2 s penalty'), findsOneWidget);
+    // The jargon is explained behind the "?", not under every button.
+    expect(
+      find.textContaining('Did Not Finish', findRichText: true),
+      findsNothing,
+    );
+    expect(find.byKey(const ValueKey('timer-avg-note')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('timer-stats-info')));
+    await tester.pump();
+    expect(
+      find.textContaining('Did Not Finish', findRichText: true),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('+2 s penalty', findRichText: true),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Avg of 5', findRichText: true), findsOneWidget);
+    expect(find.byKey(const ValueKey('timer-avg-note')), findsOneWidget);
   });
 }

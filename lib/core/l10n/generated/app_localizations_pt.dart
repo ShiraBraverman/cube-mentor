@@ -619,20 +619,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => 'Continuar a aprender';
-
-  @override
-  String get startLearning => 'Começar a aprender';
-
-  @override
-  String lessonOf(int index, int total) {
-    return 'Lição $index de $total';
-  }
-
-  @override
-  String get academyAllDone => 'Todas as lições concluídas!';
-
-  @override
   String get academyTitle => 'Academia';
 
   @override
@@ -4577,20 +4563,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
     );
     return '$_temp0';
   }
-
-  @override
-  String get continueLearning => 'Continuar aprendendo';
-
-  @override
-  String get startLearning => 'Começar a aprender';
-
-  @override
-  String lessonOf(int index, int total) {
-    return 'Aula $index de $total';
-  }
-
-  @override
-  String get academyAllDone => 'Todas as aulas concluídas!';
 
   @override
   String get academyTitle => 'Academia';

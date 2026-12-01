@@ -619,20 +619,6 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => 'Ituloy ang pag-aaral';
-
-  @override
-  String get startLearning => 'Simulan ang pag-aaral';
-
-  @override
-  String lessonOf(int index, int total) {
-    return 'Aralin $index ng $total';
-  }
-
-  @override
-  String get academyAllDone => 'Tapos na ang lahat ng aralin!';
-
-  @override
   String get academyTitle => 'Akademya';
 
   @override

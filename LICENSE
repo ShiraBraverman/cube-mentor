@@ -1,0 +1,35 @@
+CubeMentor
+Copyright (c) 2025-2026 Shira Braverman. All rights reserved.
+
+This repository is published so that its source code can be read and
+reviewed, for example by prospective employers or collaborators. It is NOT
+open source, and no license to use it is granted except as stated below.
+
+You MAY:
+  - view and read the source code, documentation and assets on GitHub;
+  - make the temporary copies that viewing them in a browser or through
+    GitHub's own features (such as forking for the sole purpose of viewing)
+    necessarily involves.
+
+You MAY NOT, without prior written permission from the copyright holder:
+  - copy, reproduce, modify, translate or create derivative works of the
+    source code, documentation, graphics, store listing text or any other
+    part of this repository, in whole or in part;
+  - distribute, publish, sublicense, sell or otherwise make any part of it
+    available to others, including re-publishing the app, or an app built
+    from this code, on Google Play or any other store or website;
+  - use any part of it, including the name "CubeMentor", its icon and
+    artwork, in another product or service;
+  - use any part of it to train or fine-tune machine-learning models.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party packages and fonts used by the app keep their own licenses.
+
+For permission requests, contact: MyCubeMentor@gmail.com

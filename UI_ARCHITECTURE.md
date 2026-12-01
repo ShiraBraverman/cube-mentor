@@ -228,7 +228,7 @@ One screen, five entry contexts:
 | | [===========---------------]         | |  <- stage progress
 | | Bring the white-red edge ...         | |  <- explanation (scrolls, max 16% h)
 | | Swipe the glowing layer the way...   | |  <- hint
-| | [Guided (3 crowns)|Fast (optimal)] [⇥ Exit guide] |
+| | [Guided (3 crowns)|Fast (optimal)] [->| Exit guide] |
 | +--------------------------------------+ |
 | +--------------------------------------+ |
 | | |<  (>)  >|  ⟲  [=====-------------] | |  <- playback row + move progress bar
@@ -395,7 +395,7 @@ Two phases on one route: **Capture** (camera) and **Review** (net editor). Devic
 | |   the left                  +------+ | |
 | | Tap a scanned face to scan it again. | |
 | +--------------------------------------+ |
-| [✓Front][📷Right][○Back][○Left][○Top]... [Back to the colors] |  <- face pills (scroll) + cancel-rescan
+| [✓Front][cam Right][○Back][○Left][○Top]... [Back to the colors] |  <- face pills (scroll) + cancel-rescan
 | +--------------------------------------+ |
 | | (lighting tip: glare/dim + Flashlight)| |  <- only when lighting is bad
 | |                                      | |
@@ -422,9 +422,9 @@ Two phases on one route: **Capture** (camera) and **Review** (net editor). Devic
 | Tap a sticker to change its color ·      |
 | Long-press for the palette               |
 | Rescan a face                            |  <- only after a camera scan
-| [📷Top][📷Right][📷Front][📷Bottom][📷Left][📷Back] |
-| [ ✦ Learn step by step                 ] |  <- primary
-|          ⚡ Fast solve                    |  <- text button (2×2/3×3)
+| [cam Top][cam Right][cam Front][cam Bottom][cam Left][cam Back] |
+| [ * Learn step by step                 ] |  <- primary
+|          bolt Fast solve                    |  <- text button (2×2/3×3)
 +------------------------------------------+
 ```
 
@@ -447,7 +447,7 @@ Two phases on one route: **Capture** (camera) and **Review** (net editor). Devic
 | Hold/turn instructions | first face: `Hold the cube with any face toward you…`; later: numbered turn steps `Turn the whole cube to the left/right`, `Tip the top/bottom toward you` | — |
 | Helper line | `Fill the grid with the face, then tap the shutter.` / `Tap a scanned face to scan it again.` | — |
 | MiniCube (112 dp) | a11y `Scan guide: scanned faces in color…` | Tap a scanned face → rescan it |
-| Face pills ×6 | face names with ✓ / 📷 / ○ icon | Tap a scanned (not current) pill → rescan it |
+| Face pills ×6 | face names with ✓ / cam  / ○ icon | Tap a scanned (not current) pill → rescan it |
 | Cancel rescan (while rescanning) | `Back to the colors` | Returns to Review |
 | Camera preview + grid overlay | live colors per cell, glare marks | — |
 | Lighting tip (conditional) | `Glare detected: tilt the cube slightly…` / `Too dim: move to brighter light or turn on the flashlight.` + `Flashlight` button (dim only) | Torch on/off |
@@ -623,21 +623,21 @@ COMPLETED                                  | +-------------------------------+ |
 ```text
 IDLE                                        RUNNING (chrome hidden)
 +-----------------------------------+      +-----------------------------------+
-| <-  Speed timer       (⌛)(history)|      |                                   |
+| <-  Speed timer       (hourglass)(history)|      |                                   |
 | [2×2][3×3][4×4][5×5][6×6]         |      |                                   |
 | +-------------------------------+ |      |            0:12.34                |
 | | Hold white on top and green   | |      |                                   |
 | | in front, then scramble:  (⟳) | |      |                                   |
 | | R U2 F' L D2 B ...            | |      |       Tap anywhere to stop        |
 | +-------------------------------+ |      +-----------------------------------+
-|      [🏆 New personal best!]       |
+|      [trophy New personal best!]       |
 |            0:00.00                |  <- CENTER STAGE: whole area = hold pad
 |   Hold, then release to start     |
 | +-------------------------------+ |
 | | Best  ao5  ao12  ao100 Solves | |  <- stats row
 | | 0:09  ...  ...   ...    14    | |
 | +-------------------------------+ |
-|     [+2]  [DNF]  [🗑 Delete]       |  <- last-solve actions
+|     [+2]  [DNF]  [bin Delete]       |  <- last-solve actions
 +-----------------------------------+
 ```
 
@@ -691,7 +691,7 @@ IDLE                                        RUNNING (chrome hidden)
 +------------------------------------------+
 | <-  Daily challenge                      |
 | +--------------------------------------+ |
-| | (🔥)  Challenge for Nov 20, 2026     | |  <- streak hero (ember glow when lit)
+| | (flame)  Challenge for Nov 20, 2026     | |  <- streak hero (ember glow when lit)
 | |       3-day streak                   | |
 | |       Best streak: 7                 | |
 | +--------------------------------------+ |
@@ -707,10 +707,10 @@ IDLE                                        RUNNING (chrome hidden)
 | +--------------------------------------+ |
 | [ ⇄ 3D scramble guide               ]   |  <- tonal (accent)
 | [ ▣ Solve on the 3D cube            ]   |  <- filled (primary)
-| [ ⏱ Time it on your cube            ]   |  <- tonal (glass)
-| [ 💡 Hint                            ]   |  <- outlined
+| [ stopwatch Time it on your cube            ]   |  <- tonal (glass)
+| [ bulb Hint                            ]   |  <- outlined
 | +--------------------------------------+ |
-| | 💡 Start with the white cross: ...   | |  <- hint card (after Hint)
+| | bulb Start with the white cross: ...   | |  <- hint card (after Hint)
 | +--------------------------------------+ |
 +------------------------------------------+
 ```

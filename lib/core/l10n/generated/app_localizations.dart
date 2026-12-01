@@ -1108,30 +1108,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1-day streak} other{{count}-day streak}}'**
   String streakDays(int count);
 
-  /// No description provided for @continueLearning.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue learning'**
-  String get continueLearning;
-
-  /// No description provided for @startLearning.
-  ///
-  /// In en, this message translates to:
-  /// **'Start learning'**
-  String get startLearning;
-
-  /// No description provided for @lessonOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Lesson {index} of {total}'**
-  String lessonOf(int index, int total);
-
-  /// No description provided for @academyAllDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Every lesson completed!'**
-  String get academyAllDone;
-
   /// No description provided for @academyTitle.
   ///
   /// In en, this message translates to:

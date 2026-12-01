@@ -264,7 +264,7 @@ void main() {
     });
   });
 
-  testWidgets('academy tab → continue learning → lesson with 3D demo → done', (
+  testWidgets('academy tab → first lesson → lesson with 3D demo → done', (
     tester,
   ) async {
     SharedPreferences.setMockInitialValues({'onboarding_done': true});
@@ -284,18 +284,12 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.byKey(const ValueKey('home-academy')));
     await _advance(tester, 4);
-    // The "Continue learning" hero sits on top of the tracks.
-    expect(find.text('Start learning'), findsOneWidget);
-    expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('continue-learning')),
-        matching: find.text('Meet the cube'),
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('Lesson 1 of 29'), findsOneWidget);
+    // No hero card: a slim progress line, then the lessons themselves.
+    expect(find.byKey(const ValueKey('continue-learning')), findsNothing);
+    expect(find.text('0 of 29 lessons completed'), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-basics')), findsOneWidget);
 
-    await tester.tap(find.byKey(const ValueKey('continue-learning')));
+    await tester.tap(find.byKey(const ValueKey('lesson-basics')));
     await _advance(tester);
 
     // The lesson opens on its goal card: live preview, goal and how-to.
@@ -465,25 +459,22 @@ void main() {
     await tester.pump();
     await tester.tap(find.byKey(const ValueKey('lesson-back-academy')));
     await _advance(tester);
-    expect(find.text('Continue learning'), findsOneWidget);
-    // The next lesson is named after its sub-step, like the solver.
+    // The next lesson is lit with a play badge; finished ones get a check.
     expect(
       find.descendant(
-        of: find.byKey(const ValueKey('continue-learning')),
-        matching: find.text('1.1 White cross'),
+        of: find.byKey(const ValueKey('lesson-basics')),
+        matching: find.byKey(const ValueKey('lesson-done-badge')),
       ),
       findsOneWidget,
     );
-    expect(find.text('Lesson 2 of 29'), findsOneWidget);
     expect(find.text('1 of 29 lessons completed'), findsOneWidget);
     // Every size chip counts its own lessons.
     expect(find.text('3×3 • 1 / 12 completed'), findsOneWidget);
     expect(find.text('2×2 • 0 / 3 completed'), findsOneWidget);
 
     // Home shows the overall count on the Academy card.
-    Navigator.of(
-      tester.element(find.byKey(const ValueKey('continue-learning'))),
-    ).pop();
+    Navigator.of(tester.element(find.byKey(const ValueKey('academy-progress'))))
+        .pop();
     await _advance(tester);
     expect(
       find.descendant(
@@ -653,9 +644,9 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('lesson-cross')),
       200,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: _academyList,
     );
-    // A big step number (1..7 for the beginner's method), the lesson's
+    // A small step badge (1..7 for the beginner's method), the lesson's
     // short name and a picture of the stage it builds.
     expect(
       find.descendant(
@@ -684,7 +675,7 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('academy-size-all')),
       -200,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: _academyList,
     );
     await tester.ensureVisible(find.byKey(const ValueKey('academy-size-all')));
     await tester.pump();
@@ -693,8 +684,16 @@ void main() {
     await tester.scrollUntilVisible(
       find.byKey(const ValueKey('lesson-bigParity')),
       300,
-      scrollable: find.byType(Scrollable).last,
+      scrollable: _academyList,
     );
     expect(find.text('מתקדם'), findsWidgets);
   });
 }
+
+/// The Academy's vertical lesson list (the size chips scroll on their own).
+final Finder _academyList = find
+    .descendant(
+      of: find.byKey(const ValueKey('academy-list')),
+      matching: find.byType(Scrollable),
+    )
+    .first;

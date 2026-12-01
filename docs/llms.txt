@@ -1,0 +1,43 @@
+# CubeMentor
+
+> CubeMentor is a free Android app that scans a physical puzzle cube with the phone camera, solves it and guides the user through every turn on an interactive 3D cube, for 2x2, 3x3, 4x4, 5x5 and 6x6 cubes. It also teaches people to solve the cube themselves in a 29-lesson academy. It runs offline-first, needs no account and is available in 21 languages.
+
+## What it does
+
+- Camera scanner: the user shows each face to an on-screen N x N grid; sticker colors are classified on the device (CIELAB color space, K-means clustering across all faces), validated as a legal cube state and can be corrected with a tap or entered manually.
+- Solvers (native C++ via Dart FFI, all on the device):
+  - 2x2: optimal (shortest possible) solution.
+  - 3x3: Kociemba two-phase algorithm for a short solution in milliseconds, plus a guided beginner layer-by-layer method in 3 layers / 7 sub-steps (white cross, white corners, middle-layer edges, yellow cross, yellow edges, yellow corner positions, yellow corner twists).
+  - 4x4, 5x5, 6x6: reduction method (centers, edge pairing, 3x3 stage) with OLL and PLL parity fixes.
+- 3D guide: animated 3D cube with arrows on the layer to turn, a move counter, standard notation (R, U', Rw, 2R...), play / pause / step back and speed control, X-ray view.
+- Academy: 29 interactive lessons (beginner 3x3 one lesson per sub-step, CFOP intro / F2L / OLL / PLL, 2x2, 4x4, 5x5 and 6x6 centers, edge pairing and parity), each with a 3D goal, how to hold the cube and guided practice.
+- Pattern library: classic cube patterns (checkerboard, cube in a cube, superflip and more) played out in 3D.
+- Speedcube timer: 15-second WCA-style inspection, +2 and DNF penalties, best single and ao5 / ao12 / ao100 averages per cube size.
+- Daily challenge: one date-seeded scramble per day (rolls over at 00:00 UTC), a streak and the best time of the day, stored on the device. No leaderboard.
+- Cube Secrets: an album of fun cube facts revealed one by one.
+
+## Supported cube sizes
+
+2x2, 3x3, 4x4, 5x5 and 6x6 (scan, solve and lessons). Western (white opposite yellow) and Japanese (white opposite blue) color schemes.
+
+## Privacy and offline use
+
+- No account, no sign-up, no subscription, no backend servers.
+- Scanning, solving, lessons, timer and daily challenge work without internet.
+- Camera frames are analyzed on the device and never uploaded; progress and times stay on the device.
+- The app is free with Google AdMob ads (the only feature that needs a connection). Everything is free and ad-free for the first 24 hours after install; scanning and 3x3 solving are never locked; big-cube (4x4 to 6x6) solving unlocks with a short rewarded video after the first free big-cube solve.
+
+## Languages
+
+21 languages (22 locales): English, Hebrew, Arabic, Spanish, Portuguese (Brazil and Portugal), French, German, Russian, Polish, Turkish, Indonesian, Filipino, Hindi, Bengali, Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese, Burmese and Tatar. Hebrew and Arabic use right-to-left layouts.
+
+## Platform
+
+Android (Flutter app with a C++17 native engine). Package name: com.cubementor.cube_mentor.
+
+## Links
+
+- [Google Play](https://play.google.com/store/apps/details?id=com.cubementor.cube_mentor): download the app
+- [Website](https://shirabraverman.github.io/cube-mentor/): product page with FAQ
+- [Privacy policy](https://shirabraverman.github.io/cube-mentor/privacy.html)
+- [Source code](https://github.com/ShiraBraverman/cube-mentor): readable for reference, all rights reserved (see LICENSE)

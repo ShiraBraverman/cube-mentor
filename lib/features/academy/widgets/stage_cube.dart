@@ -5,10 +5,12 @@ import '../../../core/cube/cube_state.dart';
 import '../../../core/theme/sticker_palette.dart';
 import '../../solver_3d/render/cube_painter.dart';
 import '../model/lesson.dart';
+import '../model/lesson_catalog.dart';
 import '../model/lesson_goal.dart';
 
 /// How a lesson's stage looks once it is done: the cube solved up to that
-/// step, held so the new pieces face the viewer.
+/// step and never further (the next step is visibly still to do), held so
+/// the new pieces face the viewer.
 @immutable
 class StageCubeData {
   const StageCubeData({
@@ -27,9 +29,11 @@ class StageCubeData {
     final lastLayer =
         goal.target.contains(PieceGroup.yellowEdges) ||
         goal.target.contains(PieceGroup.yellowCorners);
+    // The stage reached and nothing more (see [kStageSetups]).
+    final setup = kStageSetups[lesson.id] ?? (lastLayer ? 'z2' : '');
     var cube = CubeState.solved(lesson.size);
-    if (lastLayer) {
-      cube = cube.applyAll(MoveNotation.parseSequence('z2', lesson.size));
+    if (setup.isNotEmpty) {
+      cube = cube.applyAll(MoveNotation.parseSequence(setup, lesson.size));
     }
     final (:focus, :muted) = goalPieces(lesson.id, cube);
     final faded = <int>{

@@ -2,7 +2,7 @@
 
     app_icon_512.png             512 x 512   hi-res icon (no text)
     feature_graphic_1024x500.png 1024 x 500  feature graphic
-    screenshot_1..4.png          1080 x 1920 phone screenshots (9:16)
+    screenshot_1..5.png          1080 x 1920 phone screenshots (9:16)
 
 The icon and feature graphic draw the glossy isometric cube from
 tool/brand_art.py on a deep navy (#0F172A) canvas with cyan accents. The
@@ -193,13 +193,15 @@ LANGS = {
         'title_font': BLACK,
         'feature': ('Scan & Solve', '2×2–6×6 Cubes in 3D'),
         'shots': [
+            ('Follow the 3D Arrows',
+             'Every turn shown, with a live move count'),
+            ('Solved in 17 Moves!', 'Fast solver for 2×2 and 3×3'),
             ('Scan Any Cube with Camera',
-             'Live color detection on every sticker'),
-            ('2×2 to 6×6 Cubes Supported', 'Pick a size and turn it in 3D'),
-            ('3D Step-by-Step Solutions',
-             'Every move animated, play, pause, step back'),
-            ('Interactive Cube Academy',
-             'Layer-by-layer lessons and a speed timer'),
+             '2×2 to 6×6, live color detection'),
+            ('Learn to Solve It Yourself',
+             '29-lesson Academy and a speed timer'),
+            ('Cool 3D Cube Patterns',
+             'Checkerboard, cube in a cube and more'),
         ],
     },
     'he': {
@@ -212,12 +214,12 @@ LANGS = {
         # read left to right, as in the app's Hebrew strings.
         'feature': ('סריקה ופתרון קוביות', '\u20662×2–6×6\u2069 בתלת-ממד'),
         'shots': [
-            ('סורקים כל קובייה במצלמה', 'זיהוי צבעים חי בכל מדבקה'),
-            ('תמיכה בקוביות\n2×2 עד 6×6', 'בוחרים גודל ומסובבים בתלת-ממד'),
-            ('פתרון תלת-ממדי צעד-אחר-צעד',
-             'כל מהלך מונפש: הפעלה, השהיה וחזרה'),
-            ('אקדמיה אינטראקטיבית וטיימר',
-             'שיעורי שכבה אחר שכבה וטיימר מהירות'),
+            ('עוקבים אחרי החצים בתלת-ממד', 'כל סיבוב מוצג, עם מונה מהלכים חי'),
+            ('נפתרה ב־\u206617\u2069 מהלכים!',
+             'פותר מהיר ל־\u20662×2\u2069 ול־\u20663×3\u2069'),
+            ('סורקים כל קובייה במצלמה',
+             '\u20662×2\u2069 עד \u20666×6\u2069, זיהוי צבעים חי'),
+            ('לומדים לפתור לבד', 'אקדמיה של 29 שיעורים וטיימר מהירות'),
             ('דוגמאות ותבניות קובייה מגניבות',
              'לוח שחמט, קובייה בתוך קובייה ועוד'),
         ],
@@ -438,28 +440,28 @@ def screenshots(lang):
         paths.append(save(img.convert('RGB'), cfg['out'],
                           f'screenshot_{n}.png', 'shot', (SW, SH)))
 
+    # 1-2: the 3D solve itself, arrows and live move count, then the
+    # "Solved in N moves!" result.
     img = screenshot_canvas()
     top = headline(img, *shots[0], cfg)
-    # The scanner is full screen (no ad strip): keep its shutter row.
-    single_phone(img, top, frame('05_scanner_camera.png', crop_ad=False))
+    single_phone(img, top, frame('23_solver_fast.png'))
     done(img, 1)
 
     img = screenshot_canvas()
     top = headline(img, *shots[1], cfg)
-    # Sizes run in reading order, like the app's own size chips.
-    sizes = ['2×2', '3×3', '4×4', '5×5', '6×6']
-    top = chip_row(img, top - 30, sizes[::-1] if rtl else sizes, '3×3') + 34
-    single_phone(img, top, frame('01_home.png'))
+    single_phone(img, top, frame('41_solved_celebration.png'))
     done(img, 2)
 
     img = screenshot_canvas()
     top = headline(img, *shots[2], cfg)
-    single_phone(img, top, frame('09_solver_step_x2.png'))
+    # The scanner is full screen (no ad strip): keep its shutter row.
+    single_phone(img, top, frame('05_scanner_camera.png', crop_ad=False))
     done(img, 3)
 
     img = screenshot_canvas()
     top = headline(img, *shots[3], cfg)
-    two_phones(img, top, frame('11_academy.png'), frame('20_timer.png'), rtl)
+    two_phones(img, top, frame('44_academy_lessons.png'), frame('20_timer.png'),
+               rtl)
     done(img, 4)
 
     if len(shots) > 4:

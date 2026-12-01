@@ -606,20 +606,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => 'Học tiếp';
-
-  @override
-  String get startLearning => 'Bắt đầu học';
-
-  @override
-  String lessonOf(int index, int total) {
-    return 'Bài $index/$total';
-  }
-
-  @override
-  String get academyAllDone => 'Đã hoàn thành mọi bài học!';
-
-  @override
   String get academyTitle => 'Học viện';
 
   @override

@@ -47,6 +47,22 @@ const _keepYellowEdges = "$_cornerCycle $_twist2 U $_twist4 U'";
 const _keepOll = "$_tPerm U2 $_uPerm";
 const _keepCenters = "R U F' L2 D B' R2 U' F2 L' D2 B";
 
+/// How each lesson's card picture leaves the cube: solved up to and
+/// including the lesson and never further, so the next step is visibly not
+/// done yet (the yellow cross with its side colors off their centers, the
+/// yellow corners in place but twisted, a yellow top whose sides are still
+/// mixed, edge pairs that are paired but not placed). Lessons not listed
+/// show their stage solved, with yellow on top for last-layer steps.
+const Map<String, String> kStageSetups = {
+  'yellowCross': "z2 $_keepYellowCross U",
+  'yellowCorners': "z2 $_twist2 U $_twist4 U'",
+  'oll': "z2 $_keepOll",
+  'twoOll': "z2 $_tPerm U",
+  'bigEdges': _keepCenters,
+  'fiveEdges': _keepCenters,
+  'sixEdges': _keepCenters,
+};
+
 const _y = WalkCue.turnCube;
 
 const _yellow = StickerColor.yellow;

@@ -11,6 +11,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/game_glyphs.dart';
+import '../../shared/widgets/info_button.dart';
 import '../home/home_controller.dart';
 import 'model/solve_record.dart';
 import 'model/timer_controller.dart';
@@ -522,111 +523,148 @@ class _TimeDisplay extends StatelessWidget {
   }
 }
 
-class _StatsRow extends StatelessWidget {
+/// The stats in one clean row (Best, ao5, ao12, ao100, Solves). What the
+/// cubing words mean (single, averages, +2, DNF) waits behind the "?".
+class _StatsRow extends StatefulWidget {
   const _StatsRow({required this.history});
 
   final List<SolveRecord> history;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final best = bestSingle(history);
-    final textTheme = Theme.of(context).textTheme;
-    final tiny = textTheme.labelSmall?.copyWith(
-      fontSize: 10,
-      height: 1.2,
-      color: AppColors.textTertiary,
-    );
-    Widget stat(String key, String label, String value, String? sub) =>
-        Expanded(
-          child: Column(
-            children: [
-              FittedBox(
-                child: Text(
-                  label,
-                  maxLines: 1,
-                  style: textTheme.labelSmall?.copyWith(
-                    color: key == 'pb'
-                        ? AppColors.gold
-                        : AppColors.textSecondary,
-                  ),
-                ),
-              ),
-              const SizedBox(height: AppSpace.xxs),
-              FittedBox(
-                child: Text(
-                  value,
-                  key: ValueKey('timer-stat-$key'),
-                  textDirection: TextDirection.ltr,
+  State<_StatsRow> createState() => _StatsRowState();
+}
+
+class _StatsRowState extends State<_StatsRow> {
+  bool _info = false;
+
+  /// What the cubing words mean, in a bottom sheet over the timer.
+  Future<void> _showLegend(BuildContext context) async {
+    setState(() => _info = true);
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) {
+        final l10n = AppLocalizations.of(context);
+        final textTheme = Theme.of(context).textTheme;
+        // One "term: meaning" line of the legend; terms read left to right.
+        Widget term(String word, String meaning) => Padding(
+          padding: const EdgeInsetsDirectional.only(top: AppSpace.xxs),
+          child: Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: '\u2066$word\u2069  ',
                   style: const TextStyle(
-                    fontSize: 16,
                     fontWeight: FontWeight.w800,
-                    fontFeatures: [FontFeature.tabularFigures()],
+                    color: AppColors.textPrimary,
                   ),
                 ),
-              ),
-              // What the stat means, in tiny muted words.
-              if (sub != null)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: Text(
-                    sub,
-                    key: ValueKey('timer-stat-$key-sub'),
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: tiny,
-                  ),
-                ),
-            ],
+                TextSpan(text: meaning),
+              ],
+            ),
+            style: textTheme.bodySmall?.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
         );
+        return SafeArea(
+          child: SingleChildScrollView(
+            child: Padding(
+              key: const ValueKey('timer-stats-legend'),
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpace.lg,
+                0,
+                AppSpace.lg,
+                AppSpace.lg,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  term(l10n.timerPb, l10n.timerPbSub),
+                  term('ao5', l10n.timerAvgOf(5)),
+                  term('ao12', l10n.timerAvgOf(12)),
+                  term('ao100', l10n.timerAvgOf(100)),
+                  term(l10n.timerPlus2, l10n.timerPlus2Caption),
+                  term(l10n.timerDnf, l10n.timerDnfCaption),
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: AppSpace.sm),
+                    child: Text(
+                      l10n.timerAvgNote,
+                      key: const ValueKey('timer-avg-note'),
+                      style: textTheme.bodySmall?.copyWith(
+                        color: AppColors.textTertiary,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+    if (mounted) setState(() => _info = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final history = widget.history;
+    final best = bestSingle(history);
+    final textTheme = Theme.of(context).textTheme;
+    Widget stat(String key, String label, String value) => Expanded(
+      child: Column(
+        children: [
+          FittedBox(
+            child: Text(
+              label,
+              maxLines: 1,
+              style: textTheme.labelSmall?.copyWith(
+                color: key == 'pb' ? AppColors.gold : AppColors.textSecondary,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpace.xxs),
+          FittedBox(
+            child: Text(
+              value,
+              key: ValueKey('timer-stat-$key'),
+              textDirection: TextDirection.ltr,
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w800,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
     return GlassCard(
       padding: const EdgeInsetsDirectional.fromSTEB(
         AppSpace.xs,
-        AppSpace.md,
         AppSpace.xs,
-        AppSpace.sm,
+        0,
+        AppSpace.xs,
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              stat(
-                'pb',
-                l10n.timerPb,
-                best == null ? '–' : formatTime(best),
-                l10n.timerPbSub,
+              stat('pb', l10n.timerPb, best == null ? '–' : formatTime(best)),
+              stat('ao5', 'ao5', formatAverage(averageOf(history, 5))),
+              stat('ao12', 'ao12', formatAverage(averageOf(history, 12))),
+              stat('ao100', 'ao100', formatAverage(averageOf(history, 100))),
+              stat('count', l10n.timerSolves, '${history.length}'),
+              InfoToggleButton(
+                key: const ValueKey('timer-stats-info'),
+                open: _info,
+                color: AppColors.gold,
+                onTap: () => _showLegend(context),
               ),
-              stat(
-                'ao5',
-                'ao5',
-                formatAverage(averageOf(history, 5)),
-                l10n.timerAvgOf(5),
-              ),
-              stat(
-                'ao12',
-                'ao12',
-                formatAverage(averageOf(history, 12)),
-                l10n.timerAvgOf(12),
-              ),
-              stat(
-                'ao100',
-                'ao100',
-                formatAverage(averageOf(history, 100)),
-                l10n.timerAvgOf(100),
-              ),
-              stat('count', l10n.timerSolves, '${history.length}', null),
             ],
-          ),
-          const SizedBox(height: AppSpace.xs),
-          Text(
-            l10n.timerAvgNote,
-            key: const ValueKey('timer-avg-note'),
-            textAlign: TextAlign.center,
-            style: tiny,
           ),
         ],
       ),
@@ -647,60 +685,31 @@ class _LastSolveActions extends ConsumerWidget {
     final index = state.history.length - 1;
     final penalty = state.history[index].penalty;
     Penalty toggle(Penalty p) => penalty == p ? Penalty.none : p;
-    final caption = Theme.of(context).textTheme.labelSmall
-        ?.copyWith(fontSize: 10, height: 1.2, color: AppColors.textTertiary);
-    // Each button with a tiny caption saying what it does.
-    Widget labeled(String key, Widget button, String text) => SizedBox(
-      width: 108,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          button,
-          Text(
-            text,
-            key: ValueKey('$key-caption'),
-            maxLines: 2,
-            textAlign: TextAlign.center,
-            overflow: TextOverflow.ellipsis,
-            style: caption,
-          ),
-        ],
-      ),
-    );
     return Wrap(
       alignment: WrapAlignment.center,
+      spacing: AppSpace.xs,
       runSpacing: AppSpace.xs,
       children: [
-        labeled(
-          'timer-plus2',
-          FilterChip(
-            key: const ValueKey('timer-plus2'),
-            label: Text(l10n.timerPlus2),
-            selected: penalty == Penalty.plus2,
-            onSelected: (_) =>
-                notifier.setPenalty(index, toggle(Penalty.plus2)),
-          ),
-          l10n.timerPlus2Caption,
+        FilterChip(
+          key: const ValueKey('timer-plus2'),
+          label: Text(l10n.timerPlus2),
+          tooltip: l10n.timerPlus2Caption,
+          selected: penalty == Penalty.plus2,
+          onSelected: (_) => notifier.setPenalty(index, toggle(Penalty.plus2)),
         ),
-        labeled(
-          'timer-dnf',
-          FilterChip(
-            key: const ValueKey('timer-dnf'),
-            label: Text(l10n.timerDnf),
-            selected: penalty == Penalty.dnf,
-            onSelected: (_) => notifier.setPenalty(index, toggle(Penalty.dnf)),
-          ),
-          l10n.timerDnfCaption,
+        FilterChip(
+          key: const ValueKey('timer-dnf'),
+          label: Text(l10n.timerDnf),
+          tooltip: l10n.timerDnfCaption,
+          selected: penalty == Penalty.dnf,
+          onSelected: (_) => notifier.setPenalty(index, toggle(Penalty.dnf)),
         ),
-        labeled(
-          'timer-delete',
-          ActionChip(
-            key: const ValueKey('timer-delete'),
-            avatar: const Icon(Icons.delete_outline_rounded, size: 18),
-            label: Text(l10n.timerDelete),
-            onPressed: () => notifier.delete(index),
-          ),
-          l10n.timerDeleteCaption,
+        ActionChip(
+          key: const ValueKey('timer-delete'),
+          avatar: const Icon(Icons.delete_outline_rounded, size: 18),
+          label: Text(l10n.timerDelete),
+          tooltip: l10n.timerDeleteCaption,
+          onPressed: () => notifier.delete(index),
         ),
       ],
     );

@@ -8,6 +8,7 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
+import '../../shared/widgets/info_button.dart';
 import '../home/home_controller.dart';
 import '../solver_3d/widgets/cube_preview.dart';
 import 'pattern_preview_screen.dart';
@@ -43,6 +44,9 @@ class _PatternsScreenState extends ConsumerState<PatternsScreen> {
     super.dispose();
   }
 
+  /// How the library works is open (behind the "?").
+  bool _info = false;
+
   void _goTo(int page) {
     if (page < 0 || page >= kCubeSizes.length) return;
     setState(() => _page = page);
@@ -60,7 +64,18 @@ class _PatternsScreenState extends ConsumerState<PatternsScreen> {
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return GlassBackground(
       child: Scaffold(
-        appBar: AppBar(title: Text(l10n.patternsTitle)),
+        // How the library works hides behind the "?".
+        appBar: AppBar(
+          title: Text(l10n.patternsTitle),
+          actions: [
+            InfoToggleButton(
+              key: const ValueKey('patterns-info'),
+              open: _info,
+              onTap: () => setState(() => _info = !_info),
+            ),
+            const SizedBox(width: AppSpace.xs),
+          ],
+        ),
         body: SafeArea(
           top: false,
           child: Center(
@@ -90,15 +105,16 @@ class _PatternsScreenState extends ConsumerState<PatternsScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            l10n.patternsHint,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: textTheme.bodySmall?.copyWith(
-                              color: AppColors.textSecondary,
+                          if (_info) ...[
+                            Text(
+                              l10n.patternsHint,
+                              key: const ValueKey('patterns-hint'),
+                              style: textTheme.bodySmall?.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: AppSpace.xs),
+                            const SizedBox(height: AppSpace.xs),
+                          ],
                           // One compact row of five equal chips (size over
                           // pattern count) that fits a 360 dp phone, so the
                           // patterns start right below it.

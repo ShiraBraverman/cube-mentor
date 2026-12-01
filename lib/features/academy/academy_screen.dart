@@ -7,7 +7,6 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
-import '../../shared/widgets/cube_icons/cube_icons.dart';
 import '../../shared/widgets/game_glyphs.dart';
 import '../../shared/widgets/info_button.dart';
 import '../solver_3d/widgets/crown_tracker.dart';
@@ -84,38 +83,41 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
           top: false,
           child: PageFrame(
             child: ListView(
+              key: const ValueKey('academy-list'),
               padding: kPagePadding,
               children: [
-                const ContinueLearningCard(),
-                const SizedBox(height: AppSpace.md),
-                _ProgressHero(progress: progress),
-                const SizedBox(height: AppSpace.md),
-                Wrap(
+                _ProgressPill(progress: progress),
+                const SizedBox(height: AppSpace.sm),
+                // One swipeable row of size chips, so the lessons start
+                // right below it.
+                SingleChildScrollView(
                   key: const ValueKey('academy-sizes'),
-                  spacing: AppSpace.xs,
-                  runSpacing: AppSpace.xs,
-                  children: [
-                    ChoiceChip(
-                      key: const ValueKey('academy-size-all'),
-                      label: Text(l10n.academyAllSizes),
-                      selected: _size == null,
-                      onSelected: (_) => setState(() => _size = null),
-                    ),
-                    // Each size with its own count: "3×3 • 2 / 8 completed".
-                    for (final size in _sizes)
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    spacing: AppSpace.xs,
+                    children: [
                       ChoiceChip(
-                        key: ValueKey('academy-size-$size'),
-                        label: Text(
-                          l10n.academySizeProgress(
-                            l10n.cubeSizeLabel(size),
-                            progress.completedOfSize(size),
-                            lessonsOfSize(size),
-                          ),
-                        ),
-                        selected: _size == size,
-                        onSelected: (_) => setState(() => _size = size),
+                        key: const ValueKey('academy-size-all'),
+                        label: Text(l10n.academyAllSizes),
+                        selected: _size == null,
+                        onSelected: (_) => setState(() => _size = null),
                       ),
-                  ],
+                      // Each size with its own count: "3×3 • 2 / 8 completed".
+                      for (final size in _sizes)
+                        ChoiceChip(
+                          key: ValueKey('academy-size-$size'),
+                          label: Text(
+                            l10n.academySizeProgress(
+                              l10n.cubeSizeLabel(size),
+                              progress.completedOfSize(size),
+                              lessonsOfSize(size),
+                            ),
+                          ),
+                          selected: _size == size,
+                          onSelected: (_) => setState(() => _size = size),
+                        ),
+                    ],
+                  ),
                 ),
                 for (final track in LessonTrack.values)
                   if (lessons.any((l) => l.track == track)) ...[
@@ -174,141 +176,58 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
   }
 }
 
-/// "Continue learning" hero: the next lesson and overall progress, one tap
-/// away at the top of the Academy.
-class ContinueLearningCard extends ConsumerWidget {
-  const ContinueLearningCard({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final progress = ref.watch(academyProgressProvider);
-    final next = progress.nextLesson;
-    final done = progress.completedCount;
-    final total = kLessons.length;
-    return GlassCard(
-      key: const ValueKey('continue-learning'),
-      selected: true,
-      accent: AppColors.gold,
-      borderRadius: AppRadius.lg,
-      padding: const EdgeInsetsDirectional.all(AppSpace.lg - 4),
-      onTap: next == null ? null : () => openLesson(context, ref, next),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              const CubeIconTile(
-                accent: AppColors.gold,
-                glow: true,
-                child: AnimatedAcademyCubeIcon(),
-              ),
-              const SizedBox(width: AppSpace.md),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      done == 0 ? l10n.startLearning : l10n.continueLearning,
-                      style: textTheme.labelLarge?.copyWith(
-                        color: AppColors.gold,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      next == null
-                          ? l10n.academyAllDone
-                          : lessonTitle(l10n, next.id),
-                      style: textTheme.titleLarge,
-                    ),
-                  ],
-                ),
-              ),
-              if (next != null) ...[
-                const SizedBox(width: AppSpace.xs),
-                const Icon(
-                  Icons.play_circle_fill_rounded,
-                  color: AppColors.gold,
-                  size: 40,
-                ),
-              ],
-            ],
-          ),
-          if (next != null) ...[
-            const SizedBox(height: AppSpace.sm),
-            Text(
-              l10n.lessonOf(lessonIndex(next.id) + 1, total),
-              style: textTheme.bodySmall,
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-/// The first crown whose beginner lessons are not all done (1-3), or one
-/// past the last once every crown is earned.
-int _activeCrown(AcademyProgress progress) {
-  for (var crown = 1; crown <= kCrowns; crown++) {
-    final lessons = kLessons.where((l) => l.crown == crown);
-    if (lessons.isEmpty || !lessons.every((l) => progress.isDone(l.id))) {
-      return crown;
-    }
-  }
-  return kCrowns + 1;
-}
-
-class _ProgressHero extends StatelessWidget {
-  const _ProgressHero({required this.progress});
+/// One slim line on top: "3 of 29 lessons completed" and a thin bar, so
+/// the lessons start right below it.
+class _ProgressPill extends StatelessWidget {
+  const _ProgressPill({required this.progress});
 
   final AcademyProgress progress;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
     final done = progress.completedCount;
     final total = kLessons.length;
     return GlassCard(
       key: const ValueKey('academy-progress'),
-      selected: true,
       accent: AppColors.gold,
       borderRadius: AppRadius.lg,
-      padding: const EdgeInsetsDirectional.all(AppSpace.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsetsDirectional.fromSTEB(
+        AppSpace.sm,
+        AppSpace.xs,
+        AppSpace.md,
+        AppSpace.xs,
+      ),
+      child: Row(
         children: [
-          Row(
-            children: [
-              const AccentIcon(
-                glyph: Glyph.trophy,
-                color: AppColors.gold,
-                size: 56,
-                glow: true,
-              ),
-              const SizedBox(width: AppSpace.md),
-              Expanded(
-                child: Text(
-                  l10n.academyProgress(done, total),
-                  style: textTheme.titleLarge,
-                ),
-              ),
-            ],
+          const GameGlyph(Glyph.trophy, size: 22, color: AppColors.gold),
+          const SizedBox(width: AppSpace.xs),
+          Expanded(
+            child: Text(
+              l10n.academyProgress(done, total),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
           ),
-          const SizedBox(height: AppSpace.lg),
-          GlowProgressBar(value: done / total, color: AppColors.gold),
-          const SizedBox(height: AppSpace.md),
-          CrownTracker(active: _activeCrown(progress)),
+          const SizedBox(width: AppSpace.sm),
+          SizedBox(
+            width: 64,
+            child: GlowProgressBar(
+              value: done / total,
+              color: AppColors.gold,
+              height: 6,
+            ),
+          ),
         ],
       ),
     );
   }
 }
 
-/// One lesson: a big step number, a short title and a little cube showing
-/// the stage the lesson builds. No descriptions: the picture says it.
+/// One lesson: the little cube showing the stage it builds on the leading
+/// side (left in LTR, right in RTL) with a small step badge on its corner,
+/// then the short title. No descriptions: the picture says it.
 class _LessonTile extends ConsumerWidget {
   const _LessonTile({
     required this.lesson,
@@ -341,16 +260,45 @@ class _LessonTile extends ConsumerWidget {
       key: ValueKey('lesson-${lesson.id}'),
       selected: next,
       onTap: () => openLesson(context, ref, lesson),
-      padding: const EdgeInsetsDirectional.fromSTEB(
-        AppSpace.sm,
-        AppSpace.sm,
-        AppSpace.sm,
-        AppSpace.sm,
-      ),
+      padding: const EdgeInsetsDirectional.all(AppSpace.sm),
       child: Row(
         children: [
-          _StepNumber(number: number, done: done, accent: accent),
-          const SizedBox(width: AppSpace.sm),
+          // The stage the lesson builds, its step badge on the top corner,
+          // a check once done and a play badge on the lesson to continue.
+          SizedBox.square(
+            key: ValueKey('lesson-cube-${lesson.id}'),
+            dimension: 72,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  child: StageCube(lesson: lesson, dimension: 72),
+                ),
+                PositionedDirectional(
+                  top: -4,
+                  start: -4,
+                  child: _StepBadge(number: number, accent: accent),
+                ),
+                if (done)
+                  const PositionedDirectional(
+                    top: -4,
+                    end: -4,
+                    child: _DoneBadge(),
+                  ),
+                if (next)
+                  const PositionedDirectional(
+                    bottom: -4,
+                    end: -4,
+                    child: Icon(
+                      Icons.play_circle_fill_rounded,
+                      color: AppColors.accent,
+                      size: 24,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppSpace.md),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -382,97 +330,65 @@ class _LessonTile extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(width: AppSpace.xs),
-          // The stage the lesson builds, with a play badge on the lesson
-          // to continue with.
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              StageCube(lesson: lesson, dimension: 80),
-              if (next)
-                const PositionedDirectional(
-                  bottom: -2,
-                  end: -2,
-                  child: Icon(
-                    Icons.play_circle_fill_rounded,
-                    color: AppColors.accent,
-                    size: 26,
-                  ),
-                ),
-            ],
-          ),
         ],
       ),
     );
   }
 }
 
-/// A big step number in a ring (a cap for the warm-up lesson); a finished
-/// lesson keeps its number and gets a small check badge.
-class _StepNumber extends StatelessWidget {
-  const _StepNumber({
-    required this.number,
-    required this.done,
-    required this.accent,
-  });
+/// The small step number on the cube's corner (a cap for the warm-up).
+class _StepBadge extends StatelessWidget {
+  const _StepBadge({required this.number, required this.accent});
 
   final int number;
-  final bool done;
   final Color accent;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 52,
-      height: 52,
-      child: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Positioned.fill(
-            child: Container(
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: accent.withValues(alpha: 0.14),
-                border: Border.all(
-                  color: accent.withValues(alpha: 0.8),
-                  width: 2,
-                ),
-              ),
-              child: number == 0
-                  ? Icon(Icons.school_rounded, color: accent, size: 26)
-                  : Text(
-                      '$number',
-                      textDirection: TextDirection.ltr,
-                      style: TextStyle(
-                        color: accent,
-                        fontSize: 28,
-                        height: 1,
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
-            ),
-          ),
-          if (done)
-            PositionedDirectional(
-              top: -2,
-              end: -2,
-              child: Container(
-                key: const ValueKey('lesson-done-badge'),
-                width: 20,
-                height: 20,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.accentSecondary,
-                ),
-                child: const Icon(
-                  Icons.check_rounded,
-                  color: AppColors.onAccent,
-                  size: 14,
-                ),
+    return Container(
+      key: const ValueKey('lesson-step-badge'),
+      width: 22,
+      height: 22,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.surface,
+        border: Border.all(color: accent, width: 1.5),
+      ),
+      child: number == 0
+          ? Icon(Icons.school_rounded, color: accent, size: 13)
+          : Text(
+              '$number',
+              textDirection: TextDirection.ltr,
+              style: TextStyle(
+                color: accent,
+                fontSize: 12,
+                height: 1,
+                fontWeight: FontWeight.w900,
               ),
             ),
-        ],
+    );
+  }
+}
+
+/// A small check on a finished lesson.
+class _DoneBadge extends StatelessWidget {
+  const _DoneBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      key: const ValueKey('lesson-done-badge'),
+      width: 20,
+      height: 20,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        color: AppColors.accentSecondary,
+      ),
+      child: const Icon(
+        Icons.check_rounded,
+        color: AppColors.onAccent,
+        size: 14,
       ),
     );
   }

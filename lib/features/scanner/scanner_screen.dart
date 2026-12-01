@@ -27,6 +27,7 @@ import 'model/scan_turns.dart';
 import 'widgets/cube_net.dart';
 import 'widgets/mini_cube.dart';
 import 'widgets/scan_layout.dart';
+import '../../shared/widgets/info_button.dart';
 
 /// Scan & Solve: capture the six faces with the camera (or enter them by
 /// hand), fix any flagged sticker on the net, then solve in the 3D viewport.
@@ -807,14 +808,10 @@ class _ReviewBody extends ConsumerWidget {
                         showFaceEditor(context, size: size, face: face),
                   ),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.scanPaintHint,
+                // How painting works (tap, long-press) behind the "?".
+                InfoHint(
                   key: const ValueKey('scan-edit-hint'),
-                  textAlign: TextAlign.center,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                  text: l10n.scanPaintHint,
                 ),
                 if (scanned) ...[
                   const SizedBox(height: 10),
@@ -1144,14 +1141,10 @@ class FaceEditorScreen extends ConsumerWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  l10n.scanFaceEditorHint,
-                  textAlign: TextAlign.center,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                InfoHint(
+                  key: const ValueKey('face-editor-hint'),
+                  text: l10n.scanFaceEditorHint,
                 ),
-                const SizedBox(height: AppSpace.xs),
                 Expanded(
                   child: LayoutBuilder(
                     builder: (context, constraints) {

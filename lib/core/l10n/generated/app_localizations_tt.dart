@@ -612,20 +612,6 @@ class AppLocalizationsTt extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => 'Өйрәнүне дәвам итү';
-
-  @override
-  String get startLearning => 'Өйрәнә башлау';
-
-  @override
-  String lessonOf(int index, int total) {
-    return '$total дәрестән $index нчесе';
-  }
-
-  @override
-  String get academyAllDone => 'Барлык дәресләр үтелде!';
-
-  @override
   String get academyTitle => 'Академия';
 
   @override

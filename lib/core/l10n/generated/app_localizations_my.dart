@@ -612,20 +612,6 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => 'ဆက်လေ့လာရန်';
-
-  @override
-  String get startLearning => 'စလေ့လာရန်';
-
-  @override
-  String lessonOf(int index, int total) {
-    return 'သင်ခန်းစာ $index / $total';
-  }
-
-  @override
-  String get academyAllDone => 'သင်ခန်းစာအားလုံး ပြီးပါပြီ။';
-
-  @override
   String get academyTitle => 'အကယ်ဒမီ';
 
   @override

@@ -624,20 +624,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get continueLearning => 'Продолжить обучение';
-
-  @override
-  String get startLearning => 'Начать обучение';
-
-  @override
-  String lessonOf(int index, int total) {
-    return 'Урок $index из $total';
-  }
-
-  @override
-  String get academyAllDone => 'Все уроки пройдены!';
-
-  @override
   String get academyTitle => 'Академия';
 
   @override

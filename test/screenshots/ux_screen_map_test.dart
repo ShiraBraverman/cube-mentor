@@ -1,5 +1,5 @@
 // Renders every key CubeMentor screen to a PNG in docs/screens/ for the
-// UX screen map (docs/ux_screen_map.html).
+// UX screen map (docs/board/index.html).
 //
 // Skipped in normal test runs. Regenerate the screenshots with:
 //

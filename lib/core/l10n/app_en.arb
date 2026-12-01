@@ -336,20 +336,6 @@
       }
     }
   },
-  "continueLearning": "Continue learning",
-  "startLearning": "Start learning",
-  "lessonOf": "Lesson {index} of {total}",
-  "@lessonOf": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "academyAllDone": "Every lesson completed!",
   "academyTitle": "Academy",
   "academyProgress": "{done} of {total} lessons completed",
   "@academyProgress": {
