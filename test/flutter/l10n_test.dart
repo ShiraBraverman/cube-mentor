@@ -1,3 +1,6 @@
+import 'package:cube_mentor/core/secrets/cube_secrets.dart';
+import 'package:cube_mentor/features/secrets/cube_secrets_screen.dart';
+import 'package:cube_mentor/features/secrets/secret_reveal_sheet.dart';
 import 'package:cube_mentor/app.dart';
 import 'package:cube_mentor/core/review/rating_prompt.dart';
 import 'package:cube_mentor/core/ads/reward_prompt.dart';
@@ -335,6 +338,8 @@ void main() {
         'app_locale': language.tag,
         // A long name for the celebration cards.
         'user_nickname': 'Maximiliana Alexandra',
+        // A few revealed cube secrets for the album and the home chip.
+        CubeSecrets.key: 3,
       });
       final prefs = await SharedPreferences.getInstance();
 
@@ -537,6 +542,18 @@ void main() {
       // The privacy policy, the Playground's solve choice and the end of a
       // guided solve.
       await show(const PrivacyPolicyScreen());
+      // The Cube Secrets album and the "Secret Unlocked!" sheet (secret #1
+      // is the longest fact).
+      await show(const CubeSecretsScreen());
+      await show(
+        const Scaffold(
+          body: Align(
+            alignment: Alignment.bottomCenter,
+            child: SecretRevealSheet(number: 1),
+          ),
+        ),
+        scroll: false,
+      );
       await show(
         const Scaffold(
           body: Align(

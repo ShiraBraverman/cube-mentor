@@ -19,6 +19,9 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:cube_mentor/core/secrets/cube_secrets.dart';
+import 'package:cube_mentor/features/secrets/cube_secrets_screen.dart';
+import 'package:cube_mentor/features/secrets/secret_reveal_sheet.dart';
 import 'package:cube_mentor/core/ads/ad_service.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
@@ -434,6 +437,8 @@ void main() {
       'daily_streak': 6,
       'daily_last_day': '2026-11-23',
       'daily_best_streak': 11,
+      // A few cube secrets revealed by ads so far.
+      CubeSecrets.key: 3,
     });
     _prefs = await SharedPreferences.getInstance();
   });
@@ -822,6 +827,14 @@ void main() {
     (t) => _show(t, const OnboardingScreen(initialPage: 2), root: true),
   );
   shot('27_privacy', (t) => _show(t, const PrivacyPolicyScreen()));
+
+  // The Cube Secrets album and the sheet every finished ad pops up.
+  shot('45_cube_secrets', (t) => _show(t, const CubeSecretsScreen()));
+  shot('46_secret_unlocked', (t) async {
+    await _show(t, const CubeSecretsScreen());
+    showSecretRevealSheet(t.element(find.byType(CubeSecretsScreen)), 1);
+    await _advance(t, 24);
+  });
 
   // The Playground's Solve: Fast or Guided, then the end of a guided solve.
   shot('28_solve_choice', (t) async {

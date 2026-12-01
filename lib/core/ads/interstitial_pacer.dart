@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../secrets/cube_secrets.dart';
 import '../settings/first_launch.dart';
 import '../settings/preferences.dart';
 import 'ad_config.dart';
@@ -39,6 +40,8 @@ class InterstitialPacer extends Notifier<int> {
     if (!ref.mounted || !shown) return false;
     state = 0;
     await ref.read(sharedPreferencesProvider).setInt(_key, 0);
+    // Every finished ad also reveals the next cube secret.
+    await ref.read(cubeSecretsProvider.notifier).recordAdFinished();
     return true;
   }
 }

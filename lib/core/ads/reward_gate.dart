@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../diagnostics/error_reporter.dart';
+import '../secrets/cube_secrets.dart';
 import '../settings/clock.dart';
 import '../settings/preferences.dart';
 import 'ad_config.dart';
@@ -167,6 +168,10 @@ class AdMobRewardGate extends Notifier<RewardUnlocks> implements RewardGate {
     switch (outcome) {
       case RewardOutcome.earned:
         await _grant(feature, item);
+        // Every finished ad also reveals the next cube secret.
+        if (ref.mounted) {
+          await ref.read(cubeSecretsProvider.notifier).recordAdFinished();
+        }
         return UnlockResult.rewarded;
       case RewardOutcome.dismissed:
         return UnlockResult.declined;

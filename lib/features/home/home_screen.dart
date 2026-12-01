@@ -5,13 +5,15 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
+import '../secrets/cube_secrets_chip.dart';
 import 'cube_carousel.dart';
 import 'home_actions.dart';
 import 'language_sheet.dart';
 import 'settings_sheet.dart';
 
 /// The home screen: the endless cube carousel as the hero size selector
-/// (a tap on the cube opens the 3D Playground) and, right below it, four
+/// (a tap on the cube opens the 3D Playground) with the Cube Secrets chip
+/// in its top corner, and, right below it, four
 /// action cards (Scan & Solve, Academy, Cool Patterns, Timer & Daily
 /// Challenge) opening on the selected size.
 /// Everything fits above the fold; very short screens scroll as a fallback.
@@ -51,6 +53,10 @@ class HomeScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         ...top,
+                        const Align(
+                          alignment: AlignmentDirectional.centerEnd,
+                          child: CubeSecretsChip(),
+                        ),
                         const CubeCarousel(height: _kMinHeroHeight),
                         ...actions,
                       ],
@@ -69,14 +75,23 @@ class HomeScreen extends ConsumerWidget {
                       ...top,
                       Expanded(
                         child: LayoutBuilder(
-                          builder: (context, hero) => Align(
-                            alignment: Alignment.bottomCenter,
-                            child: CubeCarousel(
-                              height: (hero.maxHeight - _kCarouselChrome).clamp(
-                                100.0,
-                                440.0,
+                          builder: (context, hero) => Stack(
+                            children: [
+                              Align(
+                                alignment: Alignment.bottomCenter,
+                                child: CubeCarousel(
+                                  height: (hero.maxHeight - _kCarouselChrome)
+                                      .clamp(100.0, 440.0),
+                                ),
                               ),
-                            ),
+                              // The Cube Secrets album entry floats in the
+                              // hero's top corner: it costs the fold no height.
+                              const PositionedDirectional(
+                                top: 0,
+                                end: 0,
+                                child: CubeSecretsChip(),
+                              ),
+                            ],
                           ),
                         ),
                       ),

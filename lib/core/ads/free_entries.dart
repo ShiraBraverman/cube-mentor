@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../diagnostics/error_reporter.dart';
 import '../l10n/generated/app_localizations.dart';
+import '../secrets/cube_secrets.dart';
 import '../settings/first_launch.dart';
 import '../settings/preferences.dart';
 import '../theme/app_colors.dart';
@@ -90,7 +91,9 @@ Future<void> passFreeEntry(BuildContext context, WidgetRef ref) async {
     ),
   );
   try {
-    await ref.read(adServiceProvider).showInterstitial();
+    final shown = await ref.read(adServiceProvider).showInterstitial();
+    // Every finished ad also reveals the next cube secret.
+    if (shown) await ref.read(cubeSecretsProvider.notifier).recordAdFinished();
   } catch (error, stack) {
     reportError(error, stack, context: 'entry interstitial');
   }

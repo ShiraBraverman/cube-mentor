@@ -10,6 +10,11 @@ import 'core/theme/app_theme.dart';
 import 'core/theme/sticker_palette.dart';
 import 'features/home/onboarding_screen.dart';
 import 'features/home/root_shell.dart';
+import 'features/secrets/secret_reveal_sheet.dart';
+
+/// The app's root navigator: the "Secret Unlocked!" sheet opens on it after
+/// any ad, whichever screen is on top.
+final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
 /// Root widget. Locale changes rebuild [MaterialApp], which flips text
 /// direction automatically (Hebrew and Arabic -> RTL).
@@ -27,6 +32,7 @@ class CubeMentorApp extends ConsumerWidget {
     final onboarded = ref.watch(onboardingSeenProvider);
     return MaterialApp(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      navigatorKey: rootNavigatorKey,
       debugShowCheckedModeBanner: false,
       theme: theme,
       darkTheme: theme,
@@ -34,9 +40,12 @@ class CubeMentorApp extends ConsumerWidget {
       locale: locale,
       supportedLocales: kSupportedLocales,
       localizationsDelegates: kAppLocalizationsDelegates,
-      // Every route, sheet and dialog paints stickers in the user's scheme.
-      builder: (context, child) =>
-          StickerPalette(scheme: colorScheme, child: child!),
+      // Every route, sheet and dialog paints stickers in the user's scheme;
+      // a new cube secret revealed by an ad pops up over any screen.
+      builder: (context, child) => StickerPalette(
+        scheme: colorScheme,
+        child: SecretRevealHost(navigatorKey: rootNavigatorKey, child: child!),
+      ),
       home: onboarded ? const RootShell() : const OnboardingScreen(),
     );
   }
