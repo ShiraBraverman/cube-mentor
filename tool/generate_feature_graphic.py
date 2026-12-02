@@ -1,6 +1,7 @@
 """Draws the Google Play feature graphic (1024 x 500) into
-store_assets/FEATURE_GRAPHIC.png: the scan emblem (tool/brand_art.py) on the
-left, the app name, a tagline and three feature chips on the right.
+store_assets/FEATURE_GRAPHIC.png: the app icon's scan emblem
+(store_assets/generate_icon.py) on the left, the app name, a tagline and
+three feature chips on the right.
 
 Run from the repository root:  python tool/generate_feature_graphic.py
 Optional: --title / --tagline / --chips "A|B|C" / --out for a localized
@@ -13,8 +14,10 @@ import sys
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from brand_art import (ACCENT, SCAN, background, cube_layer,  # noqa: E402
-                       viewfinder_layer)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(
+    os.path.abspath(__file__))), 'store_assets'))
+from brand_art import ACCENT, SCAN, background  # noqa: E402
+from generate_icon import draw_emblem  # noqa: E402
 
 W, H = 1024, 500
 
@@ -63,18 +66,8 @@ def main():
     glow = glow.filter(ImageFilter.GaussianBlur(120))
     img.paste(Image.new('RGBA', (W, H), SCAN + (255,)), (0, 0), glow)
 
-    # Emblem: the cube in its viewfinder on the left, drawn on a full-width
-    # square canvas so the glows fade out naturally (then cropped).
-    side = W
-    emblem = Image.new('RGBA', (side, side), (0, 0, 0, 0))
-    cx, cy, s = 270, H / 2 + 4, H * 0.3
-    cube, beam_y = cube_layer(side, cx, cy, s)
-    emblem.alpha_composite(cube)
-    half = H * 0.41
-    emblem.alpha_composite(viewfinder_layer(
-        side, (cx - half, cy - half, cx + half, cy + half), beam_y,
-        thickness=half * 2 * 0.036, arm=half * 2 * 0.22))
-    img.alpha_composite(emblem.crop((0, 0, W, H)))
+    # The app icon's emblem (store_assets/generate_icon.py) on the left.
+    draw_emblem(img, 270, H / 2, 600)
 
     d = ImageDraw.Draw(img)
     chips = Image.new('RGBA', (W, H), (0, 0, 0, 0))

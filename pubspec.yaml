@@ -110,9 +110,11 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
 
-# Launcher icons: `dart run flutter_launcher_icons` regenerates the Android
-# (legacy + adaptive) and iOS icons from assets/icon/ (drawn by
-# tool/generate_app_icon.py: cube + camera viewfinder + scan beam).
+# Launcher icons: `python store_assets/generate_icon.py` draws the perspective
+# 3x3 cube scan icon into assets/icon/ and writes every Android (legacy, round,
+# adaptive), iOS, Windows, Play and landing-page icon directly. This
+# flutter_launcher_icons config reads the same assets/icon/ masters, so
+# `dart run flutter_launcher_icons` stays an equivalent fallback.
 flutter_launcher_icons:
   android: "ic_launcher"
   ios: true

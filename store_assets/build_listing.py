@@ -84,7 +84,7 @@ def main():
            'counter, 2. the "Solved in N moves!" result, 3. the camera scanner,',
            '4. the Academy and the speed timer, 5. the pattern library.',
            '', 'Regenerate the icon and feature graphic with',
-           '`python tool/generate_app_icon.py` and',
+           '`python store_assets/generate_icon.py` and',
            '`python tool/generate_feature_graphic.py`.', '',
            '## Languages', '']
     for l in LISTINGS:

@@ -8,8 +8,10 @@ Usage (from the repository root, after `python tool/update_ux_board.py`):
 Writes docs/img/:
   * shot-<name>.webp   phone screenshots at 360 x 780 (docs/screens/ is
                        720 x 1560 PNG, far too heavy for a landing page);
-  * icon-192.png, icon-512.png   app icon (favicon, apple-touch-icon);
   * og.jpg             1024 x 500 social preview (Open Graph / Twitter).
+
+The app icons in docs/img/ (icon-32/180/192/512.png) are written by
+store_assets/generate_icon.py.
 
 Requires Pillow (pip install pillow).
 """
@@ -50,19 +52,12 @@ def main():
             target = os.path.join(OUT, f'shot-{name}.webp')
             im.save(target, 'WEBP', quality=78, method=6)
             total += os.path.getsize(target)
-    with Image.open(os.path.join(STORE, 'PLAY_ICON_512.png')) as icon:
-        icon = icon.convert('RGBA')
-        for size in (192, 512):
-            target = os.path.join(OUT, f'icon-{size}.png')
-            icon.resize((size, size), Image.LANCZOS).save(target,
-                                                          optimize=True)
-            total += os.path.getsize(target)
     with Image.open(os.path.join(STORE, 'FEATURE_GRAPHIC.png')) as fg:
         target = os.path.join(OUT, 'og.jpg')
         fg.convert('RGB').resize((1024, 500), Image.LANCZOS).save(
             target, 'JPEG', quality=84, optimize=True, progressive=True)
         total += os.path.getsize(target)
-    print(f'wrote docs/img/: {len(SHOTS)} screenshots, icons and og.jpg '
+    print(f'wrote docs/img/: {len(SHOTS)} screenshots and og.jpg '
           f'({total / 1e3:.0f} kB)')
 
 

@@ -4,8 +4,8 @@
     feature_graphic_1024x500.png 1024 x 500  feature graphic
     screenshot_1..5.png          1080 x 1920 phone screenshots (9:16)
 
-The icon and feature graphic draw the glossy isometric cube from
-tool/brand_art.py on a deep navy (#0F172A) canvas with cyan accents. The
+The icon and feature graphic embed the app-icon emblem (perspective cube
+in viewfinder brackets) drawn by store_assets/generate_icon.py on a deep navy (#0F172A) canvas. The
 screenshots frame the real app screens rendered by
 test/screenshots/ux_screen_map_test.dart (docs/screens/, refreshed with
 `python tool/update_ux_board.py`) under a headline banner, so the store
@@ -23,11 +23,12 @@ import math
 import os
 import sys
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tool'))
 import brand_art  # noqa: E402
+import generate_icon  # noqa: E402
 
 OUT = os.path.join(ROOT, 'store_assets')
 SCREENS = os.path.join(ROOT, 'docs', 'screens')
@@ -36,15 +37,9 @@ NAVY = (15, 23, 42)         # #0F172A
 SLATE = (30, 41, 59)        # #1E293B
 DEEP = (5, 8, 18)
 CYAN = (34, 211, 238)       # #22D3EE
-CYAN_CORE = (207, 250, 254)
 ACCENT = (110, 139, 255)    # app accent (indigo)
 TEXT = (241, 244, 251)
 TEXT_2 = (152, 162, 188)
-
-# The cube art tints its scanned tiles and beam with brand_art.SCAN; switch
-# it to cyan for these assets.
-brand_art.SCAN = CYAN
-brand_art.SCAN_CORE = CYAN_CORE
 
 FONT_DIRS = ['C:/Windows/Fonts', '/usr/share/fonts/truetype/dejavu',
              '/System/Library/Fonts/Supplemental']
@@ -110,70 +105,12 @@ def glow(img, center, radius, color, strength):
     img.paste(Image.new('RGBA', (w, h), color + (255,)), (0, 0), m)
 
 
-def cube_on(canvas, cx, cy, s, beam_t=0.56):
-    """Composites the glossy cube (radius [s]) centered at (cx, cy) on
-    [canvas], which may be non-square."""
-    w, h = canvas.size
-    side = max(w, h)
-    layer, beam_y = brand_art.cube_layer(side, cx, cy, s, beam_t=beam_t)
-    canvas.alpha_composite(layer.crop((0, 0, w, h)))
-    return beam_y
-
-
-def cyan_beam(canvas, x0, x1, y, width):
-    """Luminous horizontal scan line with a soft cyan halo."""
-    w, h = canvas.size
-    for spread, alpha, color in ((width * 0.22, 110, CYAN),
-                                 (width * 0.06, 210, CYAN),
-                                 (width * 0.018, 255, CYAN),
-                                 (width * 0.007, 255, CYAN_CORE)):
-        m = Image.new('L', (w, h), 0)
-        ImageDraw.Draw(m).rounded_rectangle(
-            [x0, y - spread / 2, x1, y + spread / 2], radius=spread / 2,
-            fill=alpha)
-        m = m.filter(ImageFilter.GaussianBlur(max(1, spread * 0.35)))
-        # Fade toward both ends.
-        ends = Image.new('L', (w, h), 0)
-        ed = ImageDraw.Draw(ends)
-        steps = 48
-        for i in range(steps):
-            xa = x0 + (x1 - x0) * i / steps
-            xb = x0 + (x1 - x0) * (i + 1) / steps
-            ed.rectangle([xa, 0, xb, h], fill=int(
-                255 * math.sin(math.pi * (i + 0.5) / steps) ** 0.6))
-        canvas.paste(Image.new('RGBA', (w, h), color + (255,)), (0, 0),
-                     ImageChops.multiply(m, ends))
-
-
-def ring(canvas, cx, cy, rx, ry, width, color, alpha=255, blur=0):
-    w, h = canvas.size
-    m = Image.new('L', (w, h), 0)
-    ImageDraw.Draw(m).ellipse([cx - rx, cy - ry, cx + rx, cy + ry],
-                              outline=alpha, width=width)
-    if blur:
-        m = m.filter(ImageFilter.GaussianBlur(blur))
-    canvas.paste(Image.new('RGBA', (w, h), color + (255,)), (0, 0), m)
-
-
 # ---------------------------------------------------------------- icon --
 
 def app_icon():
-    size = 1024  # drawn at 2x, downsampled to 512
-    img = gradient(size, size, [(0, (22, 32, 58)), (0.55, NAVY),
-                                (1, (8, 12, 26))], angle_deg=90)
-    glow(img, (size * 0.5, size * 0.47), size * 0.34, CYAN, 70)
-    glow(img, (size * 0.5, size * 0.47), size * 0.22, ACCENT, 60)
-    # Orbit ring under the cube, echoing the app's 3D stage.
-    ring(img, size * 0.5, size * 0.79, size * 0.33, size * 0.075,
-         10, CYAN, 230, blur=10)
-    ring(img, size * 0.5, size * 0.79, size * 0.33, size * 0.075, 5, CYAN_CORE,
-         200, blur=1)
-    s = size * 0.34
-    cx, cy = size * 0.5, size * 0.49
-    beam_y = cube_on(img, cx, cy, s, beam_t=0.58)
-    k = math.cos(math.radians(30))
-    cyan_beam(img, cx - s * k * 1.32, cx + s * k * 1.32, beam_y, s * 2)
-    out = img.convert('RGB').resize((512, 512), Image.LANCZOS)
+    """The launcher icon master (store_assets/generate_icon.py) at 512."""
+    out = generate_icon.master(1024).convert('RGB').resize(
+        (512, 512), Image.LANCZOS)
     return save(out, OUT, 'app_icon_512.png', 'icon', (512, 512))
 
 
@@ -251,16 +188,10 @@ def feature_graphic(lang):
     w, h = 1024, 500
     img = gradient(w, h, [(0, NAVY), (1, SLATE)], angle_deg=25)
     # Right-to-left layouts mirror: cube on the left, text on the right.
-    cx, cy, s = w * (0.21 if rtl else 0.79), h * 0.46, 150
-    glow(img, (cx, h * 0.5), 250, CYAN, 55)
-    glow(img, (cx, h * 0.45), 170, ACCENT, 70)
-
-    # Cube with a cyan orbit ring and scan beam.
-    ring(img, cx, cy + s * 1.02, s * 1.18, s * 0.26, 6, CYAN, 220, blur=6)
-    ring(img, cx, cy + s * 1.02, s * 1.18, s * 0.26, 3, CYAN_CORE, 180)
-    beam_y = cube_on(img, cx, cy, s, beam_t=0.58)
-    k = math.cos(math.radians(30))
-    cyan_beam(img, cx - s * k * 1.45, cx + s * k * 1.45, beam_y, s * 2)
+    cx, cy = w * (0.21 if rtl else 0.79), h * 0.5
+    # The app icon's emblem (store_assets/generate_icon.py): the cube in
+    # camera viewfinder brackets with a scan beam, and its glow.
+    generate_icon.draw_emblem(img, cx, cy, 600)
 
     d = ImageDraw.Draw(img)
     margin = 64
