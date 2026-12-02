@@ -414,7 +414,13 @@ void main() {
       expect(find.byKey(const ValueKey('scan-solve-sheet')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'scan & solve sheet');
       // Lessons open on their goal card, then the lesson itself.
-      for (final id in ['bigParity', 'twistCorners', 'f2l', 'corners']) {
+      for (final id in [
+        'bigParity',
+        'bigSolve',
+        'twistCorners',
+        'f2l',
+        'corners',
+      ]) {
         await show(
           LessonScreen(lesson: kLessons.firstWhere((l) => l.id == id)),
         );
@@ -422,20 +428,19 @@ void main() {
         expect(find.byKey(const ValueKey('lesson-stages')), findsOneWidget);
         await _startLesson(tester);
         expect(find.byKey(const ValueKey('lesson-part')), findsOneWidget);
-        // One crisp line per move first, then the "?" details.
-        expect(find.byKey(const ValueKey('lesson-coach-crisp')), findsOneWidget);
-        expect(tester.takeException(), isNull, reason: 'crisp coach $id');
-        await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
-        await _advance(tester, 4);
+        // Always open: the algorithm's arrowed move boxes and the green
+        // "why" box.
+        expect(find.byKey(const ValueKey('lesson-coach')), findsOneWidget);
+        expect(find.byKey(const ValueKey('lesson-rhythm')), findsOneWidget);
         expect(find.byKey(const ValueKey('lesson-cue')), findsOneWidget);
         expect(tester.takeException(), isNull, reason: 'lesson $id');
-        // Stage 3 (a walkthrough with a bonus case) and stage 4.
+        // Stage 3 (a practice round) and stage 4.
         await tester.tap(find.byKey(const ValueKey('lesson-stage-2')));
         await _advance(tester, 4);
         await tester.tap(find.byKey(const ValueKey('lesson-next')));
         await _advance(tester, 12);
         expect(find.byKey(const ValueKey('lesson-cue')), findsOneWidget);
-        expect(tester.takeException(), isNull, reason: 'walkthrough $id');
+        expect(tester.takeException(), isNull, reason: 'practice $id');
         await tester.tap(find.byKey(const ValueKey('lesson-stage-3')));
         await _advance(tester, 4);
         expect(find.byKey(const ValueKey('lesson-complete')), findsOneWidget);
@@ -444,11 +449,20 @@ void main() {
         await tester.ensureVisible(star);
         await tester.tap(star);
         await _advance(tester, 4);
-        expect(find.byKey(const ValueKey('challenge-progress')), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('challenge-progress')),
+          findsOneWidget,
+        );
+        // The scan / on-screen buttons inside the challenge card.
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('challenge-on-screen')),
+        );
+        await tester.pump();
+        expect(find.byKey(const ValueKey('challenge-scan')), findsOneWidget);
         expect(tester.takeException(), isNull, reason: 'complete $id');
       }
       // The first white-cross example: the daisy words appear where the
-      // petal is on the cube; at its end, "Does your real cube match?".
+      // petal is on the cube; ✕ closes them and a button brings them back.
       await show(
         LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'cross')),
         scroll: false,
@@ -459,14 +473,13 @@ void main() {
       await _advance(tester, 8);
       expect(find.byKey(const ValueKey('lesson-new-word')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'cross new word');
-      for (var i = 0; i < 2; i++) {
-        await tester.tap(next);
-        await _advance(tester, 20);
-      }
-      await tester.tap(next);
-      await _advance(tester, 8);
-      expect(find.byKey(const ValueKey('match-check')), findsOneWidget);
-      expect(tester.takeException(), isNull, reason: 'match check');
+      await tester.tap(find.byKey(const ValueKey('lesson-new-word-close')));
+      await _advance(tester, 4);
+      expect(find.byKey(const ValueKey('lesson-new-word')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('lesson-new-word-open')));
+      await _advance(tester, 4);
+      expect(find.byKey(const ValueKey('lesson-new-word')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'cross new word again');
       // The 6x6 four-or-two wing rule (a concept page with its picture
       // card) and the compact big-cube instruction card.
       await show(

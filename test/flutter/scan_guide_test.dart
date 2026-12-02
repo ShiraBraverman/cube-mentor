@@ -272,14 +272,16 @@ void main() {
       // the right, through the front), then F can be tapped on its side.
       controller.capture(faceSamples(truth, 3, kFaceR));
       await tester.pump();
-      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 4));
       expect(container.read(scanSessionProvider(3)).face, kFaceL);
       final box = tester.getRect(find.byKey(const ValueKey('scan-minicube')));
       final scene = MiniCubeScene(
         size: 3,
         stickers: List.filled(54, null),
-        orientation: scanFaceOrientation(kFaceL),
+        // It rests short of facing L, so R (just scanned) stays in view.
+        orientation: MiniCube.restingOrientation(kFaceR, kFaceL),
         highlight: kFaceL,
+        previous: kFaceR,
       );
       // With L in front, F shows on the right side of the guide.
       Offset? target;

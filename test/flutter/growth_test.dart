@@ -204,47 +204,22 @@ void main() {
       return (container.read(reviewProvider), prompter, prefs);
     }
 
-    test('never on the first solve; the native dialog on the second, with '
-        'no star screening first', () async {
-      final (review, prompter, _) = await make();
-      expect(await review.recordSuccess(ReviewMoment.solve), isFalse);
-      expect(prompter.requests, 0);
-      expect(await review.recordSuccess(ReviewMoment.solve), isTrue);
+    test('asks right after the first finished solve or pattern, with no '
+        'star screening first', () async {
+      final (review, prompter, prefs) = await make();
+      expect(await review.recordSuccess(ReviewMoment.pattern), isTrue);
       expect(prompter.requests, 1);
+      expect(prefs.getBool(ReviewController.promptedKey), isTrue);
     });
 
-    test('waits 30 days between requests', () async {
+    test('never asks again once prompted, even in a new version', () async {
       final (review, prompter, _) = await make(
-        extra: {
-          'review.successes': 5,
-          'review.lastAttemptMs': DateTime(2026, 11, 1).millisecondsSinceEpoch,
-          'review.version': '1.0.0+1',
-          'review.versionAttempts': 1,
-        },
+        version: '9.9.9+9',
+        extra: {ReviewController.promptedKey: true, 'review.successes': 5},
       );
-      expect(await review.recordSuccess(ReviewMoment.daily), isFalse);
-      expect(prompter.requests, 0);
-    });
-
-    test('at most two requests per version; a new version resets', () async {
-      final old = DateTime(2026, 1, 1).millisecondsSinceEpoch;
-      final capped = {
-        'review.successes': 5,
-        'review.lastAttemptMs': old,
-        'review.version': '1.0.0+1',
-        'review.versionAttempts': 2,
-      };
-      final (review, _, _) = await make(extra: capped);
       expect(await review.recordSuccess(ReviewMoment.solve), isFalse);
-
-      final (next, prompter, prefs) = await make(
-        version: '1.1.0+2',
-        extra: capped,
-      );
-      expect(await next.recordSuccess(ReviewMoment.solve), isTrue);
-      expect(prompter.requests, 1);
-      expect(prefs.getString('review.version'), '1.1.0+2');
-      expect(prefs.getInt('review.versionAttempts'), 1);
+      expect(await review.recordSuccess(ReviewMoment.pattern), isFalse);
+      expect(prompter.requests, 0);
     });
 
     test('falls back quietly when unavailable or failing', () async {
@@ -253,7 +228,7 @@ void main() {
         extra: {'review.successes': 3},
       );
       expect(await review.recordSuccess(ReviewMoment.solve), isFalse);
-      expect(prefs.getInt('review.lastAttemptMs'), isNull);
+      expect(prefs.getBool(ReviewController.promptedKey), isNull);
 
       clearRecentErrors();
       final (failing, _, failingPrefs) = await make(
@@ -261,8 +236,8 @@ void main() {
         extra: {'review.successes': 3},
       );
       expect(await failing.recordSuccess(ReviewMoment.solve), isFalse);
-      // The request counts as an attempt, so it does not retry right away.
-      expect(failingPrefs.getInt('review.lastAttemptMs'), isNotNull);
+      // The request counts as the one prompt: it is never retried.
+      expect(failingPrefs.getBool(ReviewController.promptedKey), isTrue);
       expect(recentErrors.single.context, contains('in-app review'));
       expect(prompter.requests, 0);
     });

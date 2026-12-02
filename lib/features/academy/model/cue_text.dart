@@ -37,6 +37,7 @@ String cueText(
     WalkCue.turnTop => l10n.cueTurnTop,
     WalkCue.alignTop => l10n.cueAlignTop,
     WalkCue.crossTop => l10n.cueCrossTop(piece, a),
+    WalkCue.crossTopSide => l10n.cueCrossTopSide(piece, a),
     WalkCue.crossMiddle => l10n.cueCrossMiddle(piece, a),
     WalkCue.crossFlipped => l10n.cueCrossFlipped(piece, a),
     WalkCue.crossBottom => l10n.cueCrossBottom(piece, a),
@@ -80,8 +81,8 @@ String cueText(
   };
 }
 
-/// Plain name of a group of moves ("Right trigger · 2 of 3"); empty for a
-/// lone move, which the move card already describes.
+/// Plain, catchy name of a group of moves ("Right Hook · 2 of 3"); empty
+/// for a lone move, which the move boxes already show.
 String chunkTitle(AppLocalizations l10n, MoveChunk chunk) {
   final name = switch (chunk.kind) {
     ChunkKind.topTurn => l10n.chunkTopTurn,
@@ -104,7 +105,8 @@ String chunkTitle(AppLocalizations l10n, MoveChunk chunk) {
     ChunkKind.centerBar => l10n.chunkCenterBar,
     ChunkKind.edgePair => l10n.chunkEdgePair,
     ChunkKind.edgeLast => l10n.chunkEdgeLast,
-    ChunkKind.parity => l10n.chunkParity,
+    ChunkKind.ollParity => l10n.chunkParity,
+    ChunkKind.pllParity => l10n.chunkPllParity,
     ChunkKind.move => '',
   };
   if (name.isEmpty || chunk.repeats < 2) return name;
@@ -151,6 +153,19 @@ String chunkCaption(
         ChunkKind.halfTurn => l10n.capCrossLift(piece),
         ChunkKind.tuckIn => l10n.capCrossOutOfMiddle(piece),
         ChunkKind.move => l10n.capCrossPopFlipped(piece),
+        _ => cue,
+      };
+    case WalkCue.crossTopSide when hasPiece:
+      // Line up, then right side down, front, right side back up.
+      final turn = chunks
+          .take(index + 1)
+          .where((c) => c.kind == ChunkKind.move)
+          .length;
+      return switch ((kind, turn)) {
+        (ChunkKind.topTurn, _) => l10n.capCrossSideLineUp(piece),
+        (ChunkKind.move, 1) => l10n.capCrossSideDown(a),
+        (ChunkKind.move, 2) => l10n.capCrossSideIn,
+        (ChunkKind.move, 3) => l10n.capCrossSideRestore,
         _ => cue,
       };
     case WalkCue.cornerTop || WalkCue.cornerTwisted when hasPiece:

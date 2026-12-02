@@ -635,11 +635,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lessonAdvanced => 'Продвинутый';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Часть $index из $total';
-  }
-
-  @override
   String get lessonNext => 'Далее';
 
   @override
@@ -664,9 +659,6 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'Потяните фон, чтобы осмотреть кубик со всех сторон.';
-
-  @override
-  String get lessonDemoDone => 'Отлично! Нажмите «Далее», чтобы продолжить.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1231,6 +1223,35 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Соедините крылья в целые рёбра.';
 
   @override
+  String get lessonBigSolve => 'Собираем 4×4 как 3×3';
+
+  @override
+  String get lessonBigSolveDesc => 'Доберите слой за слоем, как 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Соберите редуцированный 4×4 как 3×3, слой за слоем, только внешними поворотами.';
+
+  @override
+  String get introHowBigSolve =>
+      'Теперь только внешние повороты, иначе спаренные рёбра разойдутся.\nБелый крест и углы, средний слой, затем жёлтый слой.\nВ конце одно перевёрнутое ребро или две переставленные детали? Это паритет: его исправит следующий урок.';
+
+  @override
+  String get introHoldBigSolve =>
+      'Цвет первого слоя снизу, как на 3×3; угол, который вставляем, — спереди справа.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Внутренние повороты снова разбили бы центры и рёбра; внешние работают с каждым блоком как с одной деталью 3×3.';
+
+  @override
+  String get stepBigAsThree => 'Теперь это 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Когда центры и рёбра готовы, 4×4 ведёт себя как большой 3×3. Только внешние повороты, слой за слоем: белый крест и углы, средний слой, затем жёлтый. У 4×4 нет неподвижного центра: собранные блоки центров 2×2 показывают цвет каждой грани.';
+
+  @override
   String get stepBigEdgePair => 'Соединить и восстановить';
 
   @override
@@ -1659,12 +1680,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Скрыть подробности';
-
-  @override
-  String get solveExpand => 'Показать подробности';
 
   @override
   String get dailyScrambleSteps => 'Запутывание по шагам';
@@ -2535,12 +2550,9 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'Разбор $index из $total';
+  String lessonPracticeOf(int index, int total) {
+    return 'Практика $index из $total';
   }
-
-  @override
-  String get lessonBonusCase => 'Бонусный случай';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2549,10 +2561,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Свободная практика';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Соберите перемешанный 3D-кубик сами: с самого начала и до этого шага.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3183,13 +3191,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chunkCubeTurn => 'Поворот всего кубика';
 
   @override
-  String get chunkRightTrigger => 'Правый триггер';
+  String get chunkRightTrigger => 'Правый хук';
 
   @override
-  String get chunkLeftTrigger => 'Левый триггер';
+  String get chunkLeftTrigger => 'Левый хук';
 
   @override
-  String get chunkDownTrigger => 'Нижний триггер';
+  String get chunkDownTrigger => 'Крутилка углов';
 
   @override
   String get chunkTuckIn => 'Вставка';
@@ -3198,46 +3206,49 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chunkHalfTurn => 'Двойной поворот';
 
   @override
-  String get chunkYellowCross => 'Ход жёлтого креста';
+  String get chunkYellowCross => 'Крестодел';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Рыбка-вертушка';
 
   @override
-  String get chunkEdgeSwap => 'Обмен рёбер';
+  String get chunkEdgeSwap => 'Менялка рёбер';
 
   @override
-  String get chunkCornerCycle => 'Цикл углов';
+  String get chunkCornerCycle => 'Карусель углов';
 
   @override
-  String get chunkEdgeRight => 'Ребро вправо';
+  String get chunkEdgeRight => 'Скольжение вправо';
 
   @override
-  String get chunkEdgeLeft => 'Ребро влево';
+  String get chunkEdgeLeft => 'Скольжение влево';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T-переключатель';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Карусель рёбер';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Прыжок по диагонали';
 
   @override
-  String get chunkCenterCycle => 'Обмен центров';
+  String get chunkCenterCycle => 'Перетасовка центров';
 
   @override
-  String get chunkCenterBar => 'Сдвиг полоски';
+  String get chunkCenterBar => 'Скольжение полоски';
 
   @override
-  String get chunkEdgePair => 'Сборка рёбер';
+  String get chunkEdgePair => 'Молния для рёбер';
 
   @override
-  String get chunkEdgeLast => 'Ход последних рёбер';
+  String get chunkEdgeLast => 'Последняя молния';
 
   @override
-  String get chunkParity => 'Исправление паритета';
+  String get chunkParity => 'Починка перевёрнутого ребра';
+
+  @override
+  String get chunkPllParity => 'Починка обмена рёбер';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3276,6 +3287,24 @@ class AppLocalizationsRu extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'Ребро «$piece» перевёрнуто. Поверните переднюю грань один раз, чтобы его вынуть.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Вращайте только верх, пока ребро «$piece» не окажется сверху справа, белой наклейкой вправо.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Поверните правую сторону вниз: ребро встаёт рядом с центром «$center».';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Поверните переднюю грань один раз: ребро встаёт на место, белым вниз.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Верните правую сторону вверх, чтобы уже собранные детали встали на место.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3384,10 +3413,22 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'Ребро «$piece» сверху, но белым вбок. Поставьте его сверху справа, затем правую вниз, переднюю, правую вверх: оно встанет рядом с центром «$center».';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Ребро не на своём месте';
 
   @override
   String get stepCrossFlipped => 'Ребро перевёрнуто на месте';
+
+  @override
+  String get stepCrossTopSide => 'Белый смотрит вбок';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Белое ребро сверху, у которого белая наклейка смотрит вбок, после двойного поворота встанет перевёрнутым. Вместо этого держите центр его второго цвета спереди и вращайте верх, пока ребро не окажется сверху справа, белым вправо. Затем правую сторону вниз, переднюю грань один раз и правую сторону обратно вверх.';
 
   @override
   String get stepCornersFacing => 'Белый смотрит на вас';
@@ -3438,6 +3479,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Возьмите кубик и повторите каждый ход этого урока 5 раз, пока руки не запомнят его наизусть.';
 
   @override
+  String get lessonChallengeScan => 'Сканировать мой кубик';
+
+  @override
+  String get lessonChallengeOnScreen => 'Перемешанный кубик на экране';
+
+  @override
+  String get lessonShowWord => 'Показать новые слова';
+
+  @override
+  String get introAlgorithmsHeading => 'Алгоритмы урока';
+
+  @override
   String get lessonReplay => 'Пройти урок снова';
 
   @override
@@ -3459,6 +3512,10 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'Каждое видео, досмотренное до конца в CubeMentor, открывает новый секрет кубика. Сколько вы откроете?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Сравните с друзьями — может, они уже открыли больше секретов, чем вы, и вы сможете подсмотреть их!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3483,6 +3540,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Секрет открыт! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Здорово! Благодаря просмотру вы только что открыли новый секрет кубика!';
 
   @override
   String get cubeSecretsAwesome => 'Круто!';
@@ -3906,15 +3967,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Жёлтая грань готова!';
-
-  @override
-  String get matchCheckTitle => 'Ваш настоящий кубик выглядит так же?';
-
-  @override
-  String get matchCheckYes => 'Да!';
-
-  @override
-  String get matchCheckAgain => 'Покажите ещё раз';
 
   @override
   String challengeStarLabel(int number, int total) {

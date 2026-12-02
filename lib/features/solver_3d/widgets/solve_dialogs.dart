@@ -274,12 +274,18 @@ class SolvedCelebrationDialog extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Cube-sticker confetti bursts out of the badge, for a solve
+              // and a finished pattern alike.
               const Center(
-                child: CubeIconTile(
-                  accent: AppColors.gold,
-                  size: 84,
-                  glow: true,
-                  child: AnimatedSolveCubeIcon(),
+                child: StickerBurst(
+                  key: ValueKey('solved-celebration-confetti'),
+                  spread: 2.2,
+                  child: CubeIconTile(
+                    accent: AppColors.gold,
+                    size: 84,
+                    glow: true,
+                    child: AnimatedSolveCubeIcon(),
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpace.md),

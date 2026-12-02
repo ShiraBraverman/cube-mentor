@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_review/in_app_review.dart';
 
 import '../diagnostics/error_reporter.dart';
-import '../settings/clock.dart';
 import '../settings/preferences.dart';
 
 /// The store's native review dialog. [PlayReviewPrompter] asks Google Play;
@@ -46,66 +45,63 @@ final reviewPrompterProvider = Provider<ReviewPrompter>(
   (ref) => const NoReviewPrompter(),
 );
 
-/// The installed app version ("1.0.0+1"); attempts are capped per version.
-/// Overridden in `main()` from the package info.
+/// The installed app version ("1.0.0+1"), for diagnostics. Overridden in
+/// `main()` from the package info.
 final appVersionProvider = Provider<String>((ref) => 'dev');
 
-/// A successful solve that may lead to a review request.
+/// A success that may lead to a review request.
 enum ReviewMoment {
   /// A solver solution was played to the end on the 3D cube.
   solve,
+
+  /// A Pattern Library walkthrough was stepped through to the end.
+  pattern,
 
   /// Today's Daily Challenge was solved.
   daily,
 }
 
-/// When the store's review dialog may be requested.
-abstract final class ReviewPolicy {
-  /// Never on the first solve: the second one at the earliest.
-  static const int minSuccesses = 2;
-
-  /// At most one request per this period.
-  static const Duration cooldown = Duration(days: 30);
-
-  /// At most this many requests per app version.
-  static const int maxAttemptsPerVersion = 2;
-}
-
-/// Counts successful solves and asks Google Play for its native review
-/// dialog directly ([ReviewPrompter.requestReview]), with no screening
-/// question of our own before it (Play's policy): from the second solve,
-/// at most once per [ReviewPolicy.cooldown] and
-/// [ReviewPolicy.maxAttemptsPerVersion] times per version. Play applies
-/// its own quota on top and decides whether the dialog really appears.
-/// Only success hooks call [recordSuccess], so nothing is ever asked after
-/// a scan or solve error. Feedback has its own button in Settings.
+/// Asks Google Play for its native review dialog
+/// ([ReviewPrompter.requestReview]) directly after a success (a finished
+/// solve or pattern walkthrough), with no screening question of our own
+/// before it (Play's policy), and only once: the first request sets a
+/// permanent flag ([promptedKey]) so the user is never asked again, whether
+/// or not they rated (Play never says). Play applies its own quota on top
+/// and decides whether the dialog really appears. Only success hooks call
+/// [recordSuccess], so nothing is ever asked after a scan or solve error.
+/// Feedback has its own button in Settings.
 class ReviewController {
   ReviewController(this.ref);
 
   final Ref ref;
 
   static const _successesKey = 'review.successes';
-  static const _lastAttemptKey = 'review.lastAttemptMs';
-  static const _versionKey = 'review.version';
-  static const _versionAttemptsKey = 'review.versionAttempts';
+
+  /// Set once the review dialog was requested: never ask again.
+  static const promptedKey = 'review.prompted';
 
   /// One request at a time; a second success meanwhile is just counted.
   bool _asking = false;
 
-  /// Counts a successful solve and, when due, requests the store's review
-  /// dialog. Returns whether it was requested.
+  /// Whether the user was already asked (and so is never asked again).
+  bool get alreadyPrompted =>
+      ref.read(sharedPreferencesProvider).getBool(promptedKey) ?? false;
+
+  /// Counts a success and, unless the user was already asked, requests the
+  /// store's review dialog. Returns whether it was requested.
   Future<bool> recordSuccess(ReviewMoment moment) async {
     final prefs = ref.read(sharedPreferencesProvider);
     final successes = (prefs.getInt(_successesKey) ?? 0) + 1;
     await prefs.setInt(_successesKey, successes);
-    if (_asking || !_eligible(successes)) return false;
+    if (_asking || alreadyPrompted) return false;
 
     _asking = true;
     try {
       final prompter = ref.read(reviewPrompterProvider);
-      // No store on this device (desktop): nothing to ask.
+      // No store on this device (desktop): nothing to ask, try next time.
       if (!await prompter.isAvailable()) return false;
-      await _bookAttempt();
+      // Flagged before the request: a failing store is not retried either.
+      await prefs.setBool(promptedKey, true);
       await prompter.requestReview();
       return true;
     } catch (error, stack) {
@@ -115,40 +111,6 @@ class ReviewController {
     } finally {
       _asking = false;
     }
-  }
-
-  bool _eligible(int successes) {
-    if (successes < ReviewPolicy.minSuccesses) return false;
-    final prefs = ref.read(sharedPreferencesProvider);
-    final last = prefs.getInt(_lastAttemptKey);
-    if (last != null &&
-        ref
-                .read(clockProvider)()
-                .difference(DateTime.fromMillisecondsSinceEpoch(last)) <
-            ReviewPolicy.cooldown) {
-      return false;
-    }
-    return _versionAttempts() < ReviewPolicy.maxAttemptsPerVersion;
-  }
-
-  int _versionAttempts() {
-    final prefs = ref.read(sharedPreferencesProvider);
-    if (prefs.getString(_versionKey) != ref.read(appVersionProvider)) {
-      return 0;
-    }
-    return prefs.getInt(_versionAttemptsKey) ?? 0;
-  }
-
-  Future<void> _bookAttempt() async {
-    final prefs = ref.read(sharedPreferencesProvider);
-    // Counted before the version is stamped (a new version starts at 0).
-    final attempts = _versionAttempts() + 1;
-    await prefs.setString(_versionKey, ref.read(appVersionProvider));
-    await prefs.setInt(_versionAttemptsKey, attempts);
-    await prefs.setInt(
-      _lastAttemptKey,
-      ref.read(clockProvider)().millisecondsSinceEpoch,
-    );
   }
 }
 

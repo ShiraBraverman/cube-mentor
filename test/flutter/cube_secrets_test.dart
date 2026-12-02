@@ -23,10 +23,7 @@ final _en = lookupAppLocalizations(const Locale('en'));
 final _he = lookupAppLocalizations(const Locale('he'));
 
 Future<SharedPreferences> _prefs([Map<String, Object> values = const {}]) {
-  SharedPreferences.setMockInitialValues({
-    'onboarding_done': true,
-    ...values,
-  });
+  SharedPreferences.setMockInitialValues({'onboarding_done': true, ...values});
   return SharedPreferences.getInstance();
 }
 
@@ -186,9 +183,7 @@ void main() {
 
   group('every ad type reveals a secret', () {
     test('an interstitial after quick solves', () async {
-      final prefs = await _prefs({
-        InterstitialPacer.pendingKey: true,
-      });
+      final prefs = await _prefs({InterstitialPacer.pendingKey: true});
       final ads = FakeAdService();
       final container = _container(prefs, ads);
       expect(
@@ -199,9 +194,7 @@ void main() {
     });
 
     test('no interstitial ready: no secret', () async {
-      final prefs = await _prefs({
-        InterstitialPacer.pendingKey: true,
-      });
+      final prefs = await _prefs({InterstitialPacer.pendingKey: true});
       final ads = FakeAdService()..interstitialReady = false;
       final container = _container(prefs, ads);
       await container.read(interstitialPacerProvider.notifier).maybeShow();
@@ -378,6 +371,11 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('secret-awesome')));
       await _advance(tester, 12);
       expect(find.text('Next secret: #4'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('secret-card-3')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.byKey(const ValueKey('secret-card-3')), findsOneWidget);
     });
 

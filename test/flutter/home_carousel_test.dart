@@ -210,7 +210,10 @@ void main() {
       findsOneWidget,
     );
     // The daily challenge is always a 3x3.
-    expect(find.descendant(of: card, matching: find.text('3×3')), findsOneWidget);
+    expect(
+      find.descendant(of: card, matching: find.text('3×3')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('a sideways swipe anywhere on the hero switches cubes', (

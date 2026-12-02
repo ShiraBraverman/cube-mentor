@@ -278,7 +278,13 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('playback-next')));
       await _advance(tester, 16);
     }
+    // A victory spin, then the confetti card (like a finished solve).
+    await _advance(tester, 60);
     expect(find.byKey(const ValueKey('solved-celebration')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('solved-celebration-confetti')),
+      findsOneWidget,
+    );
     expect(find.text('Pattern done in 6 moves!'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('solved-celebration-ok')));
     await _advance(tester, 8);

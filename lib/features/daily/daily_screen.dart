@@ -944,7 +944,6 @@ class _ButtonCube extends StatelessWidget {
   );
 }
 
-
 /// The streak flame pinned in the app bar: the day count in a warm pill,
 /// lit while a streak is alive.
 class _PinnedStreak extends StatelessWidget {

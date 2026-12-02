@@ -622,11 +622,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lessonAdvanced => 'İleri';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Bölüm $index/$total';
-  }
-
-  @override
   String get lessonNext => 'İleri';
 
   @override
@@ -651,9 +646,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'Küpe her taraftan bakmak için arka planı sürükle.';
-
-  @override
-  String get lessonDemoDone => 'Güzel! Devam etmek için İleri\'ye dokun.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1213,6 +1205,35 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Kanatları tam kenarlara birleştir.';
 
   @override
+  String get lessonBigSolve => '4×4’ü 3×3 gibi çöz';
+
+  @override
+  String get lessonBigSolveDesc => '3×3 gibi katman katman bitir.';
+
+  @override
+  String get introGoalBigSolve =>
+      'İndirgenmiş 4×4’ü yalnızca dış hamlelerle, katman katman 3×3 gibi çöz.';
+
+  @override
+  String get introHowBigSolve =>
+      'Bundan sonra yalnızca dış hamleler, yoksa eşlenmiş kenarlar ayrılır.\nBeyaz artı ve köşeler, orta katman, sonra sarı katman.\nSonda ters bir kenar ya da yer değiştirmiş iki parça mı? Bu paritedir: sonraki ders düzeltir.';
+
+  @override
+  String get introHoldBigSolve =>
+      'Birinci katmanın rengi altta, tıpkı 3×3’teki gibi; yerleştirilecek köşe ön sağda.';
+
+  @override
+  String get introWhyBigSolve =>
+      'İç hamleler merkezleri ve kenarları yeniden ayırır; dış hamleler her bloğu tek bir 3×3 parçası gibi kullanır.';
+
+  @override
+  String get stepBigAsThree => 'Artık bir 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Merkezler ve kenarlar bitince 4×4 büyük bir 3×3 gibi davranır. Yalnızca dış hamleler kullan ve katman katman ilerle: beyaz artı ve köşeler, orta katman, sonra sarı katman. 4×4’ün sabit merkezi yoktur: kurduğun 2×2 merkez blokları her yüzün rengini gösterir.';
+
+  @override
   String get stepBigEdgePair => 'Eşleştir ve geri getir';
 
   @override
@@ -1640,12 +1661,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Ayrıntıları gizle';
-
-  @override
-  String get solveExpand => 'Ayrıntıları göster';
 
   @override
   String get dailyScrambleSteps => 'Adım adım karıştır';
@@ -2492,12 +2507,9 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'Uygulama $index/$total';
+  String lessonPracticeOf(int index, int total) {
+    return 'Alıştırma $index/$total';
   }
-
-  @override
-  String get lessonBonusCase => 'Bonus durum';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2506,10 +2518,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Serbest pratik';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Karışık bir 3D küpü baştan bu adıma kadar kendin çöz.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3119,13 +3127,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chunkCubeTurn => 'Tüm küpü çevir';
 
   @override
-  String get chunkRightTrigger => 'Sağ tetik';
+  String get chunkRightTrigger => 'Sağ kanca';
 
   @override
-  String get chunkLeftTrigger => 'Sol tetik';
+  String get chunkLeftTrigger => 'Sol kanca';
 
   @override
-  String get chunkDownTrigger => 'Alt tetik';
+  String get chunkDownTrigger => 'Köşe burgusu';
 
   @override
   String get chunkTuckIn => 'İçeri yerleştir';
@@ -3134,46 +3142,49 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chunkHalfTurn => 'Çift çevirme';
 
   @override
-  String get chunkYellowCross => 'Sarı artı hamlesi';
+  String get chunkYellowCross => 'Artı yapıcı';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Balık dönüşü';
 
   @override
-  String get chunkEdgeSwap => 'Kenar değişimi';
+  String get chunkEdgeSwap => 'Kenar değiştirici';
 
   @override
-  String get chunkCornerCycle => 'Köşe döngüsü';
+  String get chunkCornerCycle => 'Köşe atlıkarıncası';
 
   @override
-  String get chunkEdgeRight => 'Kenar sağa';
+  String get chunkEdgeRight => 'Sağa kaydır';
 
   @override
-  String get chunkEdgeLeft => 'Kenar sola';
+  String get chunkEdgeLeft => 'Sola kaydır';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T-Makas';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Kenar atlıkarıncası';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Çapraz zıplama';
 
   @override
-  String get chunkCenterCycle => 'Merkez değişimi';
+  String get chunkCenterCycle => 'Merkez karıştırma';
 
   @override
-  String get chunkCenterBar => 'Çubuğu kaydır';
+  String get chunkCenterBar => 'Çubuk kaydırma';
 
   @override
-  String get chunkEdgePair => 'Kenar eşleme';
+  String get chunkEdgePair => 'Kenar fermuarı';
 
   @override
-  String get chunkEdgeLast => 'Son kenarlar hamlesi';
+  String get chunkEdgeLast => 'Son fermuar';
 
   @override
-  String get chunkParity => 'Parite düzeltmesi';
+  String get chunkParity => 'Ters kenar düzeltmesi';
+
+  @override
+  String get chunkPllParity => 'Kenar takas düzeltmesi';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3212,6 +3223,24 @@ class AppLocalizationsTr extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return '$piece kenarı ters duruyor. Çıkarmak için önü bir kez çevir.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Yalnızca üstü çevir; $piece kenarı sağ üste gelsin, beyaz etiketi sağa baksın.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Sağ yüzü aşağı çevir: kenar $center merkezin yanına gelir.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Ön yüzü bir kez çevir: kenar yerine iner, beyazı aşağı bakar.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Sağ yüzü yeniden yukarı çevir ki yerleşmiş parçalar yerine dönsün.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3319,10 +3348,22 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return '$piece kenarı üstte ama beyazı yana bakıyor. Onu sağ üste getir, sonra sağ aşağı, ön, sağ yukarı: $center merkezin yanına iner.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Yanlış yerdeki kenar';
 
   @override
   String get stepCrossFlipped => 'Yerinde ters duran kenar';
+
+  @override
+  String get stepCrossTopSide => 'Beyaz yana bakıyor';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Üstte beyaz etiketi yana bakan bir beyaz kenar çift hamleyle ters oturur. Bunun yerine diğer renginin merkezini öne al ve kenar sağ üstte, beyazı sağa bakacak şekilde gelene kadar üstü çevir. Sonra sağ yüzü aşağı, ön yüzü bir kez, sağ yüzü yeniden yukarı çevir.';
 
   @override
   String get stepCornersFacing => 'Beyaz sana bakıyor';
@@ -3373,6 +3414,18 @@ class AppLocalizationsTr extends AppLocalizations {
       'Küpünü al ve bu dersteki her hamleyi elin ezberleyene kadar 5 kez dene.';
 
   @override
+  String get lessonChallengeScan => 'Gerçek küpümü tara';
+
+  @override
+  String get lessonChallengeOnScreen => 'Ekranda karışık küp';
+
+  @override
+  String get lessonShowWord => 'Yeni kelimeleri göster';
+
+  @override
+  String get introAlgorithmsHeading => 'Bu dersteki algoritmalar';
+
+  @override
   String get lessonReplay => 'Dersi tekrarla';
 
   @override
@@ -3392,6 +3445,10 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'CubeMentor’da sonuna kadar izlediğin her video küpün yeni bir sırrını açığa çıkarır. Kaç tanesini keşfedeceksin?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Arkadaşlarınla karşılaştır — belki senden fazla sır keşfettiler ve onlarınkine göz atabilirsin!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3416,6 +3473,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Sır açığa çıktı! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Harika! İzlediğin için yepyeni bir küp sırrının kilidini açtın!';
 
   @override
   String get cubeSecretsAwesome => 'Harika!';
@@ -3839,15 +3900,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Sarı yüz tamam!';
-
-  @override
-  String get matchCheckTitle => 'Gerçek küpün de böyle mi?';
-
-  @override
-  String get matchCheckYes => 'Evet!';
-
-  @override
-  String get matchCheckAgain => 'Tekrar göster';
 
   @override
   String challengeStarLabel(int number, int total) {

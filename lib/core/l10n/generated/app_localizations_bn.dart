@@ -623,11 +623,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get lessonAdvanced => 'উন্নত';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'অংশ $index / $total';
-  }
-
-  @override
   String get lessonNext => 'পরবর্তী';
 
   @override
@@ -651,9 +646,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get lessonLookAround => 'পটভূমি টেনে কিউবটি সব দিক থেকে দেখুন।';
-
-  @override
-  String get lessonDemoDone => 'চমৎকার! চালিয়ে যেতে পরবর্তী চাপুন।';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1217,6 +1209,35 @@ class AppLocalizationsBn extends AppLocalizations {
   String get lessonBigEdgesDesc => 'উইং জুড়ে পুরো কিনারা বানান।';
 
   @override
+  String get lessonBigSolve => '4×4-কে 3×3-এর মতো সমাধান করুন';
+
+  @override
+  String get lessonBigSolveDesc => '3×3-এর মতো স্তর ধরে ধরে শেষ করুন।';
+
+  @override
+  String get introGoalBigSolve =>
+      'রিডিউস করা 4×4-কে শুধু বাইরের ঘোরানো দিয়ে 3×3-এর মতো স্তর ধরে সমাধান করুন।';
+
+  @override
+  String get introHowBigSolve =>
+      'এখন থেকে শুধু বাইরের ঘোরানো, নইলে জোড়া কিনারাগুলো আলাদা হয়ে যাবে।\nসাদা ক্রস ও কোণ, মাঝের স্তর, তারপর হলুদ স্তর।\nশেষে একটি উল্টানো কিনারা বা দুটি বদলানো টুকরো? ওটা প্যারিটি: পরের পাঠ তা ঠিক করে।';
+
+  @override
+  String get introHoldBigSolve =>
+      'প্রথম স্তরের রং নিচে, ঠিক 3×3-এর মতো; বসানোর কোণ সামনে-ডানে।';
+
+  @override
+  String get introWhyBigSolve =>
+      'ভেতরের ঘোরানো কেন্দ্র ও কিনারা আবার আলাদা করে দিত; বাইরের ঘোরানো প্রতিটি ব্লককে 3×3-এর একটি টুকরো হিসেবে ধরে।';
+
+  @override
+  String get stepBigAsThree => 'এখন এটি 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'কেন্দ্র ও কিনারা হয়ে গেলে 4×4 একটি বড় 3×3-এর মতো আচরণ করে। শুধু বাইরের ঘোরানো ব্যবহার করে স্তর ধরে এগোন: সাদা ক্রস ও কোণ, মাঝের স্তর, তারপর হলুদ স্তর। 4×4-এ কোনো স্থির কেন্দ্র নেই: আপনার বানানো 2×2 কেন্দ্র ব্লকগুলোই প্রতিটি পাশের রং দেখায়।';
+
+  @override
   String get stepBigEdgePair => 'জোড়া লাগান ও ফেরান';
 
   @override
@@ -1644,12 +1665,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'বিস্তারিত লুকান';
-
-  @override
-  String get solveExpand => 'বিস্তারিত দেখান';
 
   @override
   String get dailyScrambleSteps => 'ধাপে ধাপে এলোমেলো করুন';
@@ -2483,12 +2498,9 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
+  String lessonPracticeOf(int index, int total) {
     return 'অনুশীলন $index / $total';
   }
-
-  @override
-  String get lessonBonusCase => 'বোনাস কেস';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2497,10 +2509,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'মুক্ত অনুশীলন';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'এলোমেলো একটি 3D কিউব নিজে মেলান, শুরু থেকে এই ধাপ পর্যন্ত।';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3109,13 +3117,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chunkCubeTurn => 'পুরো কিউব ঘোরান';
 
   @override
-  String get chunkRightTrigger => 'ডান ট্রিগার';
+  String get chunkRightTrigger => 'ডান হুক';
 
   @override
-  String get chunkLeftTrigger => 'বাম ট্রিগার';
+  String get chunkLeftTrigger => 'বাঁ হুক';
 
   @override
-  String get chunkDownTrigger => 'নিচের ট্রিগার';
+  String get chunkDownTrigger => 'কোণ মোচড়';
 
   @override
   String get chunkTuckIn => 'ভেতরে ঢোকান';
@@ -3124,46 +3132,49 @@ class AppLocalizationsBn extends AppLocalizations {
   String get chunkHalfTurn => 'দুবার ঘোরানো';
 
   @override
-  String get chunkYellowCross => 'হলুদ ক্রসের চাল';
+  String get chunkYellowCross => 'ক্রস মেকার';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'মাছ ঘূর্ণি';
 
   @override
-  String get chunkEdgeSwap => 'কিনারা বদল';
+  String get chunkEdgeSwap => 'কিনারা বদলকারী';
 
   @override
-  String get chunkCornerCycle => 'কোণের চক্র';
+  String get chunkCornerCycle => 'কোণের নাগরদোলা';
 
   @override
-  String get chunkEdgeRight => 'কিনারা ডানে';
+  String get chunkEdgeRight => 'ডানে স্লাইড';
 
   @override
-  String get chunkEdgeLeft => 'কিনারা বাঁয়ে';
+  String get chunkEdgeLeft => 'বাঁয়ে স্লাইড';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T-সুইচ';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'কিনারার নাগরদোলা';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'কোনাকুনি লাফ';
 
   @override
-  String get chunkCenterCycle => 'কেন্দ্র বদল';
+  String get chunkCenterCycle => 'কেন্দ্র ফেরবদল';
 
   @override
-  String get chunkCenterBar => 'একটি সারি সরান';
+  String get chunkCenterBar => 'বার স্লাইড';
 
   @override
-  String get chunkEdgePair => 'কিনারা জোড়া';
+  String get chunkEdgePair => 'কিনারার চেইন';
 
   @override
-  String get chunkEdgeLast => 'শেষ কিনারার চাল';
+  String get chunkEdgeLast => 'শেষ চেইন';
 
   @override
-  String get chunkParity => 'প্যারিটি ঠিক করা';
+  String get chunkParity => 'উল্টো কিনারা সারাই';
+
+  @override
+  String get chunkPllParity => 'কিনারা বদল সারাই';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3201,6 +3212,24 @@ class AppLocalizationsBn extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return '$piece কিনারা উল্টো। বের করতে সামনের দিক একবার ঘোরান।';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'শুধু উপরের স্তর ঘোরান যতক্ষণ না $piece কিনারা উপরে-ডানে আসে, সাদা স্টিকার ডানদিকে।';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'ডান পাশ নিচে ঘোরান: কিনারাটি $center কেন্দ্রের পাশে আসে।';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'সামনের দিক একবার ঘোরান: কিনারাটি বসে যায়, সাদা নিচের দিকে।';
+
+  @override
+  String get capCrossSideRestore =>
+      'ডান পাশ আবার উপরে ঘোরান, যাতে আগে বসানো টুকরোগুলো জায়গায় ফেরে।';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3308,10 +3337,22 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return '$piece কিনারা উপরে, কিন্তু সাদা পাশে মুখ করে আছে। একে উপরে-ডানে আনুন, তারপর ডান নিচে, সামনে, ডান উপরে: এটি $center কেন্দ্রের পাশে বসে যায়।';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'ভুল জায়গায় কিনারা';
 
   @override
   String get stepCrossFlipped => 'জায়গায় উল্টো কিনারা';
+
+  @override
+  String get stepCrossTopSide => 'সাদা পাশে মুখ করে';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'উপরের সাদা কিনারার সাদা স্টিকার পাশে মুখ করে থাকলে দুবার ঘোরালে সেটা উল্টে বসবে। বরং এর অন্য রঙের কেন্দ্র সামনে রাখুন আর উপরের স্তর ঘোরান যতক্ষণ না কিনারাটি উপরে-ডানে আসে, সাদা ডানদিকে মুখ করে। তারপর ডান পাশ নিচে, সামনের দিক একবার, আর ডান পাশ আবার উপরে।';
 
   @override
   String get stepCornersFacing => 'সাদা আপনার দিকে';
@@ -3362,6 +3403,18 @@ class AppLocalizationsBn extends AppLocalizations {
       'কিউব হাতে নিন আর এই পাঠের প্রতিটি চাল ৫ বার করুন, যতক্ষণ না হাত মুখস্থ করে ফেলে।';
 
   @override
+  String get lessonChallengeScan => 'আমার আসল কিউব স্ক্যান করুন';
+
+  @override
+  String get lessonChallengeOnScreen => 'স্ক্রিনে এলোমেলো কিউব';
+
+  @override
+  String get lessonShowWord => 'নতুন শব্দগুলো দেখান';
+
+  @override
+  String get introAlgorithmsHeading => 'এই পাঠের অ্যালগরিদম';
+
+  @override
   String get lessonReplay => 'পাঠ আবার দেখুন';
 
   @override
@@ -3381,6 +3434,10 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'CubeMentor-এ প্রতিটি ভিডিও শেষ পর্যন্ত দেখলে কিউবের একটি নতুন রহস্য খুলে যায়। আপনি কতগুলো আবিষ্কার করবেন?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'বন্ধুদের সাথে মিলিয়ে দেখুন — হয়তো তারা আপনার চেয়ে বেশি রহস্য খুঁজে পেয়েছে, আর আপনি তাদেরগুলোতে উঁকি দিতে পারবেন!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3405,6 +3462,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'রহস্য খুলে গেছে! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'দারুণ! দেখার জন্য ধন্যবাদ, আপনি এইমাত্র কিউবের একটি নতুন রহস্য খুলে ফেললেন!';
 
   @override
   String get cubeSecretsAwesome => 'দারুণ!';
@@ -3828,15 +3889,6 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'হলুদ দিক সম্পূর্ণ!';
-
-  @override
-  String get matchCheckTitle => 'আপনার আসল কিউবটি কি একই রকম?';
-
-  @override
-  String get matchCheckYes => 'হ্যাঁ!';
-
-  @override
-  String get matchCheckAgain => 'আবার দেখান';
 
   @override
   String challengeStarLabel(int number, int total) {

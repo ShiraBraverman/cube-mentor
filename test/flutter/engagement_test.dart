@@ -101,9 +101,7 @@ void main() {
       expect(find.text('Cube solved!'), findsOneWidget);
     });
 
-    testWidgets('a new speed-timer PB floats a celebration', (
-      tester,
-    ) async {
+    testWidgets('a new speed-timer PB floats a celebration', (tester) async {
       final prefs = await _prefs({
         // One earlier 3x3 solve of 20 s.
         'timer_history_3':

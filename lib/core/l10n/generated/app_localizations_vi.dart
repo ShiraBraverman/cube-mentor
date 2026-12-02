@@ -617,11 +617,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get lessonAdvanced => 'Nâng cao';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Phần $index/$total';
-  }
-
-  @override
   String get lessonNext => 'Tiếp';
 
   @override
@@ -645,9 +640,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get lessonLookAround => 'Kéo nền để nhìn khối từ mọi phía.';
-
-  @override
-  String get lessonDemoDone => 'Tốt lắm! Chạm Tiếp để tiếp tục.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1209,6 +1201,35 @@ class AppLocalizationsVi extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Ghép các cánh thành cạnh hoàn chỉnh.';
 
   @override
+  String get lessonBigSolve => 'Giải 4×4 như khối 3×3';
+
+  @override
+  String get lessonBigSolveDesc => 'Hoàn thành từng tầng, như khối 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Giải khối 4×4 đã rút gọn như 3×3, từng tầng, chỉ xoay các mặt ngoài.';
+
+  @override
+  String get introHowBigSolve =>
+      'Từ giờ chỉ xoay mặt ngoài, nếu không các cạnh đã ghép sẽ tách ra.\nDấu cộng và góc trắng, tầng giữa, rồi tầng vàng.\nCuối cùng có một cạnh bị lật hay hai mảnh đổi chỗ? Đó là parity: bài tiếp theo sẽ sửa.';
+
+  @override
+  String get introHoldBigSolve =>
+      'Màu của tầng 1 ở dưới, y như 3×3; góc cần đưa vào ở trước bên phải.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Xoay lớp trong sẽ tách tâm và cạnh ra lần nữa; xoay mặt ngoài coi mỗi khối như một mảnh của 3×3.';
+
+  @override
+  String get stepBigAsThree => 'Giờ nó là khối 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Khi tâm và cạnh đã xong, 4×4 hoạt động như một khối 3×3 lớn. Chỉ xoay mặt ngoài và làm từng tầng: dấu cộng và góc trắng, tầng giữa, rồi tầng vàng. 4×4 không có tâm cố định: các khối tâm 2×2 bạn đã ghép cho biết màu của từng mặt.';
+
+  @override
   String get stepBigEdgePair => 'Ghép và khôi phục';
 
   @override
@@ -1638,12 +1659,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Ẩn chi tiết';
-
-  @override
-  String get solveExpand => 'Hiện chi tiết';
 
   @override
   String get dailyScrambleSteps => 'Xáo trộn từng bước';
@@ -2485,12 +2500,9 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'Thực hành $index/$total';
+  String lessonPracticeOf(int index, int total) {
+    return 'Luyện tập $index/$total';
   }
-
-  @override
-  String get lessonBonusCase => 'Tình huống thêm';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2499,10 +2511,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Luyện tập tự do';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Tự giải một khối 3D đã xáo trộn, từ đầu cho tới bước này.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3110,13 +3118,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chunkCubeTurn => 'Xoay cả khối';
 
   @override
-  String get chunkRightTrigger => 'Trigger phải';
+  String get chunkRightTrigger => 'Móc phải';
 
   @override
-  String get chunkLeftTrigger => 'Trigger trái';
+  String get chunkLeftTrigger => 'Móc trái';
 
   @override
-  String get chunkDownTrigger => 'Trigger dưới';
+  String get chunkDownTrigger => 'Vặn góc';
 
   @override
   String get chunkTuckIn => 'Đưa vào';
@@ -3125,46 +3133,49 @@ class AppLocalizationsVi extends AppLocalizations {
   String get chunkHalfTurn => 'Xoay kép';
 
   @override
-  String get chunkYellowCross => 'Bước dấu cộng vàng';
+  String get chunkYellowCross => 'Máy tạo dấu cộng';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Cá xoay';
 
   @override
   String get chunkEdgeSwap => 'Đổi cạnh';
 
   @override
-  String get chunkCornerCycle => 'Xoay vòng góc';
+  String get chunkCornerCycle => 'Đu quay góc';
 
   @override
-  String get chunkEdgeRight => 'Cạnh sang phải';
+  String get chunkEdgeRight => 'Trượt sang phải';
 
   @override
-  String get chunkEdgeLeft => 'Cạnh sang trái';
+  String get chunkEdgeLeft => 'Trượt sang trái';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'Công tắc T';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Đu quay cạnh';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Nhảy chéo';
 
   @override
-  String get chunkCenterCycle => 'Đổi tâm';
+  String get chunkCenterCycle => 'Xáo tâm';
 
   @override
-  String get chunkCenterBar => 'Trượt một thanh';
+  String get chunkCenterBar => 'Trượt thanh';
 
   @override
-  String get chunkEdgePair => 'Ghép cạnh';
+  String get chunkEdgePair => 'Khóa kéo cạnh';
 
   @override
-  String get chunkEdgeLast => 'Bước các cạnh cuối';
+  String get chunkEdgeLast => 'Khóa kéo cuối';
 
   @override
-  String get chunkParity => 'Sửa parity';
+  String get chunkParity => 'Sửa cạnh bị lật';
+
+  @override
+  String get chunkPllParity => 'Sửa đổi chỗ cạnh';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3202,6 +3213,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'Cạnh $piece bị ngược. Xoay mặt trước một lần để lấy nó ra.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Chỉ xoay mặt trên đến khi cạnh $piece ở trên bên phải, nhãn trắng quay sang phải.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Xoay mặt phải xuống: cạnh đến bên cạnh tâm $center.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Xoay mặt trước một lần: cạnh vào chỗ, màu trắng quay xuống.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Xoay mặt phải lên lại để các mảnh đã đặt trở về chỗ cũ.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3310,10 +3339,22 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'Cạnh $piece ở trên nhưng màu trắng quay ngang. Đưa nó lên trên bên phải, rồi phải xuống, trước, phải lên: nó vào cạnh tâm $center.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Cạnh sai chỗ';
 
   @override
   String get stepCrossFlipped => 'Cạnh bị ngược tại chỗ';
+
+  @override
+  String get stepCrossTopSide => 'Màu trắng quay ngang';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Một cạnh trắng ở trên có nhãn trắng quay ngang sẽ bị lật nếu xoay hai lần. Thay vào đó, đưa tâm màu còn lại của nó ra trước và xoay mặt trên đến khi cạnh nằm ở trên bên phải, màu trắng quay sang phải. Rồi xoay mặt phải xuống, xoay mặt trước một lần và xoay mặt phải lên lại.';
 
   @override
   String get stepCornersFacing => 'Màu trắng hướng về bạn';
@@ -3364,6 +3405,18 @@ class AppLocalizationsVi extends AppLocalizations {
       'Cầm khối của bạn và thử mỗi bước trong bài này 5 lần, đến khi tay bạn thuộc lòng.';
 
   @override
+  String get lessonChallengeScan => 'Quét khối lập phương của tôi';
+
+  @override
+  String get lessonChallengeOnScreen => 'Khối đã xáo trên màn hình';
+
+  @override
+  String get lessonShowWord => 'Hiện các từ mới';
+
+  @override
+  String get introAlgorithmsHeading => 'Công thức trong bài';
+
+  @override
   String get lessonReplay => 'Học lại bài';
 
   @override
@@ -3382,6 +3435,10 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'Mỗi video bạn xem hết trong CubeMentor sẽ hé lộ một bí mật mới về khối lập phương. Bạn sẽ khám phá được bao nhiêu?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'So sánh với bạn bè — có khi họ đã khám phá nhiều bí mật hơn bạn, và bạn có thể ngó qua bí mật của họ!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3406,6 +3463,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Đã mở khóa bí mật! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Tuyệt quá! Nhờ xem video, bạn vừa mở khóa một bí mật khối lập phương hoàn toàn mới!';
 
   @override
   String get cubeSecretsAwesome => 'Tuyệt vời!';
@@ -3829,15 +3890,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Xong mặt vàng!';
-
-  @override
-  String get matchCheckTitle => 'Khối thật của bạn có giống không?';
-
-  @override
-  String get matchCheckYes => 'Có!';
-
-  @override
-  String get matchCheckAgain => 'Cho xem lại';
 
   @override
   String challengeStarLabel(int number, int total) {

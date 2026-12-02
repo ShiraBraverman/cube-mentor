@@ -85,10 +85,25 @@ class _ExplainerBanner extends StatelessWidget {
           ),
           const SizedBox(width: AppSpace.md),
           Expanded(
-            child: Text(
-              l10n.cubeSecretsExplainer,
-              style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: AppColors.textPrimary),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Friends compare albums: a reason to keep discovering.
+                Text(
+                  l10n.cubeSecretsCompare,
+                  key: const ValueKey('secret-compare'),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: AppSpace.xxs),
+                Text(
+                  l10n.cubeSecretsExplainer,
+                  style: Theme.of(context).textTheme.bodySmall
+                      ?.copyWith(color: AppColors.textSecondary),
+                ),
+              ],
             ),
           ),
         ],

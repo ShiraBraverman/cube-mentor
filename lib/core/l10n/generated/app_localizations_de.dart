@@ -632,11 +632,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lessonAdvanced => 'Fortgeschritten';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Teil $index von $total';
-  }
-
-  @override
   String get lessonNext => 'Weiter';
 
   @override
@@ -661,9 +656,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'Ziehe am Hintergrund, um den Würfel von allen Seiten zu sehen.';
-
-  @override
-  String get lessonDemoDone => 'Gut gemacht! Tippe auf Weiter.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1233,6 +1225,36 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Füge Flügel zu ganzen Kanten zusammen.';
 
   @override
+  String get lessonBigSolve => 'Den 4×4 wie einen 3×3 lösen';
+
+  @override
+  String get lessonBigSolveDesc =>
+      'Ebene für Ebene fertig lösen, wie einen 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Löse den reduzierten 4×4 wie einen 3×3, Ebene für Ebene, nur mit äußeren Drehungen.';
+
+  @override
+  String get introHowBigSolve =>
+      'Ab jetzt nur äußere Drehungen, sonst fallen gepaarte Kanten auseinander.\nWeißes Kreuz und Ecken, die mittlere Ebene, dann die gelbe Ebene.\nAm Ende eine gekippte Kante oder zwei vertauschte Teile? Das ist Parität: Die nächste Lektion behebt sie.';
+
+  @override
+  String get introHoldBigSolve =>
+      'Die Farbe der ersten Ebene unten, genau wie beim 3×3; die Ecke zum Einsetzen vorne rechts.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Innere Drehungen würden Mittelteile und Kanten wieder trennen; äußere behandeln jeden Block wie ein 3×3-Teil.';
+
+  @override
+  String get stepBigAsThree => 'Jetzt ist es ein 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Sind Mittelteile und Kanten fertig, verhält sich der 4×4 wie ein großer 3×3. Nur äußere Drehungen, Ebene für Ebene: weißes Kreuz und Ecken, die mittlere Ebene, dann die gelbe. Der 4×4 hat kein festes Mittelteil: Die 2×2-Mittelblöcke, die du gebaut hast, zeigen die Farbe jeder Seite.';
+
+  @override
   String get stepBigEdgePair => 'Paaren & wiederherstellen';
 
   @override
@@ -1662,12 +1684,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Details ausblenden';
-
-  @override
-  String get solveExpand => 'Details einblenden';
 
   @override
   String get dailyScrambleSteps => 'Schritt für Schritt verdrehen';
@@ -2527,12 +2543,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'Durchgang $index von $total';
+  String lessonPracticeOf(int index, int total) {
+    return 'Übung $index von $total';
   }
-
-  @override
-  String get lessonBonusCase => 'Bonusfall';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2541,10 +2554,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Freies Üben';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Löse einen verdrehten 3D-Würfel selbst, vom Anfang bis zu diesem Schritt.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3174,13 +3183,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chunkCubeTurn => 'Ganzen Würfel drehen';
 
   @override
-  String get chunkRightTrigger => 'Rechter Trigger';
+  String get chunkRightTrigger => 'Rechter Haken';
 
   @override
-  String get chunkLeftTrigger => 'Linker Trigger';
+  String get chunkLeftTrigger => 'Linker Haken';
 
   @override
-  String get chunkDownTrigger => 'Unterer Trigger';
+  String get chunkDownTrigger => 'Eckendreher';
 
   @override
   String get chunkTuckIn => 'Einsetzen';
@@ -3189,46 +3198,49 @@ class AppLocalizationsDe extends AppLocalizations {
   String get chunkHalfTurn => 'Doppeldrehung';
 
   @override
-  String get chunkYellowCross => 'Gelbes-Kreuz-Zug';
+  String get chunkYellowCross => 'Kreuzmacher';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Fischdreh';
 
   @override
-  String get chunkEdgeSwap => 'Kantentausch';
+  String get chunkEdgeSwap => 'Kantentauscher';
 
   @override
-  String get chunkCornerCycle => 'Eckenkreisel';
+  String get chunkCornerCycle => 'Eckenkarussell';
 
   @override
-  String get chunkEdgeRight => 'Kante nach rechts';
+  String get chunkEdgeRight => 'Rechts reinrutschen';
 
   @override
-  String get chunkEdgeLeft => 'Kante nach links';
+  String get chunkEdgeLeft => 'Links reinrutschen';
 
   @override
-  String get chunkTPerm => 'T-Perm';
+  String get chunkTPerm => 'T-Weiche';
 
   @override
-  String get chunkUPerm => 'U-Perm';
+  String get chunkUPerm => 'Kantenkarussell';
 
   @override
-  String get chunkYPerm => 'Y-Perm';
+  String get chunkYPerm => 'Diagonalsprung';
 
   @override
-  String get chunkCenterCycle => 'Mittelteiltausch';
+  String get chunkCenterCycle => 'Mittelteil-Mischer';
 
   @override
-  String get chunkCenterBar => 'Balken schieben';
+  String get chunkCenterBar => 'Balkenrutsche';
 
   @override
-  String get chunkEdgePair => 'Kanten paaren';
+  String get chunkEdgePair => 'Kanten-Reißverschluss';
 
   @override
-  String get chunkEdgeLast => 'Zug für die letzten Kanten';
+  String get chunkEdgeLast => 'Letzter Reißverschluss';
 
   @override
-  String get chunkParity => 'Paritätskorrektur';
+  String get chunkParity => 'Kantenkipp-Fix';
+
+  @override
+  String get chunkPllParity => 'Kantentausch-Fix';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3267,6 +3279,24 @@ class AppLocalizationsDe extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'Die Kante $piece steht verkehrt herum. Dreh die Vorderseite einmal, um sie herauszuholen.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Drehe nur oben, bis die Kante $piece oben rechts ist, ihr weißer Sticker zeigt nach rechts.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Drehe die rechte Seite runter: Die Kante kommt neben das Mittelteil $center.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Drehe die Vorderseite einmal: Die Kante fällt ein, Weiß zeigt nach unten.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Drehe die rechte Seite wieder hoch, damit die schon gesetzten Teile zurückkommen.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3375,10 +3405,22 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'Die Kante $piece ist oben, aber ihr Weiß zeigt zur Seite. Bring sie nach oben rechts, dann rechts runter, vorne, rechts hoch: Sie fällt neben dem Mittelteil $center ein.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Kante am falschen Platz';
 
   @override
   String get stepCrossFlipped => 'Kante verkehrt am Platz';
+
+  @override
+  String get stepCrossTopSide => 'Weiß zeigt zur Seite';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Eine weiße Kante oben, deren weißer Sticker zur Seite zeigt, käme mit einer Doppeldrehung gekippt an. Halte stattdessen das Mittelteil ihrer anderen Farbe vorne und drehe oben, bis die Kante oben rechts ist, Weiß nach rechts. Dann die rechte Seite runter, die Vorderseite einmal drehen und die rechte Seite wieder hoch.';
 
   @override
   String get stepCornersFacing => 'Weiß schaut zu dir';
@@ -3429,6 +3471,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Schnapp dir deinen Würfel und probier jeden Zug dieser Lektion 5-mal, bis deine Hände ihn auswendig können.';
 
   @override
+  String get lessonChallengeScan => 'Meinen echten Würfel scannen';
+
+  @override
+  String get lessonChallengeOnScreen => 'Verdrehter Würfel am Bildschirm';
+
+  @override
+  String get lessonShowWord => 'Neue Wörter zeigen';
+
+  @override
+  String get introAlgorithmsHeading => 'Algorithmen dieser Lektion';
+
+  @override
   String get lessonReplay => 'Lektion wiederholen';
 
   @override
@@ -3448,6 +3502,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'Jedes Video, das du in CubeMentor bis zum Ende schaust, enthüllt ein neues Würfel-Geheimnis. Wie viele wirst du entdecken?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Vergleiche mit deinen Freunden – vielleicht haben sie schon mehr Geheimnisse entdeckt als du, und du kannst bei ihnen reinschauen!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3472,6 +3530,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Geheimnis enthüllt! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Super! Dank des Videos hast du gerade ein brandneues Würfelgeheimnis freigeschaltet!';
 
   @override
   String get cubeSecretsAwesome => 'Super!';
@@ -3895,15 +3957,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Gelbe Seite fertig!';
-
-  @override
-  String get matchCheckTitle => 'Sieht dein echter Würfel genauso aus?';
-
-  @override
-  String get matchCheckYes => 'Ja!';
-
-  @override
-  String get matchCheckAgain => 'Zeig’s mir nochmal';
 
   @override
   String challengeStarLabel(int number, int total) {

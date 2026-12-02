@@ -624,11 +624,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get lessonAdvanced => 'Lanjutan';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Bagian $index dari $total';
-  }
-
-  @override
   String get lessonNext => 'Lanjut';
 
   @override
@@ -653,9 +648,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'Geser latar untuk melihat kubus dari segala sisi.';
-
-  @override
-  String get lessonDemoDone => 'Bagus! Ketuk Lanjut untuk meneruskan.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1224,6 +1216,35 @@ class AppLocalizationsId extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Gabungkan sayap menjadi rusuk utuh.';
 
   @override
+  String get lessonBigSolve => 'Selesaikan 4×4 seperti 3×3';
+
+  @override
+  String get lessonBigSolveDesc => 'Selesaikan lapis demi lapis, seperti 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Selesaikan 4×4 yang sudah direduksi seperti 3×3, lapis demi lapis, hanya dengan putaran luar.';
+
+  @override
+  String get introHowBigSolve =>
+      'Mulai sekarang hanya putaran luar, kalau tidak rusuk yang sudah berpasangan terpisah.\nSilang dan sudut putih, lapisan tengah, lalu lapisan kuning.\nSatu rusuk terbalik atau dua keping tertukar di akhir? Itu parity: pelajaran berikutnya memperbaikinya.';
+
+  @override
+  String get introHoldBigSolve =>
+      'Warna lapisan pertama di bawah, sama seperti 3×3; sudut yang akan dimasukkan di depan kanan.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Putaran dalam akan memisahkan center dan rusuk lagi; putaran luar memperlakukan tiap blok sebagai satu keping 3×3.';
+
+  @override
+  String get stepBigAsThree => 'Sekarang jadi 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Setelah center dan rusuk selesai, 4×4 bersikap seperti 3×3 besar. Gunakan hanya putaran luar dan maju lapis demi lapis: silang dan sudut putih, lapisan tengah, lalu lapisan kuning. 4×4 tidak punya center tetap: blok center 2×2 yang kamu buat menunjukkan warna tiap sisi.';
+
+  @override
   String get stepBigEdgePair => 'Pasangkan & pulihkan';
 
   @override
@@ -1655,12 +1676,6 @@ class AppLocalizationsId extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Sembunyikan detail';
-
-  @override
-  String get solveExpand => 'Tampilkan detail';
 
   @override
   String get dailyScrambleSteps => 'Acak langkah demi langkah';
@@ -2491,12 +2506,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'Panduan $index dari $total';
+  String lessonPracticeOf(int index, int total) {
+    return 'Latihan $index dari $total';
   }
-
-  @override
-  String get lessonBonusCase => 'Kasus bonus';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2505,10 +2517,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Latihan bebas';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Selesaikan sendiri kubus 3D yang teracak, dari awal sampai langkah ini.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3122,13 +3130,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get chunkCubeTurn => 'Putar seluruh kubus';
 
   @override
-  String get chunkRightTrigger => 'Trigger kanan';
+  String get chunkRightTrigger => 'Kait kanan';
 
   @override
-  String get chunkLeftTrigger => 'Trigger kiri';
+  String get chunkLeftTrigger => 'Kait kiri';
 
   @override
-  String get chunkDownTrigger => 'Trigger bawah';
+  String get chunkDownTrigger => 'Pemutar sudut';
 
   @override
   String get chunkTuckIn => 'Masukkan';
@@ -3137,46 +3145,49 @@ class AppLocalizationsId extends AppLocalizations {
   String get chunkHalfTurn => 'Putaran ganda';
 
   @override
-  String get chunkYellowCross => 'Gerakan silang kuning';
+  String get chunkYellowCross => 'Pembuat silang';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Putaran ikan';
 
   @override
-  String get chunkEdgeSwap => 'Tukar edge';
+  String get chunkEdgeSwap => 'Penukar rusuk';
 
   @override
-  String get chunkCornerCycle => 'Putar sudut';
+  String get chunkCornerCycle => 'Komidi sudut';
 
   @override
-  String get chunkEdgeRight => 'Edge ke kanan';
+  String get chunkEdgeRight => 'Geser ke kanan';
 
   @override
-  String get chunkEdgeLeft => 'Edge ke kiri';
+  String get chunkEdgeLeft => 'Geser ke kiri';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'Saklar T';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Komidi rusuk';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Lompat diagonal';
 
   @override
-  String get chunkCenterCycle => 'Tukar center';
+  String get chunkCenterCycle => 'Acak center';
 
   @override
-  String get chunkCenterBar => 'Geser satu batang';
+  String get chunkCenterBar => 'Geser batang';
 
   @override
-  String get chunkEdgePair => 'Pasangkan edge';
+  String get chunkEdgePair => 'Ritsleting rusuk';
 
   @override
-  String get chunkEdgeLast => 'Gerakan edge terakhir';
+  String get chunkEdgeLast => 'Ritsleting terakhir';
 
   @override
-  String get chunkParity => 'Perbaikan parity';
+  String get chunkParity => 'Perbaikan rusuk terbalik';
+
+  @override
+  String get chunkPllParity => 'Perbaikan tukar rusuk';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3215,6 +3226,24 @@ class AppLocalizationsId extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'Edge $piece terbalik. Putar depan sekali untuk mengeluarkannya.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Putar hanya bagian atas sampai rusuk $piece ada di kanan atas, stiker putihnya menghadap kanan.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Putar sisi kanan ke bawah: rusuk pindah ke samping center $center.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Putar depan sekali: rusuk masuk, putih menghadap bawah.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Putar sisi kanan kembali ke atas agar keping yang sudah dipasang kembali ke tempatnya.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3323,10 +3352,22 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'Rusuk $piece ada di atas, tapi putihnya menghadap samping. Bawa ke kanan atas, lalu kanan ke bawah, depan, kanan ke atas: ia masuk di samping center $center.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Edge di tempat yang salah';
 
   @override
   String get stepCrossFlipped => 'Edge terbalik di tempatnya';
+
+  @override
+  String get stepCrossTopSide => 'Putih menghadap samping';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Rusuk putih di atas yang stiker putihnya menghadap samping akan terbalik jika diputar dua kali. Sebagai gantinya, pegang center warna lainnya di depan dan putar atas sampai rusuk ada di kanan atas, putih menghadap kanan. Lalu putar sisi kanan ke bawah, putar depan sekali, dan putar sisi kanan kembali ke atas.';
 
   @override
   String get stepCornersFacing => 'Putih menghadap kamu';
@@ -3377,6 +3418,18 @@ class AppLocalizationsId extends AppLocalizations {
       'Ambil kubusmu dan coba setiap gerakan dari pelajaran ini 5 kali, sampai tanganmu hafal.';
 
   @override
+  String get lessonChallengeScan => 'Pindai kubus asliku';
+
+  @override
+  String get lessonChallengeOnScreen => 'Kubus acak di layar';
+
+  @override
+  String get lessonShowWord => 'Tampilkan kata-kata baru';
+
+  @override
+  String get introAlgorithmsHeading => 'Algoritma di pelajaran ini';
+
+  @override
   String get lessonReplay => 'Ulangi pelajaran';
 
   @override
@@ -3395,6 +3448,10 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'Setiap video yang kamu tonton sampai habis di CubeMentor membuka satu rahasia kubus baru. Berapa banyak yang akan kamu temukan?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Bandingkan dengan temanmu — mungkin mereka sudah menemukan lebih banyak rahasia, dan kamu bisa mengintip punya mereka!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3419,6 +3476,10 @@ class AppLocalizationsId extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Rahasia Terbuka! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Keren! Berkat menonton, kamu baru saja membuka rahasia kubus yang baru!';
 
   @override
   String get cubeSecretsAwesome => 'Keren!';
@@ -3842,15 +3903,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Sisi kuning selesai!';
-
-  @override
-  String get matchCheckTitle => 'Apakah kubus aslimu sama?';
-
-  @override
-  String get matchCheckYes => 'Ya!';
-
-  @override
-  String get matchCheckAgain => 'Tunjukkan lagi';
 
   @override
   String challengeStarLabel(int number, int total) {

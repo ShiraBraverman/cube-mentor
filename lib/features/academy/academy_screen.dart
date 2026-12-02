@@ -16,13 +16,10 @@ import 'model/lesson.dart';
 import 'model/lesson_catalog.dart';
 import 'widgets/stage_cube.dart';
 
-/// Lessons that never count as an entry: the "Meet the cube" warm-up.
-const Set<String> kFreeLessons = {'basics'};
-
 /// Opens [lesson], fully: no padlocks and no unlock prompts. The entry goes
 /// through the shared silent free-entry cycle ([passFreeEntry]), which may
-/// play a short interstitial (and its secret sheet) first. The warm-up and
-/// a lesson re-opened within 10 minutes are never counted.
+/// play a short interstitial (and its secret sheet) first. Every entry
+/// counts, the "Meet the cube" warm-up and re-openings included.
 Future<void> openLesson(
   BuildContext context,
   WidgetRef ref,
@@ -30,12 +27,7 @@ Future<void> openLesson(
   bool replace = false,
 }) async {
   if (!context.mounted) return;
-  await passFreeEntry(
-    context,
-    ref,
-    item: 'lesson:${lesson.id}',
-    exempt: kFreeLessons.contains(lesson.id),
-  );
+  await passFreeEntry(context, ref, item: 'lesson:${lesson.id}');
   if (!context.mounted) return;
   final route = MaterialPageRoute<void>(
     builder: (_) => LessonScreen(lesson: lesson),

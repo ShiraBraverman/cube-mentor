@@ -581,11 +581,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lessonAdvanced => '上級';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'パート $index/$total';
-  }
-
-  @override
   String get lessonNext => '次へ';
 
   @override
@@ -608,9 +603,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lessonLookAround => '背景をドラッグすると、キューブをいろいろな角度から見られます。';
-
-  @override
-  String get lessonDemoDone => 'いいですね！「次へ」をタップして進みましょう。';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1159,6 +1151,33 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lessonBigEdgesDesc => 'ウイングをつなげてエッジにします。';
 
   @override
+  String get lessonBigSolve => '4×4を3×3として解く';
+
+  @override
+  String get lessonBigSolveDesc => '3×3のように1段ずつ仕上げます。';
+
+  @override
+  String get introGoalBigSolve => '準備できた4×4を、外側の回転だけで3×3のように1段ずつ解きます。';
+
+  @override
+  String get introHowBigSolve =>
+      'ここからは外側の回転だけ。内側を回すとペアにしたエッジが離れます。\n白クロスとコーナー、中段、そして黄色の段。\n最後にエッジが1つ反転、または2つのパーツが入れ替わっていたら？パリティです。次のレッスンで直します。';
+
+  @override
+  String get introHoldBigSolve => '1段目の色を下に、3×3とまったく同じです。入れるコーナーは右手前。';
+
+  @override
+  String get introWhyBigSolve =>
+      '内側を回すとセンターとエッジがまたばらけます。外側の回転なら各ブロックを3×3の1パーツとして扱えます。';
+
+  @override
+  String get stepBigAsThree => 'これで3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'センターとエッジができれば、4×4は大きな3×3です。外側の回転だけで1段ずつ進めます：白クロスとコーナー、中段、黄色の段。4×4には固定されたセンターがありません。そろえた2×2のセンターブロックが各面の色を示します。';
+
+  @override
   String get stepBigEdgePair => 'ペアにして戻す';
 
   @override
@@ -1553,12 +1572,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => '詳細を隠す';
-
-  @override
-  String get solveExpand => '詳細を表示';
 
   @override
   String get dailyScrambleSteps => '1手ずつスクランブル';
@@ -2345,12 +2358,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return '実践 $index/$total';
+  String lessonPracticeOf(int index, int total) {
+    return '練習 $index/$total';
   }
-
-  @override
-  String get lessonBonusCase => 'ボーナスケース';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2359,9 +2369,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lessonFreePractice => '自由練習';
-
-  @override
-  String get lessonFreePracticeDesc => '崩れた3Dキューブを、最初からこのステップまで自分でそろえます。';
 
   @override
   String freePracticeBanner(String topic) {
@@ -2950,13 +2957,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chunkCubeTurn => 'キューブ全体を持ち替え';
 
   @override
-  String get chunkRightTrigger => '右手トリガー';
+  String get chunkRightTrigger => '右フック';
 
   @override
-  String get chunkLeftTrigger => '左手トリガー';
+  String get chunkLeftTrigger => '左フック';
 
   @override
-  String get chunkDownTrigger => '下トリガー';
+  String get chunkDownTrigger => 'コーナーひねり';
 
   @override
   String get chunkTuckIn => '差し込み';
@@ -2965,46 +2972,49 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chunkHalfTurn => '2回転';
 
   @override
-  String get chunkYellowCross => '黄色十字の手順';
+  String get chunkYellowCross => 'クロスメーカー';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'さかなスピン';
 
   @override
-  String get chunkEdgeSwap => 'エッジ交換';
+  String get chunkEdgeSwap => 'エッジ入れ替え';
 
   @override
-  String get chunkCornerCycle => 'コーナー回し';
+  String get chunkCornerCycle => 'コーナー回転木馬';
 
   @override
-  String get chunkEdgeRight => 'エッジを右へ';
+  String get chunkEdgeRight => '右へスライド';
 
   @override
-  String get chunkEdgeLeft => 'エッジを左へ';
+  String get chunkEdgeLeft => '左へスライド';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'Tスイッチ';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'エッジ回転木馬';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'ななめジャンプ';
 
   @override
-  String get chunkCenterCycle => 'センター交換';
+  String get chunkCenterCycle => 'センターシャッフル';
 
   @override
-  String get chunkCenterBar => 'バーをスライド';
+  String get chunkCenterBar => 'バースライド';
 
   @override
-  String get chunkEdgePair => 'エッジペアリング';
+  String get chunkEdgePair => 'エッジファスナー';
 
   @override
-  String get chunkEdgeLast => '最後のエッジの手順';
+  String get chunkEdgeLast => 'ラストファスナー';
 
   @override
-  String get chunkParity => 'パリティ修正';
+  String get chunkParity => 'エッジ反転直し';
+
+  @override
+  String get chunkPllParity => 'エッジ入れ替え直し';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3041,6 +3051,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return '$pieceのエッジが逆向きです。前の面を1回回して取り出します。';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return '$pieceのエッジが右上に来て、白いシールが右を向くまで、上だけを回します。';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return '右面を下へ：エッジが$centerのセンターの隣に来ます。';
+  }
+
+  @override
+  String get capCrossSideIn => '前面を1回：エッジが白を下にして入ります。';
+
+  @override
+  String get capCrossSideRestore => '右面を上へ戻し、そろえたパーツを元の場所に戻します。';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3140,10 +3166,22 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return '$pieceのエッジは上にありますが、白が横を向いています。右上に持ってきて、右を下、前、右を上：$centerのセンターの隣に入ります。';
+  }
+
+  @override
   String get stepCrossWrongSlot => '場所ちがいのエッジ';
 
   @override
   String get stepCrossFlipped => '向きが逆のエッジ';
+
+  @override
+  String get stepCrossTopSide => '白が横向き';
+
+  @override
+  String get stepCrossTopSideBody =>
+      '上にある白エッジの白いシールが横を向いていると、180°回転では反転して入ってしまいます。かわりに、もう一方の色のセンターを手前にして、エッジが右上に来て白が右を向くまで上を回します。それから右面を下へ、前面を1回、右面を上へ戻します。';
 
   @override
   String get stepCornersFacing => '白が手前を向いている';
@@ -3193,6 +3231,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lessonChallengeIntro => 'キューブを持って、このレッスンの動きを手が覚えるまで5回ずつやってみよう。';
 
   @override
+  String get lessonChallengeScan => '自分のキューブをスキャン';
+
+  @override
+  String get lessonChallengeOnScreen => '画面でスクランブルキューブ';
+
+  @override
+  String get lessonShowWord => '新しいことばを表示';
+
+  @override
+  String get introAlgorithmsHeading => 'このレッスンの手順';
+
+  @override
   String get lessonReplay => 'もう一度レッスン';
 
   @override
@@ -3211,6 +3261,10 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'CubeMentorで動画を最後まで見るたびに、キューブの新しいひみつがひとつ明らかになります。いくつ見つけられるかな？';
+
+  @override
+  String get cubeSecretsCompare =>
+      '友だちと見比べよう。きみより多くの秘密を見つけているかも。友だちの秘密をのぞかせてもらおう！';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3234,6 +3288,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'ひみつ解放！（#$number）';
   }
+
+  @override
+  String get cubeSecretsThanks => 'やったね！動画を見てくれたおかげで、新しいキューブの秘密が解放されました！';
 
   @override
   String get cubeSecretsAwesome => 'すごい！';
@@ -3654,15 +3711,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get coachYellowDone => '黄色い面が完成！';
-
-  @override
-  String get matchCheckTitle => '手元のキューブも同じになった？';
-
-  @override
-  String get matchCheckYes => 'うん！';
-
-  @override
-  String get matchCheckAgain => 'もう一度見る';
 
   @override
   String challengeStarLabel(int number, int total) {

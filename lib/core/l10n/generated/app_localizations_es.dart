@@ -629,11 +629,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lessonAdvanced => 'Avanzado';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Parte $index de $total';
-  }
-
-  @override
   String get lessonNext => 'Siguiente';
 
   @override
@@ -658,9 +653,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'Arrastra el fondo para ver el cubo desde todos los lados.';
-
-  @override
-  String get lessonDemoDone => '¡Bien! Toca Siguiente para continuar.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1229,6 +1221,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Une las piezas en aristas completas.';
 
   @override
+  String get lessonBigSolve => 'Resuelve el 4×4 como un 3×3';
+
+  @override
+  String get lessonBigSolveDesc => 'Termina capa a capa, como un 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Resuelve el 4×4 reducido como un 3×3, capa a capa, solo con giros exteriores.';
+
+  @override
+  String get introHowBigSolve =>
+      'Desde ahora solo giros exteriores, o las aristas emparejadas se separan.\nCruz y esquinas blancas, la capa del medio y luego la capa amarilla.\n¿Una arista volteada o dos piezas cambiadas al final? Es paridad: la siguiente lección lo arregla.';
+
+  @override
+  String get introHoldBigSolve =>
+      'El color de la primera capa abajo, igual que en un 3×3; la esquina que vas a meter delante a la derecha.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Los giros interiores separarían otra vez centros y aristas; los exteriores tratan cada bloque como una pieza de 3×3.';
+
+  @override
+  String get stepBigAsThree => 'Ahora es un 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Con centros y aristas listos, el 4×4 se comporta como un 3×3 grande. Usa solo giros exteriores y avanza capa a capa: cruz y esquinas blancas, la capa del medio y luego la amarilla. El 4×4 no tiene centro fijo: los bloques de centro de 2×2 que armaste marcan el color de cada cara.';
+
+  @override
   String get stepBigEdgePair => 'Empareja y restaura';
 
   @override
@@ -1658,12 +1679,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Ocultar detalles';
-
-  @override
-  String get solveExpand => 'Mostrar detalles';
 
   @override
   String get dailyScrambleSteps => 'Mezcla paso a paso';
@@ -2519,12 +2534,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'Recorrido $index de $total';
+  String lessonPracticeOf(int index, int total) {
+    return 'Práctica $index de $total';
   }
-
-  @override
-  String get lessonBonusCase => 'Caso extra';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2533,10 +2545,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Práctica libre';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Resuelve tú solo un cubo 3D mezclado, desde el principio hasta este paso.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3165,13 +3173,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chunkCubeTurn => 'Gira todo el cubo';
 
   @override
-  String get chunkRightTrigger => 'Gatillo derecho';
+  String get chunkRightTrigger => 'Gancho derecho';
 
   @override
-  String get chunkLeftTrigger => 'Gatillo izquierdo';
+  String get chunkLeftTrigger => 'Gancho izquierdo';
 
   @override
-  String get chunkDownTrigger => 'Gatillo de abajo';
+  String get chunkDownTrigger => 'Gira-esquinas';
 
   @override
   String get chunkTuckIn => 'Meter la pieza';
@@ -3180,46 +3188,49 @@ class AppLocalizationsEs extends AppLocalizations {
   String get chunkHalfTurn => 'Giro doble';
 
   @override
-  String get chunkYellowCross => 'Movimiento de la cruz amarilla';
+  String get chunkYellowCross => 'Crea-cruces';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Giro del pez';
 
   @override
-  String get chunkEdgeSwap => 'Cambio de aristas';
+  String get chunkEdgeSwap => 'Cambia-aristas';
 
   @override
-  String get chunkCornerCycle => 'Ciclo de esquinas';
+  String get chunkCornerCycle => 'Carrusel de esquinas';
 
   @override
-  String get chunkEdgeRight => 'Arista a la derecha';
+  String get chunkEdgeRight => 'Deslizar a la derecha';
 
   @override
-  String get chunkEdgeLeft => 'Arista a la izquierda';
+  String get chunkEdgeLeft => 'Deslizar a la izquierda';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'Interruptor T';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Carrusel de aristas';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Salto en diagonal';
 
   @override
-  String get chunkCenterCycle => 'Cambio de centros';
+  String get chunkCenterCycle => 'Baile de centros';
 
   @override
-  String get chunkCenterBar => 'Deslizar una barra';
+  String get chunkCenterBar => 'Desliza la barra';
 
   @override
-  String get chunkEdgePair => 'Emparejar aristas';
+  String get chunkEdgePair => 'Cremallera de aristas';
 
   @override
-  String get chunkEdgeLast => 'Movimiento de últimas aristas';
+  String get chunkEdgeLast => 'Cremallera final';
 
   @override
-  String get chunkParity => 'Arreglo de paridad';
+  String get chunkParity => 'Arreglo de arista volteada';
+
+  @override
+  String get chunkPllParity => 'Arreglo de cambio de aristas';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3258,6 +3269,24 @@ class AppLocalizationsEs extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'La arista $piece está al revés. Gira el frente una vez para sacarla.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Gira solo la capa de arriba hasta que la arista $piece quede arriba a la derecha, con su pegatina blanca hacia la derecha.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Baja el lado derecho: la arista queda junto al centro $center.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Gira el frente una vez: la arista entra, con el blanco hacia abajo.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Sube de nuevo el lado derecho para que las piezas ya colocadas vuelvan a su sitio.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3367,10 +3396,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'La arista $piece está arriba, pero su blanco mira hacia un lado. Llévala arriba a la derecha y luego derecha abajo, frente, derecha arriba: entra junto al centro $center.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Arista en el sitio equivocado';
 
   @override
   String get stepCrossFlipped => 'Arista girada en su sitio';
+
+  @override
+  String get stepCrossTopSide => 'Blanco hacia un lado';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Una arista blanca arriba con su pegatina blanca hacia un lado quedaría volteada con un giro doble. En su lugar, pon delante el centro de su otro color y gira la cara de arriba hasta que la arista quede arriba a la derecha, con el blanco hacia la derecha. Luego baja el lado derecho, gira el frente una vez y sube el lado derecho.';
 
   @override
   String get stepCornersFacing => 'El blanco mira hacia ti';
@@ -3421,6 +3462,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Toma tu cubo y prueba cada movimiento de esta lección 5 veces, hasta que tus manos se los sepan de memoria.';
 
   @override
+  String get lessonChallengeScan => 'Escanear mi cubo real';
+
+  @override
+  String get lessonChallengeOnScreen => 'Cubo mezclado en pantalla';
+
+  @override
+  String get lessonShowWord => 'Mostrar las palabras nuevas';
+
+  @override
+  String get introAlgorithmsHeading => 'Algoritmos de esta lección';
+
+  @override
   String get lessonReplay => 'Repetir lección';
 
   @override
@@ -3440,6 +3493,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'Cada vídeo que ves hasta el final en CubeMentor revela un nuevo secreto del cubo. ¿Cuántos descubrirás?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Compara con tus amigos: ¡quizá ya descubrieron más secretos que tú y puedes echar un vistazo a los suyos!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3464,6 +3521,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return '¡Secreto desbloqueado! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      '¡Genial! Gracias a ver el video, acabas de desbloquear un nuevo secreto del cubo.';
 
   @override
   String get cubeSecretsAwesome => '¡Genial!';
@@ -3887,15 +3948,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get coachYellowDone => '¡Cara amarilla lista!';
-
-  @override
-  String get matchCheckTitle => '¿Tu cubo real se ve igual?';
-
-  @override
-  String get matchCheckYes => '¡Sí!';
-
-  @override
-  String get matchCheckAgain => 'Muéstramelo otra vez';
 
   @override
   String challengeStarLabel(int number, int total) {

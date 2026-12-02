@@ -259,13 +259,24 @@ void main() {
       find.textContaining('Bring the white-red edge down'),
       findsOneWidget,
     );
-    // The move as words and an arrow, never as a notation letter.
-    expect(find.text("U'"), findsNothing);
-    expect(find.text('Top row of the front face'), findsOneWidget);
-    expect(find.text('Right'), findsOneWidget);
-    expect(find.byKey(const ValueKey('move-arrow-right')), findsOneWidget);
+    // Like an Academy practice round: the moves as arrowed boxes (word
+    // over notation) with the current one lit, and no middle sentence.
+    expect(find.text('Top row of the front face'), findsNothing);
+    expect(
+      tester
+          .widgetList<Text>(
+            find.descendant(
+              of: find.byKey(const ValueKey('lesson-rhythm-active')),
+              matching: find.byType(Text),
+            ),
+          )
+          .map((t) => t.data),
+      ['Right', "U'"],
+    );
+    expect(find.byKey(const ValueKey('solve-explanation')), findsOneWidget);
 
-    // A guide replaces the free-play bar with Previous / Play / Next / Exit
+    // A guide replaces the free-play bar with Previous / Next / Exit (no
+    // auto-play)
     // and a single (stage) progress bar.
     expect(find.byKey(const ValueKey('guide-dock')), findsOneWidget);
     expect(find.byKey(const ValueKey('action-bar')), findsNothing);
@@ -281,17 +292,10 @@ void main() {
     final dockRect = tester.getRect(find.byKey(const ValueKey('solve-dock')));
     expect(dockRect.top, greaterThanOrEqualTo(cubeRect.bottom));
 
-    // Folding the details keeps the solution (and the move) on screen.
-    await tester.tap(find.byKey(const ValueKey('solve-collapse')));
-    await _advance(tester, 8);
-    expect(find.byKey(const ValueKey('solve-details')), findsNothing);
+    // Always open: nothing to fold, no auto-play.
+    expect(find.byKey(const ValueKey('solve-collapse')), findsNothing);
+    expect(find.byKey(const ValueKey('playback-play')), findsNothing);
     expect(container.read(cubeSessionProvider(3)).isGuiding, isTrue);
-    expect(find.text('Top row of the front face'), findsOneWidget);
-    final folded = tester.getSize(find.byType(CubeViewport)).height;
-    expect(folded, greaterThan(cubeRect.height), reason: 'the cube grew');
-    await tester.tap(find.byKey(const ValueKey('solve-collapse')));
-    await _advance(tester, 8);
-    expect(find.byKey(const ValueKey('solve-details')), findsOneWidget);
     expect(
       find.textContaining('Swipe the layer under the arrow'),
       findsOneWidget,
@@ -335,8 +339,20 @@ void main() {
     await _advance(tester, 12);
     expect(find.byKey(const ValueKey('lesson-intro')), findsNothing);
 
-    await tester.tap(find.byTooltip('Play'));
-    await _advance(tester, 12);
+    // No auto-play: Next, one move at a time, to the end.
+    for (
+      var i = 0;
+      i < 40 && !container.read(cubeSessionProvider(3)).cube.isSolved;
+      i++
+    ) {
+      final intro = find.byKey(const ValueKey('intro-start'));
+      await tester.tap(
+        intro.evaluate().isNotEmpty
+            ? intro
+            : find.byKey(const ValueKey('playback-next')),
+      );
+      await _advance(tester, 12);
+    }
     expect(container.read(cubeSessionProvider(3)).cube.isSolved, isTrue);
     // The finish is a personal celebration card (no nickname set here).
     expect(find.byKey(const ValueKey('celebration-card')), findsOneWidget);

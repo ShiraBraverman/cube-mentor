@@ -104,8 +104,41 @@ class Lesson {
   final int crown;
   final int subStep;
 
-  /// Stage 3: realistic walkthroughs of the whole step, with bonus cases.
+  /// Stage 3 walkthroughs written for this lesson (see [rounds]).
   final List<Walkthrough> practice;
+
+  /// How many practice rounds every lesson plays.
+  static const int practiceRounds = 3;
+
+  /// Outer turns that scramble a whole cube (centers of big cubes stay
+  /// put): the cube of a practice round for notation lessons.
+  static const String kFullScramble = "R U F' L2 D B' R2 U' F2 L' D2 B";
+
+  /// Stage 3: exactly [practiceRounds] realistic rounds on a well-scrambled
+  /// cube. Missing rounds replay the first round's solving moves on the
+  /// last round's scramble, held a quarter turn further, so the pieces and
+  /// colors differ. Rounds without a scramble (notation lessons) get a
+  /// fully scrambled cube.
+  List<Walkthrough> get rounds {
+    if (practice.isEmpty) return const [];
+    Walkthrough scrambled(Walkthrough walk) => walk.setup.isEmpty
+        ? Walkthrough(setup: kFullScramble, segments: walk.segments)
+        : walk;
+    final rounds = [for (final walk in practice) scrambled(walk)];
+    var turn = 1;
+    while (rounds.length < practiceRounds) {
+      final base = rounds[(rounds.length - 1) % practice.length];
+      final turns = turn.isOdd ? 'y' : "y'";
+      rounds.add(
+        Walkthrough(
+          setup: '${base.setup} $turns',
+          segments: practice.first.segments,
+        ),
+      );
+      turn++;
+    }
+    return List.unmodifiable(rounds.take(practiceRounds));
+  }
 
   /// Stage 1 parts (explanations without a demonstration).
   List<LessonStep> get concepts => [

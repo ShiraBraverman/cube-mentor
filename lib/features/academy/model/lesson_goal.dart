@@ -110,6 +110,10 @@ const Map<String, LessonGoal> _goals = {
     },
     done: {PieceGroup.centers},
   ),
+  'bigSolve': LessonGoal(
+    target: {..._allEdges, ..._corners},
+    done: {PieceGroup.centers},
+  ),
   'bigParity': LessonGoal(
     target: {
       PieceGroup.whiteEdges,

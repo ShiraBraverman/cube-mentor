@@ -613,7 +613,7 @@ void main() {
     await _tap(t, 'playback-next', 60);
     await _tap(t, 'solve-rescue', 16);
   });
-  // The first Play / Next of a Fast Solve: a short "3, 2, 1" beat with
+  // The first Next of a Fast Solve: a short "3, 2, 1" beat with
   // "Solved in X moves!" before the cube starts turning.
   shot('43_solve_countdown', (t) async {
     await _show(
@@ -626,7 +626,7 @@ void main() {
       solver: _FastOrGuidedSolver(),
     );
     await _advance(t, 20);
-    await _tap(t, 'playback-play', 5);
+    await _tap(t, 'playback-next', 5);
   });
   // The last Fast Solve move lands: "Solved in X moves!".
   shot('41_solved_celebration', (t) async {
@@ -686,15 +686,19 @@ void main() {
     await _startLesson(t);
     await _tap(t, 'lesson-next', 20);
   });
-  // The end of the first white-cross example: "Does your real cube
-  // match?" before the next part.
-  shot('48_match_check', (t) async {
-    await _show(t, LessonScreen(lesson: lesson));
-    await _startLesson(t);
-    await _tap(t, 'lesson-next', 12);
-    await _tap(t, 'lesson-next', 20);
-    await _tap(t, 'lesson-next', 20);
-    await _tap(t, 'lesson-next', 12);
+  // The goal card scrolled to the lesson's named algorithms: a looping 3D
+  // preview, the catchy name and the moves in plain words with arrows.
+  shot('48_lesson_algorithms', (t) async {
+    await _show(
+      t,
+      LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'yellowCross')),
+    );
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('algorithm-yellowCross')),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await _advance(t, 20);
   });
   shot('14_lesson_complete', (t) async {
     await _show(t, LessonScreen(lesson: lesson));
@@ -702,11 +706,6 @@ void main() {
     for (var i = 0; i < 80; i++) {
       if (find.byKey(const ValueKey('lesson-complete')).evaluate().isNotEmpty) {
         break;
-      }
-      // Each finished part asks "Does your real cube match?": yes.
-      if (find.byKey(const ValueKey('match-check-yes')).evaluate().isNotEmpty) {
-        await _tap(t, 'match-check-yes', 14);
-        continue;
       }
       await _tap(t, 'lesson-next', 14);
     }
@@ -722,7 +721,7 @@ void main() {
     await _show(t, LessonScreen(lesson: lesson));
     await _tap(t, 'intro-details-toggle', 12);
   });
-  // 4x4 parity, stage 2: the algorithm tracker at move 5 of the OLL parity.
+  // 4x4 parity, stage 2: the move boxes at move 5 of the OLL parity.
   shot('36_lesson_parity_moves', (t) async {
     await _show(
       t,
@@ -730,14 +729,7 @@ void main() {
     );
     await _startLesson(t);
     await _tap(t, 'lesson-stage-1', 20);
-    // The move chips live behind the coach's "?".
-    await _tap(t, 'lesson-coach-info', 6);
     for (var i = 0; i < 4; i++) {
-      // Each finished part asks "Does your real cube match?": yes.
-      if (find.byKey(const ValueKey('match-check-yes')).evaluate().isNotEmpty) {
-        await _tap(t, 'match-check-yes', 14);
-        continue;
-      }
       await _tap(t, 'lesson-next', 14);
     }
     await _advance(t, 20);
@@ -750,24 +742,12 @@ void main() {
     );
     await _startLesson(t, 20);
   });
-  // Stage 3: walkthroughs of the whole step, ending on a bonus case.
+  // Stage 3: "Practice 1 of 3" on a fully colored, well-scrambled cube.
   shot('25_lesson_walkthrough', (t) async {
     await _show(t, LessonScreen(lesson: lesson));
     await _startLesson(t);
     await _tap(t, 'lesson-stage-2', 20);
-    // The bonus badge sits in the coach's "?" details.
-    await _tap(t, 'lesson-coach-info', 6);
-    for (var i = 0; i < 80; i++) {
-      if (find.byKey(const ValueKey('lesson-bonus')).evaluate().isNotEmpty) {
-        break;
-      }
-      // Each finished part asks "Does your real cube match?": yes.
-      if (find.byKey(const ValueKey('match-check-yes')).evaluate().isNotEmpty) {
-        await _tap(t, 'match-check-yes', 14);
-        continue;
-      }
-      await _tap(t, 'lesson-next', 14);
-    }
+    await _tap(t, 'lesson-next', 14);
     await _advance(t, 20);
   });
 

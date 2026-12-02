@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -20,6 +21,7 @@ import '../solver_3d/model/cube_session.dart';
 import '../solver_3d/solver_3d_screen.dart';
 import '../solver_3d/widgets/cube_viewport.dart';
 import '../solver_3d/widgets/double_turn_badge.dart';
+import '../scanner/scanner_screen.dart';
 import '../solver_3d/widgets/solve_banner.dart';
 import 'academy_screen.dart';
 import 'model/academy_progress.dart';
@@ -32,6 +34,7 @@ import 'model/walkthrough.dart';
 import 'widgets/glossary_note.dart';
 import 'widgets/hold_prompt.dart';
 import 'widgets/crisp_coach.dart';
+import 'widgets/lesson_coach.dart';
 import 'widgets/fit_text.dart';
 import 'widgets/lesson_intro.dart';
 import 'widgets/wing_parity_rule.dart';
@@ -44,7 +47,8 @@ enum LessonStage {
   /// Guided examples with color-specific callouts.
   examples,
 
-  /// Realistic walkthroughs of the whole step, with bonus cases.
+  /// Three practice rounds of the whole step on a well-scrambled cube,
+  /// every sticker in its real color.
   practice,
 
   /// Lesson complete: the next lesson or free practice.
@@ -84,7 +88,7 @@ class _Page {
 List<_Page> _pagesOf(Lesson lesson) {
   final concepts = lesson.concepts;
   final examples = lesson.examples;
-  final walks = lesson.practice;
+  final walks = lesson.rounds;
   return [
     const _Page(LessonStage.concept),
     for (final (i, step) in concepts.indexed)
@@ -231,8 +235,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     return _page > 0 ? _ticked(() => _goTo(_page - 1)) : null;
   }
 
-  /// Next move of this page's demo, else the next page. A finished example
-  /// or walkthrough first asks whether the real cube matches.
+  /// Next move of this page's demo, else the next page.
   VoidCallback? _next(CubeSession session) {
     if (session.isHandTurning || session.isPreviewing) return null;
     if (_current.hasDemo && session.hasPlayback && session.canStepForward) {
@@ -241,25 +244,23 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       );
     }
     if (_page + 1 >= _pages.length) return null;
-    if (_current.hasDemo && session.hasPlayback) return _checkpoint;
     return _ticked(() => _goTo(_page + 1));
   }
 
-  String _pageLabel(AppLocalizations l10n, _Page page) => switch (page.stage) {
+  /// "Example 2 of 4" or "Practice 1 of 3"; the explanation has no counter.
+  String? _pageLabel(AppLocalizations l10n, _Page page) => switch (page.stage) {
     LessonStage.examples => l10n.lessonExampleOf(page.index + 1, page.count),
-    LessonStage.practice => l10n.lessonWalkthroughOf(
-      page.index + 1,
-      page.count,
-    ),
-    _ => l10n.lessonPartOf(page.index + 1, page.count),
+    LessonStage.practice => l10n.lessonPracticeOf(page.index + 1, page.count),
+    _ => null,
   };
 
   /// The groups of moves of [beat].
   List<MoveChunk> _chunksOf(WalkBeat beat) =>
       _chunks.putIfAbsent(beat.moves, () => chunkMoves(beat.moves));
 
-  /// The coach's "?" details (notation chips, longer caption) are open.
-  bool _details = false;
+  /// The concept callout over the cube (e.g. daisy and petal) was closed;
+  /// a small button brings it back.
+  bool _wordClosed = false;
 
   /// Bumped when the top turns all yellow during a demonstration: the
   /// celebratory sticker burst over the cube.
@@ -295,26 +296,9 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     return chunk.repeat > 1 || inside > 0;
   }
 
-  /// "Does your real cube match?" after a demonstration, before the next
-  /// page: Yes moves on, Show me again replays this page.
-  Future<void> _checkpoint() async {
-    final again = await showModalBottomSheet<bool>(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const _MatchCheckSheet(),
-    );
-    if (!mounted) return;
-    if (again == true) {
-      ref.read(feedbackProvider).step();
-      _load(_current);
-    } else if (again == false) {
-      ref.read(feedbackProvider).success();
-      _goTo(_page + 1);
-    }
-  }
-
-  /// The phase panel (what is happening now, as a rhythm of moves) and the
-  /// micro-caption (why), both of fixed height.
+  /// The always-open coach: the catchy name of the algorithm on screen,
+  /// its moves as arrowed boxes (the current one lit) and the green "why"
+  /// box, a checklist of the beat's sub-steps that tick as they are done.
   Widget _coach(
     AppLocalizations l10n,
     CubeSession session,
@@ -337,37 +321,92 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         ? beatMoves
         : beatMoves.sublist(chunk.start, chunk.end);
     final active = chunk == null ? local : local - chunk.start;
-    // Lone moves (notation, slices) are counted instead of named.
-    final total = beat == null ? 0 : beat.end - beat.start;
-    final fallback = l10n.lessonMoveOf(local.clamp(0, total - 1) + 1, total);
-    final named = chunk == null ? '' : chunkTitle(l10n, chunk);
-    final caption = beat == null
-        ? l10n.lessonLookAround
-        : (chunk == null
-              ? cueText(l10n, beat, scheme: scheme)
-              : chunkCaption(l10n, beat, chunk, chunks, scheme: scheme));
-    final hint = session.stepHint;
     final trigger = chunk != null && _triggers.contains(chunk.kind);
     final repeat = chunk != null && trigger && chunk.repeats > 1
         ? (chunk.repeat, chunk.repeats)
         : null;
+    // Lone moves (notation, slices) are counted instead of named; a
+    // repeated trigger shows its count in the pill, not in the name.
+    final total = beat == null ? 0 : beat.end - beat.start;
+    final fallback = l10n.lessonMoveOf(local.clamp(0, total - 1) + 1, total);
+    final named = chunk == null
+        ? ''
+        : chunkTitle(
+            l10n,
+            repeat == null
+                ? chunk
+                : MoveChunk(kind: chunk.kind, start: 0, end: chunk.length),
+          );
+    final hint = session.stepHint;
     return LessonCoach(
-      details: _details,
-      onToggleDetails: () => setState(() => _details = !_details),
       title: named.isEmpty ? fallback : named,
       moves: moves,
       active: active,
       size: size,
-      bonus: beat?.bonus ?? false,
-      current: playing
-          ? (session.guideMove ?? session.playback[index])
-          : null,
-      caption: caption,
+      items: _checklist(l10n, beat, chunks, local, scheme),
       captionLeading: hint == null ? null : StepHintText(hint: hint),
       repeat: repeat,
-      chant: trigger ? moves : const [],
-      chantActive: active,
     );
+  }
+
+  /// Why the moves of [beat] are played, one line per group of moves
+  /// (repetitions of a trigger share one line), each done, current or still
+  /// to come at move [local] of the beat.
+  List<CoachItem> _checklist(
+    AppLocalizations l10n,
+    WalkBeat? beat,
+    List<MoveChunk> chunks,
+    int local,
+    CubeColorScheme scheme,
+  ) {
+    if (beat == null) {
+      return [CoachItem(l10n.lessonLookAround, CoachItemState.current)];
+    }
+    if (chunks.isEmpty) {
+      return [
+        CoachItem(cueText(l10n, beat, scheme: scheme), CoachItemState.current),
+      ];
+    }
+    final items = <CoachItem>[];
+    var i = 0;
+    while (i < chunks.length) {
+      var j = i;
+      if (_triggers.contains(chunks[i].kind)) {
+        while (j + 1 < chunks.length &&
+            chunks[j + 1].kind == chunks[i].kind &&
+            chunks[j + 1].repeat == chunks[j].repeat + 1) {
+          j++;
+        }
+      }
+      final start = chunks[i].start;
+      final end = chunks[j].end;
+      final state = local >= end
+          ? CoachItemState.done
+          : (local >= start ? CoachItemState.current : CoachItemState.upcoming);
+      // The repetition on screen tells its own reason ("once more", "last
+      // one"); a finished group keeps its last.
+      var pick = chunks[j];
+      for (var k = i; k <= j; k++) {
+        if (chunks[k].contains(local)) pick = chunks[k];
+      }
+      final text = chunkCaption(l10n, beat, pick, chunks, scheme: scheme);
+      if (items.isNotEmpty && items.last.text == text) {
+        final last = items.removeLast();
+        final states = {last.state, state};
+        items.add(
+          CoachItem(
+            text,
+            states.contains(CoachItemState.current)
+                ? CoachItemState.current
+                : (states.length == 1 ? state : CoachItemState.upcoming),
+          ),
+        );
+      } else {
+        items.add(CoachItem(text, state));
+      }
+      i = j + 1;
+    }
+    return items;
   }
 
   /// The name of what is on screen: the concept or case, or the lesson
@@ -389,9 +428,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     // The top turned all yellow during a demonstration (not on a page
     // load): a celebratory burst over the cube.
     ref.listen(
-      cubeSessionProvider(size).select(
-        (s) => (s.epoch, _yellowTop(s.cube)),
-      ),
+      cubeSessionProvider(size).select((s) => (s.epoch, _yellowTop(s.cube))),
       (previous, next) {
         if (previous == null || previous.$1 != next.$1) return;
         if (!_yellowFaceLessons.contains(_lesson.id)) return;
@@ -418,6 +455,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       final front = beat?.front ?? page.step?.front ?? StickerColor.green;
       // Two fixed rows: the hold anchor and where we are, then the name of
       // the case (or concept) on screen.
+      final label = _pageLabel(l10n, page);
       final header = Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -437,23 +475,24 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                   ),
                 ),
                 const SizedBox(width: AppSpace.xs),
-                Flexible(
-                  flex: 2,
-                  child: Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        _pageLabel(l10n, page),
-                        key: const ValueKey('lesson-part'),
-                        maxLines: 1,
-                        style: textTheme.labelLarge?.copyWith(
-                          color: AppColors.accent,
+                if (label != null)
+                  Flexible(
+                    flex: 2,
+                    child: Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          label,
+                          key: const ValueKey('lesson-part'),
+                          maxLines: 1,
+                          style: textTheme.labelLarge?.copyWith(
+                            color: AppColors.accent,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
               ],
             ),
           ),
@@ -471,12 +510,14 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           ),
         ],
       );
-      // Pieces that do not matter yet are gray on every page; while a
-      // stretch plays, the pieces it brings home are the only ones in
-      // full color.
-      final muted = _conceptMuted;
+      // Explanation and examples: pieces that do not matter yet are gray,
+      // and while a stretch plays the pieces it brings home are the only
+      // ones in full color. Practice shows the whole cube in its real
+      // colors, nothing dimmed, like the cube in the learner's hands.
+      final practice = page.stage == LessonStage.practice;
+      final muted = practice ? const <int>{} : _conceptMuted;
       final targets = beat?.targets ?? const <int>{};
-      final faded = page.hasDemo && targets.isNotEmpty
+      final faded = !practice && page.hasDemo && targets.isNotEmpty
           ? _surface.difference(targets).difference(muted)
           : const <int>{};
       final viewport = Stack(
@@ -493,24 +534,53 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             child: Center(child: DoubleTurnBadge(size: size)),
           ),
           // Cubing words appear where the cube shows them: the daisy's
-          // petal is on top in the first white-cross example.
-          if (page.step?.id == 'crossTop')
+          // petal is on top in the first white-cross example. The callout
+          // closes with its x; a small button brings it back.
+          if (page.step?.id == 'crossTop' && !_wordClosed)
             PositionedDirectional(
               bottom: AppSpace.xxs,
               start: 0,
               end: 0,
-              child: IgnorePointer(
-                child: Container(
-                  key: const ValueKey('lesson-new-word'),
-                  padding: const EdgeInsetsDirectional.fromSTEB(8, 2, 10, 4),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(AppRadius.sm),
-                    color: AppColors.surface.withValues(alpha: 0.85),
-                    border: Border.all(
-                      color: AppColors.gold.withValues(alpha: 0.6),
-                    ),
+              child: Container(
+                key: const ValueKey('lesson-new-word'),
+                padding: const EdgeInsetsDirectional.fromSTEB(8, 2, 0, 4),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(AppRadius.sm),
+                  color: AppColors.surface.withValues(alpha: 0.85),
+                  border: Border.all(
+                    color: AppColors.gold.withValues(alpha: 0.6),
                   ),
-                  child: GlossaryNote(lessonId: _lesson.id, compact: true),
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: GlossaryNote(lessonId: _lesson.id, compact: true),
+                    ),
+                    IconButton(
+                      key: const ValueKey('lesson-new-word-close'),
+                      tooltip: MaterialLocalizations.of(context)
+                          .closeButtonTooltip,
+                      visualDensity: VisualDensity.compact,
+                      iconSize: 18,
+                      onPressed: () => setState(() => _wordClosed = true),
+                      icon: const Icon(Icons.close_rounded),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          else if (page.step?.id == 'crossTop')
+            PositionedDirectional(
+              bottom: AppSpace.xxs,
+              start: 0,
+              child: IconButton.filledTonal(
+                key: const ValueKey('lesson-new-word-open'),
+                tooltip: l10n.lessonShowWord,
+                onPressed: () => setState(() => _wordClosed = false),
+                icon: const Icon(
+                  Icons.local_florist_rounded,
+                  color: AppColors.gold,
                 ),
               ),
             ),
@@ -520,9 +590,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
               bottom: AppSpace.xs,
               start: AppSpace.xs,
               end: AppSpace.xs,
-              child: IgnorePointer(
-                child: Center(child: MessyBottomBanner()),
-              ),
+              child: IgnorePointer(child: Center(child: MessyBottomBanner())),
             ),
           if (_yellowBursts > 0)
             Positioned.fill(
@@ -602,8 +670,9 @@ WalkBeat? _beatAt(List<WalkBeat> beats, CubeSession session) {
   return beats.last;
 }
 
-/// The four stage pills; the active one is lit, earlier ones are checked,
-/// and any of them can be tapped to jump there.
+/// The four stage pills joined by arrows that point the reading way (`→`,
+/// mirrored to `←` in right-to-left languages). The active one is lit,
+/// earlier ones carry a check, and any of them can be tapped to jump there.
 class LessonStageBar extends StatelessWidget {
   const LessonStageBar({
     super.key,
@@ -633,7 +702,16 @@ class LessonStageBar extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           for (final stage in stages) ...[
-            if (stage.index > 0) const SizedBox(width: 6),
+            if (stage.index > 0)
+              // Follows the text direction: it points to the next stage.
+              Icon(
+                Icons.arrow_forward_rounded,
+                key: ValueKey('lesson-stage-arrow-${stage.index}'),
+                size: 16,
+                color: stage.index <= active.index
+                    ? AppColors.accentSecondary
+                    : AppColors.textTertiary,
+              ),
             Expanded(
               child: () {
                 final selected = stage == active;
@@ -663,9 +741,9 @@ class LessonStageBar extends StatelessWidget {
                         duration: const Duration(milliseconds: 200),
                         constraints: const BoxConstraints(minHeight: 44),
                         padding: const EdgeInsetsDirectional.fromSTEB(
+                          4,
                           6,
-                          6,
-                          6,
+                          4,
                           6,
                         ),
                         decoration: BoxDecoration(
@@ -680,47 +758,23 @@ class LessonStageBar extends StatelessWidget {
                             width: selected ? 1.5 : 1,
                           ),
                         ),
-                        // Number above the name: the full pill width is
-                        // left for the word, so it never breaks mid-word
-                        // on a 360 dp phone.
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 18,
-                              height: 18,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: selected || done
-                                    ? color
-                                    : color.withValues(alpha: 0.2),
-                              ),
-                              child: done
-                                  ? const Icon(
-                                      Icons.check_rounded,
-                                      size: 13,
-                                      color: AppColors.onAccent,
-                                    )
-                                  : Text(
-                                      '${stage.index + 1}',
-                                      style: TextStyle(
-                                        fontSize: 11,
-                                        height: 1,
-                                        fontWeight: FontWeight.w800,
-                                        color: selected
-                                            ? AppColors.onAccent
-                                            : AppColors.textSecondary,
-                                      ),
-                                    ),
-                            ),
-                            const SizedBox(height: 3),
-                            // One line in every language ("You did it!"
-                            // must not break in two): long names shrink a
-                            // little instead.
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
+                        // The name alone (no stage number): one line in
+                        // every language, long names shrink a little.
+                        alignment: Alignment.center,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (done) ...[
+                                const Icon(
+                                  Icons.check_rounded,
+                                  size: 14,
+                                  color: AppColors.accentSecondary,
+                                ),
+                                const SizedBox(width: 2),
+                              ],
+                              Text(
                                 name,
                                 key: ValueKey(
                                   'lesson-stage-name-${stage.index}',
@@ -728,7 +782,7 @@ class LessonStageBar extends StatelessWidget {
                                 maxLines: 1,
                                 softWrap: false,
                                 textAlign: TextAlign.center,
-                                style: textTheme.labelSmall?.copyWith(
+                                style: textTheme.labelMedium?.copyWith(
                                   color: selected
                                       ? AppColors.textPrimary
                                       : AppColors.textSecondary,
@@ -737,8 +791,8 @@ class LessonStageBar extends StatelessWidget {
                                       : FontWeight.w600,
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ),
@@ -899,8 +953,9 @@ const Set<String> _moveLessons = {
   'sixIntro',
 };
 
-/// Stage 4: the lesson is complete. A real-cube challenge for this stage,
-/// then the next lesson, a replay or free practice on a scrambled cube.
+/// Stage 4: the lesson is complete. A real-cube challenge for this stage
+/// (with buttons to scan a real cube or practice on a scrambled 3D cube),
+/// then the next lesson or a replay.
 class _NextStage extends ConsumerWidget {
   const _NextStage({required this.lesson, required this.onReplay});
 
@@ -908,22 +963,6 @@ class _NextStage extends ConsumerWidget {
 
   /// Plays the lesson again from its goal card.
   final VoidCallback onReplay;
-
-  void _freePractice(BuildContext context, AppLocalizations l10n) {
-    final size = lesson.size;
-    final scrambled = CubeState.solved(size)
-        .applyAll(CubeState.randomScramble(size));
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => Solver3DScreen(
-          size: size,
-          initialCube: scrambled,
-          title: l10n.lessonFreePractice,
-          practiceBanner: l10n.freePracticeBanner(lessonTitle(l10n, lesson.id)),
-        ),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -947,7 +986,7 @@ class _NextStage extends ConsumerWidget {
           ),
           const SizedBox(height: AppSpace.md),
           _ChallengeCard(
-            lessonId: lesson.id,
+            lesson: lesson,
             text: _moveLessons.contains(lesson.id)
                 ? l10n.lessonChallengeIntro
                 : l10n.lessonChallenge(lessonName(l10n, lesson.id)),
@@ -964,15 +1003,6 @@ class _NextStage extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpace.sm),
           ],
-          _ChoiceCard(
-            key: const ValueKey('lesson-free-practice'),
-            icon: Icons.view_in_ar_rounded,
-            accent: AppColors.accentSecondary,
-            title: l10n.lessonFreePractice,
-            description: l10n.lessonFreePracticeDesc,
-            onTap: () => _freePractice(context, l10n),
-          ),
-          const SizedBox(height: AppSpace.sm),
           OutlinedButton.icon(
             key: const ValueKey('lesson-replay'),
             style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
@@ -1054,9 +1084,9 @@ const int kChallengeStars = 5;
 /// per real-cube try, kept on the device per lesson, and one encouraging,
 /// action-oriented sentence. All five ticked: a burst and a cheer.
 class _ChallengeCard extends ConsumerStatefulWidget {
-  const _ChallengeCard({required this.lessonId, required this.text});
+  const _ChallengeCard({required this.lesson, required this.text});
 
-  final String lessonId;
+  final Lesson lesson;
   final String text;
 
   @override
@@ -1064,7 +1094,7 @@ class _ChallengeCard extends ConsumerStatefulWidget {
 }
 
 class _ChallengeCardState extends ConsumerState<_ChallengeCard> {
-  String get _key => 'challengeStars.${widget.lessonId}';
+  String get _key => 'challengeStars.${widget.lesson.id}';
 
   late int _stars = (ref.read(sharedPreferencesProvider).getInt(_key) ?? 0)
       .clamp(0, kChallengeStars);
@@ -1084,6 +1114,39 @@ class _ChallengeCardState extends ConsumerState<_ChallengeCard> {
     }
     setState(() => _stars = next);
     await ref.read(sharedPreferencesProvider).setInt(_key, next);
+  }
+
+  /// Scan a real cube of the lesson's size and solve it.
+  void _scan() {
+    ref.read(feedbackProvider).tap();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ScannerScreen(size: widget.lesson.size),
+      ),
+    );
+  }
+
+  /// A scrambled 3D cube at this stage (earlier steps solved, this one to
+  /// do), to solve on screen up through the lesson's step.
+  void _onScreen() {
+    final l10n = AppLocalizations.of(context);
+    final lesson = widget.lesson;
+    final size = lesson.size;
+    final rounds = lesson.rounds;
+    ref.read(feedbackProvider).tap();
+    final cube = rounds.isEmpty
+        ? CubeState.solved(size).applyAll(CubeState.randomScramble(size))
+        : rounds[math.Random().nextInt(rounds.length)].startCube(size);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Solver3DScreen(
+          size: size,
+          initialCube: cube,
+          title: l10n.lessonFreePractice,
+          practiceBanner: l10n.freePracticeBanner(lessonTitle(l10n, lesson.id)),
+        ),
+      ),
+    );
   }
 
   @override
@@ -1189,6 +1252,38 @@ class _ChallengeCardState extends ConsumerState<_ChallengeCard> {
               fontWeight: done ? FontWeight.w800 : FontWeight.w600,
             ),
           ),
+          const SizedBox(height: AppSpace.sm),
+          // Where to take the challenge: a real cube scanned with the
+          // camera, or a scrambled 3D cube at this stage.
+          FilledButton.icon(
+            key: const ValueKey('challenge-scan'),
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+              backgroundColor: AppColors.gold,
+              foregroundColor: AppColors.onAccent,
+            ),
+            onPressed: _scan,
+            icon: const Icon(Icons.photo_camera_rounded, size: 20),
+            label: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(l10n.lessonChallengeScan, maxLines: 1),
+            ),
+          ),
+          const SizedBox(height: AppSpace.xs),
+          OutlinedButton.icon(
+            key: const ValueKey('challenge-on-screen'),
+            style: OutlinedButton.styleFrom(
+              minimumSize: const Size.fromHeight(48),
+              foregroundColor: AppColors.textPrimary,
+              side: BorderSide(color: AppColors.gold.withValues(alpha: 0.7)),
+            ),
+            onPressed: _onScreen,
+            icon: const Icon(Icons.view_in_ar_rounded, size: 20),
+            label: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(l10n.lessonChallengeOnScreen, maxLines: 1),
+            ),
+          ),
         ],
       ),
     );
@@ -1259,79 +1354,6 @@ class _YellowDoneBurstState extends State<_YellowDoneBurst> {
                 fontWeight: FontWeight.w900,
               ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// "Does your real cube match?" with Yes! and Show me again. Resolves to
-/// false for Yes (move on), true for Show me again, null when dismissed.
-class _MatchCheckSheet extends StatelessWidget {
-  const _MatchCheckSheet();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 12),
-        child: GlassCard(
-          key: const ValueKey('match-check'),
-          blur: 28,
-          selected: true,
-          accent: AppColors.accentSecondary,
-          borderRadius: AppRadius.lg,
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpace.gutter,
-            AppSpace.lg,
-            AppSpace.gutter,
-            AppSpace.sm,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Center(
-                child: AccentIcon(
-                  icon: Icons.view_in_ar_rounded,
-                  color: AppColors.accentSecondary,
-                  size: 52,
-                  glow: true,
-                ),
-              ),
-              const SizedBox(height: AppSpace.md),
-              Text(
-                l10n.matchCheckTitle,
-                textAlign: TextAlign.center,
-                style: textTheme.titleLarge,
-              ),
-              const SizedBox(height: AppSpace.lg),
-              FilledButton.icon(
-                key: const ValueKey('match-check-yes'),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
-                  backgroundColor: AppColors.accentSecondary,
-                  foregroundColor: AppColors.onAccent,
-                ),
-                onPressed: () => Navigator.of(context).pop(false),
-                icon: const Icon(Icons.check_rounded),
-                label: Text(l10n.matchCheckYes),
-              ),
-              const SizedBox(height: AppSpace.xxs),
-              TextButton.icon(
-                key: const ValueKey('match-check-again'),
-                style: TextButton.styleFrom(
-                  minimumSize: const Size.fromHeight(48),
-                  foregroundColor: AppColors.textPrimary,
-                ),
-                onPressed: () => Navigator.of(context).pop(true),
-                icon: const Icon(Icons.replay_rounded),
-                label: Text(l10n.matchCheckAgain),
-              ),
-            ],
           ),
         ),
       ),

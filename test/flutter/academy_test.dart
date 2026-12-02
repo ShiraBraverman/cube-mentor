@@ -33,7 +33,7 @@ Future<void> _advance(WidgetTester tester, [int frames = 12]) async {
 void main() {
   group('lesson catalogue', () {
     test('every demonstration parses and ends on a solved cube', () {
-      expect(kLessons, hasLength(29));
+      expect(kLessons, hasLength(30));
       final ids = <String>{};
       for (final lesson in kLessons) {
         expect(ids.add(lesson.id), isTrue, reason: 'duplicate ${lesson.id}');
@@ -286,7 +286,7 @@ void main() {
     await _advance(tester, 4);
     // No hero card: a slim progress line, then the lessons themselves.
     expect(find.byKey(const ValueKey('continue-learning')), findsNothing);
-    expect(find.text('0 of 29 lessons completed'), findsOneWidget);
+    expect(find.text('0 of 30 lessons completed'), findsOneWidget);
     expect(find.byKey(const ValueKey('lesson-basics')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('lesson-basics')));
@@ -307,8 +307,20 @@ void main() {
     expect(find.textContaining('Centers never move'), findsOneWidget);
     expect(find.byKey(const ValueKey('intro-why')), findsOneWidget);
     expect(find.text('Part 1 of 3'), findsNothing);
-    // Four stage pills replace the old progress bar.
+    // Four stage pills, joined by arrows, with no stage numbers.
     expect(find.byKey(const ValueKey('lesson-stages')), findsOneWidget);
+    for (var i = 1; i < 4; i++) {
+      expect(find.byKey(ValueKey('lesson-stage-arrow-$i')), findsOneWidget);
+    }
+    for (final n in ['1', '2', '3', '4']) {
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('lesson-stages')),
+          matching: find.text(n),
+        ),
+        findsNothing,
+      );
+    }
     expect(find.text('Concept'), findsOneWidget);
     expect(find.text('Examples'), findsOneWidget);
     expect(find.text('Practice'), findsOneWidget);
@@ -318,8 +330,8 @@ void main() {
     await _advance(tester);
     expect(find.byKey(const ValueKey('lesson-intro')), findsNothing);
 
-    // Stage 1 goes on with the explanations.
-    expect(find.text('Part 1 of 1'), findsOneWidget);
+    // Stage 1 goes on with the explanations, with no page counter.
+    expect(find.text('Part 1 of 1'), findsNothing);
     expect(find.text('Three kinds of pieces'), findsOneWidget);
     // The fixed hold anchor above the cube.
     expect(find.text('Top: white · Front: green'), findsOneWidget);
@@ -336,21 +348,14 @@ void main() {
     await _advance(tester, 4);
     expect(find.text('Example 1 of 2'), findsOneWidget);
     expect(find.text('Six face letters'), findsOneWidget);
-    // One crisp line per move: a big arrow and a short phrase; the
-    // notation and the longer why wait behind the "?".
-    expect(find.byKey(const ValueKey('lesson-coach-crisp')), findsOneWidget);
-    expect(find.text('Right column of the front face — Up'), findsOneWidget);
-    expect(find.byKey(const ValueKey('move-arrow-up')), findsOneWidget);
-    expect(find.byKey(const ValueKey('lesson-rhythm')), findsNothing);
-    expect(find.textContaining('Turn the red face'), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
-    await _advance(tester, 4);
-    // The micro-caption says why, with the real colors.
+    // Always open: the moves as arrowed boxes with the current one lit,
+    // and the green box saying why with the real colors. No middle move
+    // sentence and no "?" to open.
+    expect(find.byKey(const ValueKey('lesson-coach')), findsOneWidget);
+    expect(find.text('Right column of the front face — Up'), findsNothing);
+    expect(find.byKey(const ValueKey('lesson-coach-info')), findsNothing);
+    expect(find.byKey(const ValueKey('lesson-rhythm')), findsOneWidget);
     expect(find.textContaining('Turn the red face'), findsOneWidget);
-    // Lone moves are counted in the phase header, and the rhythm chips
-    // light the move on screen (word over notation).
-    expect(find.byKey(const ValueKey('lesson-phase')), findsOneWidget);
-    expect(find.text('Move 1 / 6'), findsOneWidget);
     List<String?> active() => tester
         .widgetList<Text>(
           find.descendant(
@@ -373,7 +378,6 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('lesson-next')));
     await _advance(tester, 12);
     expect(session().playbackIndex, 1, reason: 'Next plays the next move');
-    expect(find.text('Move 2 / 6'), findsOneWidget);
     expect(active(), ['Down', "R'"]);
     expect(session().isPlaying, isFalse, reason: 'one move, then it waits');
     await tester.tap(find.byKey(const ValueKey('lesson-prev')));
@@ -385,38 +389,24 @@ void main() {
       await _advance(tester, 12);
     }
     expect(session().isComplete, isTrue);
-    expect(find.text('Nice! Tap Next to continue.'), findsOneWidget);
 
-    // The demo is done: Next first asks whether the real cube matches.
+    // The demo is done: Next opens the second example straight away, with
+    // no "Does your real cube match?" check.
     await tester.tap(find.byKey(const ValueKey('lesson-next')));
     await _advance(tester, 8);
-    expect(find.text('Does your real cube match?'), findsOneWidget);
-    // "Show me again" replays this example from its first move.
-    await tester.tap(find.byKey(const ValueKey('match-check-again')));
-    await _advance(tester, 8);
-    expect(find.text('Example 1 of 2'), findsOneWidget);
-    expect(session().playbackIndex, 0);
-    for (var i = 0; i < 6; i++) {
-      await tester.tap(find.byKey(const ValueKey('lesson-next')));
-      await _advance(tester, 12);
-    }
-    await tester.tap(find.byKey(const ValueKey('lesson-next')));
-    await _advance(tester, 8);
-    // "Yes!" opens the second example.
-    await tester.tap(find.byKey(const ValueKey('match-check-yes')));
-    await _advance(tester, 8);
+    expect(find.text('Does your real cube match?'), findsNothing);
     expect(find.text('Example 2 of 2'), findsOneWidget);
     // Previous at its first move goes back to the previous example.
     await tester.tap(find.byKey(const ValueKey('lesson-prev')));
     await _advance(tester, 4);
     expect(find.text('Example 1 of 2'), findsOneWidget);
 
-    // Stage 3 by its pill: a walkthrough with a callout per stretch.
+    // Stage 3 by its pill: always three practice rounds.
     await tester.tap(find.byKey(const ValueKey('lesson-stage-2')));
     await _advance(tester, 4);
-    expect(find.text('Walkthrough 1 of 2'), findsOneWidget);
+    expect(find.text('Practice 1 of 3'), findsOneWidget);
     // Straight to the coaching, no meta note about the scramble.
-    expect(find.byKey(const ValueKey('lesson-phase')), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-coach')), findsOneWidget);
     expect(find.textContaining('only the earlier steps'), findsNothing);
     expect(find.textContaining('Turn the red face'), findsOneWidget);
     expect(session().playback, hasLength(4));
@@ -428,28 +418,21 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('lesson-next')));
       await _advance(tester, 12);
     }
-    expect(session().cube.isSolved, isTrue);
+    // The whole cube stays scrambled (real colors): the round just ends.
+    expect(session().isComplete, isTrue);
     await tester.tap(find.byKey(const ValueKey('lesson-next')));
     await _advance(tester, 8);
-    await tester.tap(find.byKey(const ValueKey('match-check-yes')));
-    await _advance(tester, 8);
-    expect(find.text('Walkthrough 2 of 2'), findsOneWidget);
-    // Its last stretch is a labeled bonus case.
-    for (var i = 0; i < 20; i++) {
+    expect(find.text('Practice 2 of 3'), findsOneWidget);
+    // The rest of the rounds, move by move, to the finish screen.
+    var sawLast = false;
+    for (var i = 0; i < 80; i++) {
+      if (find.text('Lesson complete!').evaluate().isNotEmpty) break;
+      sawLast |= find.text('Practice 3 of 3').evaluate().isNotEmpty;
+      expect(find.text('Bonus case'), findsNothing);
       await tester.tap(find.byKey(const ValueKey('lesson-next')));
       await _advance(tester, 12);
     }
-    expect(find.byKey(const ValueKey('lesson-bonus')), findsOneWidget);
-    expect(find.text('Bonus case'), findsOneWidget);
-    for (var i = 0; i < 4; i++) {
-      await tester.tap(find.byKey(const ValueKey('lesson-next')));
-      await _advance(tester, 12);
-    }
-    expect(find.text('Finish lesson'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('lesson-next')));
-    await _advance(tester, 8);
-    await tester.tap(find.byKey(const ValueKey('match-check-yes')));
-    await _advance(tester, 8);
+    expect(sawLast, isTrue);
 
     // Stage 4: complete, with the next lesson or free practice.
     expect(find.text('Lesson complete!'), findsOneWidget);
@@ -473,7 +456,14 @@ void main() {
     expect(find.byKey(const ValueKey('lesson-replay')), findsOneWidget);
     expect(find.byKey(const ValueKey('lesson-next-lesson')), findsOneWidget);
     expect(find.text('Go straight on to 1.1 White cross.'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('lesson-free-practice')));
+    // No separate free-practice card: the challenge card scans a real cube
+    // or opens a scrambled 3D cube.
+    expect(find.byKey(const ValueKey('lesson-free-practice')), findsNothing);
+    expect(find.byKey(const ValueKey('challenge-scan')), findsOneWidget);
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('challenge-on-screen')),
+    );
+    await tester.tap(find.byKey(const ValueKey('challenge-on-screen')));
     await _advance(tester, 8);
     expect(find.byKey(const ValueKey('practice-banner')), findsOneWidget);
     expect(
@@ -503,7 +493,7 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('1 of 29 lessons completed'), findsOneWidget);
+    expect(find.text('1 of 30 lessons completed'), findsOneWidget);
     // Every size chip counts its own lessons.
     expect(find.text('3×3 • 1 / 12 completed'), findsOneWidget);
     expect(find.text('2×2 • 0 / 3 completed'), findsOneWidget);
@@ -515,7 +505,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byKey(const ValueKey('home-academy-progress')),
-        matching: find.text('1 / 29'),
+        matching: find.text('1 / 30'),
       ),
       findsOneWidget,
     );
@@ -548,14 +538,9 @@ void main() {
     await _advance(tester, 4);
     // R' D' R D, twice: the counter and the chant, nothing messy yet.
     expect(find.text('1 of 2'), findsOneWidget);
-    expect(find.byKey(const ValueKey('lesson-chant')), findsOneWidget);
-    final chant = tester.widget<RichText>(
-      find.descendant(
-        of: find.byKey(const ValueKey('lesson-chant')),
-        matching: find.byType(RichText),
-      ).last,
-    );
-    expect(chant.text.toPlainText(), 'Down  ·  Left  ·  Up  ·  Right');
+    expect(find.byKey(const ValueKey('lesson-repeat')), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-rhythm')), findsOneWidget);
+    expect(find.text('Corner Twister'), findsWidgets);
     expect(find.byKey(const ValueKey('lesson-messy-bottom')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('lesson-next')));
     await _advance(tester, 12);
@@ -602,8 +587,6 @@ void main() {
     await _advance(tester, 4);
     await tester.tap(find.byKey(const ValueKey('lesson-stage-1')));
     await _advance(tester, 4);
-    await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
-    await _advance(tester, 4);
     // The first move's micro-caption names the exact piece and centers,
     // under a plain name for the moves on screen.
     expect(find.textContaining('white-green-orange corner'), findsOneWidget);
@@ -613,7 +596,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('lesson-next')));
     await _advance(tester, 12);
     expect(find.text('Tuck-in'), findsOneWidget);
-    expect(find.textContaining('White ends up on the bottom'), findsOneWidget);
+    expect(find.textContaining('White ends up on the bottom'), findsWidgets);
     await tester.tap(find.byKey(const ValueKey('lesson-stage-3')));
     await _advance(tester, 4);
     expect(find.text('Lesson complete!'), findsOneWidget);
@@ -696,18 +679,11 @@ void main() {
       // Skip through the 3Rw OLL parity demo to the inner-wing example.
       for (var i = 0; i < 40; i++) {
         if (find.text('Example 2 of 3').evaluate().isNotEmpty) break;
-        final yes = find.byKey(const ValueKey('match-check-yes'));
-        await tester.tap(
-          yes.evaluate().isNotEmpty
-              ? yes
-              : find.byKey(const ValueKey('lesson-next')),
-        );
+        await tester.tap(find.byKey(const ValueKey('lesson-next')));
         await _advance(tester, 12);
       }
       expect(find.text('Example 2 of 3'), findsOneWidget);
       expect(find.text('Two inner wings flipped'), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
-      await _advance(tester, 4);
       expect(
         find.textContaining('Inner-wing parity: only the 2'),
         findsOneWidget,
@@ -738,7 +714,7 @@ void main() {
     await _advance(tester);
     // The page title (the home card reads "האקדמיה").
     expect(find.text('אקדמיה'), findsOneWidget);
-    expect(find.text('0 מתוך 29 שיעורים הושלמו'), findsOneWidget);
+    expect(find.text('0 מתוך 30 שיעורים הושלמו'), findsOneWidget);
     expect(find.text('3×3 למתחילים: שכבה אחרי שכבה'), findsOneWidget);
     // Below the hero cards: scroll to the first crown's lessons.
     await tester.scrollUntilVisible(

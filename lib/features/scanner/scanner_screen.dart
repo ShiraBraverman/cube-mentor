@@ -173,10 +173,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
       }
     }
 
-    Widget header(Widget? torch) => ScanCaptureHeader(
+    Widget header(Widget? torch, [List<Rgb>? live]) => ScanCaptureHeader(
       session: session,
       showBack: !widget.embedded && Navigator.of(context).canPop(),
       torch: torch,
+      live: live,
       onFaceTap: rescan,
     );
 
@@ -217,7 +218,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
         _controller.capture(cells);
       },
       onUnavailable: (problem) => setState(() => _problem = problem),
-      headerBuilder: (_, torch) => header(torch),
+      headerBuilder: (_, torch, live) => header(torch, live),
       footerBuilder: (_, shutter) => footer(shutter),
     );
   }
@@ -232,12 +233,17 @@ class ScanCaptureHeader extends StatelessWidget {
     required this.showBack,
     required this.torch,
     required this.onFaceTap,
+    this.live,
   });
 
   final ScanSession session;
   final bool showBack;
   final Widget? torch;
   final ValueChanged<int> onFaceTap;
+
+  /// What the camera sees right now on the face being scanned (before the
+  /// shutter is tapped): painted live onto the guide cube.
+  final List<Rgb>? live;
 
   @override
   Widget build(BuildContext context) {
@@ -309,8 +315,8 @@ class ScanCaptureHeader extends StatelessWidget {
                 children: [
                   const SizedBox(width: 8),
                   SizedBox(
-                    width: 64,
-                    height: 64,
+                    width: 76,
+                    height: 76,
                     child: MiniCube(
                       key: const ValueKey('scan-minicube'),
                       size: session.size,
@@ -319,7 +325,11 @@ class ScanCaptureHeader extends StatelessWidget {
                       semanticLabel: l10n.scanGuideLabel,
                       stickers: [
                         for (var face = 0; face < 6; face++)
-                          ...switch (session.samples[face]) {
+                          // The face being aimed at shows what the camera
+                          // sees live, before the shutter is tapped.
+                          ...switch (face == session.face && live != null
+                              ? live
+                              : session.samples[face]) {
                             final samples? => previewColors(
                               samples,
                               balance: balance,

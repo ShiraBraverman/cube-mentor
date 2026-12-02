@@ -22,6 +22,7 @@ enum WalkCue {
 
   // 1.1 White cross (and the CFOP cross).
   crossTop,
+  crossTopSide,
   crossMiddle,
   crossFlipped,
   crossBottom,

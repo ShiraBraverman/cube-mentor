@@ -166,6 +166,9 @@ final List<Lesson> kLessons = List.unmodifiable([
     steps: [
       const LessonStep('crossGoal', setup: "z2", top: _yellow, front: _green),
       _example('crossTop', "U F2", WalkCue.crossTop),
+      // White facing sideways on top: a double turn would put it in
+      // flipped, so it goes in from the side (right down, front, right up).
+      _example('crossTopSide', "U' R' F R", WalkCue.crossTopSide, extra: true),
       _example('crossMiddle', "R U R' F2", WalkCue.crossMiddle),
       // Lifting the stray edge also drops the red one home; the callout
       // names the edge that lands last, the one this case is about.
@@ -725,6 +728,23 @@ final List<Lesson> kLessons = List.unmodifiable([
     ],
   ),
   Lesson(
+    id: 'bigSolve',
+    track: LessonTrack.bigCubes,
+    size: 4,
+    advanced: true,
+    steps: [
+      _example('bigAsThree', "U R U' R'", WalkCue.cornerTop, setup: ''),
+      _example('bigAsThree', _sexy3, WalkCue.cornerTop, setup: '', extra: true),
+    ],
+    practice: const [
+      Walkthrough(setup: "z2 $_keepFirstLayer y'", segments: _cornerSlots),
+      Walkthrough(
+        setup: "z2 $_keepFirstLayer y'",
+        segments: _cornerSlotsTwisted,
+      ),
+    ],
+  ),
+  Lesson(
     id: 'bigParity',
     track: LessonTrack.bigCubes,
     size: 4,
@@ -1099,6 +1119,7 @@ String introGoalText(AppLocalizations l10n, String id) => switch (id) {
   'bigIntro' => l10n.introGoalBigIntro,
   'bigCenters' => l10n.introGoalBigCenters,
   'bigEdges' => l10n.introGoalBigEdges,
+  'bigSolve' => l10n.introGoalBigSolve,
   'bigParity' => l10n.introGoalBigParity,
   'fiveIntro' => l10n.introGoalFiveIntro,
   'fiveCenters' => l10n.introGoalFiveCenters,
@@ -1133,6 +1154,7 @@ String introHowText(AppLocalizations l10n, String id) => switch (id) {
   'bigIntro' => l10n.introHowBigIntro,
   'bigCenters' => l10n.introHowBigCenters,
   'bigEdges' => l10n.introHowBigEdges,
+  'bigSolve' => l10n.introHowBigSolve,
   'bigParity' => l10n.introHowBigParity,
   'fiveIntro' => l10n.introHowFiveIntro,
   'fiveCenters' => l10n.introHowFiveCenters,
@@ -1167,6 +1189,7 @@ String introHoldText(AppLocalizations l10n, String id) => switch (id) {
   'bigIntro' => l10n.introHoldBigIntro,
   'bigCenters' => l10n.introHoldBigCenters,
   'bigEdges' => l10n.introHoldBigEdges,
+  'bigSolve' => l10n.introHoldBigSolve,
   'bigParity' => l10n.introHoldBigParity,
   'fiveIntro' => l10n.introHoldFiveIntro,
   'fiveCenters' => l10n.introHoldFiveCenters,
@@ -1201,6 +1224,7 @@ String introWhyText(AppLocalizations l10n, String id) => switch (id) {
   'bigIntro' => l10n.introWhyBigIntro,
   'bigCenters' => l10n.introWhyBigCenters,
   'bigEdges' => l10n.introWhyBigEdges,
+  'bigSolve' => l10n.introWhyBigSolve,
   'bigParity' => l10n.introWhyBigParity,
   'fiveIntro' => l10n.introWhyFiveIntro,
   'fiveCenters' => l10n.introWhyFiveCenters,
@@ -1248,6 +1272,7 @@ String _lessonTitle(AppLocalizations l10n, String id) => switch (id) {
   'bigIntro' => l10n.lessonBigIntro,
   'bigCenters' => l10n.lessonBigCenters,
   'bigEdges' => l10n.lessonBigEdges,
+  'bigSolve' => l10n.lessonBigSolve,
   'bigParity' => l10n.lessonBigParity,
   'fiveIntro' => l10n.lessonFiveIntro,
   'fiveCenters' => l10n.lessonFiveCenters,
@@ -1284,6 +1309,7 @@ String _lessonDescription(AppLocalizations l10n, String id) => switch (id) {
   'bigIntro' => l10n.lessonBigIntroDesc,
   'bigCenters' => l10n.lessonBigCentersDesc,
   'bigEdges' => l10n.lessonBigEdgesDesc,
+  'bigSolve' => l10n.lessonBigSolveDesc,
   'bigParity' => l10n.lessonBigParityDesc,
   'fiveIntro' => l10n.lessonFiveIntroDesc,
   'fiveCenters' => l10n.lessonFiveCentersDesc,
@@ -1305,6 +1331,7 @@ String lessonStepTitle(AppLocalizations l10n, String id) => switch (id) {
   'basicsPrime' => l10n.stepBasicsPrime,
   'crossGoal' => l10n.stepCrossGoal,
   'crossTop' => l10n.stepCrossTop,
+  'crossTopSide' => l10n.stepCrossTopSide,
   'crossMiddle' => l10n.stepCrossMiddle,
   'cornersInsert' => l10n.stepCornersInsert,
   'cornersRepeat' => l10n.stepCornersRepeat,
@@ -1332,6 +1359,7 @@ String lessonStepTitle(AppLocalizations l10n, String id) => switch (id) {
   'bigSlices' => l10n.stepBigSlices,
   'bigCenterCycle' => l10n.stepBigCenterCycle,
   'bigEdgePair' => l10n.stepBigEdgePair,
+  'bigAsThree' => l10n.stepBigAsThree,
   'bigOllParity' => l10n.stepBigOllParity,
   'bigPllParity' => l10n.stepBigPllParity,
   'fivePieces' => l10n.stepFivePieces,
@@ -1377,6 +1405,7 @@ String lessonStepBody(AppLocalizations l10n, String id) => switch (id) {
   'basicsPrime' => l10n.stepBasicsPrimeBody,
   'crossGoal' => l10n.stepCrossGoalBody,
   'crossTop' => l10n.stepCrossTopBody,
+  'crossTopSide' => l10n.stepCrossTopSideBody,
   'crossMiddle' => l10n.stepCrossMiddleBody,
   'cornersInsert' => l10n.stepCornersInsertBody,
   'cornersRepeat' => l10n.stepCornersRepeatBody,
@@ -1404,6 +1433,7 @@ String lessonStepBody(AppLocalizations l10n, String id) => switch (id) {
   'bigSlices' => l10n.stepBigSlicesBody,
   'bigCenterCycle' => l10n.stepBigCenterCycleBody,
   'bigEdgePair' => l10n.stepBigEdgePairBody,
+  'bigAsThree' => l10n.stepBigAsThreeBody,
   'bigOllParity' => l10n.stepBigOllParityBody,
   'bigPllParity' => l10n.stepBigPllParityBody,
   'fivePieces' => l10n.stepFivePiecesBody,

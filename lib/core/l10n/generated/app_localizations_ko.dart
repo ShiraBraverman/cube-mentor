@@ -581,11 +581,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lessonAdvanced => '고급';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return '$total부 중 $index부';
-  }
-
-  @override
   String get lessonNext => '다음';
 
   @override
@@ -608,9 +603,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get lessonLookAround => '배경을 드래그해 큐브를 여러 방향에서 살펴보세요.';
-
-  @override
-  String get lessonDemoDone => '좋아요! 다음을 탭해 계속하세요.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1162,6 +1154,33 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lessonBigEdgesDesc => '윙을 이어 완전한 엣지를 만드세요.';
 
   @override
+  String get lessonBigSolve => '4×4를 3×3처럼 풀기';
+
+  @override
+  String get lessonBigSolveDesc => '3×3처럼 한 층씩 마무리해요.';
+
+  @override
+  String get introGoalBigSolve => '준비된 4×4를 바깥 회전만으로 3×3처럼 한 층씩 풀어요.';
+
+  @override
+  String get introHowBigSolve =>
+      '이제부터는 바깥 회전만 해요. 아니면 짝 맞춘 엣지가 갈라져요.\n흰색 십자와 코너, 가운데 층, 그다음 노란 층.\n마지막에 엣지 하나가 뒤집혔거나 두 조각이 바뀌었나요? 패리티예요. 다음 레슨에서 고쳐요.';
+
+  @override
+  String get introHoldBigSolve => '1층 색이 아래, 3×3과 똑같아요. 넣을 코너는 오른쪽 앞에.';
+
+  @override
+  String get introWhyBigSolve =>
+      '안쪽을 돌리면 센터와 엣지가 다시 흩어져요. 바깥 회전은 각 블록을 3×3 조각 하나처럼 다뤄요.';
+
+  @override
+  String get stepBigAsThree => '이제 3×3이에요';
+
+  @override
+  String get stepBigAsThreeBody =>
+      '센터와 엣지가 끝나면 4×4는 큰 3×3처럼 움직여요. 바깥 회전만 쓰고 한 층씩 진행해요: 흰색 십자와 코너, 가운데 층, 그다음 노란 층. 4×4에는 고정된 센터가 없어요. 직접 맞춘 2×2 센터 블록이 각 면의 색을 알려 줘요.';
+
+  @override
   String get stepBigEdgePair => '짝 맞추고 되돌리기';
 
   @override
@@ -1558,12 +1577,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => '자세히 숨기기';
-
-  @override
-  String get solveExpand => '자세히 보기';
 
   @override
   String get dailyScrambleSteps => '한 단계씩 섞기';
@@ -2352,12 +2365,9 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return '실전 $index/$total';
+  String lessonPracticeOf(int index, int total) {
+    return '연습 $index/$total';
   }
-
-  @override
-  String get lessonBonusCase => '보너스 상황';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2366,9 +2376,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get lessonFreePractice => '자유 연습';
-
-  @override
-  String get lessonFreePracticeDesc => '섞인 3D 큐브를 처음부터 이 단계까지 직접 맞춰 보세요.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -2961,13 +2968,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chunkCubeTurn => '큐브 전체 돌리기';
 
   @override
-  String get chunkRightTrigger => '오른손 트리거';
+  String get chunkRightTrigger => '오른손 훅';
 
   @override
-  String get chunkLeftTrigger => '왼손 트리거';
+  String get chunkLeftTrigger => '왼손 훅';
 
   @override
-  String get chunkDownTrigger => '아래 트리거';
+  String get chunkDownTrigger => '코너 비틀기';
 
   @override
   String get chunkTuckIn => '끼워 넣기';
@@ -2976,46 +2983,49 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chunkHalfTurn => '두 번 돌리기';
 
   @override
-  String get chunkYellowCross => '노란 십자 공식';
+  String get chunkYellowCross => '십자 메이커';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => '물고기 스핀';
 
   @override
   String get chunkEdgeSwap => '엣지 바꾸기';
 
   @override
-  String get chunkCornerCycle => '코너 돌리기';
+  String get chunkCornerCycle => '코너 회전목마';
 
   @override
-  String get chunkEdgeRight => '엣지를 오른쪽으로';
+  String get chunkEdgeRight => '오른쪽 슬라이드';
 
   @override
-  String get chunkEdgeLeft => '엣지를 왼쪽으로';
+  String get chunkEdgeLeft => '왼쪽 슬라이드';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T 스위치';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => '엣지 회전목마';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => '대각선 점프';
 
   @override
-  String get chunkCenterCycle => '센터 바꾸기';
+  String get chunkCenterCycle => '센터 섞기';
 
   @override
-  String get chunkCenterBar => '막대 밀어 넣기';
+  String get chunkCenterBar => '막대 슬라이드';
 
   @override
-  String get chunkEdgePair => '엣지 짝 맞추기';
+  String get chunkEdgePair => '엣지 지퍼';
 
   @override
-  String get chunkEdgeLast => '마지막 엣지 공식';
+  String get chunkEdgeLast => '마지막 지퍼';
 
   @override
-  String get chunkParity => '패리티 고치기';
+  String get chunkParity => '뒤집힌 엣지 고치기';
+
+  @override
+  String get chunkPllParity => '엣지 교환 고치기';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3052,6 +3062,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return '$piece 엣지가 뒤집혀 있어요. 앞면을 한 번 돌려서 빼내요.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return '$piece 엣지가 오른쪽 위에 오고 흰 스티커가 오른쪽을 볼 때까지 위만 돌려요.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return '오른쪽 면을 아래로: 엣지가 $center 센터 옆으로 와요.';
+  }
+
+  @override
+  String get capCrossSideIn => '앞면을 한 번: 엣지가 흰색을 아래로 하고 들어가요.';
+
+  @override
+  String get capCrossSideRestore => '오른쪽 면을 다시 위로 돌려, 이미 맞춘 조각들이 제자리로 돌아오게 해요.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3151,10 +3177,22 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return '$piece 엣지가 위에 있지만 흰색이 옆을 봐요. 오른쪽 위로 가져온 뒤 오른쪽 아래, 앞, 오른쪽 위: $center 센터 옆에 들어가요.';
+  }
+
+  @override
   String get stepCrossWrongSlot => '자리가 틀린 엣지';
 
   @override
   String get stepCrossFlipped => '제자리에서 뒤집힌 엣지';
+
+  @override
+  String get stepCrossTopSide => '흰색이 옆을 봐요';
+
+  @override
+  String get stepCrossTopSideBody =>
+      '위에 있는 흰색 엣지의 흰 스티커가 옆을 보면, 두 번 돌리기로는 뒤집혀 들어가요. 대신 다른 색의 센터를 앞에 두고, 엣지가 오른쪽 위에 와서 흰색이 오른쪽을 볼 때까지 위를 돌려요. 그다음 오른쪽 면을 아래로, 앞면을 한 번, 오른쪽 면을 다시 위로.';
 
   @override
   String get stepCornersFacing => '흰색이 나를 볼 때';
@@ -3204,6 +3242,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lessonChallengeIntro => '큐브를 들고 이 수업의 동작을 손이 외울 때까지 5번씩 해 보세요.';
 
   @override
+  String get lessonChallengeScan => '내 큐브 스캔하기';
+
+  @override
+  String get lessonChallengeOnScreen => '화면 속 섞인 큐브';
+
+  @override
+  String get lessonShowWord => '새 단어 보기';
+
+  @override
+  String get introAlgorithmsHeading => '이번 레슨의 공식';
+
+  @override
   String get lessonReplay => '수업 다시 보기';
 
   @override
@@ -3222,6 +3272,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'CubeMentor에서 동영상을 끝까지 볼 때마다 큐브의 새로운 비밀이 하나씩 공개돼요. 몇 개나 발견할까요?';
+
+  @override
+  String get cubeSecretsCompare =>
+      '친구들과 비교해 보세요. 친구가 더 많은 비밀을 찾았을지도 몰라요. 친구의 비밀을 살짝 엿볼 수 있어요!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3245,6 +3299,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return '비밀 공개! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks => '와! 영상을 봐 준 덕분에 새로운 큐브 비밀이 열렸어요!';
 
   @override
   String get cubeSecretsAwesome => '멋져요!';
@@ -3665,15 +3722,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get coachYellowDone => '노란 면 완성!';
-
-  @override
-  String get matchCheckTitle => '진짜 큐브도 똑같나요?';
-
-  @override
-  String get matchCheckYes => '네!';
-
-  @override
-  String get matchCheckAgain => '다시 보여 주세요';
 
   @override
   String challengeStarLabel(int number, int total) {

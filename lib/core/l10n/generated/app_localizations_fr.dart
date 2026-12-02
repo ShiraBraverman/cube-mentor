@@ -632,11 +632,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lessonAdvanced => 'Avancé';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Partie $index sur $total';
-  }
-
-  @override
   String get lessonNext => 'Suivant';
 
   @override
@@ -661,9 +656,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'Faites glisser le fond pour voir le cube sous tous les angles.';
-
-  @override
-  String get lessonDemoDone => 'Bien joué ! Touchez Suivant pour continuer.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1233,6 +1225,36 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Assemblez les ailes en arêtes complètes.';
 
   @override
+  String get lessonBigSolve => 'Résoudre le 4×4 comme un 3×3';
+
+  @override
+  String get lessonBigSolveDesc =>
+      'Finissez couronne par couronne, comme un 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Résolvez le 4×4 réduit comme un 3×3, couronne par couronne, avec des mouvements extérieurs uniquement.';
+
+  @override
+  String get introHowBigSolve =>
+      'Désormais, uniquement des mouvements extérieurs, sinon les arêtes appairées se séparent.\nCroix et coins blancs, la couronne du milieu, puis la couronne jaune.\nUne arête retournée ou deux pièces échangées à la fin ? C’est la parité : la leçon suivante la corrige.';
+
+  @override
+  String get introHoldBigSolve =>
+      'La couleur de la première couronne en bas, comme sur un 3×3 ; le coin à insérer devant à droite.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Les mouvements intérieurs sépareraient de nouveau centres et arêtes ; les extérieurs traitent chaque bloc comme une seule pièce de 3×3.';
+
+  @override
+  String get stepBigAsThree => 'C’est maintenant un 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Une fois centres et arêtes faits, le 4×4 se comporte comme un grand 3×3. Utilisez uniquement les mouvements extérieurs, couronne par couronne : croix et coins blancs, la couronne du milieu, puis la jaune. Le 4×4 n’a pas de centre fixe : les blocs de centre 2×2 que vous avez formés indiquent la couleur de chaque face.';
+
+  @override
   String get stepBigEdgePair => 'Apparier et restaurer';
 
   @override
@@ -1662,12 +1684,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Masquer les détails';
-
-  @override
-  String get solveExpand => 'Afficher les détails';
 
   @override
   String get dailyScrambleSteps => 'Mélange pas à pas';
@@ -2527,12 +2543,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'Parcours $index sur $total';
+  String lessonPracticeOf(int index, int total) {
+    return 'Pratique $index sur $total';
   }
-
-  @override
-  String get lessonBonusCase => 'Cas bonus';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2541,10 +2554,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Entraînement libre';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Résolvez vous-même un cube 3D mélangé, du début jusqu\'à cette étape.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3173,13 +3182,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chunkCubeTurn => 'Tourne tout le cube';
 
   @override
-  String get chunkRightTrigger => 'Trigger droit';
+  String get chunkRightTrigger => 'Crochet droit';
 
   @override
-  String get chunkLeftTrigger => 'Trigger gauche';
+  String get chunkLeftTrigger => 'Crochet gauche';
 
   @override
-  String get chunkDownTrigger => 'Trigger du bas';
+  String get chunkDownTrigger => 'Tord-coin';
 
   @override
   String get chunkTuckIn => 'Rentrer la pièce';
@@ -3188,46 +3197,49 @@ class AppLocalizationsFr extends AppLocalizations {
   String get chunkHalfTurn => 'Double tour';
 
   @override
-  String get chunkYellowCross => 'Mouvement de la croix jaune';
+  String get chunkYellowCross => 'Fabrique-croix';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Tourbillon poisson';
 
   @override
-  String get chunkEdgeSwap => 'Échange d’arêtes';
+  String get chunkEdgeSwap => 'Échangeur d’arêtes';
 
   @override
-  String get chunkCornerCycle => 'Cycle de coins';
+  String get chunkCornerCycle => 'Manège de coins';
 
   @override
-  String get chunkEdgeRight => 'Arête vers la droite';
+  String get chunkEdgeRight => 'Glisse à droite';
 
   @override
-  String get chunkEdgeLeft => 'Arête vers la gauche';
+  String get chunkEdgeLeft => 'Glisse à gauche';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'Aiguillage T';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Manège d’arêtes';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Saut en diagonale';
 
   @override
-  String get chunkCenterCycle => 'Échange de centres';
+  String get chunkCenterCycle => 'Danse des centres';
 
   @override
-  String get chunkCenterBar => 'Glisser une barre';
+  String get chunkCenterBar => 'Glisse-barre';
 
   @override
-  String get chunkEdgePair => 'Appairer les arêtes';
+  String get chunkEdgePair => 'Fermeture éclair d’arêtes';
 
   @override
-  String get chunkEdgeLast => 'Mouvement des dernières arêtes';
+  String get chunkEdgeLast => 'Zip final';
 
   @override
-  String get chunkParity => 'Correction de parité';
+  String get chunkParity => 'Correctif d’arête retournée';
+
+  @override
+  String get chunkPllParity => 'Correctif d’échange d’arêtes';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3266,6 +3278,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'L’arête $piece est à l’envers. Tourne la face avant une fois pour la sortir.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Tournez seulement le haut jusqu’à ce que l’arête $piece soit en haut à droite, autocollant blanc vers la droite.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Descendez le côté droit : l’arête vient à côté du centre $center.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Tournez la face avant une fois : l’arête descend, blanc vers le bas.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Remontez le côté droit pour que les pièces déjà placées reviennent en place.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3374,10 +3404,22 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'L’arête $piece est en haut, mais son blanc regarde sur le côté. Amenez-la en haut à droite, puis droite en bas, avant, droite en haut : elle se place à côté du centre $center.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Arête à la mauvaise place';
 
   @override
   String get stepCrossFlipped => 'Arête retournée à sa place';
+
+  @override
+  String get stepCrossTopSide => 'Blanc sur le côté';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Une arête blanche en haut dont l’autocollant blanc regarde sur le côté arriverait retournée avec un double mouvement. Placez plutôt le centre de son autre couleur devant et tournez le haut jusqu’à ce que l’arête soit en haut à droite, blanc vers la droite. Puis descendez le côté droit, tournez la face avant une fois et remontez le côté droit.';
 
   @override
   String get stepCornersFacing => 'Le blanc face à toi';
@@ -3428,6 +3470,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Prends ton cube et essaie chaque mouvement de cette leçon 5 fois, jusqu’à ce que tes mains les connaissent par cœur.';
 
   @override
+  String get lessonChallengeScan => 'Scanner mon vrai cube';
+
+  @override
+  String get lessonChallengeOnScreen => 'Cube mélangé à l’écran';
+
+  @override
+  String get lessonShowWord => 'Afficher les nouveaux mots';
+
+  @override
+  String get introAlgorithmsHeading => 'Algorithmes de cette leçon';
+
+  @override
   String get lessonReplay => 'Rejouer la leçon';
 
   @override
@@ -3447,6 +3501,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'Chaque vidéo regardée jusqu’au bout dans CubeMentor révèle un nouveau secret du cube. Combien en découvrirez-vous ?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Compare avec tes amis : ils ont peut-être déjà découvert plus de secrets que toi, et tu pourras jeter un œil aux leurs !';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3471,6 +3529,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Secret débloqué ! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Génial ! Grâce à la vidéo, tu viens de débloquer un tout nouveau secret du cube !';
 
   @override
   String get cubeSecretsAwesome => 'Génial !';
@@ -3894,15 +3956,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Face jaune terminée !';
-
-  @override
-  String get matchCheckTitle => 'Votre vrai cube est-il pareil ?';
-
-  @override
-  String get matchCheckYes => 'Oui !';
-
-  @override
-  String get matchCheckAgain => 'Remontrez-moi';
 
   @override
   String challengeStarLabel(int number, int total) {

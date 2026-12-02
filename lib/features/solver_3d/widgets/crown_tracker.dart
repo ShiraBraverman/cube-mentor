@@ -33,7 +33,9 @@ class CrownTracker extends StatelessWidget {
               height: 2,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(1),
-                color: _isDone(crown - 1) ? AppColors.gold : AppColors.glassBorder,
+                color: _isDone(crown - 1)
+                    ? AppColors.gold
+                    : AppColors.glassBorder,
               ),
             ),
           _CrownBadge(

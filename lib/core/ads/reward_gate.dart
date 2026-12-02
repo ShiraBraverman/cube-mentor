@@ -56,9 +56,9 @@ class RewardUnlocks {
 
   RewardUnlocks copyWith({String? hintDay, Set<String>? sessionPasses}) =>
       RewardUnlocks(
-    hintDay: hintDay ?? this.hintDay,
-    sessionPasses: sessionPasses ?? this.sessionPasses,
-  );
+        hintDay: hintDay ?? this.hintDay,
+        sessionPasses: sessionPasses ?? this.sessionPasses,
+      );
 }
 
 /// [RewardGate] backed by AdMob rewarded video ads (through

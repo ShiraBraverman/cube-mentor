@@ -107,6 +107,5 @@ abstract final class AdConfig {
   /// the interstitial: 2 grace, then 2 free / 1 ad, so the 5th, 8th, 11th
   /// ... event.
   static bool adDueAt(int count) =>
-      count > graceEvents &&
-      (count - graceEvents) % (freeEventsPerAd + 1) == 0;
+      count > graceEvents && (count - graceEvents) % (freeEventsPerAd + 1) == 0;
 }

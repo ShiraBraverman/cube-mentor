@@ -17,11 +17,10 @@ Store-policy notes baked into the copy:
 - No third-party trademarks (the generic "cube" / "puzzle cube" only).
 - Accurate claims only: the 2x2 solver is optimal, the 3x3 fast solver
   finds a short (not guaranteed shortest) solution.
-- Free with ads (a banner and, now and then, a short ad between lessons,
-  patterns or solves); no ad-free-day claim; scanning, solving and
-  lessons are never locked. The honest free / ads note closes every
-  full description, which opens with the outcome line (scan -> 3D ->
-  solved in seconds).
+- No ad-free-day claim. Every full description opens with the outcome
+  line (scan -> 3D -> solved in seconds) and closes with a positive
+  download call to action (the ads disclosure is Play's own "Contains
+  ads" label).
 - Short descriptions carry the generic search phrases magic cube,
   puzzle cube and speed cube (translated), never a trademark.
 - The daily challenge is personal: one shared scramble per day, a streak
@@ -81,7 +80,7 @@ English, Hebrew, Arabic, Spanish, Portuguese (Brazil and Portugal), French, Germ
 
 Whether you want to solve your very first 3x3 cube or speed up your 5x5, CubeMentor is the cube coach in your pocket.
 
-CubeMentor is free with ads: a small banner and, now and then, a short ad between lessons, patterns or solves. Scanning, solving and lessons are never locked.""",
+Download CubeMentor now, grab your cube and solve it today: your first solved cube is just a few minutes away!""",
     },
     {
         'play': 'iw-IL', 'app': 'he', 'name': 'Hebrew',
@@ -131,7 +130,7 @@ CubeMentor is free with ads: a small banner and, now and then, a short ad betwee
 
 בין אם אתם רוצים לפתור את קוביית ה־3x3 הראשונה שלכם ובין אם להאיץ את ה־5x5, CubeMentor היא מאמנת הקובייה שבכיס שלכם.
 
-CubeMentor חינמית עם פרסומות: באנר קטן ומדי פעם פרסומת קצרה בין שיעורים, דוגמאות או פתרונות. סריקה, פתרון ושיעורים אף פעם לא נעולים.""",
+הורידו את CubeMentor עכשיו, קחו את הקובייה ביד ופתרו אותה עוד היום: הקובייה הפתורה הראשונה שלכם נמצאת במרחק של כמה דקות בלבד, ומשם הדרך לפתרון לבד ולשיאים חדשים פתוחה!""",
     },
     {
         'play': 'es-ES', 'app': 'es', 'name': 'Spanish (also es-419)',
@@ -181,7 +180,7 @@ Español, inglés, hebreo, árabe, portugués (Brasil y Portugal), francés, ale
 
 Tanto si quieres resolver tu primer cubo 3x3 como si buscas bajar tu tiempo en el 5x5, CubeMentor es el entrenador de cubos que llevas en el bolsillo.
 
-CubeMentor es gratis con anuncios: un pequeño banner y, de vez en cuando, un anuncio breve entre lecciones, patrones o resoluciones. Escanear, resolver y aprender nunca se bloquea.""",
+Descarga CubeMentor ahora, toma tu cubo y resuélvelo hoy mismo: ¡tu primer cubo resuelto está a solo unos minutos!""",
     },
     {
         'play': 'pt-PT', 'app': 'pt', 'name': 'Portuguese (Portugal)',
@@ -215,7 +214,7 @@ Xadrez, cubo dentro do cubo e muito mais, no cubo 3D.
 21 IDIOMAS, RESOLUÇÃO OFFLINE
 Sem conta, sem registo e sem internet para digitalizar e resolver. Esquemas de cores ocidental e japonês.
 
-O CubeMentor é gratuito com anúncios: um pequeno banner e, de vez em quando, um anúncio curto entre lições, padrões ou resoluções. A digitalização, a resolução e as lições nunca ficam bloqueadas.""",
+Descarregue o CubeMentor agora, pegue no seu cubo e resolva-o hoje: o seu primeiro cubo resolvido está a poucos minutos de distância!""",
     },
     {
         'play': 'pt-BR', 'app': 'pt_BR', 'name': 'Portuguese (Brazil)',
@@ -265,7 +264,7 @@ Português (Brasil e Portugal), inglês, espanhol, hebraico, árabe, francês, a
 
 Seja para montar seu primeiro cubo 3x3 ou para baixar seu tempo no 5x5, o CubeMentor é o treinador de cubo no seu bolso.
 
-O CubeMentor é gratuito com anúncios: um pequeno banner e, de vez em quando, um anúncio curto entre lições, padrões ou resoluções. Escanear, resolver e aprender nunca fica bloqueado.""",
+Baixe o CubeMentor agora, pegue seu cubo e resolva hoje mesmo: seu primeiro cubo resolvido está a poucos minutos de distância!""",
     },
     {
         'play': 'id', 'app': 'id', 'name': 'Indonesian',
@@ -315,7 +314,7 @@ Indonesia, Inggris, Ibrani, Arab, Spanyol, Portugis (Brasil dan Portugal), Pranc
 
 Entah kamu ingin menyelesaikan kubus 3x3 pertamamu atau mempercepat waktu 5x5, CubeMentor adalah pelatih kubus di sakumu.
 
-CubeMentor gratis dengan iklan: banner kecil dan sesekali iklan singkat di antara pelajaran, pola, atau penyelesaian. Memindai, menyelesaikan, dan pelajaran tidak pernah dikunci.""",
+Unduh CubeMentor sekarang, ambil kubusmu dan selesaikan hari ini juga: kubus pertamamu yang selesai hanya tinggal beberapa menit lagi!""",
     },
     {
         'play': 'hi-IN', 'app': 'hi', 'name': 'Hindi',
@@ -365,7 +364,7 @@ CubeMentor gratis dengan iklan: banner kecil dan sesekali iklan singkat di antar
 
 चाहे आप अपना पहला 3x3 क्यूब हल करना चाहते हों या 5x5 पर समय घटाना, CubeMentor आपकी जेब में आपका क्यूब कोच है।
 
-CubeMentor विज्ञापनों के साथ मुफ़्त है: एक छोटा बैनर और कभी-कभी पाठों, पैटर्न या हल के बीच एक छोटा विज्ञापन। स्कैन करना, हल करना और पाठ कभी लॉक नहीं होते।""",
+अभी CubeMentor डाउनलोड करें, अपना क्यूब उठाएँ और आज ही उसे हल करें: आपका पहला हल किया हुआ क्यूब बस कुछ ही मिनट दूर है!""",
     },
     {
         'play': 'fil', 'app': 'fil', 'name': 'Filipino',
@@ -399,7 +398,7 @@ Checkerboard, cube-in-cube at iba pa, sa 3D cube.
 21 WIKA, OFFLINE NA PAGLUTAS
 Walang account, walang sign-up, walang internet na kailangan para mag-scan at lumutas. May Western at Japanese na color scheme.
 
-Libre ang CubeMentor na may ads: isang maliit na banner at, paminsan-minsan, isang maikling ad sa pagitan ng mga aralin, pattern o paglutas. Hindi kailanman naka-lock ang pag-scan, paglutas at mga aralin.""",
+I-download na ang CubeMentor, kunin ang iyong cube at lutasin ito ngayon din: ilang minuto na lang ang layo ng una mong nalutas na cube!""",
     },
     {
         'play': 'ar', 'app': 'ar', 'name': 'Arabic',
@@ -449,7 +448,7 @@ Libre ang CubeMentor na may ads: isang maliit na banner at, paminsan-minsan, isa
 
 سواء أردت حل أول مكعب 3x3 أو تسريع زمنك على 5x5، فإن CubeMentor هو مدرّب المكعب في جيبك.
 
-CubeMentor مجاني مع إعلانات: شريط إعلاني صغير، وإعلان قصير بين حين وآخر بين الدروس أو الأنماط أو الحلول. المسح والحل والدروس لا تُقفل أبدًا.""",
+حمّل CubeMentor الآن، أمسك مكعبك وحُلّه اليوم: مكعبك الأول المحلول على بُعد دقائق قليلة فقط، ومن هناك ينفتح أمامك طريق الحل وحدك وتحطيم أرقامك القياسية!""",
     },
     {
         'play': 'fr-FR', 'app': 'fr', 'name': 'French',
@@ -483,7 +482,7 @@ Damier, cube dans le cube et bien d'autres, sur le cube 3D.
 21 LANGUES, RÉSOLUTION HORS LIGNE
 Aucun compte, aucune inscription, pas besoin d'internet pour scanner et résoudre. Schémas de couleurs occidental et japonais.
 
-CubeMentor est gratuit avec publicités : une petite bannière et, de temps en temps, une courte publicité entre les leçons, les motifs ou les résolutions. Le scan, la résolution et les leçons ne sont jamais bloqués.""",
+Téléchargez CubeMentor maintenant, prenez votre cube et résolvez-le dès aujourd’hui : votre premier cube résolu n’est qu’à quelques minutes !""",
     },
     {
         'play': 'de-DE', 'app': 'de', 'name': 'German',
@@ -517,7 +516,7 @@ Schachbrett, Würfel im Würfel und mehr – auf dem 3D-Würfel.
 21 SPRACHEN, LÖSEN OHNE INTERNET
 Kein Konto, keine Anmeldung, kein Internet zum Scannen und Lösen nötig. Westliches und japanisches Farbschema.
 
-CubeMentor ist kostenlos mit Werbung: ein kleines Banner und ab und zu eine kurze Anzeige zwischen Lektionen, Mustern oder Lösungen. Scannen, Lösen und Lektionen sind nie gesperrt.""",
+Lade CubeMentor jetzt herunter, schnapp dir deinen Würfel und löse ihn noch heute: Dein erster gelöster Würfel ist nur ein paar Minuten entfernt!""",
     },
     {
         'play': 'ru-RU', 'app': 'ru', 'name': 'Russian',
@@ -567,7 +566,7 @@ CubeMentor ist kostenlos mit Werbung: ein kleines Banner und ab und zu eine kurz
 
 Хотите собрать свой первый кубик 3x3 или ускорить сборку 5x5? CubeMentor — тренер по кубику у вас в кармане.
 
-CubeMentor бесплатен и содержит рекламу: небольшой баннер и иногда короткая реклама между уроками, узорами или сборками. Сканирование, сборка и уроки никогда не блокируются.""",
+Скачайте CubeMentor прямо сейчас, возьмите кубик и соберите его уже сегодня: ваш первый собранный кубик всего в нескольких минутах!""",
     },
     {
         'play': 'pl-PL', 'app': 'pl', 'name': 'Polish',
@@ -601,7 +600,7 @@ Szachownica, kostka w kostce i wiele więcej na kostce 3D.
 21 JĘZYKÓW, UKŁADANIE OFFLINE
 Bez konta, bez rejestracji i bez internetu do skanowania i układania. Zachodni i japoński schemat kolorów.
 
-CubeMentor jest darmowy z reklamami: mały baner i od czasu do czasu krótka reklama między lekcjami, wzorami lub ułożeniami. Skanowanie, układanie i lekcje nigdy nie są blokowane.""",
+Pobierz CubeMentor już teraz, chwyć kostkę i ułóż ją jeszcze dziś: Twoja pierwsza ułożona kostka jest tylko kilka minut stąd!""",
     },
     {
         'play': 'tr-TR', 'app': 'tr', 'name': 'Turkish',
@@ -635,7 +634,7 @@ Dama tahtası, küp içinde küp ve daha fazlası 3D küpte.
 21 DİL, ÇEVRİMDIŞI ÇÖZÜM
 Hesap yok, kayıt yok, taramak ve çözmek için internet gerekmez. Batı ve Japon renk şemaları desteklenir.
 
-CubeMentor reklamlarla ücretsizdir: küçük bir banner ve ara sıra dersler, desenler ya da çözümler arasında kısa bir reklam. Tarama, çözme ve dersler hiçbir zaman kilitlenmez.""",
+CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğün küp sadece birkaç dakika uzağında!""",
     },
     {
         'play': 'ja-JP', 'app': 'ja', 'name': 'Japanese',
@@ -669,7 +668,7 @@ CubeMentor reklamlarla ücretsizdir: küçük bir banner ve ara sıra dersler, d
 21 言語・オフラインで解ける
 アカウント登録不要、スキャンと解法にインターネットは不要。西洋配色と日本配色に対応。
 
-CubeMentor は広告付きの無料アプリです。小さなバナー広告と、レッスン・パターン・解法の合間にときどき短い広告が表示されます。スキャン、解法、レッスンはいつでも使えます。""",
+今すぐ CubeMentor をダウンロードして、キューブを手に取り、今日さっそく揃えましょう。はじめての完成まで、あと数分です！""",
     },
     {
         'play': 'ko-KR', 'app': 'ko', 'name': 'Korean',
@@ -703,7 +702,7 @@ CubeMentor は広告付きの無料アプリです。小さなバナー広告と
 21개 언어, 오프라인 풀이
 계정도 가입도 필요 없고, 스캔과 풀이에 인터넷이 필요 없어요. 서양식·일본식 색 배치를 지원합니다.
 
-CubeMentor는 광고가 포함된 무료 앱입니다. 작은 배너와 함께, 레슨·패턴·풀이 사이에 가끔 짧은 광고가 나옵니다. 스캔, 풀이, 레슨은 언제나 열려 있습니다.""",
+지금 CubeMentor를 다운로드하고 큐브를 손에 들어 오늘 바로 맞춰 보세요. 첫 완성까지 단 몇 분이면 충분합니다!""",
     },
     {
         'play': 'zh-CN', 'app': 'zh', 'name': 'Chinese (Simplified)',
@@ -737,7 +736,7 @@ CubeMentor는 광고가 포함된 무료 앱입니다. 작은 배너와 함께, 
 21 种语言，离线扫描与还原
 无需账号、无需注册，扫描和还原都不需要网络。支持西方配色和日本配色。
 
-CubeMentor 免费使用，含广告：一个小横幅，以及在课程、图案或还原之间偶尔出现的短广告。扫描、还原和课程始终开放。""",
+立即下载 CubeMentor，拿起你的魔方，今天就把它还原：你的第一次还原只需几分钟！""",
     },
     {
         'play': 'zh-TW', 'app': 'zh_TW', 'name': 'Chinese (Traditional)',
@@ -771,7 +770,7 @@ CubeMentor 免费使用，含广告：一个小横幅，以及在课程、图案
 21 種語言，離線掃描與還原
 不需帳號、不需註冊，掃描和還原都不需要網路。支援西方配色與日本配色。
 
-CubeMentor 免費使用，含廣告：一個小橫幅，以及在課程、圖案或還原之間偶爾出現的短廣告。掃描、還原和課程始終開放。""",
+立即下載 CubeMentor，拿起你的魔術方塊，今天就把它還原：你的第一次還原只需幾分鐘！""",
     },
     {
         'play': 'vi', 'app': 'vi', 'name': 'Vietnamese',
@@ -805,7 +804,7 @@ Bàn cờ, khối trong khối và nhiều mẫu khác trên khối 3D.
 21 NGÔN NGỮ, GIẢI NGOẠI TUYẾN
 Không tài khoản, không đăng ký, không cần internet để quét và giải. Hỗ trợ phối màu phương Tây và Nhật Bản.
 
-CubeMentor miễn phí và có quảng cáo: một banner nhỏ và thỉnh thoảng một quảng cáo ngắn giữa các bài học, họa tiết hoặc lần giải. Quét, giải và bài học không bao giờ bị khóa.""",
+Tải CubeMentor ngay, cầm khối lập phương lên và giải nó ngay hôm nay: khối lập phương đầu tiên bạn giải xong chỉ còn cách vài phút!""",
     },
     {
         'play': 'my-MM', 'app': 'my', 'name': 'Burmese',
@@ -839,7 +838,7 @@ CubeMentor miễn phí và có quảng cáo: một banner nhỏ và thỉnh tho�
 ဘာသာစကား 21 မျိုး၊ အော့ဖ်လိုင်းဖြင့် ဖြေရှင်း
 အကောင့်မလို၊ စာရင်းသွင်းရန်မလို၊ စကင်ဖတ်ရန်နှင့် ဖြေရှင်းရန် အင်တာနက် မလိုပါ။
 
-CubeMentor သည် ကြော်ငြာများပါဝင်ပြီး အခမဲ့ဖြစ်သည်- ဘန်နာအသေးတစ်ခုနှင့် သင်ခန်းစာ၊ ပုံစံ သို့မဟုတ် ဖြေရှင်းမှုများကြားတွင် ရံဖန်ရံခါ ကြော်ငြာတိုတစ်ခု။ စကင်ဖတ်ခြင်း၊ ဖြေရှင်းခြင်းနှင့် သင်ခန်းစာများကို ဘယ်တော့မှ မပိတ်ထားပါ။""",
+CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်ပြီး သင့်ကုဗကို ကိုင်ကာ ဒီနေ့ပဲ ဖြေရှင်းလိုက်ပါ- သင်၏ ပထမဆုံး ဖြေရှင်းပြီးသော ကုဗသည် မိနစ်အနည်းငယ်သာ လိုပါတော့သည်!""",
     },
     {
         'play': 'bn-BD', 'app': 'bn', 'name': 'Bengali',
@@ -873,7 +872,7 @@ CubeMentor သည် ကြော်ငြာများပါဝင်ပြ�
 21টি ভাষা, অফলাইনে সমাধান
 কোনো অ্যাকাউন্ট নেই, সাইন-আপ নেই, স্ক্যান ও সমাধানে ইন্টারনেট লাগে না। পশ্চিমা ও জাপানি রঙের বিন্যাস সমর্থিত।
 
-CubeMentor বিজ্ঞাপনসহ বিনামূল্যে: একটি ছোট ব্যানার এবং মাঝে মাঝে পাঠ, প্যাটার্ন বা সমাধানের মাঝে একটি ছোট বিজ্ঞাপন। স্ক্যান, সমাধান ও পাঠ কখনো লক থাকে না।""",
+এখনই CubeMentor ডাউনলোড করুন, আপনার কিউবটি হাতে নিন আর আজই সমাধান করুন: আপনার প্রথম সমাধান করা কিউব মাত্র কয়েক মিনিট দূরে!""",
     },
     {
         'play': '(not offered by Play)', 'app': 'tt', 'name': 'Tatar',
@@ -907,6 +906,6 @@ CubeMentor বিজ্ঞাপনসহ বিনামূল্যে: এক
 21 ТЕЛ, ОФЛАЙН ЧИШЕЛЕШ
 Аккаунт та, теркәлү дә кирәкми, сканерлау һәм җыю өчен интернет кирәкми. Көнбатыш һәм япон төс схемалары.
 
-CubeMentor реклама белән бушлай: кечкенә баннер һәм вакыт-вакыт дәресләр, үрнәкләр яки җыюлар арасында кыска реклама. Сканерлау, җыю һәм дәресләр беркайчан да бикләнми.""",
+CubeMentor’ны хәзер үк йөкләгез, кубигыгызны алыгыз һәм аны бүген үк җыегыз: беренче җыелган кубигыгызга бары берничә минут кына калды!""",
     },
 ]

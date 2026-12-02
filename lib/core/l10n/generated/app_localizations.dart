@@ -1126,12 +1126,6 @@ abstract class AppLocalizations {
   /// **'Advanced'**
   String get lessonAdvanced;
 
-  /// No description provided for @lessonPartOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Part {index} of {total}'**
-  String lessonPartOf(int index, int total);
-
   /// No description provided for @lessonNext.
   ///
   /// In en, this message translates to:
@@ -1179,12 +1173,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drag the background to look at the cube from every side.'**
   String get lessonLookAround;
-
-  /// No description provided for @lessonDemoDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Nice! Tap Next to continue.'**
-  String get lessonDemoDone;
 
   /// No description provided for @holdPrompt.
   ///
@@ -2176,6 +2164,54 @@ abstract class AppLocalizations {
   /// **'Join wings into full edges.'**
   String get lessonBigEdgesDesc;
 
+  /// Title of the 4x4 lesson: finish the reduced cube like a 3x3.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve the 4×4 as a 3×3'**
+  String get lessonBigSolve;
+
+  /// One-line summary of the 4x4 "solve as a 3x3" lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish layer by layer, like a 3×3.'**
+  String get lessonBigSolveDesc;
+
+  /// Goal of the 4x4 "solve as a 3x3" lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve the reduced 4×4 like a 3×3, layer by layer, with outer turns only.'**
+  String get introGoalBigSolve;
+
+  /// Three bullet lines (one per line) on how to finish a 4x4 as a 3x3.
+  ///
+  /// In en, this message translates to:
+  /// **'Only outer turns from now on, or paired edges split apart.\nWhite cross and corners, the middle layer, then the yellow layer.\nOne flipped edge or two swapped pieces at the end? That’s parity: the next lesson fixes it.'**
+  String get introHowBigSolve;
+
+  /// How to hold the 4x4 for the "solve as a 3x3" lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'The first layer’s color on the bottom, exactly as on a 3×3; the corner to insert at the front right.'**
+  String get introHoldBigSolve;
+
+  /// Why the 4x4 can be finished like a 3x3.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner turns would split centers and edges again; outer turns treat each block as one 3×3 piece.'**
+  String get introWhyBigSolve;
+
+  /// Title of the 4x4 "solve as a 3x3" examples.
+  ///
+  /// In en, this message translates to:
+  /// **'Now it is a 3×3'**
+  String get stepBigAsThree;
+
+  /// Explanation of finishing a 4x4 as a 3x3.
+  ///
+  /// In en, this message translates to:
+  /// **'With centers and edges done, the 4×4 behaves like a big 3×3. Use only outer turns and go layer by layer: white cross and corners, the middle layer, then the yellow layer. A 4×4 has no fixed center piece: the 2×2 center blocks you built show each face’s color.'**
+  String get stepBigAsThreeBody;
+
   /// No description provided for @stepBigEdgePair.
   ///
   /// In en, this message translates to:
@@ -2865,18 +2901,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{layer} — {direction}'**
   String moveInstruction(String layer, String direction);
-
-  /// No description provided for @solveCollapse.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide details'**
-  String get solveCollapse;
-
-  /// No description provided for @solveExpand.
-  ///
-  /// In en, this message translates to:
-  /// **'Show details'**
-  String get solveExpand;
 
   /// No description provided for @dailyScrambleSteps.
   ///
@@ -4264,17 +4288,11 @@ abstract class AppLocalizations {
   /// **'Example {index} of {total}'**
   String lessonExampleOf(int index, int total);
 
-  /// No description provided for @lessonWalkthroughOf.
+  /// No description provided for @lessonPracticeOf.
   ///
   /// In en, this message translates to:
-  /// **'Walkthrough {index} of {total}'**
-  String lessonWalkthroughOf(int index, int total);
-
-  /// No description provided for @lessonBonusCase.
-  ///
-  /// In en, this message translates to:
-  /// **'Bonus case'**
-  String get lessonBonusCase;
+  /// **'Practice {index} of {total}'**
+  String lessonPracticeOf(int index, int total);
 
   /// No description provided for @lessonContinueDesc.
   ///
@@ -4287,12 +4305,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free practice'**
   String get lessonFreePractice;
-
-  /// No description provided for @lessonFreePracticeDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Solve a scrambled 3D cube on your own, from the start through this step.'**
-  String get lessonFreePracticeDesc;
 
   /// No description provided for @freePracticeBanner.
   ///
@@ -5233,19 +5245,19 @@ abstract class AppLocalizations {
   /// Name of R U R' U' (up, left, down, right).
   ///
   /// In en, this message translates to:
-  /// **'Right trigger'**
+  /// **'Right Hook'**
   String get chunkRightTrigger;
 
   /// Name of L' U' L U.
   ///
   /// In en, this message translates to:
-  /// **'Left trigger'**
+  /// **'Left Hook'**
   String get chunkLeftTrigger;
 
   /// Name of R' D' R D, used to twist yellow corners.
   ///
   /// In en, this message translates to:
-  /// **'Down trigger'**
+  /// **'Corner Twister'**
   String get chunkDownTrigger;
 
   /// A side up, the top turns, the side back down (e.g. R U' R').
@@ -5263,86 +5275,92 @@ abstract class AppLocalizations {
   /// Name of F R U R' U' F'.
   ///
   /// In en, this message translates to:
-  /// **'Yellow-cross move'**
+  /// **'Cross Maker'**
   String get chunkYellowCross;
 
   /// Algorithm name; keep the cubing term.
   ///
   /// In en, this message translates to:
-  /// **'Sune'**
+  /// **'Fish Spin'**
   String get chunkSune;
 
   /// No description provided for @chunkEdgeSwap.
   ///
   /// In en, this message translates to:
-  /// **'Edge swap'**
+  /// **'Edge Swapper'**
   String get chunkEdgeSwap;
 
   /// No description provided for @chunkCornerCycle.
   ///
   /// In en, this message translates to:
-  /// **'Corner cycle'**
+  /// **'Corner Carousel'**
   String get chunkCornerCycle;
 
   /// No description provided for @chunkEdgeRight.
   ///
   /// In en, this message translates to:
-  /// **'Edge to the right'**
+  /// **'Slide Right'**
   String get chunkEdgeRight;
 
   /// No description provided for @chunkEdgeLeft.
   ///
   /// In en, this message translates to:
-  /// **'Edge to the left'**
+  /// **'Slide Left'**
   String get chunkEdgeLeft;
 
   /// Algorithm name; keep the cubing term.
   ///
   /// In en, this message translates to:
-  /// **'T-perm'**
+  /// **'T-Switch'**
   String get chunkTPerm;
 
   /// Algorithm name; keep the cubing term.
   ///
   /// In en, this message translates to:
-  /// **'U-perm'**
+  /// **'Edge Carousel'**
   String get chunkUPerm;
 
   /// Algorithm name; keep the cubing term.
   ///
   /// In en, this message translates to:
-  /// **'Y-perm'**
+  /// **'Diagonal Jump'**
   String get chunkYPerm;
 
   /// No description provided for @chunkCenterCycle.
   ///
   /// In en, this message translates to:
-  /// **'Center swap'**
+  /// **'Center Shuffle'**
   String get chunkCenterCycle;
 
   /// No description provided for @chunkCenterBar.
   ///
   /// In en, this message translates to:
-  /// **'Slide a bar'**
+  /// **'Bar Slide'**
   String get chunkCenterBar;
 
   /// No description provided for @chunkEdgePair.
   ///
   /// In en, this message translates to:
-  /// **'Edge pairing'**
+  /// **'Edge Zipper'**
   String get chunkEdgePair;
 
   /// No description provided for @chunkEdgeLast.
   ///
   /// In en, this message translates to:
-  /// **'Last-edges move'**
+  /// **'Final Zip'**
   String get chunkEdgeLast;
 
   /// No description provided for @chunkParity.
   ///
   /// In en, this message translates to:
-  /// **'Parity fix'**
+  /// **'Edge Flip Fix'**
   String get chunkParity;
+
+  /// Catchy name of the PLL parity algorithm (swaps two last-layer edges on even cubes).
+  ///
+  /// In en, this message translates to:
+  /// **'Edge Swap Fix'**
+  String get chunkPllParity;
 
   /// A repeated group of moves: its name, which repetition is playing and how many there are.
   ///
@@ -5391,6 +5409,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The {piece} edge is upside down. Turn the front once to pop it out.'**
   String capCrossPopFlipped(String piece);
+
+  /// No description provided for @capCrossSideLineUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn only the top until the {piece} edge is at the top right, its white sticker facing right.'**
+  String capCrossSideLineUp(String piece);
+
+  /// No description provided for @capCrossSideDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the right side down: the edge moves next to the {center} center.'**
+  String capCrossSideDown(String center);
+
+  /// Caption: the front turn that drops a sideways white edge into the cross.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the front once: the edge drops in, white facing down.'**
+  String get capCrossSideIn;
+
+  /// Caption: turning the right side back up after inserting a sideways white edge.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the right side back up, so the pieces already placed return home.'**
+  String get capCrossSideRestore;
 
   /// No description provided for @capCornerLineUp.
   ///
@@ -5536,6 +5578,12 @@ abstract class AppLocalizations {
   /// **'The {piece} edge is down but in the wrong spot. Lift it to the top, line it up above the {center} center and bring it down.'**
   String cueCrossWrongSlot(String piece, String center);
 
+  /// No description provided for @cueCrossTopSide.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} edge is on top, but its white faces sideways. Bring it to the top right, then right side down, front, right side up: it drops in next to the {center} center.'**
+  String cueCrossTopSide(String piece, String center);
+
   /// No description provided for @stepCrossWrongSlot.
   ///
   /// In en, this message translates to:
@@ -5547,6 +5595,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edge flipped in place'**
   String get stepCrossFlipped;
+
+  /// Title of the white-cross example where a top edge has its white sticker facing sideways.
+  ///
+  /// In en, this message translates to:
+  /// **'White facing sideways'**
+  String get stepCrossTopSide;
+
+  /// Explanation of bringing down a top white edge whose white sticker faces sideways.
+  ///
+  /// In en, this message translates to:
+  /// **'A white edge on top whose white sticker faces sideways would land flipped with a double turn. Instead, hold its other color’s center in front and turn the top until the edge is at the top right, white facing right. Then turn the right side down, turn the front once and turn the right side back up.'**
+  String get stepCrossTopSideBody;
 
   /// No description provided for @stepCornersFacing.
   ///
@@ -5638,6 +5698,30 @@ abstract class AppLocalizations {
   /// **'Grab your cube and try each move from this lesson 5 times, until your hands know them by heart.'**
   String get lessonChallengeIntro;
 
+  /// Button in the lesson-complete challenge card: open the camera scanner for this cube size.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan my real cube'**
+  String get lessonChallengeScan;
+
+  /// Button in the lesson-complete challenge card: practice the stage on a scrambled 3D cube on screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Scrambled cube on screen'**
+  String get lessonChallengeOnScreen;
+
+  /// Tooltip of the small button that reopens the closed explanation of new cubing words (daisy, petal) over the lesson cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the new words'**
+  String get lessonShowWord;
+
+  /// Heading above the named-algorithm cards (looping 3D preview, catchy name, arrowed moves) in a lesson explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Algorithms in this lesson'**
+  String get introAlgorithmsHeading;
+
   /// No description provided for @lessonReplay.
   ///
   /// In en, this message translates to:
@@ -5661,6 +5745,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Every video you watch to the end in CubeMentor reveals a new cube secret. How many will you discover?'**
   String get cubeSecretsExplainer;
+
+  /// Banner at the top of the Cube Secrets album inviting the user to compare albums with friends.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with your friends — maybe they’ve already uncovered more secrets than you, and you can peek at theirs!'**
+  String get cubeSecretsCompare;
 
   /// Label of one revealed secret card, e.g. 'Secret #3'.
   ///
@@ -5691,6 +5781,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Secret Unlocked! (#{number})'**
   String cubeSecretsUnlocked(int number);
+
+  /// Line under the "Secret Unlocked!" title after an ad revealed a secret.
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome! Thanks to watching, you just unlocked a brand-new cube secret!'**
+  String get cubeSecretsThanks;
 
   /// Button closing the 'Secret Unlocked' sheet.
   ///
@@ -6327,24 +6423,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yellow face done!'**
   String get coachYellowDone;
-
-  /// Checkpoint after each guided example / walkthrough of a lesson: asks the learner whether their physical cube looks like the 3D cube.
-  ///
-  /// In en, this message translates to:
-  /// **'Does your real cube match?'**
-  String get matchCheckTitle;
-
-  /// Checkpoint button: the real cube matches, go on to the next part.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes!'**
-  String get matchCheckYes;
-
-  /// Checkpoint button: replay this part of the lesson from the start.
-  ///
-  /// In en, this message translates to:
-  /// **'Show me again'**
-  String get matchCheckAgain;
 
   /// Screen-reader label of one tap-to-tick star of the real-cube challenge (one star per real solve).
   ///

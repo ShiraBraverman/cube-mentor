@@ -190,7 +190,8 @@ void main() {
         [1, 2, 3],
       );
       expect(numberOf('bigIntro'), 1);
-      expect(numberOf('bigParity'), 4);
+      expect(numberOf('bigSolve'), 4);
+      expect(numberOf('bigParity'), 5);
     });
 
     test('stage pictures light the new pieces and dim the rest', () {
@@ -225,6 +226,7 @@ void main() {
         'twistCorners',
         'bigCenters',
         'bigEdges',
+        'bigSolve',
         'bigParity',
       ]) {
         testWidgets('$id in ${locale.languageCode}', (tester) async {
@@ -243,9 +245,6 @@ void main() {
           await _advance(tester, 4);
           await tester.tap(find.byKey(const ValueKey('lesson-stage-1')));
           await _advance(tester, 4);
-          // The notation chips and the caption, behind the coach's "?".
-          await tester.tap(find.byKey(const ValueKey('lesson-coach-info')));
-          await _advance(tester, 4);
           // Every move of every example, then the finish screen.
           var guard = 0;
           while (find
@@ -253,30 +252,26 @@ void main() {
                   .evaluate()
                   .isEmpty &&
               guard++ < 400) {
-            // Each finished example asks whether the real cube matches.
-            final yes = find.byKey(const ValueKey('match-check-yes'));
-            if (yes.evaluate().isNotEmpty) {
-              // Let the sheet finish sliding in (or out) first.
-              await tester.pump(const Duration(milliseconds: 400));
-              if (yes.evaluate().isNotEmpty) {
-                await tester.tap(yes);
-                await tester.pump(const Duration(milliseconds: 800));
-              }
-              continue;
-            }
+            // No "Does your real cube match?" check between examples.
+            expect(find.byKey(const ValueKey('match-check-yes')), findsNothing);
             expect(find.byKey(const ValueKey('lesson-hold')), findsOneWidget);
+            // The move boxes and the green "why" box are always open.
             expect(find.byKey(const ValueKey('lesson-cue')), findsOneWidget);
-            if (find.byKey(const ValueKey('lesson-phase')).evaluate().isEmpty) {
-              // A concept page between stages.
-              expect(tester.takeException(), isNull);
-            }
+            expect(find.byKey(const ValueKey('lesson-rhythm')), findsWidgets);
+            expect(
+              find.byKey(const ValueKey('lesson-coach-info')),
+              findsNothing,
+            );
             await tester.tap(find.byKey(const ValueKey('lesson-next')));
             await tester.pump(const Duration(milliseconds: 400));
             expect(tester.takeException(), isNull, reason: '$id move $guard');
             // Practice is reached through Next; the test only walks the
             // examples, then jumps to the end.
             if (find
-                .text(lookupAppLocalizations(locale).lessonWalkthroughOf(1, 2))
+                .text(
+                  lookupAppLocalizations(locale)
+                      .lessonPracticeOf(1, Lesson.practiceRounds),
+                )
                 .evaluate()
                 .isNotEmpty) {
               await tester.tap(find.byKey(const ValueKey('lesson-stage-3')));

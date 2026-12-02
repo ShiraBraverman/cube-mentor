@@ -215,6 +215,7 @@ void main() {
         bool topLayer(Cubie c) => c.position.$2 == max;
         switch (beat.cue) {
           case WalkCue.crossTop ||
+              WalkCue.crossTopSide ||
               WalkCue.cornerTop ||
               WalkCue.middleRight ||
               WalkCue.middleLeft ||

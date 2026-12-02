@@ -74,6 +74,16 @@ class SecretRevealSheet extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
+                  const SizedBox(height: AppSpace.xxs),
+                  Text(
+                    l10n.cubeSecretsThanks,
+                    key: const ValueKey('secret-reveal-thanks'),
+                    textAlign: TextAlign.center,
+                    style: textTheme.bodyMedium?.copyWith(
+                      color: AppColors.accentSecondary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
                   const SizedBox(height: AppSpace.sm),
                   Text(
                     cubeSecretText(l10n, number),

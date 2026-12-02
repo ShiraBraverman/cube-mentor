@@ -75,7 +75,7 @@ Cube Solver 3x3 – CubeMentor
 Magic cube & puzzle cube solver: scan, solve in 3D, learn. Speed cube timer!
 ```
 
-**Full description** (3057/4000)
+**Full description** (3009/4000)
 
 ```text
 Scan your cube → see every turn in 3D → solved in seconds.
@@ -122,7 +122,7 @@ English, Hebrew, Arabic, Spanish, Portuguese (Brazil and Portugal), French, Germ
 
 Whether you want to solve your very first 3x3 cube or speed up your 5x5, CubeMentor is the cube coach in your pocket.
 
-CubeMentor is free with ads: a small banner and, now and then, a short ad between lessons, patterns or solves. Scanning, solving and lessons are never locked.
+Download CubeMentor now, grab your cube and solve it today: your first solved cube is just a few minutes away!
 ```
 
 <a id="he"></a>
@@ -141,7 +141,7 @@ CubeMentor is free with ads: a small banner and, now and then, a short ad betwee
 פותר קובייה הונגרית וקוביית פאזל: סורקים ופותרים בתלת־ממד. טיימר ספיד קיוב!
 ```
 
-**Full description** (2632/4000)
+**Full description** (2667/4000)
 
 ```text
 סורקים את הקובייה ← רואים כל סיבוב בתלת־ממד ← פתורה תוך שניות.
@@ -188,7 +188,7 @@ CubeMentor is free with ads: a small banner and, now and then, a short ad betwee
 
 בין אם אתם רוצים לפתור את קוביית ה־3x3 הראשונה שלכם ובין אם להאיץ את ה־5x5, CubeMentor היא מאמנת הקובייה שבכיס שלכם.
 
-CubeMentor חינמית עם פרסומות: באנר קטן ומדי פעם פרסומת קצרה בין שיעורים, דוגמאות או פתרונות. סריקה, פתרון ושיעורים אף פעם לא נעולים.
+הורידו את CubeMentor עכשיו, קחו את הקובייה ביד ופתרו אותה עוד היום: הקובייה הפתורה הראשונה שלכם נמצאת במרחק של כמה דקות בלבד, ומשם הדרך לפתרון לבד ולשיאים חדשים פתוחה!
 ```
 
 <a id="es"></a>
@@ -207,7 +207,7 @@ Resolver Cubo 3x3 – CubeMentor
 Cubo mágico y cubo puzzle: escanea, resuelve en 3D y aprende. ¡Timer speed cube!
 ```
 
-**Full description** (3350/4000)
+**Full description** (3284/4000)
 
 ```text
 Escanea tu cubo → mira cada giro en 3D → resuelto en segundos.
@@ -254,7 +254,7 @@ Español, inglés, hebreo, árabe, portugués (Brasil y Portugal), francés, ale
 
 Tanto si quieres resolver tu primer cubo 3x3 como si buscas bajar tu tiempo en el 5x5, CubeMentor es el entrenador de cubos que llevas en el bolsillo.
 
-CubeMentor es gratis con anuncios: un pequeño banner y, de vez en cuando, un anuncio breve entre lecciones, patrones o resoluciones. Escanear, resolver y aprender nunca se bloquea.
+Descarga CubeMentor ahora, toma tu cubo y resuélvelo hoy mismo: ¡tu primer cubo resuelto está a solo unos minutos!
 ```
 
 <a id="pt"></a>
@@ -273,7 +273,7 @@ CubeMentor: Resolver o cubo
 Cubo mágico e cubo puzzle: digitaliza, resolve em 3D e aprende. Speed cube!
 ```
 
-**Full description** (1519/4000)
+**Full description** (1457/4000)
 
 ```text
 Digitaliza o teu cubo → vê cada rotação em 3D → resolvido em segundos.
@@ -304,7 +304,7 @@ Xadrez, cubo dentro do cubo e muito mais, no cubo 3D.
 21 IDIOMAS, RESOLUÇÃO OFFLINE
 Sem conta, sem registo e sem internet para digitalizar e resolver. Esquemas de cores ocidental e japonês.
 
-O CubeMentor é gratuito com anúncios: um pequeno banner e, de vez em quando, um anúncio curto entre lições, padrões ou resoluções. A digitalização, a resolução e as lições nunca ficam bloqueadas.
+Descarregue o CubeMentor agora, pegue no seu cubo e resolva-o hoje: o seu primeiro cubo resolvido está a poucos minutos de distância!
 ```
 
 <a id="pt-br"></a>
@@ -323,7 +323,7 @@ Resolver Cubo 3x3 – CubeMentor
 Cubo mágico e cubo quebra-cabeça: escaneie e resolva em 3D. Timer speed cube!
 ```
 
-**Full description** (3196/4000)
+**Full description** (3140/4000)
 
 ```text
 Escaneie seu cubo → veja cada giro em 3D → resolvido em segundos.
@@ -370,7 +370,7 @@ Português (Brasil e Portugal), inglês, espanhol, hebraico, árabe, francês, a
 
 Seja para montar seu primeiro cubo 3x3 ou para baixar seu tempo no 5x5, o CubeMentor é o treinador de cubo no seu bolso.
 
-O CubeMentor é gratuito com anúncios: um pequeno banner e, de vez em quando, um anúncio curto entre lições, padrões ou resoluções. Escanear, resolver e aprender nunca fica bloqueado.
+Baixe o CubeMentor agora, pegue seu cubo e resolva hoje mesmo: seu primeiro cubo resolvido está a poucos minutos de distância!
 ```
 
 <a id="id"></a>
@@ -389,7 +389,7 @@ Pemecah Kubus 3x3 – CubeMentor
 Kubus ajaib & puzzle cube: pindai, selesaikan dalam 3D. Ada timer speed cube!
 ```
 
-**Full description** (3273/4000)
+**Full description** (3229/4000)
 
 ```text
 Pindai kubusmu → lihat setiap putaran dalam 3D → selesai dalam hitungan detik.
@@ -436,7 +436,7 @@ Indonesia, Inggris, Ibrani, Arab, Spanyol, Portugis (Brasil dan Portugal), Pranc
 
 Entah kamu ingin menyelesaikan kubus 3x3 pertamamu atau mempercepat waktu 5x5, CubeMentor adalah pelatih kubus di sakumu.
 
-CubeMentor gratis dengan iklan: banner kecil dan sesekali iklan singkat di antara pelajaran, pola, atau penyelesaian. Memindai, menyelesaikan, dan pelajaran tidak pernah dikunci.
+Unduh CubeMentor sekarang, ambil kubusmu dan selesaikan hari ini juga: kubus pertamamu yang selesai hanya tinggal beberapa menit lagi!
 ```
 
 <a id="hi"></a>
@@ -455,7 +455,7 @@ CubeMentor gratis dengan iklan: banner kecil dan sesekali iklan singkat di antar
 मैजिक क्यूब व पज़ल क्यूब: स्कैन करें, 3D में हल करें, सीखें। स्पीड क्यूब टाइमर!
 ```
 
-**Full description** (2813/4000)
+**Full description** (2777/4000)
 
 ```text
 अपना क्यूब स्कैन करें → हर चाल 3D में देखें → सेकंडों में हल।
@@ -502,7 +502,7 @@ CubeMentor gratis dengan iklan: banner kecil dan sesekali iklan singkat di antar
 
 चाहे आप अपना पहला 3x3 क्यूब हल करना चाहते हों या 5x5 पर समय घटाना, CubeMentor आपकी जेब में आपका क्यूब कोच है।
 
-CubeMentor विज्ञापनों के साथ मुफ़्त है: एक छोटा बैनर और कभी-कभी पाठों, पैटर्न या हल के बीच एक छोटा विज्ञापन। स्कैन करना, हल करना और पाठ कभी लॉक नहीं होते।
+अभी CubeMentor डाउनलोड करें, अपना क्यूब उठाएँ और आज ही उसे हल करें: आपका पहला हल किया हुआ क्यूब बस कुछ ही मिनट दूर है!
 ```
 
 <a id="fil"></a>
@@ -521,7 +521,7 @@ CubeMentor: Cube Solver
 Magic cube at puzzle cube solver: i-scan, lutasin sa 3D. May speed cube timer!
 ```
 
-**Full description** (1597/4000)
+**Full description** (1529/4000)
 
 ```text
 I-scan ang iyong cube → makita ang bawat ikot sa 3D → lutas sa ilang segundo.
@@ -552,7 +552,7 @@ Checkerboard, cube-in-cube at iba pa, sa 3D cube.
 21 WIKA, OFFLINE NA PAGLUTAS
 Walang account, walang sign-up, walang internet na kailangan para mag-scan at lumutas. May Western at Japanese na color scheme.
 
-Libre ang CubeMentor na may ads: isang maliit na banner at, paminsan-minsan, isang maikling ad sa pagitan ng mga aralin, pattern o paglutas. Hindi kailanman naka-lock ang pag-scan, paglutas at mga aralin.
+I-download na ang CubeMentor, kunin ang iyong cube at lutasin ito ngayon din: ilang minuto na lang ang layo ng una mong nalutas na cube!
 ```
 
 <a id="ar"></a>
@@ -571,7 +571,7 @@ Libre ang CubeMentor na may ads: isang maliit na banner at, paminsan-minsan, isa
 حلّال المكعب السحري ومكعب الألغاز: امسح وحلّ بتقنية 3D. مؤقت مكعب السرعة!
 ```
 
-**Full description** (2653/4000)
+**Full description** (2665/4000)
 
 ```text
 امسح مكعبك ← شاهد كل حركة بتقنية ثلاثية الأبعاد ← يُحل في ثوانٍ.
@@ -618,7 +618,7 @@ Libre ang CubeMentor na may ads: isang maliit na banner at, paminsan-minsan, isa
 
 سواء أردت حل أول مكعب 3x3 أو تسريع زمنك على 5x5، فإن CubeMentor هو مدرّب المكعب في جيبك.
 
-CubeMentor مجاني مع إعلانات: شريط إعلاني صغير، وإعلان قصير بين حين وآخر بين الدروس أو الأنماط أو الحلول. المسح والحل والدروس لا تُقفل أبدًا.
+حمّل CubeMentor الآن، أمسك مكعبك وحُلّه اليوم: مكعبك الأول المحلول على بُعد دقائق قليلة فقط، ومن هناك ينفتح أمامك طريق الحل وحدك وتحطيم أرقامك القياسية!
 ```
 
 <a id="fr"></a>
@@ -637,7 +637,7 @@ CubeMentor : Solveur de cube
 Cube magique, cube casse-tête : scannez, résolvez en 3D. Chrono speed cube !
 ```
 
-**Full description** (1683/4000)
+**Full description** (1610/4000)
 
 ```text
 Scannez votre cube → voyez chaque mouvement en 3D → résolu en quelques secondes.
@@ -668,7 +668,7 @@ Damier, cube dans le cube et bien d'autres, sur le cube 3D.
 21 LANGUES, RÉSOLUTION HORS LIGNE
 Aucun compte, aucune inscription, pas besoin d'internet pour scanner et résoudre. Schémas de couleurs occidental et japonais.
 
-CubeMentor est gratuit avec publicités : une petite bannière et, de temps en temps, une courte publicité entre les leçons, les motifs ou les résolutions. Le scan, la résolution et les leçons ne sont jamais bloqués.
+Téléchargez CubeMentor maintenant, prenez votre cube et résolvez-le dès aujourd’hui : votre premier cube résolu n’est qu’à quelques minutes !
 ```
 
 <a id="de"></a>
@@ -687,7 +687,7 @@ CubeMentor: Würfel-Löser
 Zauberwürfel & Puzzle-Würfel lösen: scannen, in 3D lösen. Speed-Cube-Timer!
 ```
 
-**Full description** (1529/4000)
+**Full description** (1494/4000)
 
 ```text
 Würfel scannen → jede Drehung in 3D sehen → in Sekunden gelöst.
@@ -718,7 +718,7 @@ Schachbrett, Würfel im Würfel und mehr – auf dem 3D-Würfel.
 21 SPRACHEN, LÖSEN OHNE INTERNET
 Kein Konto, keine Anmeldung, kein Internet zum Scannen und Lösen nötig. Westliches und japanisches Farbschema.
 
-CubeMentor ist kostenlos mit Werbung: ein kleines Banner und ab und zu eine kurze Anzeige zwischen Lektionen, Mustern oder Lösungen. Scannen, Lösen und Lektionen sind nie gesperrt.
+Lade CubeMentor jetzt herunter, schnapp dir deinen Würfel und löse ihn noch heute: Dein erster gelöster Würfel ist nur ein paar Minuten entfernt!
 ```
 
 <a id="ru"></a>
@@ -737,7 +737,7 @@ CubeMentor ist kostenlos mit Werbung: ein kleines Banner und ab und zu eine kurz
 Магический кубик и кубик-головоломка: скан и сборка в 3D. Таймер спидкуба!
 ```
 
-**Full description** (3149/4000)
+**Full description** (3107/4000)
 
 ```text
 Отсканируйте кубик → смотрите каждый поворот в 3D → собран за секунды.
@@ -784,7 +784,7 @@ CubeMentor ist kostenlos mit Werbung: ein kleines Banner und ab und zu eine kurz
 
 Хотите собрать свой первый кубик 3x3 или ускорить сборку 5x5? CubeMentor — тренер по кубику у вас в кармане.
 
-CubeMentor бесплатен и содержит рекламу: небольшой баннер и иногда короткая реклама между уроками, узорами или сборками. Сканирование, сборка и уроки никогда не блокируются.
+Скачайте CubeMentor прямо сейчас, возьмите кубик и соберите его уже сегодня: ваш первый собранный кубик всего в нескольких минутах!
 ```
 
 <a id="pl"></a>
@@ -803,7 +803,7 @@ CubeMentor: Układanie kostki
 Magiczna kostka i kostka logiczna: skanuj, układaj w 3D. Timer speed cube!
 ```
 
-**Full description** (1490/4000)
+**Full description** (1437/4000)
 
 ```text
 Zeskanuj kostkę → zobacz każdy ruch w 3D → ułożona w kilka sekund.
@@ -834,7 +834,7 @@ Szachownica, kostka w kostce i wiele więcej na kostce 3D.
 21 JĘZYKÓW, UKŁADANIE OFFLINE
 Bez konta, bez rejestracji i bez internetu do skanowania i układania. Zachodni i japoński schemat kolorów.
 
-CubeMentor jest darmowy z reklamami: mały baner i od czasu do czasu krótka reklama między lekcjami, wzorami lub ułożeniami. Skanowanie, układanie i lekcje nigdy nie są blokowane.
+Pobierz CubeMentor już teraz, chwyć kostkę i ułóż ją jeszcze dziś: Twoja pierwsza ułożona kostka jest tylko kilka minut stąd!
 ```
 
 <a id="tr"></a>
@@ -853,7 +853,7 @@ CubeMentor: Küp Çözücü
 Sihirli küp ve zeka küpü çözücü: tara, 3D’de çöz. Hız küpü (speed cube) sayacı!
 ```
 
-**Full description** (1341/4000)
+**Full description** (1270/4000)
 
 ```text
 Küpünü tara → her hamleyi 3D’de gör → saniyeler içinde çözüldü.
@@ -884,7 +884,7 @@ Dama tahtası, küp içinde küp ve daha fazlası 3D küpte.
 21 DİL, ÇEVRİMDIŞI ÇÖZÜM
 Hesap yok, kayıt yok, taramak ve çözmek için internet gerekmez. Batı ve Japon renk şemaları desteklenir.
 
-CubeMentor reklamlarla ücretsizdir: küçük bir banner ve ara sıra dersler, desenler ya da çözümler arasında kısa bir reklam. Tarama, çözme ve dersler hiçbir zaman kilitlenmez.
+CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğün küp sadece birkaç dakika uzağında!
 ```
 
 <a id="ja"></a>
@@ -903,7 +903,7 @@ CubeMentor: キューブ解法アプリ
 マジックキューブ・パズルキューブをスキャンして3Dで解く。スピードキューブ用タイマーも！
 ```
 
-**Full description** (688/4000)
+**Full description** (664/4000)
 
 ```text
 キューブをスキャン → すべての回転を3Dで確認 → 数秒で完成。
@@ -934,7 +934,7 @@ CubeMentor: キューブ解法アプリ
 21 言語・オフラインで解ける
 アカウント登録不要、スキャンと解法にインターネットは不要。西洋配色と日本配色に対応。
 
-CubeMentor は広告付きの無料アプリです。小さなバナー広告と、レッスン・パターン・解法の合間にときどき短い広告が表示されます。スキャン、解法、レッスンはいつでも使えます。
+今すぐ CubeMentor をダウンロードして、キューブを手に取り、今日さっそく揃えましょう。はじめての完成まで、あと数分です！
 ```
 
 <a id="ko"></a>
@@ -953,7 +953,7 @@ CubeMentor: 큐브 풀이
 매직큐브·퍼즐 큐브를 스캔하고 3D로 풀어요. 스피드 큐브 타이머까지!
 ```
 
-**Full description** (754/4000)
+**Full description** (728/4000)
 
 ```text
 큐브를 스캔 → 모든 회전을 3D로 확인 → 몇 초 만에 완성.
@@ -984,7 +984,7 @@ CubeMentor: 큐브 풀이
 21개 언어, 오프라인 풀이
 계정도 가입도 필요 없고, 스캔과 풀이에 인터넷이 필요 없어요. 서양식·일본식 색 배치를 지원합니다.
 
-CubeMentor는 광고가 포함된 무료 앱입니다. 작은 배너와 함께, 레슨·패턴·풀이 사이에 가끔 짧은 광고가 나옵니다. 스캔, 풀이, 레슨은 언제나 열려 있습니다.
+지금 CubeMentor를 다운로드하고 큐브를 손에 들어 오늘 바로 맞춰 보세요. 첫 완성까지 단 몇 분이면 충분합니다!
 ```
 
 <a id="zh"></a>
@@ -1003,7 +1003,7 @@ CubeMentor：魔方还原助手
 魔方、益智方块一扫即解，3D 逐步教学，还有速拧魔方计时器！
 ```
 
-**Full description** (521/4000)
+**Full description** (504/4000)
 
 ```text
 扫描魔方 → 3D 查看每一步转动 → 几秒内还原。
@@ -1034,7 +1034,7 @@ CubeMentor：魔方还原助手
 21 种语言，离线扫描与还原
 无需账号、无需注册，扫描和还原都不需要网络。支持西方配色和日本配色。
 
-CubeMentor 免费使用，含广告：一个小横幅，以及在课程、图案或还原之间偶尔出现的短广告。扫描、还原和课程始终开放。
+立即下载 CubeMentor，拿起你的魔方，今天就把它还原：你的第一次还原只需几分钟！
 ```
 
 <a id="zh-tw"></a>
@@ -1053,7 +1053,7 @@ CubeMentor：魔術方塊解法
 魔術方塊、益智方塊一掃即解，3D 逐步教學，還有競速方塊計時器！
 ```
 
-**Full description** (529/4000)
+**Full description** (514/4000)
 
 ```text
 掃描方塊 → 以 3D 查看每一步轉動 → 幾秒內完成還原。
@@ -1084,7 +1084,7 @@ CubeMentor：魔術方塊解法
 21 種語言，離線掃描與還原
 不需帳號、不需註冊，掃描和還原都不需要網路。支援西方配色與日本配色。
 
-CubeMentor 免費使用，含廣告：一個小橫幅，以及在課程、圖案或還原之間偶爾出現的短廣告。掃描、還原和課程始終開放。
+立即下載 CubeMentor，拿起你的魔術方塊，今天就把它還原：你的第一次還原只需幾分鐘！
 ```
 
 <a id="vi"></a>
@@ -1103,7 +1103,7 @@ CubeMentor: Giải Khối 3D
 Giải khối ma thuật, khối xếp hình: quét, giải bằng 3D. Có đồng hồ speed cube!
 ```
 
-**Full description** (1416/4000)
+**Full description** (1374/4000)
 
 ```text
 Quét khối của bạn → xem từng bước xoay bằng 3D → giải xong trong vài giây.
@@ -1134,7 +1134,7 @@ Bàn cờ, khối trong khối và nhiều mẫu khác trên khối 3D.
 21 NGÔN NGỮ, GIẢI NGOẠI TUYẾN
 Không tài khoản, không đăng ký, không cần internet để quét và giải. Hỗ trợ phối màu phương Tây và Nhật Bản.
 
-CubeMentor miễn phí và có quảng cáo: một banner nhỏ và thỉnh thoảng một quảng cáo ngắn giữa các bài học, họa tiết hoặc lần giải. Quét, giải và bài học không bao giờ bị khóa.
+Tải CubeMentor ngay, cầm khối lập phương lên và giải nó ngay hôm nay: khối lập phương đầu tiên bạn giải xong chỉ còn cách vài phút!
 ```
 
 <a id="my"></a>
@@ -1153,7 +1153,7 @@ CubeMentor: ကုဗ ဖြေရှင်းသူ
 မှော်ကုဗ၊ ပဟေဠိကုဗကို စကင်ဖတ်ပြီး 3D ဖြင့်ဖြေပါ။ speed cube အချိန်မှတ်စက်!
 ```
 
-**Full description** (1596/4000)
+**Full description** (1524/4000)
 
 ```text
 သင့်ကုဗကို စကင်ဖတ်ပါ → လှည့်ကွက်တိုင်းကို 3D ဖြင့်ကြည့်ပါ → စက္ကန့်ပိုင်းအတွင်း ပြီးပါပြီ။
@@ -1184,7 +1184,7 @@ CubeMentor: ကုဗ ဖြေရှင်းသူ
 ဘာသာစကား 21 မျိုး၊ အော့ဖ်လိုင်းဖြင့် ဖြေရှင်း
 အကောင့်မလို၊ စာရင်းသွင်းရန်မလို၊ စကင်ဖတ်ရန်နှင့် ဖြေရှင်းရန် အင်တာနက် မလိုပါ။
 
-CubeMentor သည် ကြော်ငြာများပါဝင်ပြီး အခမဲ့ဖြစ်သည်- ဘန်နာအသေးတစ်ခုနှင့် သင်ခန်းစာ၊ ပုံစံ သို့မဟုတ် ဖြေရှင်းမှုများကြားတွင် ရံဖန်ရံခါ ကြော်ငြာတိုတစ်ခု။ စကင်ဖတ်ခြင်း၊ ဖြေရှင်းခြင်းနှင့် သင်ခန်းစာများကို ဘယ်တော့မှ မပိတ်ထားပါ။
+CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်ပြီး သင့်ကုဗကို ကိုင်ကာ ဒီနေ့ပဲ ဖြေရှင်းလိုက်ပါ- သင်၏ ပထမဆုံး ဖြေရှင်းပြီးသော ကုဗသည် မိနစ်အနည်းငယ်သာ လိုပါတော့သည်!
 ```
 
 <a id="bn"></a>
@@ -1203,7 +1203,7 @@ CubeMentor: কিউব সলভার
 ম্যাজিক কিউব ও পাজল কিউব: স্ক্যান করুন, 3D-তে সমাধান করুন। স্পিড কিউব টাইমার!
 ```
 
-**Full description** (1326/4000)
+**Full description** (1295/4000)
 
 ```text
 আপনার কিউব স্ক্যান করুন → প্রতিটি চাল 3D-তে দেখুন → কয়েক সেকেন্ডে সমাধান।
@@ -1234,7 +1234,7 @@ CubeMentor: কিউব সলভার
 21টি ভাষা, অফলাইনে সমাধান
 কোনো অ্যাকাউন্ট নেই, সাইন-আপ নেই, স্ক্যান ও সমাধানে ইন্টারনেট লাগে না। পশ্চিমা ও জাপানি রঙের বিন্যাস সমর্থিত।
 
-CubeMentor বিজ্ঞাপনসহ বিনামূল্যে: একটি ছোট ব্যানার এবং মাঝে মাঝে পাঠ, প্যাটার্ন বা সমাধানের মাঝে একটি ছোট বিজ্ঞাপন। স্ক্যান, সমাধান ও পাঠ কখনো লক থাকে না।
+এখনই CubeMentor ডাউনলোড করুন, আপনার কিউবটি হাতে নিন আর আজই সমাধান করুন: আপনার প্রথম সমাধান করা কিউব মাত্র কয়েক মিনিট দূরে!
 ```
 
 <a id="tt"></a>
@@ -1253,7 +1253,7 @@ CubeMentor: кубик җыю
 Тылсымлы куб һәм башваткыч куб: сканерла, 3D-да җый. Спидкуб таймеры!
 ```
 
-**Full description** (1435/4000)
+**Full description** (1402/4000)
 
 ```text
 Кубыгызны сканерлагыз → һәр борылышны 3D-да карагыз → берничә секундта җыелган.
@@ -1284,5 +1284,5 @@ CubeMentor: кубик җыю
 21 ТЕЛ, ОФЛАЙН ЧИШЕЛЕШ
 Аккаунт та, теркәлү дә кирәкми, сканерлау һәм җыю өчен интернет кирәкми. Көнбатыш һәм япон төс схемалары.
 
-CubeMentor реклама белән бушлай: кечкенә баннер һәм вакыт-вакыт дәресләр, үрнәкләр яки җыюлар арасында кыска реклама. Сканерлау, җыю һәм дәресләр беркайчан да бикләнми.
+CubeMentor’ны хәзер үк йөкләгез, кубигыгызны алыгыз һәм аны бүген үк җыегыз: беренче җыелган кубигыгызга бары берничә минут кына калды!
 ```

@@ -29,8 +29,8 @@ Lesson _lesson(String id) => kLessons.firstWhere((l) => l.id == id);
 CubeState _stage(String id) => StageCubeData.of(_lesson(id)).cube;
 
 void main() {
-  test('there are 29 lessons, each with a stage picture', () {
-    expect(kLessons, hasLength(29));
+  test('there are 30 lessons, each with a stage picture', () {
+    expect(kLessons, hasLength(30));
     for (final lesson in kLessons) {
       expect(StageCubeData.of(lesson).cube.size, lesson.size);
     }

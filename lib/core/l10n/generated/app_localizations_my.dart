@@ -623,11 +623,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lessonAdvanced => 'အဆင့်မြင့်';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'အပိုင်း $index / $total';
-  }
-
-  @override
   String get lessonNext => 'ရှေ့သို့';
 
   @override
@@ -652,9 +647,6 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'ကုဗကို ဘက်ပေါင်းစုံမှ ကြည့်ရန် နောက်ခံကို ဆွဲပါ။';
-
-  @override
-  String get lessonDemoDone => 'ကောင်းတယ်။ ဆက်ရန် ရှေ့သို့ ကို နှိပ်ပါ။';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1227,6 +1219,35 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lessonBigEdgesDesc => 'အတောင်များကို အနားအပြည့်အဖြစ် ပေါင်းပါ။';
 
   @override
+  String get lessonBigSolve => '4×4 ကို 3×3 ကဲ့သို့ ဖြေရှင်းပါ';
+
+  @override
+  String get lessonBigSolveDesc => '3×3 ကဲ့သို့ အလွှာလိုက် ပြီးအောင်လုပ်ပါ။';
+
+  @override
+  String get introGoalBigSolve =>
+      'လျှော့ချပြီးသော 4×4 ကို အပြင်လှည့်ခြင်းဖြင့်သာ 3×3 ကဲ့သို့ အလွှာလိုက် ဖြေရှင်းပါ။';
+
+  @override
+  String get introHowBigSolve =>
+      'ယခုမှစ၍ အပြင်လှည့်ခြင်းသာ၊ မဟုတ်ပါက တွဲထားသောအနားများ ကွဲသွားမည်။\nအဖြူကြက်ခြေနှင့် ထောင့်များ၊ အလယ်အလွှာ၊ ထို့နောက် အဝါအလွှာ။\nနောက်ဆုံးတွင် အနားတစ်ခု ပြောင်းပြန် သို့မဟုတ် အပိုင်းနှစ်ခု လဲနေသလား? ၎င်းသည် parity ဖြစ်ပြီး နောက်သင်ခန်းစာက ပြင်ပေးမည်။';
+
+  @override
+  String get introHoldBigSolve =>
+      'ပထမအလွှာ၏အရောင် အောက်တွင်၊ 3×3 နှင့် အတူတူ၊ ထည့်မည့်ထောင့် ရှေ့-ညာ။';
+
+  @override
+  String get introWhyBigSolve =>
+      'အတွင်းလှည့်ခြင်းက အလယ်နှင့်အနားများကို ပြန်ခွဲမည်၊ အပြင်လှည့်ခြင်းက အတုံးတစ်ခုစီကို 3×3 အပိုင်းတစ်ခုအဖြစ် ဆက်ဆံသည်။';
+
+  @override
+  String get stepBigAsThree => 'ယခု ၎င်းသည် 3×3 ဖြစ်ပြီ';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'အလယ်နှင့်အနားများ ပြီးလျှင် 4×4 သည် 3×3 အကြီးတစ်ခုကဲ့သို့ ပြုမူသည်။ အပြင်လှည့်ခြင်းသာ သုံးပြီး အလွှာလိုက် သွားပါ- အဖြူကြက်ခြေနှင့်ထောင့်များ၊ အလယ်အလွှာ၊ ထို့နောက် အဝါအလွှာ။ 4×4 တွင် ပုံသေအလယ်မရှိပါ- သင်တည်ဆောက်ထားသော 2×2 အလယ်အတုံးများက မျက်နှာတစ်ခုစီ၏ အရောင်ကို ပြသည်။';
+
+  @override
   String get stepBigEdgePair => 'တွဲပြီး ပြန်ထား';
 
   @override
@@ -1656,12 +1677,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'အသေးစိတ် ဖျောက်';
-
-  @override
-  String get solveExpand => 'အသေးစိတ် ပြ';
 
   @override
   String get dailyScrambleSteps => 'တစ်ဆင့်ချင်း ရောမွှေ';
@@ -2509,12 +2524,9 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'လက်တွေ့ $index / $total';
+  String lessonPracticeOf(int index, int total) {
+    return 'လေ့ကျင့်ခန်း $index / $total';
   }
-
-  @override
-  String get lessonBonusCase => 'ဘောနပ်စ် အခြေအနေ';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2523,10 +2535,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'လွတ်လပ်စွာ လေ့ကျင့်';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'ရောထားသော 3D ကုဗကို အစမှ ဤအဆင့်အထိ ကိုယ်တိုင် ဖြေရှင်းပါ။';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3140,13 +3148,13 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chunkCubeTurn => 'ကုဗတစ်ခုလုံး လှည့်';
 
   @override
-  String get chunkRightTrigger => 'ညာလက် trigger';
+  String get chunkRightTrigger => 'ညာချိတ်';
 
   @override
-  String get chunkLeftTrigger => 'ဘယ်လက် trigger';
+  String get chunkLeftTrigger => 'ဘယ်ချိတ်';
 
   @override
-  String get chunkDownTrigger => 'အောက် trigger';
+  String get chunkDownTrigger => 'ထောင့်လိမ်';
 
   @override
   String get chunkTuckIn => 'ထိုးထည့်';
@@ -3155,46 +3163,49 @@ class AppLocalizationsMy extends AppLocalizations {
   String get chunkHalfTurn => 'နှစ်ကြိမ်လှည့်';
 
   @override
-  String get chunkYellowCross => 'အဝါကြက်ခြေ လှုပ်ရှားမှု';
+  String get chunkYellowCross => 'ကြက်ခြေဖန်တီးသူ';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'ငါးလှည့်';
 
   @override
-  String get chunkEdgeSwap => 'အနား လဲ';
+  String get chunkEdgeSwap => 'အနားလဲသူ';
 
   @override
-  String get chunkCornerCycle => 'ထောင့် လှည့်ပတ်';
+  String get chunkCornerCycle => 'ထောင့်ချားရဟတ်';
 
   @override
-  String get chunkEdgeRight => 'အနား ညာဘက်သို့';
+  String get chunkEdgeRight => 'ညာသို့ ချော်';
 
   @override
-  String get chunkEdgeLeft => 'အနား ဘယ်ဘက်သို့';
+  String get chunkEdgeLeft => 'ဘယ်သို့ ချော်';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T-ခလုတ်';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'အနားချားရဟတ်';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'ထောင့်ဖြတ်ခုန်';
 
   @override
-  String get chunkCenterCycle => 'အလယ် လဲ';
+  String get chunkCenterCycle => 'အလယ် ရောမွှေ';
 
   @override
-  String get chunkCenterBar => 'တန်း ရွှေ့သွင်း';
+  String get chunkCenterBar => 'ဘားချော်';
 
   @override
-  String get chunkEdgePair => 'အနား တွဲ';
+  String get chunkEdgePair => 'အနားဇစ်';
 
   @override
-  String get chunkEdgeLast => 'နောက်ဆုံးအနား လှုပ်ရှားမှု';
+  String get chunkEdgeLast => 'နောက်ဆုံးဇစ်';
 
   @override
-  String get chunkParity => 'Parity ပြင်';
+  String get chunkParity => 'ပြောင်းပြန်အနား ပြင်ဆင်ချက်';
+
+  @override
+  String get chunkPllParity => 'အနားလဲ ပြင်ဆင်ချက်';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3232,6 +3243,24 @@ class AppLocalizationsMy extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return '$piece အနား ပြောင်းပြန်ဖြစ်နေသည်။ ထုတ်ရန် ရှေ့ကို တစ်ကြိမ်လှည့်ပါ။';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return '$piece အနားသည် ညာဘက်အပေါ်ရောက်ပြီး အဖြူစတစ်ကာ ညာဘက်မူသည်အထိ အပေါ်ကိုသာ လှည့်ပါ။';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'ညာဘက်ကို အောက်သို့လှည့်ပါ- အနားသည် $center အလယ်ဘေးသို့ ရောက်သည်။';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'ရှေ့ကို တစ်ကြိမ်လှည့်ပါ- အနား ဝင်သွားပြီး အဖြူ အောက်မူသည်။';
+
+  @override
+  String get capCrossSideRestore =>
+      'ထားပြီးသော အပိုင်းများ နေရာပြန်ရောက်စေရန် ညာဘက်ကို အပေါ်သို့ ပြန်လှည့်ပါ။';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3339,10 +3368,22 @@ class AppLocalizationsMy extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return '$piece အနားသည် အပေါ်တွင်ရှိသော်လည်း အဖြူက ဘေးဘက်မူနေသည်။ ညာဘက်အပေါ်သို့ ယူလာပြီး ညာ အောက်၊ ရှေ့၊ ညာ အပေါ်- $center အလယ်ဘေးတွင် ဝင်သွားမည်။';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'နေရာမှား အနား';
 
   @override
   String get stepCrossFlipped => 'နေရာတွင် ပြောင်းပြန် အနား';
+
+  @override
+  String get stepCrossTopSide => 'အဖြူ ဘေးဘက်မျက်နှာမူ';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'အပေါ်ရှိ အဖြူစတစ်ကာ ဘေးဘက်မူနေသော အဖြူအနားကို နှစ်ချက်လှည့်လျှင် ပြောင်းပြန်ဝင်သွားမည်။ ယင်းအစား ၎င်း၏ အခြားအရောင်အလယ်ကို ရှေ့တွင်ထားပြီး အနားသည် ညာဘက်အပေါ်ရောက်၍ အဖြူ ညာဘက်မူသည်အထိ အပေါ်ကို လှည့်ပါ။ ထို့နောက် ညာဘက်ကို အောက်သို့၊ ရှေ့ကို တစ်ကြိမ်၊ ညာဘက်ကို အပေါ်သို့ ပြန်လှည့်ပါ။';
 
   @override
   String get stepCornersFacing => 'အဖြူ သင့်ဘက်မူ';
@@ -3393,6 +3434,18 @@ class AppLocalizationsMy extends AppLocalizations {
       'ကုဗကို ကိုင်ပြီး ဤသင်ခန်းစာမှ လှုပ်ရှားမှုတိုင်းကို လက်က အလွတ်ရသည်အထိ ၅ ကြိမ်စီ လုပ်ကြည့်ပါ။';
 
   @override
+  String get lessonChallengeScan => 'ကိုယ့်ကုဗကို စကင်ဖတ်မည်';
+
+  @override
+  String get lessonChallengeOnScreen => 'မျက်နှာပြင်ပေါ်ရှိ ရောထားသောကုဗ';
+
+  @override
+  String get lessonShowWord => 'စကားလုံးအသစ်များ ပြမည်';
+
+  @override
+  String get introAlgorithmsHeading => 'ဤသင်ခန်းစာရှိ algorithm များ';
+
+  @override
   String get lessonReplay => 'သင်ခန်းစာ ပြန်လုပ်';
 
   @override
@@ -3411,6 +3464,10 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'CubeMentor မှာ ဗီဒီယိုတစ်ခုကို အဆုံးထိ ကြည့်တိုင်း ကုဗရဲ့ လျှို့ဝှက်ချက်အသစ်တစ်ခု ပေါ်လာပါမယ်။ ဘယ်နှစ်ခု တွေ့မလဲ။';
+
+  @override
+  String get cubeSecretsCompare =>
+      'သူငယ်ချင်းတွေနဲ့ နှိုင်းယှဉ်ကြည့်ပါ — သူတို့က သင့်ထက် လျှို့ဝှက်ချက် ပိုတွေ့ထားပြီး သူတို့ဟာကို ချောင်းကြည့်လို့ရနိုင်ပါတယ်!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3435,6 +3492,10 @@ class AppLocalizationsMy extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'လျှို့ဝှက်ချက် ပွင့်သွားပြီ! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'အံ့ဩစရာ! ကြည့်ပေးတဲ့အတွက် ကုဗလျှို့ဝှက်ချက်အသစ်တစ်ခု ဖွင့်လိုက်ပါပြီ!';
 
   @override
   String get cubeSecretsAwesome => 'အရမ်းမိုက်တယ်!';
@@ -3858,15 +3919,6 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'အဝါမျက်နှာ ပြီးပါပြီ!';
-
-  @override
-  String get matchCheckTitle => 'သင့်လက်ထဲက ကုဗ တူရဲ့လား။';
-
-  @override
-  String get matchCheckYes => 'ဟုတ်ကဲ့!';
-
-  @override
-  String get matchCheckAgain => 'နောက်တစ်ခါ ပြပါ';
 
   @override
   String challengeStarLabel(int number, int total) {

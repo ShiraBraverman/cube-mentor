@@ -13,7 +13,9 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/glass.dart';
 import '../../../core/theme/sticker_palette.dart';
 import '../../../shared/widgets/game_glyphs.dart';
-import '../../../shared/widgets/info_button.dart';
+import '../../academy/model/cue_text.dart';
+import '../../academy/model/move_chunks.dart';
+import '../../academy/widgets/lesson_coach.dart';
 import '../model/cube_session.dart';
 import '../../../core/l10n/crown_words.dart';
 import '../../academy/widgets/lesson_intro.dart';
@@ -22,12 +24,16 @@ import 'cube_viewport.dart';
 import 'move_instruction.dart';
 import 'stage_header.dart';
 
-/// Dock under the cube explaining the current solution step: an arrow and
-/// plain words for the move ("Right side — Up"), then (expandable) the
-/// phase and progress, what this move achieves and how to make it. It never
-/// covers the cube. Collapsing it only hides the details: the solution stays
-/// loaded until Exit in the playback dock. Celebrates once the cube is
-/// solved.
+/// Dock under the cube explaining the current solution step. It never
+/// covers the cube and celebrates once the cube is solved.
+///
+/// Guided solves (and pattern or scramble guides) look like an Academy
+/// practice round, always open: the stage and its progress, the catchy name
+/// of the algorithm on screen, its moves as boxes joined by arrows with the
+/// current one lit in green, and the green "why" box: a checklist of the
+/// sub-steps for the piece being solved ("take the corner out", "line it
+/// up", "tuck it in") that tick green as they are done. A Fast Solve stays
+/// bare: the live move counter and the move to make.
 class SolveBanner extends ConsumerStatefulWidget {
   const SolveBanner({
     super.key,
@@ -53,12 +59,6 @@ class SolveBanner extends ConsumerStatefulWidget {
 }
 
 class _SolveBannerState extends ConsumerState<SolveBanner> {
-  bool _expanded = true;
-
-  /// How to make a move (swipe or tap Next) is open behind the "?". The
-  /// first step always shows it, so newcomers learn the gesture once.
-  bool _howTo = false;
-
   @override
   Widget build(BuildContext context) {
     final size = widget.size;
@@ -246,71 +246,104 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
     // Half made by hand: show what is left of the move.
     final shown = session.guideMove ?? move;
 
-    final header = Row(
-      children: [
-        Expanded(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 180),
-            child: MoveInstructionTile(
-              key: ValueKey('solve-move-$index-${shown.notation}'),
-              move: shown,
-              size: size,
-              badgeSize: compact ? 38 : 46,
-            ),
-          ),
+    if (fast) {
+      // Fast Solve stays bare: the live "Move 3 / 17" counter, the move to
+      // make and, mid double turn, the hand hint. No stage title,
+      // explanation or Guided / Fast switch.
+      return GlassCard(
+        key: const ValueKey('solve-dock'),
+        selected: true,
+        accent: AppColors.accent,
+        borderRadius: AppRadius.md,
+        padding: EdgeInsetsDirectional.fromSTEB(
+          AppSpace.sm,
+          compact ? 2 : AppSpace.xs,
+          AppSpace.xxs,
+          compact ? 2 : AppSpace.xs,
         ),
-        if (!_expanded && !fast)
-          // Folded: a small ring of this stage's progress.
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 6),
-            child: SizedBox.square(
-              dimension: 20,
-              child: CircularProgressIndicator(
-                key: const ValueKey('stage-ring'),
-                value: stageProgress,
-                strokeWidth: 3,
-                backgroundColor: AppColors.glassBorder,
-                valueColor: const AlwaysStoppedAnimation(
-                  AppColors.accentSecondary,
-                ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsetsDirectional.only(
+                top: 2,
+                bottom: AppSpace.xxs,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FastMoveCounter(current: index + 1, total: total),
               ),
             ),
-          ),
-        if (step.hasCrown)
-          IconButton(
-            key: const ValueKey('solve-intro-open'),
-            tooltip: l10n.introShowGoal,
-            visualDensity: VisualDensity.compact,
-            onPressed: () => showSubStepIntro(
-              context,
-              crown: step.crown,
-              subStep: step.subStep,
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 180),
+              child: MoveInstructionTile(
+                key: ValueKey('solve-move-$index-${shown.notation}'),
+                move: shown,
+                size: size,
+                badgeSize: compact ? 38 : 46,
+              ),
             ),
-            icon: const Icon(Icons.flag_circle_outlined, size: 20),
-          ),
-        if (!fast)
-          IconButton(
-            key: const ValueKey('solve-collapse'),
-            tooltip: _expanded ? l10n.solveCollapse : l10n.solveExpand,
-            visualDensity: VisualDensity.compact,
-            onPressed: () => setState(() => _expanded = !_expanded),
-            icon: Icon(
-              _expanded
-                  ? Icons.keyboard_arrow_down_rounded
-                  : Icons.keyboard_arrow_up_rounded,
-            ),
-          ),
-      ],
-    );
+            if (session.stepHint case final hint?)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  top: AppSpace.xxs,
+                  end: AppSpace.xs,
+                ),
+                child: StepHintText(hint: hint),
+              ),
+          ],
+        ),
+      );
+    }
 
-    final details = Column(
-      key: const ValueKey('solve-details'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(height: compact ? AppSpace.xxs : AppSpace.xs),
-        if (stage != null)
-          StageHeader(
+    // The group of moves on screen (one explanation, e.g. "tuck the corner
+    // in") and the run of groups about the same piece.
+    final steps = session.steps;
+    final group = _span(steps, index, _sameGroup);
+    final run = _span(steps, index, _samePiece);
+    final groupMoves = [
+      for (var i = group.start; i < group.end; i++)
+        if (i < session.playback.length) session.playback[i],
+    ];
+    final notation = [
+      for (var i = group.start; i < group.end; i++) steps[i].moveNotation,
+    ].join(' ');
+    final chunks = chunkMoves(notation);
+    final named = chunks.length == 1 && chunks.single.named
+        ? chunkTitle(l10n, chunks.single)
+        : '';
+    final scheme = StickerPalette.schemeOf(context);
+    final items = <CoachItem>[];
+    var g = run.start;
+    while (g < run.end) {
+      final span = _span(steps, g, _sameGroup);
+      final end = span.end > run.end ? run.end : span.end;
+      final text = solveExplanation(l10n, steps[g], scheme: scheme);
+      final state = index >= end
+          ? CoachItemState.done
+          : (index >= g ? CoachItemState.current : CoachItemState.upcoming);
+      if (text.isNotEmpty) {
+        if (items.isNotEmpty && items.last.text == text) {
+          final last = items.removeLast();
+          items.add(
+            CoachItem(
+              text,
+              last.state == CoachItemState.current ||
+                      state == CoachItemState.current
+                  ? CoachItemState.current
+                  : state,
+            ),
+          );
+        } else {
+          items.add(CoachItem(text, state));
+        }
+      }
+      g = end;
+    }
+
+    final heading = stage != null
+        ? StageHeader(
             stage: stage,
             progress: stageProgress,
             // Big cubes: the crown's sub-step under the stage.
@@ -321,70 +354,38 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
                 ? subStepTitle(l10n, step.crown, step.subStep)
                 : null,
           )
-        else ...[
-          // Patterns, lessons, scramble guides: what it is and how far,
-          // with an explicit "Step 10 / 30" counter.
-          Row(
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
-                child: Text(
-                  solvePhaseTitle(l10n, step.phaseName),
-                  key: const ValueKey('stage-title'),
-                  style: textTheme.labelLarge?.copyWith(
-                    color: AppColors.accent,
-                    fontWeight: FontWeight.w700,
+              // Patterns, lessons, scramble guides: what it is and how
+              // far, with an explicit "Step 10 / 30" counter.
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      solvePhaseTitle(l10n, step.phaseName),
+                      key: const ValueKey('stage-title'),
+                      style: textTheme.labelLarge?.copyWith(
+                        color: AppColors.accent,
+                        fontWeight: FontWeight.w700,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
+                  const SizedBox(width: AppSpace.xs),
+                  GuideCounterPill(
+                    phase: step.phaseName,
+                    current: index + 1,
+                    total: total,
+                  ),
+                ],
               ),
-              const SizedBox(width: AppSpace.xs),
-              GuideCounterPill(
-                phase: step.phaseName,
-                current: index + 1,
-                total: total,
-              ),
+              const SizedBox(height: 6),
+              StageProgressBar(value: stageProgress),
             ],
-          ),
-          const SizedBox(height: 6),
-          StageProgressBar(value: stageProgress),
-        ],
-        const SizedBox(height: 2),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsetsDirectional.only(top: AppSpace.xs),
-                child: Text(
-                  solveExplanation(
-                    l10n,
-                    step,
-                    scheme: StickerPalette.schemeOf(context),
-                  ),
-                  key: const ValueKey('solve-explanation'),
-                  style: compact ? textTheme.bodySmall : textTheme.bodyMedium,
-                ),
-              ),
-            ),
-            if (index > 0)
-              InfoToggleButton(
-                key: const ValueKey('solve-howto-info'),
-                open: _howTo,
-                onTap: () => setState(() => _howTo = !_howTo),
-              ),
-          ],
-        ),
-        if (session.stepHint case final hint?)
-          StepHintText(hint: hint)
-        else if (index == 0 || _howTo)
-          Text(
-            wholeCube ? l10n.guideRotateHint : l10n.guideSwipeHint,
-            key: const ValueKey('solve-howto'),
-            style: secondary,
-          ),
-      ],
-    );
+          );
 
     // The active step glows.
     return GlassCard(
@@ -395,102 +396,130 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
       padding: EdgeInsetsDirectional.fromSTEB(
         AppSpace.sm,
         compact ? 2 : AppSpace.xs,
-        AppSpace.xxs,
-        compact ? 2 : AppSpace.xs,
+        AppSpace.xs,
+        compact ? 4 : AppSpace.xs,
       ),
-      child: AnimatedSize(
-        duration: const Duration(milliseconds: 200),
-        curve: Curves.easeOutCubic,
-        alignment: Alignment.topCenter,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (fast)
-              // Fast Solve stays bare: the live "Move 3 / 17" counter, the
-              // move to make and, mid double turn, the hand hint. No stage
-              // title, explanation or Guided / Fast switch.
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  top: 2,
-                  bottom: AppSpace.xxs,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: heading),
+              if (step.hasCrown)
+                IconButton(
+                  key: const ValueKey('solve-intro-open'),
+                  tooltip: l10n.introShowGoal,
+                  visualDensity: VisualDensity.compact,
+                  onPressed: () => showSubStepIntro(
+                    context,
+                    crown: step.crown,
+                    subStep: step.subStep,
+                  ),
+                  icon: const Icon(Icons.flag_circle_outlined, size: 20),
                 ),
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: FastMoveCounter(current: index + 1, total: total),
+            ],
+          ),
+          SizedBox(height: compact ? 2 : AppSpace.xxs),
+          if (named.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 2),
+              child: Text(
+                named,
+                key: const ValueKey('solve-algorithm-name'),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: textTheme.titleSmall?.copyWith(
+                  color: AppColors.accentSecondary,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
-            header,
-            if (fast && session.stepHint != null)
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  top: AppSpace.xxs,
-                  end: AppSpace.xs,
-                ),
-                child: StepHintText(hint: session.stepHint!),
+            ),
+          // The moves of this group, joined by arrows, the current one lit.
+          Semantics(
+            label: moveInstruction(l10n, shown, size).text(l10n),
+            child: SizedBox(
+              key: ValueKey('solve-move-$index-${shown.notation}'),
+              height: compact ? 36 : 40,
+              child: RhythmChips(
+                moves: groupMoves,
+                active: index - group.start,
+                size: size,
               ),
-            if (_expanded && !fast)
-              // The details take the height they need; only a very long
-              // one (tall scripts, big cubes on short phones) scrolls,
-              // with a visible scrollbar, so no sentence is cut off
-              // without a cue.
-              _ScrollableDetails(
-                maxHeight:
-                    MediaQuery.sizeOf(context).height * (compact ? 0.24 : 0.3),
-                child: details,
+            ),
+          ),
+          SizedBox(height: compact ? 4 : 6),
+          ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: compact ? 40 : 48,
+              maxHeight: compact ? 72 : 92,
+            ),
+            child: CoachChecklist(
+              key: const ValueKey('solve-explanation'),
+              items: items.isEmpty
+                  ? [
+                      CoachItem(
+                        moveInstruction(l10n, shown, size).text(l10n),
+                        CoachItemState.current,
+                      ),
+                    ]
+                  : items,
+              leading: session.stepHint == null
+                  ? null
+                  : StepHintText(hint: session.stepHint!),
+              dense: compact,
+            ),
+          ),
+          // How to make a move, once, on the very first step.
+          if (index == 0 && session.stepHint == null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                wholeCube ? l10n.guideRotateHint : l10n.guideSwipeHint,
+                key: const ValueKey('solve-howto'),
+                style: secondary,
               ),
-            // Guided solves can still switch to Fast (2x2 and 3x3 only).
-            if (_expanded && !fast && kFastSolveSizes.contains(size))
-              Padding(
-                padding: const EdgeInsetsDirectional.only(
-                  top: AppSpace.xs,
-                  end: AppSpace.xs,
-                ),
-                child: SolveMethodToggle(size: size),
-              ),
-          ],
-        ),
+            ),
+          // Guided solves can still switch to Fast (2x2 and 3x3 only).
+          if (kFastSolveSizes.contains(size) && session.solvedWith != null)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(top: AppSpace.xs),
+              child: SolveMethodToggle(size: size),
+            ),
+        ],
       ),
     );
   }
 }
 
-/// The expanded step details, at their natural height up to [maxHeight];
-/// beyond it they scroll with an always-visible scrollbar.
-class _ScrollableDetails extends StatefulWidget {
-  const _ScrollableDetails({required this.maxHeight, required this.child});
-
-  final double maxHeight;
-  final Widget child;
-
-  @override
-  State<_ScrollableDetails> createState() => _ScrollableDetailsState();
-}
-
-class _ScrollableDetailsState extends State<_ScrollableDetails> {
-  final ScrollController _scroll = ScrollController();
-
-  @override
-  void dispose() {
-    _scroll.dispose();
-    super.dispose();
+/// Steps [index] belongs to with its neighbors that [same] groups with it.
+({int start, int end}) _span(
+  List<SolveStep> steps,
+  int index,
+  bool Function(SolveStep a, SolveStep b) same,
+) {
+  var start = index;
+  while (start > 0 && same(steps[start - 1], steps[index])) {
+    start--;
   }
-
-  @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(maxHeight: widget.maxHeight),
-    child: Scrollbar(
-      controller: _scroll,
-      thumbVisibility: true,
-      child: SingleChildScrollView(
-        key: const ValueKey('solve-details-scroll'),
-        controller: _scroll,
-        padding: const EdgeInsetsDirectional.only(end: AppSpace.sm),
-        child: widget.child,
-      ),
-    ),
-  );
+  var end = index + 1;
+  while (end < steps.length && same(steps[end], steps[index])) {
+    end++;
+  }
+  return (start: start, end: end);
 }
+
+/// Moves told by one explanation (e.g. the moves tucking a corner in).
+bool _sameGroup(SolveStep a, SolveStep b) =>
+    a.explanationKey == b.explanationKey && _samePiece(a, b);
+
+/// Moves about the same piece of the same stage.
+bool _samePiece(SolveStep a, SolveStep b) =>
+    a.phaseName == b.phaseName &&
+    a.pieceColors == b.pieceColors &&
+    a.crown == b.crown &&
+    a.subStep == b.subStep;
 
 /// "Step 10 / 30" (patterns, lessons) or "Move 3 / 15" (the daily scramble
 /// guide): where a scripted guide stands, updated on every move.

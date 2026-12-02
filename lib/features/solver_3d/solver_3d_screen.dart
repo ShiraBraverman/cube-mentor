@@ -47,7 +47,7 @@ enum ScanSource {
 /// 3D playground: a full-bleed touch-driven cube under context-aware
 /// controls. Free play shows the Scramble / Solve / Undo / Reset bar; while
 /// a solution or guide is loaded only the step dock and a compact
-/// Previous / Play / Next / Exit row remain. The notation pad opens as a
+/// Previous / Next / Exit row remain. The notation pad opens as a
 /// bottom sheet from the app bar so it never pushes the cube up.
 class Solver3DScreen extends ConsumerStatefulWidget {
   const Solver3DScreen({
@@ -148,10 +148,10 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
   /// The solution the countdown already played for (once per solution).
   List<SolveStep>? _countedDown;
 
-  /// What the user pressed (Play or Next) when the countdown began.
+  /// What the user pressed (Next) when the countdown began.
   VoidCallback? _afterCountdown;
 
-  /// Runs the first Play / Next of a fresh Fast Solve after a short
+  /// Runs the first Next of a fresh Fast Solve after a short
   /// "3, 2, 1 / Solved in X moves!" beat; anything else runs at once.
   void _beforeTurning(VoidCallback action) {
     final session = ref.read(cubeSessionProvider(widget.size));
@@ -178,9 +178,10 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
     action?.call();
   }
 
-  /// The victory spin is over: "Solved in X moves!" with sticker confetti.
+  /// The victory spin is over: "Solved in X moves!" (or "Pattern done")
+  /// with sticker confetti.
   void _onVictorySpinDone() {
-    if (mounted) _celebrate(pattern: false);
+    if (mounted) _celebrate(pattern: widget.guide?.phase == 'pattern');
   }
 
   Timer? _noticeTimer;
@@ -210,7 +211,9 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
   Future<void> _leaveFinishedSolve() async {
     if (!_solveFinished) return;
     _solveFinished = false;
-    final shown = await ref.read(interstitialPacerProvider.notifier).maybeShow();
+    final shown = await ref
+        .read(interstitialPacerProvider.notifier)
+        .maybeShow();
     if (shown && mounted) await showPendingSecret(context, ref);
   }
 
@@ -237,15 +240,18 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
   }
 
   /// "Solved in X moves!" after a Fast Solve (or "Pattern done" after a
-  /// pattern guide), then the store's review dialog when it is due.
+  /// pattern guide) with sticker confetti, then the store's review dialog
+  /// unless the user was already asked.
   Future<void> _celebrate({required bool pattern}) async {
     final moves = ref.read(cubeSessionProvider(widget.size)).playback.length;
     await showDialog<void>(
       context: context,
       builder: (_) => SolvedCelebrationDialog(moves: moves, pattern: pattern),
     );
-    if (!mounted || pattern) return;
-    await ref.read(reviewProvider).recordSuccess(ReviewMoment.solve);
+    if (!mounted) return;
+    await ref
+        .read(reviewProvider)
+        .recordSuccess(pattern ? ReviewMoment.pattern : ReviewMoment.solve);
   }
 
   /// "Something went wrong?" during a Fast Solve: back to the camera for a
@@ -508,14 +514,15 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       },
     );
 
-    // A pattern guide played to the end: "Pattern done in X moves!".
+    // A pattern guide played to the end: the same victory spin and
+    // confetti as a solve, then "Pattern done in X moves!".
     ref.listen(
       cubeSessionProvider(size)
           .select((s) => s.isComplete && s.isIdle && s.solvedWith == null),
       (previous, next) {
         if (widget.guide?.phase != 'pattern') return;
         if (previous != false || !next) return;
-        _celebrate(pattern: true);
+        setState(() => _victorySpins++);
       },
     );
 
@@ -781,7 +788,8 @@ class _RescueButton extends StatelessWidget {
   }
 }
 
-/// Guide-only controls: Previous, Play / Pause, Next and Exit. Progress is
+/// Guide-only controls: Previous, Next and Exit, one move per tap (there is
+/// no auto-play: every move is made by the user's own hand). Progress is
 /// shown once, by stage, in the step dock above (never a move count).
 class _GuideDock extends ConsumerWidget {
   const _GuideDock({
@@ -793,7 +801,7 @@ class _GuideDock extends ConsumerWidget {
   final int size;
   final VoidCallback onExit;
 
-  /// Wraps Play and Next: a fresh Fast Solve counts down first.
+  /// Wraps Next: a fresh Fast Solve counts down first.
   final void Function(VoidCallback action) beforeTurning;
 
   @override
@@ -816,8 +824,8 @@ class _GuideDock extends ConsumerWidget {
         // Material's bidirectionality guidelines.
         textDirection: TextDirection.ltr,
         children: [
-          // Previous and Next share the room left and right of Play, with
-          // their labels spelled out so new users know which way they go.
+          // Previous and Next share the room, with their labels spelled out
+          // so new users know which way they go.
           Expanded(
             child: Align(
               alignment: Alignment.centerRight,
@@ -835,34 +843,7 @@ class _GuideDock extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(width: AppSpace.xxs),
-          IconButton.filled(
-            key: const ValueKey('playback-play'),
-            tooltip: session.isPlaying ? l10n.pause : l10n.play,
-            iconSize: 30,
-            style: IconButton.styleFrom(
-              backgroundColor: AppColors.accent,
-              foregroundColor: AppColors.onAccent,
-              minimumSize: const Size.square(52),
-            ),
-            onPressed: session.isPlaying
-                ? () {
-                    ref.read(feedbackProvider).tap();
-                    controller.pause();
-                  }
-                : (free && session.canStepForward
-                      ? () {
-                          ref.read(feedbackProvider).tap();
-                          beforeTurning(controller.play);
-                        }
-                      : null),
-            icon: Icon(
-              session.isPlaying
-                  ? Icons.pause_rounded
-                  : Icons.play_arrow_rounded,
-            ),
-          ),
-          const SizedBox(width: AppSpace.xxs),
+          const SizedBox(width: AppSpace.sm),
           Expanded(
             child: Align(
               alignment: Alignment.centerLeft,

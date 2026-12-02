@@ -623,11 +623,6 @@ class AppLocalizationsTt extends AppLocalizations {
   String get lessonAdvanced => 'Алга киткән';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return '$total өлештән $index нчесе';
-  }
-
-  @override
   String get lessonNext => 'Алга';
 
   @override
@@ -651,9 +646,6 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get lessonLookAround => 'Кубны һәр яктан карар өчен фонны тартыгыз.';
-
-  @override
-  String get lessonDemoDone => 'Әйбәт! Дәвам итәр өчен «Алга» басыгыз.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1217,6 +1209,35 @@ class AppLocalizationsTt extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Канатларны тулы кырларга кушыгыз.';
 
   @override
+  String get lessonBigSolve => '4×4’не 3×3 кебек җыю';
+
+  @override
+  String get lessonBigSolveDesc => '3×3 кебек катлам-катлам тәмамлагыз.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Әзерләнгән 4×4’не 3×3 кебек, катлам-катлам, тышкы борылышлар белән генә җыегыз.';
+
+  @override
+  String get introHowBigSolve =>
+      'Моннан соң тышкы борылышлар гына, югыйсә парлы кырлар аерыла.\nАк тәре һәм почмаклар, урта катлам, аннары сары катлам.\nАхырда бер әйләнгән кыр яки урыны алышынган ике кисәкме? Бу паритет: киләсе дәрес аны төзәтә.';
+
+  @override
+  String get introHoldBigSolve =>
+      'Беренче катламның төсе аста, нәкъ 3×3 тагы кебек; куела торган почмак алгы-уңда.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Эчке борылышлар үзәкләрне һәм кырларны яңадан аерыр иде; тышкылары һәр блокны 3×3 тагы бер кисәк итеп кабул итә.';
+
+  @override
+  String get stepBigAsThree => 'Хәзер бу 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Үзәкләр һәм кырлар әзер булгач, 4×4 зур 3×3 кебек эшли. Тышкы борылышлар гына, катлам-катлам: ак тәре һәм почмаклар, урта катлам, аннары сары катлам. 4×4’тә хәрәкәтсез үзәк юк: сез җыйган 2×2 үзәк блоклары һәр якның төсен күрсәтә.';
+
+  @override
   String get stepBigEdgePair => 'Парлау һәм кайтару';
 
   @override
@@ -1645,12 +1666,6 @@ class AppLocalizationsTt extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Җентекләрне яшерү';
-
-  @override
-  String get solveExpand => 'Җентекләрне күрсәтү';
 
   @override
   String get dailyScrambleSteps => 'Адымлап бутау';
@@ -2481,12 +2496,9 @@ class AppLocalizationsTt extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
+  String lessonPracticeOf(int index, int total) {
     return 'Күнегү $index/$total';
   }
-
-  @override
-  String get lessonBonusCase => 'Бонус очрак';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2495,10 +2507,6 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Ирекле күнегү';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Болгатылган 3D кубны башыннан бу адымга кадәр үзегез җыегыз.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3107,13 +3115,13 @@ class AppLocalizationsTt extends AppLocalizations {
   String get chunkCubeTurn => 'Бөтен кубны бору';
 
   @override
-  String get chunkRightTrigger => 'Уң триггер';
+  String get chunkRightTrigger => 'Уң ыргак';
 
   @override
-  String get chunkLeftTrigger => 'Сул триггер';
+  String get chunkLeftTrigger => 'Сул ыргак';
 
   @override
-  String get chunkDownTrigger => 'Аскы триггер';
+  String get chunkDownTrigger => 'Почмак бөтергеч';
 
   @override
   String get chunkTuckIn => 'Кертеп кую';
@@ -3122,46 +3130,49 @@ class AppLocalizationsTt extends AppLocalizations {
   String get chunkHalfTurn => 'Ике тапкыр бору';
 
   @override
-  String get chunkYellowCross => 'Сары тәре хәрәкәте';
+  String get chunkYellowCross => 'Тәре ясаучы';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Балык әйләнеше';
 
   @override
-  String get chunkEdgeSwap => 'Кырларны алыштыру';
+  String get chunkEdgeSwap => 'Кыр алмаштыргыч';
 
   @override
-  String get chunkCornerCycle => 'Почмаклар әйләнеше';
+  String get chunkCornerCycle => 'Почмак карусельсе';
 
   @override
-  String get chunkEdgeRight => 'Кыр уңга';
+  String get chunkEdgeRight => 'Уңга шуу';
 
   @override
-  String get chunkEdgeLeft => 'Кыр сулга';
+  String get chunkEdgeLeft => 'Сулга шуу';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T-күчергеч';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Кыр карусельсе';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Диагональ сикерүе';
 
   @override
-  String get chunkCenterCycle => 'Үзәкләрне алыштыру';
+  String get chunkCenterCycle => 'Үзәк бутагыч';
 
   @override
-  String get chunkCenterBar => 'Рәтне шудыру';
+  String get chunkCenterBar => 'Таякчык шуу';
 
   @override
-  String get chunkEdgePair => 'Кырларны парлау';
+  String get chunkEdgePair => 'Кыр замогы';
 
   @override
-  String get chunkEdgeLast => 'Соңгы кырлар хәрәкәте';
+  String get chunkEdgeLast => 'Соңгы замок';
 
   @override
-  String get chunkParity => 'Паритетны төзәтү';
+  String get chunkParity => 'Әйләнгән кыр төзәтү';
+
+  @override
+  String get chunkPllParity => 'Кыр алмашын төзәтү';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3200,6 +3211,24 @@ class AppLocalizationsTt extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return '$piece кыры әйләнгән. Аны чыгару өчен алгы якны бер тапкыр борыгыз.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return '$piece кыры уң өскә килеп, ак стикеры уңга карагач кадәр өсне генә борыгыз.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Уң якны аска борыгыз: кыр $center үзәге янына күчә.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Алгы якны бер тапкыр борыгыз: кыр урынына төшә, агы аска карый.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Урнаштырылган кисәкләр урынына кайтсын өчен уң якны кире өскә борыгыз.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3307,10 +3336,22 @@ class AppLocalizationsTt extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return '$piece кыры өстә, ләкин агы янга карый. Аны уң өскә китерегез, аннары уң аска, алгы, уң өскә: ул $center үзәге янына төшә.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Ялгыш урындагы кыр';
 
   @override
   String get stepCrossFlipped => 'Урынында әйләнгән кыр';
+
+  @override
+  String get stepCrossTopSide => 'Ак ян якка карый';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Өстәге ак кырның ак стикеры янга караса, ике тапкыр борганда ул әйләнеп утырачак. Аның урынына аның икенче төсе үзәген алга куегыз һәм кыр уң өскә килеп, ак уңга карагач кадәр өсне борыгыз. Аннары уң якны аска, алгы якны бер тапкыр, уң якны кире өскә борыгыз.';
 
   @override
   String get stepCornersFacing => 'Ак сезгә карый';
@@ -3361,6 +3402,18 @@ class AppLocalizationsTt extends AppLocalizations {
       'Кубыгызны алыгыз һәм бу дәреснең һәр хәрәкәтен куллар ятлаганчы 5 тапкыр эшләп карагыз.';
 
   @override
+  String get lessonChallengeScan => 'Үз кубигымны сканерлау';
+
+  @override
+  String get lessonChallengeOnScreen => 'Экрандагы бутаулы куб';
+
+  @override
+  String get lessonShowWord => 'Яңа сүзләрне күрсәтү';
+
+  @override
+  String get introAlgorithmsHeading => 'Дәрестәге алгоритмнар';
+
+  @override
   String get lessonReplay => 'Дәресне кабатлау';
 
   @override
@@ -3379,6 +3432,10 @@ class AppLocalizationsTt extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'CubeMentor-да ахырынача караган һәр видео кубның яңа серен ача. Сез ничәсен табарсыз?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Дусларыгыз белән чагыштырыгыз — бәлки алар сездән күбрәк сер ачкандыр, һәм сез аларныкына күз сала аласыз!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3402,6 +3459,10 @@ class AppLocalizationsTt extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Сер ачылды! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Шәп! Карап чыкканыгыз өчен сез яңа куб серен ачтыгыз!';
 
   @override
   String get cubeSecretsAwesome => 'Шәп!';
@@ -3825,15 +3886,6 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Сары як әзер!';
-
-  @override
-  String get matchCheckTitle => 'Чын кубыгыз да шундыймы?';
-
-  @override
-  String get matchCheckYes => 'Әйе!';
-
-  @override
-  String get matchCheckAgain => 'Тагын күрсәтегез';
 
   @override
   String challengeStarLabel(int number, int total) {

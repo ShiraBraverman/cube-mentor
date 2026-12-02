@@ -9,10 +9,13 @@ import '../../../core/theme/app_colors.dart';
 import '../model/scan_turns.dart';
 
 /// Compact 3D scan guide: the faces scanned so far in their colors, the
-/// others light slate, and the face to scan now framed in white (tinted
-/// blue until scanned). When [face] changes it turns, a quarter turn at
-/// a time with an arrow, the way the physical cube has to be turned, until
-/// [face] is in front. Tapping a visible face calls [onFaceTap].
+/// face to scan now framed in white (in the live colors the camera sees
+/// before the shutter is tapped, else tinted blue), and faces still to
+/// come hidden (bare plastic), so only what matters shows. When [face]
+/// changes it turns slowly, a quarter turn at a time under a bold arrow,
+/// the way the physical cube has to be turned, and comes to rest at an
+/// angle that shows both the face just scanned and the one to scan now.
+/// Tapping a visible face calls [onFaceTap].
 class MiniCube extends StatefulWidget {
   const MiniCube({
     super.key,
@@ -39,8 +42,30 @@ class MiniCube extends StatefulWidget {
   final ValueChanged<int>? onFaceTap;
   final String? semanticLabel;
 
-  /// Time for one quarter turn.
-  static const Duration quarterTurn = Duration(milliseconds: 650);
+  /// Time for one quarter turn: slow, so the way to turn is easy to follow.
+  static const Duration quarterTurn = Duration(milliseconds: 1300);
+
+  /// The old view is held this long before the turn starts.
+  static const Duration holdBeforeTurn = Duration(milliseconds: 450);
+
+  /// How far into the last quarter turn the guide comes to rest: short of
+  /// facing the new face, so the face just scanned stays in view beside it.
+  static const double restFraction = 0.68;
+
+  /// Where the guide comes to rest showing [face] after turning from
+  /// [from] (straight on when there is no turn).
+  static Quaternion restingOrientation(int? from, int face) {
+    final path = from == null
+        ? const <({ScanTurn turn, int face})>[]
+        : scanTurns(from, face);
+    if (path.isEmpty) return scanFaceOrientation(face);
+    final before = path.length == 1 ? from! : path[path.length - 2].face;
+    return _MiniCubeState._slerp(
+      scanFaceOrientation(before),
+      scanFaceOrientation(path.last.face),
+      restFraction,
+    );
+  }
 
   @override
   State<MiniCube> createState() => _MiniCubeState();
@@ -87,8 +112,7 @@ class _MiniCubeState extends State<MiniCube>
     // Hold the old view a moment so the turn is easy to follow.
     _turn
       ..duration =
-          MiniCube.quarterTurn * _turns.length +
-          const Duration(milliseconds: 250)
+          MiniCube.quarterTurn * _turns.length + MiniCube.holdBeforeTurn
       ..forward(from: 0);
   }
 
@@ -103,10 +127,12 @@ class _MiniCubeState extends State<MiniCube>
       return (orientation: _keys.first, turn: null, arrow: 0);
     }
     final total = _turn.duration!.inMilliseconds;
-    final hold = 250 / total;
+    final hold = MiniCube.holdBeforeTurn.inMilliseconds / total;
     final progress = ((t - hold) / (1 - hold)).clamp(0.0, 1.0) * _turns.length;
     final index = math.min(progress.floor(), _turns.length - 1);
-    final local = Curves.easeInOutCubic.transform(progress - index);
+    var local = Curves.easeInOutCubic.transform(progress - index);
+    // The last quarter turn stops short: both faces stay in view.
+    if (index == _turns.length - 1) local *= MiniCube.restFraction;
     return (
       orientation: _slerp(_keys[index], _keys[index + 1], local),
       turn: _turns[index],
@@ -148,6 +174,7 @@ class _MiniCubeState extends State<MiniCube>
             stickers: widget.stickers,
             orientation: state.orientation,
             highlight: widget.face,
+            previous: widget.turnFrom,
           );
           return LayoutBuilder(
             builder: (context, constraints) => GestureDetector(
@@ -191,12 +218,27 @@ class MiniCubeScene {
     required this.stickers,
     required this.orientation,
     required this.highlight,
+    this.previous,
   });
 
   final int size;
   final List<StickerColor?> stickers;
   final Quaternion orientation;
   final int highlight;
+
+  /// The face scanned just before [highlight], kept in view.
+  final int? previous;
+
+  /// Whether [face] is shown with stickers: scanned faces, the one to scan
+  /// now and the one just scanned. Faces still to come stay bare.
+  bool shows(int face) {
+    if (face == highlight || face == previous) return true;
+    final n2 = size * size;
+    for (var i = face * n2; i < (face + 1) * n2; i++) {
+      if (stickers[i] != null) return true;
+    }
+    return false;
+  }
 
   /// A fixed three-quarter view: a little from the right and from above,
   /// so the front face reads clearly and two neighbours show.
@@ -301,6 +343,8 @@ class _MiniCubePainter extends CustomPainter {
       final target = face.face == scene.highlight;
       fill.color = AppColors.cubeBody;
       canvas.drawPath(MiniCubeScene._polygon(face.outline), fill);
+      // Faces still to come are bare plastic: hidden until their turn.
+      if (!scene.shows(face.face)) continue;
       for (final cell in face.stickers) {
         final quad = _inset(cell.quad, 0.82);
         final color = cell.color;
@@ -356,7 +400,8 @@ class _MiniCubePainter extends CustomPainter {
         c + Offset(1.55 * k, -1.1 * k),
       ),
     };
-    final width = math.max(3.2, k * 0.17);
+    // Bold and unmistakable: a thick gold stroke with a big head.
+    final width = math.max(4.5, k * 0.26);
     final paint = Paint()
       ..isAntiAlias = true
       ..style = PaintingStyle.stroke
@@ -364,7 +409,7 @@ class _MiniCubePainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round;
     final direction = end - control;
     final unit = direction / direction.distance;
-    final head = k * 0.5;
+    final head = k * 0.72;
     Offset rotate(Offset v, double a) => Offset(
       v.dx * math.cos(a) - v.dy * math.sin(a),
       v.dx * math.sin(a) + v.dy * math.cos(a),
@@ -386,7 +431,7 @@ class _MiniCubePainter extends CustomPainter {
     // camera image.
     paint
       ..color = Colors.black.withValues(alpha: 0.85)
-      ..strokeWidth = width + 3;
+      ..strokeWidth = width + 4;
     canvas
       ..drawPath(curve, paint)
       ..drawPath(tip, paint);
@@ -415,5 +460,6 @@ class _MiniCubePainter extends CustomPainter {
       old.scene.orientation != scene.orientation ||
       old.scene.stickers != scene.stickers ||
       old.scene.highlight != scene.highlight ||
+      old.scene.previous != scene.previous ||
       old.turn != turn;
 }

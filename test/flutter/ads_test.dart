@@ -33,10 +33,7 @@ import 'fake_scan_analyzer.dart';
 import 'test_app.dart';
 
 Future<SharedPreferences> _prefs([Map<String, Object> values = const {}]) {
-  SharedPreferences.setMockInitialValues({
-    'onboarding_done': true,
-    ...values,
-  });
+  SharedPreferences.setMockInitialValues({'onboarding_done': true, ...values});
   return SharedPreferences.getInstance();
 }
 
@@ -335,19 +332,18 @@ void main() {
       expect(_container(prefs, FakeAdService()).read(freeEntriesProvider), 8);
     });
 
-    test('re-opening the same item within 10 minutes is free', () async {
-      var now = DateTime(2026, 11, 20, 9);
-      final prefs = await _prefs();
-      final c = _container(prefs, FakeAdService(), clock: () => now);
-      final entries = c.read(freeEntriesProvider.notifier);
-      await entries.take(item: 'lesson:cross');
-      now = now.add(const Duration(minutes: 9));
-      await entries.take(item: 'lesson:cross');
-      expect(c.read(freeEntriesProvider), 1);
-      now = now.add(const Duration(minutes: 11));
-      await entries.take(item: 'lesson:cross');
-      expect(c.read(freeEntriesProvider), 2);
-    });
+    test(
+      'every entry counts, re-opening the same item right away too',
+      () async {
+        final prefs = await _prefs();
+        final c = _container(prefs, FakeAdService());
+        final entries = c.read(freeEntriesProvider.notifier);
+        for (var i = 0; i < 3; i++) {
+          await entries.take(item: 'lesson:cross');
+        }
+        expect(c.read(freeEntriesProvider), 3);
+      },
+    );
 
     test('desktop (no ads) never counts', () async {
       final prefs = await _prefs();
@@ -592,7 +588,7 @@ void main() {
       expect(ads.interstitialsShown, 1);
     });
 
-    testWidgets('"Meet the cube" and re-opening a lesson never count', (
+    testWidgets('"Meet the cube" and re-opened lessons count too', (
       tester,
     ) async {
       final ads = await pumpAcademy(
@@ -603,22 +599,23 @@ void main() {
       final container = ProviderScope.containerOf(
         tester.element(find.byType(AcademyScreen)),
       );
-      await openAndBack(tester, 'basics');
-      expect(container.read(freeEntriesProvider), 4);
-      // The 5th counted entry: the ad, its secret, then the lesson.
-      final cross = find.byKey(const ValueKey('lesson-cross'));
-      await reveal(tester, cross);
-      await tester.tap(cross);
+      // The warm-up is the 5th counted entry: the ad, its secret, then
+      // the lesson.
+      final basics = find.byKey(const ValueKey('lesson-basics'));
+      await reveal(tester, basics);
+      await tester.tap(basics);
       await _advance(tester, 12);
+      expect(ads.interstitialsShown, 1);
       await tester.tap(find.byKey(const ValueKey('secret-awesome')));
       await _advance(tester, 12);
       expect(find.byType(LessonScreen), findsOneWidget);
       await tester.pageBack();
       await _advance(tester, 16);
-      expect(ads.interstitialsShown, 1);
       expect(container.read(freeEntriesProvider), 5);
-      await openAndBack(tester, 'cross');
-      expect(container.read(freeEntriesProvider), 5);
+      // Re-opening it right away counts as a new (free) entry.
+      await openAndBack(tester, 'basics');
+      await openAndBack(tester, 'basics');
+      expect(container.read(freeEntriesProvider), 7);
       expect(ads.interstitialsShown, 1);
     });
 

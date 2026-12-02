@@ -577,11 +577,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lessonAdvanced => '进阶';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return '第 $index 部分，共 $total 部分';
-  }
-
-  @override
   String get lessonNext => '下一步';
 
   @override
@@ -604,9 +599,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get lessonLookAround => '拖动背景，从各个角度观察魔方。';
-
-  @override
-  String get lessonDemoDone => '很好！点按“下一步”继续。';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1153,6 +1145,32 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lessonBigEdgesDesc => '把翼棱拼成完整的棱。';
 
   @override
+  String get lessonBigSolve => '把 4×4 当作 3×3 还原';
+
+  @override
+  String get lessonBigSolveDesc => '像 3×3 一样逐层完成。';
+
+  @override
+  String get introGoalBigSolve => '只用外层转动，像 3×3 一样逐层还原整理好的 4×4。';
+
+  @override
+  String get introHowBigSolve =>
+      '从现在起只转外层，否则配好的棱块会分开。\n白色十字和角块，中间层，然后黄色层。\n最后有一个棱块翻转或两块互换？那是奇偶：下一课来修复。';
+
+  @override
+  String get introHoldBigSolve => '第一层的颜色朝下，和 3×3 完全一样；要放的角块在右前方。';
+
+  @override
+  String get introWhyBigSolve => '转内层会再次拆散中心和棱块；外层转动把每个块当作 3×3 的一个块。';
+
+  @override
+  String get stepBigAsThree => '现在它是 3×3 了';
+
+  @override
+  String get stepBigAsThreeBody =>
+      '中心和棱块完成后，4×4 就像一个大 3×3。只转外层，逐层进行：白色十字和角块，中间层，然后黄色层。4×4 没有固定的中心块：你拼好的 2×2 中心块就表示每一面的颜色。';
+
+  @override
   String get stepBigEdgePair => '配对并复原';
 
   @override
@@ -1528,12 +1546,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => '隐藏详情';
-
-  @override
-  String get solveExpand => '显示详情';
 
   @override
   String get dailyScrambleSteps => '逐步打乱';
@@ -2312,12 +2324,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return '实战 $index/$total';
+  String lessonPracticeOf(int index, int total) {
+    return '练习 $index/$total';
   }
-
-  @override
-  String get lessonBonusCase => '额外情况';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2326,9 +2335,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get lessonFreePractice => '自由练习';
-
-  @override
-  String get lessonFreePracticeDesc => '自己还原一个打乱的 3D 魔方，从头一直到这一步。';
 
   @override
   String freePracticeBanner(String topic) {
@@ -2912,13 +2918,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chunkCubeTurn => '转动整个魔方';
 
   @override
-  String get chunkRightTrigger => '右手公式';
+  String get chunkRightTrigger => '右勾拳';
 
   @override
-  String get chunkLeftTrigger => '左手公式';
+  String get chunkLeftTrigger => '左勾拳';
 
   @override
-  String get chunkDownTrigger => '下层公式';
+  String get chunkDownTrigger => '角块拧拧';
 
   @override
   String get chunkTuckIn => '塞入';
@@ -2927,46 +2933,49 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chunkHalfTurn => '转两下';
 
   @override
-  String get chunkYellowCross => '黄色十字公式';
+  String get chunkYellowCross => '十字制造机';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => '小鱼旋转';
 
   @override
-  String get chunkEdgeSwap => '交换棱块';
+  String get chunkEdgeSwap => '棱块交换器';
 
   @override
-  String get chunkCornerCycle => '角块轮换';
+  String get chunkCornerCycle => '角块旋转木马';
 
   @override
-  String get chunkEdgeRight => '棱块向右';
+  String get chunkEdgeRight => '向右滑入';
 
   @override
-  String get chunkEdgeLeft => '棱块向左';
+  String get chunkEdgeLeft => '向左滑入';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T 字换位';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => '棱块旋转木马';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => '对角跳跃';
 
   @override
-  String get chunkCenterCycle => '交换中心块';
+  String get chunkCenterCycle => '中心洗牌';
 
   @override
-  String get chunkCenterBar => '滑入一条';
+  String get chunkCenterBar => '滑动条块';
 
   @override
-  String get chunkEdgePair => '棱块配对';
+  String get chunkEdgePair => '棱块拉链';
 
   @override
-  String get chunkEdgeLast => '最后棱块公式';
+  String get chunkEdgeLast => '最后拉链';
 
   @override
-  String get chunkParity => '修复奇偶';
+  String get chunkParity => '翻转棱块修复';
+
+  @override
+  String get chunkPllParity => '棱块交换修复';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3003,6 +3012,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return '$piece棱块方向反了。转一下前面把它拿出来。';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return '只转顶层，直到$piece棱块在右上方、白色贴纸朝右。';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return '右面向下转：棱块来到$center中心旁边。';
+  }
+
+  @override
+  String get capCrossSideIn => '前面转一下：棱块落下，白色朝下。';
+
+  @override
+  String get capCrossSideRestore => '右面再向上转回，让已放好的块回到原位。';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3101,10 +3126,22 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return '$piece棱块在顶层，但白色朝侧面。把它转到右上方，然后右面向下、前面、右面向上：它就落到$center中心旁边。';
+  }
+
+  @override
   String get stepCrossWrongSlot => '棱块位置不对';
 
   @override
   String get stepCrossFlipped => '棱块在原位但反了';
+
+  @override
+  String get stepCrossTopSide => '白色朝侧面';
+
+  @override
+  String get stepCrossTopSideBody =>
+      '顶层白色棱块的白色贴纸朝侧面时，转两下会把它翻着放进去。改为：把它另一种颜色的中心块放在前面，转动顶层直到棱块在右上方、白色朝右。然后右面向下，前面转一下，右面再向上。';
 
   @override
   String get stepCornersFacing => '白色朝向你';
@@ -3154,6 +3191,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lessonChallengeIntro => '拿起魔方，把这一课的每个动作做 5 遍，直到手能记住。';
 
   @override
+  String get lessonChallengeScan => '扫描我的魔方';
+
+  @override
+  String get lessonChallengeOnScreen => '屏幕上的打乱魔方';
+
+  @override
+  String get lessonShowWord => '显示新词';
+
+  @override
+  String get introAlgorithmsHeading => '本课的公式';
+
+  @override
   String get lessonReplay => '重学本课';
 
   @override
@@ -3172,6 +3221,9 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       '在 CubeMentor 中每完整看完一个视频，就会揭开一个新的魔方秘密。你能发现多少个？';
+
+  @override
+  String get cubeSecretsCompare => '和朋友比一比——也许他们已经发现了比你更多的秘密，你可以偷看一下他们的！';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3195,6 +3247,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return '秘密已解锁！（#$number）';
   }
+
+  @override
+  String get cubeSecretsThanks => '太棒了！多亏观看视频，你刚刚解锁了一个全新的魔方秘密！';
 
   @override
   String get cubeSecretsAwesome => '太棒了！';
@@ -3615,15 +3670,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get coachYellowDone => '黄色面完成！';
-
-  @override
-  String get matchCheckTitle => '你手里的魔方也是这样吗？';
-
-  @override
-  String get matchCheckYes => '是的！';
-
-  @override
-  String get matchCheckAgain => '再演示一次';
 
   @override
   String challengeStarLabel(int number, int total) {
@@ -4227,11 +4273,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get lessonAdvanced => '進階';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return '第 $index 部分，共 $total 部分';
-  }
-
-  @override
   String get lessonNext => '下一步';
 
   @override
@@ -4254,9 +4295,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get lessonLookAround => '拖曳背景，從各個角度觀察方塊。';
-
-  @override
-  String get lessonDemoDone => '很好！點一下「下一步」繼續。';
 
   @override
   String holdPrompt(String top, String front) {
@@ -4802,6 +4840,32 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get lessonBigEdgesDesc => '把翼邊組成完整的邊。';
 
   @override
+  String get lessonBigSolve => '把 4×4 當作 3×3 還原';
+
+  @override
+  String get lessonBigSolveDesc => '像 3×3 一樣一層一層完成。';
+
+  @override
+  String get introGoalBigSolve => '只用外層轉動，像 3×3 一樣一層一層還原整理好的 4×4。';
+
+  @override
+  String get introHowBigSolve =>
+      '從現在起只轉外層，否則配好的邊塊會分開。\n白色十字和角塊，中間層，然後黃色層。\n最後有一個邊塊翻轉或兩塊互換？那是奇偶：下一課來修正。';
+
+  @override
+  String get introHoldBigSolve => '第一層的顏色朝下，和 3×3 完全一樣；要放的角塊在右前方。';
+
+  @override
+  String get introWhyBigSolve => '轉內層會再次拆散中心和邊塊；外層轉動把每個塊當作 3×3 的一個塊。';
+
+  @override
+  String get stepBigAsThree => '現在它是 3×3 了';
+
+  @override
+  String get stepBigAsThreeBody =>
+      '中心和邊塊完成後，4×4 就像一個大 3×3。只轉外層，一層一層進行：白色十字和角塊，中間層，然後黃色層。4×4 沒有固定的中心塊：你拼好的 2×2 中心塊就代表每一面的顏色。';
+
+  @override
   String get stepBigEdgePair => '配對並復原';
 
   @override
@@ -5177,12 +5241,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => '隱藏詳細資料';
-
-  @override
-  String get solveExpand => '顯示詳細資料';
 
   @override
   String get dailyScrambleSteps => '一步步打亂';
@@ -5976,12 +6034,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return '實戰 $index/$total';
+  String lessonPracticeOf(int index, int total) {
+    return '練習 $index/$total';
   }
-
-  @override
-  String get lessonBonusCase => '額外狀況';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -5990,9 +6045,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get lessonFreePractice => '自由練習';
-
-  @override
-  String get lessonFreePracticeDesc => '自己復原一顆打亂的 3D 方塊，從頭一直到這一步。';
 
   @override
   String freePracticeBanner(String topic) {
@@ -6576,13 +6628,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get chunkCubeTurn => '轉動整顆方塊';
 
   @override
-  String get chunkRightTrigger => '右手公式';
+  String get chunkRightTrigger => '右勾拳';
 
   @override
-  String get chunkLeftTrigger => '左手公式';
+  String get chunkLeftTrigger => '左勾拳';
 
   @override
-  String get chunkDownTrigger => '下層公式';
+  String get chunkDownTrigger => '角塊擰擰';
 
   @override
   String get chunkTuckIn => '塞入';
@@ -6591,46 +6643,49 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get chunkHalfTurn => '轉兩下';
 
   @override
-  String get chunkYellowCross => '黃色十字公式';
+  String get chunkYellowCross => '十字製造機';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => '小魚旋轉';
 
   @override
-  String get chunkEdgeSwap => '交換邊塊';
+  String get chunkEdgeSwap => '邊塊交換器';
 
   @override
-  String get chunkCornerCycle => '角塊輪換';
+  String get chunkCornerCycle => '角塊旋轉木馬';
 
   @override
-  String get chunkEdgeRight => '邊塊向右';
+  String get chunkEdgeRight => '向右滑入';
 
   @override
-  String get chunkEdgeLeft => '邊塊向左';
+  String get chunkEdgeLeft => '向左滑入';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T 字換位';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => '邊塊旋轉木馬';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => '對角跳躍';
 
   @override
-  String get chunkCenterCycle => '交換中心塊';
+  String get chunkCenterCycle => '中心洗牌';
 
   @override
-  String get chunkCenterBar => '滑入一條';
+  String get chunkCenterBar => '滑動條塊';
 
   @override
-  String get chunkEdgePair => '邊塊配對';
+  String get chunkEdgePair => '邊塊拉鍊';
 
   @override
-  String get chunkEdgeLast => '最後邊塊公式';
+  String get chunkEdgeLast => '最後拉鍊';
 
   @override
-  String get chunkParity => '修正奇偶';
+  String get chunkParity => '翻轉邊塊修正';
+
+  @override
+  String get chunkPllParity => '邊塊交換修正';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -6667,6 +6722,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String capCrossPopFlipped(String piece) {
     return '$piece邊塊方向反了。轉一下前面把它拿出來。';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return '只轉頂層，直到$piece邊塊在右上方、白色貼紙朝右。';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return '右面向下轉：邊塊來到$center中心旁邊。';
+  }
+
+  @override
+  String get capCrossSideIn => '前面轉一下：邊塊落下，白色朝下。';
+
+  @override
+  String get capCrossSideRestore => '右面再向上轉回，讓已放好的塊回到原位。';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -6765,10 +6836,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return '$piece邊塊在頂層，但白色朝側面。把它轉到右上方，然後右面向下、前面、右面向上：它就落到$center中心旁邊。';
+  }
+
+  @override
   String get stepCrossWrongSlot => '邊塊位置不對';
 
   @override
   String get stepCrossFlipped => '邊塊在原位但反了';
+
+  @override
+  String get stepCrossTopSide => '白色朝側面';
+
+  @override
+  String get stepCrossTopSideBody =>
+      '頂層白色邊塊的白色貼紙朝側面時，轉兩下會把它翻著放進去。改為：把它另一種顏色的中心塊放在前面，轉動頂層直到邊塊在右上方、白色朝右。然後右面向下，前面轉一下，右面再向上。';
 
   @override
   String get stepCornersFacing => '白色朝向你';
@@ -6818,6 +6901,18 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get lessonChallengeIntro => '拿起方塊，把這一課的每個動作做 5 遍，直到手能記住。';
 
   @override
+  String get lessonChallengeScan => '掃描我的魔術方塊';
+
+  @override
+  String get lessonChallengeOnScreen => '螢幕上的打亂方塊';
+
+  @override
+  String get lessonShowWord => '顯示新詞';
+
+  @override
+  String get introAlgorithmsHeading => '本課的公式';
+
+  @override
   String get lessonReplay => '重學本課';
 
   @override
@@ -6836,6 +6931,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get cubeSecretsExplainer =>
       '在 CubeMentor 中每完整看完一部影片，就會揭開一個新的魔術方塊祕密。你能發現多少個？';
+
+  @override
+  String get cubeSecretsCompare => '和朋友比一比——也許他們已經發現了比你更多的秘密，你可以偷看一下他們的！';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -6859,6 +6957,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String cubeSecretsUnlocked(int number) {
     return '祕密已解鎖！（#$number）';
   }
+
+  @override
+  String get cubeSecretsThanks => '太棒了！多虧觀看影片，你剛剛解鎖了一個全新的魔術方塊秘密！';
 
   @override
   String get cubeSecretsAwesome => '太棒了！';
@@ -7279,15 +7380,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get coachYellowDone => '黃色面完成！';
-
-  @override
-  String get matchCheckTitle => '你手上的方塊也是這樣嗎？';
-
-  @override
-  String get matchCheckYes => '是的！';
-
-  @override
-  String get matchCheckAgain => '再示範一次';
 
   @override
   String challengeStarLabel(int number, int total) {

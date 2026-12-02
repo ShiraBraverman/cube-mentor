@@ -615,11 +615,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get lessonAdvanced => 'מתקדם';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'חלק $index מתוך $total';
-  }
-
-  @override
   String get lessonNext => 'הבא';
 
   @override
@@ -644,9 +639,6 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'גררו את הרקע כדי להסתכל על הקובייה מכל הצדדים.';
-
-  @override
-  String get lessonDemoDone => 'יפה! הקישו \"הבא\" כדי להמשיך.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1208,6 +1200,35 @@ class AppLocalizationsHe extends AppLocalizations {
   String get lessonBigEdgesDesc => 'מחברים כנפיים לקצוות שלמים.';
 
   @override
+  String get lessonBigSolve => 'פותרים את ה־4×4 כמו 3×3';
+
+  @override
+  String get lessonBigSolveDesc => 'מסיימים שכבה אחרי שכבה, כמו 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'פותרים את ה־4×4 המוכן כמו 3×3, שכבה אחרי שכבה, רק בסיבובים חיצוניים.';
+
+  @override
+  String get introHowBigSolve =>
+      'מעכשיו רק סיבובים חיצוניים, אחרת קצוות מזווגים נפרדים.\nצלב ופינות לבנים, השכבה האמצעית, ואז השכבה הצהובה.\nקצה אחד הפוך או שני חלקים מוחלפים בסוף? זו פריטי: השיעור הבא מתקן אותה.';
+
+  @override
+  String get introHoldBigSolve =>
+      'הצבע של השכבה הראשונה למטה, בדיוק כמו ב־3×3; הפינה שמכניסים מקדימה מימין.';
+
+  @override
+  String get introWhyBigSolve =>
+      'סיבובים פנימיים היו מפרקים שוב מרכזים וקצוות; סיבובים חיצוניים מתייחסים לכל גוש כאל חלק אחד של 3×3.';
+
+  @override
+  String get stepBigAsThree => 'עכשיו זה 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'כשהמרכזים והקצוות מוכנים, ה־4×4 מתנהג כמו 3×3 גדול. משתמשים רק בסיבובים חיצוניים ומתקדמים שכבה אחרי שכבה: צלב ופינות לבנים, השכבה האמצעית, ואז השכבה הצהובה. ל־4×4 אין מרכז קבוע: גושי המרכז 2×2 שבניתם מראים את הצבע של כל פאה.';
+
+  @override
   String get stepBigEdgePair => 'מצמידים ומחזירים';
 
   @override
@@ -1636,12 +1657,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'הסתרת הפרטים';
-
-  @override
-  String get solveExpand => 'הצגת הפרטים';
 
   @override
   String get dailyScrambleSteps => 'ערבוב צעד אחר צעד';
@@ -2488,12 +2503,9 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
+  String lessonPracticeOf(int index, int total) {
     return 'תרגול $index מתוך $total';
   }
-
-  @override
-  String get lessonBonusCase => 'מקרה בונוס';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2502,10 +2514,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'תרגול חופשי';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'פתרו לבד קובייה מעורבבת בתלת־ממד, מההתחלה ועד השלב הזה.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3125,13 +3133,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get chunkCubeTurn => 'סיבוב כל הקובייה';
 
   @override
-  String get chunkRightTrigger => 'טריגר ימין';
+  String get chunkRightTrigger => 'הוק ימני';
 
   @override
-  String get chunkLeftTrigger => 'טריגר שמאל';
+  String get chunkLeftTrigger => 'הוק שמאלי';
 
   @override
-  String get chunkDownTrigger => 'טריגר למטה';
+  String get chunkDownTrigger => 'מסובב הפינות';
 
   @override
   String get chunkTuckIn => 'הכנסה פנימה';
@@ -3140,46 +3148,49 @@ class AppLocalizationsHe extends AppLocalizations {
   String get chunkHalfTurn => 'סיבוב כפול';
 
   @override
-  String get chunkYellowCross => 'מהלך הצלב הצהוב';
+  String get chunkYellowCross => 'יוצר הצלב';
 
   @override
-  String get chunkSune => '⁦Sune⁩';
+  String get chunkSune => 'סיבוב הדג';
 
   @override
-  String get chunkEdgeSwap => 'החלפת קצוות';
+  String get chunkEdgeSwap => 'מחליף הקצוות';
 
   @override
-  String get chunkCornerCycle => 'סבב פינות';
+  String get chunkCornerCycle => 'קרוסלת הפינות';
 
   @override
-  String get chunkEdgeRight => 'קצה ימינה';
+  String get chunkEdgeRight => 'החלקה ימינה';
 
   @override
-  String get chunkEdgeLeft => 'קצה שמאלה';
+  String get chunkEdgeLeft => 'החלקה שמאלה';
 
   @override
-  String get chunkTPerm => '⁦T-perm⁩';
+  String get chunkTPerm => 'מתג ה־⁦T⁩';
 
   @override
-  String get chunkUPerm => '⁦U-perm⁩';
+  String get chunkUPerm => 'קרוסלת הקצוות';
 
   @override
-  String get chunkYPerm => '⁦Y-perm⁩';
+  String get chunkYPerm => 'קפיצה באלכסון';
 
   @override
-  String get chunkCenterCycle => 'החלפת מרכזים';
+  String get chunkCenterCycle => 'ערבוב המרכזים';
 
   @override
   String get chunkCenterBar => 'החלקת פס';
 
   @override
-  String get chunkEdgePair => 'זיווג קצוות';
+  String get chunkEdgePair => 'רוכסן הקצוות';
 
   @override
-  String get chunkEdgeLast => 'מהלך הקצוות האחרונים';
+  String get chunkEdgeLast => 'הרוכסן האחרון';
 
   @override
-  String get chunkParity => 'תיקון פריטי';
+  String get chunkParity => 'תיקון היפוך קצה';
+
+  @override
+  String get chunkPllParity => 'תיקון החלפת קצוות';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3217,6 +3228,24 @@ class AppLocalizationsHe extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'הקצה בצבעי $piece הפוך. סובבו את החזית פעם אחת כדי להוציא אותו.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'סובבו רק את השורה העליונה עד שהקצה בצבעי $piece נמצא למעלה מימין, המדבקה הלבנה פונה ימינה.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'סובבו את הצד הימני למטה: הקצה עובר ליד המרכז ה$center.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'סובבו את החזית פעם אחת: הקצה נכנס למקום, הלבן פונה למטה.';
+
+  @override
+  String get capCrossSideRestore =>
+      'סובבו את הצד הימני בחזרה למעלה, כדי שהחלקים שכבר סידרתם יחזרו למקומם.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3324,10 +3353,22 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'הקצה בצבעי $piece למעלה, אבל הלבן שלו פונה הצידה. הביאו אותו למעלה מימין, ואז צד ימין למטה, חזית, צד ימין למעלה: הוא נכנס ליד המרכז ה$center.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'קצה במקום הלא נכון';
 
   @override
   String get stepCrossFlipped => 'קצה הפוך במקומו';
+
+  @override
+  String get stepCrossTopSide => 'הלבן פונה הצידה';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'קצה לבן למעלה שהמדבקה הלבנה שלו פונה הצידה ינחת הפוך בסיבוב כפול. במקום זה, החזיקו את המרכז של הצבע השני שלו מקדימה וסובבו את השורה העליונה עד שהקצה נמצא למעלה מימין, הלבן פונה ימינה. אז סובבו את הצד הימני למטה, את החזית פעם אחת, ואת הצד הימני בחזרה למעלה.';
 
   @override
   String get stepCornersFacing => 'הלבן מולכם';
@@ -3378,6 +3419,18 @@ class AppLocalizationsHe extends AppLocalizations {
       'קחו את הקובייה ונסו כל מהלך מהשיעור 5 פעמים, עד שהידיים יזכרו אותו בעל פה.';
 
   @override
+  String get lessonChallengeScan => 'סריקת הקובייה שלי';
+
+  @override
+  String get lessonChallengeOnScreen => 'קובייה מעורבבת על המסך';
+
+  @override
+  String get lessonShowWord => 'הצגת המילים החדשות';
+
+  @override
+  String get introAlgorithmsHeading => 'האלגוריתמים בשיעור';
+
+  @override
   String get lessonReplay => 'לשיעור מההתחלה';
 
   @override
@@ -3397,6 +3450,10 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'כל סרטון שאתם צופים בו עד הסוף ב־CubeMentor חושף סוד חדש של הקובייה. כמה תגלו?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'השוו עם חברים — אולי הם כבר גילו יותר סודות מכם ותוכלו להציץ אצלהם בסודות!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3420,6 +3477,9 @@ class AppLocalizationsHe extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'נחשף סוד חדש! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks => 'איזה כיף! בזכות הצפייה חשפתם סוד חדש!';
 
   @override
   String get cubeSecretsAwesome => 'מגניב!';
@@ -3841,15 +3901,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'הפאה הצהובה מוכנה!';
-
-  @override
-  String get matchCheckTitle => 'הקובייה האמיתית שלכם נראית אותו דבר?';
-
-  @override
-  String get matchCheckYes => 'כן!';
-
-  @override
-  String get matchCheckAgain => 'תראו לי שוב';
 
   @override
   String challengeStarLabel(int number, int total) {

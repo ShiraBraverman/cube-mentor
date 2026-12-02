@@ -4,229 +4,134 @@ import '../../../core/cube/cube_move.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/move_words.dart';
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/glass.dart';
-import '../../../core/theme/ui_kit.dart';
 import '../../solver_3d/widgets/move_instruction.dart';
 import 'fit_text.dart';
 
-/// Fixed heights of the coaching panels under the lesson cube: they never
-/// grow or shrink between moves, so the cube keeps one size.
-const double kPhasePanelHeight = 124;
-const double kCaptionHeight = 70;
+/// Where a sub-step of an explanation stands.
+enum CoachItemState { done, current, upcoming }
 
-/// What the demonstration is doing right now: the plain name of the group
-/// of moves on screen ("Right trigger · 2 of 3"), its moves as a rhythm of
-/// arrows and words (Up · Left · Down · Right) with the current one lit,
-/// and the current move in words.
-class LessonPhasePanel extends StatelessWidget {
-  const LessonPhasePanel({
-    super.key,
-    required this.title,
-    required this.moves,
-    required this.active,
-    required this.size,
-    this.current,
-    this.bonus = false,
-    this.doneText,
-    this.trailing,
-  });
+/// One line of the explanation checklist: why a group of moves is played,
+/// and whether it is done (green check), playing now or still to come.
+@immutable
+class CoachItem {
+  const CoachItem(this.text, this.state);
 
-  /// After the title (e.g. the "?" that closes the details).
-  final Widget? trailing;
-
-  /// Name of the group of moves on screen.
-  final String title;
-
-  /// The group's moves.
-  final List<CubeMove> moves;
-
-  /// Index of the move on screen inside [moves]; [moves.length] once all
-  /// are played.
-  final int active;
-
-  /// Cube size.
-  final int size;
-
-  /// The move on screen (or what is left of it after a half hand turn);
-  /// null once the demonstration is over.
-  final CubeMove? current;
-
-  /// The stretch is a rarer "bonus" case.
-  final bool bonus;
-
-  /// Shown instead of the move once the demonstration is over.
-  final String? doneText;
+  final String text;
+  final CoachItemState state;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final accent = bonus ? AppColors.gold : AppColors.accentSecondary;
-    final move = current;
-    return SizedBox(
-      key: const ValueKey('lesson-phase'),
-      height: kPhasePanelHeight,
-      child: GlassCard(
-        padding: const EdgeInsetsDirectional.fromSTEB(10, 8, 10, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(
-              height: 22,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: FitText(
-                      title,
-                      key: const ValueKey('lesson-phase-title'),
-                      maxLines: 1,
-                      style: textTheme.titleSmall?.copyWith(
-                        color: accent,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                  if (bonus)
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(start: 6),
-                      child: FittedBox(
-                        child: AppPill(
-                          key: const ValueKey('lesson-bonus'),
-                          label: l10n.lessonBonusCase,
-                          icon: Icons.auto_awesome_rounded,
-                          color: AppColors.gold,
-                          filled: true,
-                        ),
-                      ),
-                    ),
-                  ?trailing,
-                ],
-              ),
-            ),
-            const SizedBox(height: 6),
-            SizedBox(
-              height: 38,
-              child: RhythmChips(
-                moves: moves,
-                active: active,
-                size: size,
-                accent: accent,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Expanded(
-              child: move == null
-                  ? Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: FitText(
-                        doneText ?? l10n.lessonDemoDone,
-                        key: const ValueKey('lesson-move-words'),
-                        maxLines: 2,
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: AppColors.accentSecondary,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    )
-                  : _MoveRow(move: move, size: size),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Arrow badge and "Right side — Up", shrunk to fit one fixed row.
-class _MoveRow extends StatelessWidget {
-  const _MoveRow({required this.move, required this.size});
-
-  final CubeMove move;
-  final int size;
+  bool operator ==(Object other) =>
+      other is CoachItem && other.text == text && other.state == state;
 
   @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final instruction = moveInstruction(l10n, move, size);
-    return Semantics(
-      label: instruction.text(l10n),
-      excludeSemantics: true,
-      child: Row(
-        key: ValueKey('lesson-move-${move.notation}'),
-        children: [
-          MoveArrowBadge(instruction: instruction, size: 34),
-          const SizedBox(width: 10),
-          Expanded(
-            child: FitText(
-              instruction.text(l10n),
-              key: const ValueKey('lesson-move-text'),
-              maxLines: 2,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: AppColors.textPrimary,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  int get hashCode => Object.hash(text, state);
 }
 
-/// The moves of a group as small chips, read left to right like notation:
-/// an arrow and a plain word ("Up", "Left") over the notation letter. Done
-/// moves are dimmed, the one on screen is lit. Long algorithms show a
-/// window that follows the current move.
+/// The plain direction word of [move] ("Up", "Left"), empty for a turn
+/// without one (whole-cube turns, some slices).
+String moveWord(AppLocalizations l10n, CubeMove move, int size) =>
+    switch (moveInstruction(l10n, move, size).arrow) {
+      MoveArrow.up => l10n.dirUp,
+      MoveArrow.down => l10n.dirDown,
+      MoveArrow.left => l10n.dirLeft,
+      MoveArrow.right => l10n.dirRight,
+      _ => '',
+    };
+
+/// The arrow between two steps of a sequence in reading order: `→` left
+/// to right, `←` in right-to-left languages.
+String sequenceArrow(BuildContext context) =>
+    Directionality.of(context) == TextDirection.rtl ? '←' : '→';
+
+/// The moves of an algorithm as plain words joined by reading-order arrows
+/// ("Up → Left → Down → Right"); face-on turns say "Clockwise" or
+/// "Counter-clockwise", other moves without a direction word keep their
+/// notation.
+String sequenceWords(
+  BuildContext context,
+  AppLocalizations l10n,
+  List<CubeMove> moves,
+  int size,
+) {
+  final arrow = sequenceArrow(context);
+  return [
+    for (final move in moves)
+      switch (moveWord(l10n, move, size)) {
+        '' => switch (moveInstruction(l10n, move, size).arrow) {
+          MoveArrow.clockwise => l10n.dirClockwise,
+          MoveArrow.counterClockwise => l10n.dirCounter,
+          _ => move.notation,
+        },
+        final word => word,
+      },
+  ].join(' $arrow ');
+}
+
+/// The moves of an algorithm as boxes joined by arrows in reading order:
+/// each box an arrow and a plain word ("Up", "Left") over the notation
+/// letter. Done moves are dimmed, the one on screen is lit in green. Long
+/// algorithms show a window that follows the current move.
 class RhythmChips extends StatelessWidget {
   const RhythmChips({
     super.key,
     required this.moves,
     required this.active,
     required this.size,
-    required this.accent,
+    this.accent = AppColors.accentSecondary,
   });
 
   final List<CubeMove> moves;
+
+  /// Index of the move on screen; [moves.length] once all are played.
   final int active;
   final int size;
   final Color accent;
 
-  static const double _chipWidth = 54;
-  static const double _gap = 4;
+  static const double _chipWidth = 50;
+  static const double _arrowWidth = 14;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final fits = ((constraints.maxWidth + _gap) / (_chipWidth + _gap))
-            .floor()
-            .clamp(1, 99);
+        final fits =
+            ((constraints.maxWidth + _arrowWidth) / (_chipWidth + _arrowWidth))
+                .floor()
+                .clamp(1, 99);
         var first = 0;
         if (moves.length > fits) {
           first = (active - 1).clamp(0, moves.length - fits);
         }
         final shown = moves.skip(first).take(fits).toList();
-        return Directionality(
-          // Moves are played in notation order: always left to right.
-          textDirection: TextDirection.ltr,
-          child: Row(
-            key: const ValueKey('lesson-rhythm'),
-            children: [
-              for (final (k, move) in shown.indexed) ...[
-                if (k > 0) const SizedBox(width: _gap),
-                _chip(context, l10n, textTheme, move, first + k),
-              ],
+        return Row(
+          key: const ValueKey('lesson-rhythm'),
+          children: [
+            for (final (k, move) in shown.indexed) ...[
+              if (k > 0)
+                SizedBox(
+                  width: _arrowWidth,
+                  child: Icon(
+                    // Reading order: the arrow points to the next move.
+                    rtl ? Icons.west_rounded : Icons.east_rounded,
+                    key: const ValueKey('lesson-rhythm-arrow'),
+                    size: 13,
+                    color: first + k <= active
+                        ? accent
+                        : AppColors.textTertiary,
+                  ),
+                ),
+              _chip(l10n, textTheme, move, first + k),
             ],
-          ),
+          ],
         );
       },
     );
   }
 
   Widget _chip(
-    BuildContext context,
     AppLocalizations l10n,
     TextTheme textTheme,
     CubeMove move,
@@ -238,25 +143,23 @@ class RhythmChips extends StatelessWidget {
     final ink = lit
         ? AppColors.onAccent
         : (done ? AppColors.textTertiary : AppColors.textPrimary);
-    final word = switch (instruction.arrow) {
-      MoveArrow.up => l10n.dirUp,
-      MoveArrow.down => l10n.dirDown,
-      MoveArrow.left => l10n.dirLeft,
-      MoveArrow.right => l10n.dirRight,
-      _ => '',
-    };
+    final word = moveWord(l10n, move, size);
     final wholeCube = move.fromLayer == 0 && move.toLayer == size - 1;
     return AnimatedContainer(
       key: lit ? const ValueKey('lesson-rhythm-active') : null,
       duration: const Duration(milliseconds: 160),
       width: _chipWidth,
-      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(8),
         color: lit ? accent : accent.withValues(alpha: done ? 0.05 : 0.12),
         border: Border.all(
           color: accent.withValues(alpha: lit ? 1 : (done ? 0.15 : 0.35)),
+          width: lit ? 2 : 1,
         ),
+        boxShadow: lit
+            ? [BoxShadow(color: accent.withValues(alpha: 0.45), blurRadius: 10)]
+            : null,
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -268,12 +171,16 @@ class RhythmChips extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    wholeCube
-                        ? Icons.threesixty_rounded
-                        : MoveArrowBadge.iconOf(instruction.arrow),
-                    size: 14,
-                    color: ink,
+                  // A physical direction: the glyph never mirrors in RTL.
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Icon(
+                      wholeCube
+                          ? Icons.threesixty_rounded
+                          : MoveArrowBadge.iconOf(instruction.arrow),
+                      size: 14,
+                      color: ink,
+                    ),
                   ),
                   if (word.isNotEmpty && !wholeCube) ...[
                     const SizedBox(width: 2),
@@ -298,6 +205,7 @@ class RhythmChips extends StatelessWidget {
               child: Text(
                 move.notation,
                 maxLines: 1,
+                textDirection: TextDirection.ltr,
                 style: textTheme.labelSmall?.copyWith(
                   color: ink.withValues(alpha: lit ? 0.9 : 0.7),
                   fontSize: 10,
@@ -312,53 +220,129 @@ class RhythmChips extends StatelessWidget {
   }
 }
 
-/// One or two short lines on why the moves on screen are played now, in a
-/// box of fixed height; long translations shrink instead of being cut off.
-class MicroCaption extends StatelessWidget {
-  const MicroCaption({
+/// The green explanation box under the move boxes: why the moves on screen
+/// are played and which piece they bring home. Several sub-steps are a
+/// checklist, one bulleted line each, with a green check once done; a
+/// single one is one plain sentence. Long checklists show a window of
+/// [maxVisible] lines around the current one.
+class CoachChecklist extends StatelessWidget {
+  const CoachChecklist({
     super.key,
-    required this.text,
-    this.bonus = false,
+    required this.items,
     this.leading,
+    this.maxVisible = 3,
+    this.dense = false,
   });
 
-  final String text;
-  final bool bonus;
+  final List<CoachItem> items;
 
-  /// Replaces the text (e.g. a hint while a half turn is made by hand).
+  /// Replaces the checklist (e.g. a hint while a half turn is made by hand).
   final Widget? leading;
+  final int maxVisible;
+
+  /// Smaller text (big cubes, the solver dock).
+  final bool dense;
+
+  static const Color _green = AppColors.accentSecondary;
 
   @override
   Widget build(BuildContext context) {
-    final accent = bonus ? AppColors.gold : AppColors.accentSecondary;
+    final textTheme = Theme.of(context).textTheme;
+    final style = (dense ? textTheme.bodySmall : textTheme.bodyMedium)
+        ?.copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600);
+    final current = items.indexWhere((i) => i.state == CoachItemState.current);
+    final focus = current < 0 ? items.length - 1 : current;
+    var first = 0;
+    if (items.length > maxVisible) {
+      first = (focus - 1).clamp(0, items.length - maxVisible);
+    }
+    final shown = items.skip(first).take(maxVisible).toList();
+    final Widget content;
+    if (leading case final leading?) {
+      content = Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: leading,
+      );
+    } else if (shown.length == 1) {
+      content = Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: FitText(
+          shown.single.text,
+          key: const ValueKey('lesson-caption'),
+          maxLines: 3,
+          minFontSize: 10,
+          style: style,
+        ),
+      );
+    } else {
+      content = Column(
+        key: const ValueKey('coach-checklist'),
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          for (final item in shown) Flexible(child: _line(item, style)),
+        ],
+      );
+    }
     return Container(
       key: const ValueKey('lesson-cue'),
-      height: kCaptionHeight,
       width: double.infinity,
-      padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 6),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 5, 8, 5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.sm),
-        color: accent.withValues(alpha: 0.1),
-        border: BorderDirectional(start: BorderSide(color: accent, width: 3)),
+        color: _green.withValues(alpha: 0.12),
+        border: BorderDirectional(start: BorderSide(color: _green, width: 3)),
       ),
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 180),
-        child: Align(
-          key: ValueKey(text),
-          alignment: AlignmentDirectional.centerStart,
-          child:
-              leading ??
-              FitText(
-                text,
-                key: const ValueKey('lesson-caption'),
-                maxLines: 3,
-                minFontSize: 10,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textPrimary,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
+        child: KeyedSubtree(
+          key: ValueKey(Object.hashAll([...shown, leading?.key])),
+          child: content,
         ),
+      ),
+    );
+  }
+
+  Widget _line(CoachItem item, TextStyle? style) {
+    final (icon, color) = switch (item.state) {
+      CoachItemState.done => (Icons.check_circle_rounded, _green),
+      CoachItemState.current => (Icons.play_circle_fill_rounded, _green),
+      CoachItemState.upcoming => (
+        Icons.radio_button_unchecked_rounded,
+        AppColors.textTertiary,
+      ),
+    };
+    final key = switch (item.state) {
+      CoachItemState.done => const ValueKey('coach-item-done'),
+      CoachItemState.current => const ValueKey('coach-item-current'),
+      CoachItemState.upcoming => const ValueKey('coach-item-upcoming'),
+    };
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1),
+      child: Row(
+        key: key,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(width: 6),
+          Expanded(
+            child: FitText(
+              item.text,
+              maxLines: 2,
+              minFontSize: 9,
+              style: style?.copyWith(
+                color: item.state == CoachItemState.upcoming
+                    ? AppColors.textSecondary
+                    : (item.state == CoachItemState.done
+                          ? AppColors.textSecondary
+                          : AppColors.textPrimary),
+                fontWeight: item.state == CoachItemState.current
+                    ? FontWeight.w800
+                    : FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -32,15 +32,20 @@ Interactive, localized lessons (Milestone 4).
   guided-playback arrows; "Show me" animates the demo, swipes follow it.
 
 Every lesson is open (no padlocks). Entries go through the silent shared
-free-entry counter (`lib/core/ads/free_entries.dart`); the "Meet the cube"
-warm-up and a lesson re-opened within 10 minutes never count.
+free-entry counter (`lib/core/ads/free_entries.dart`); every entry counts.
 
-The coach under the cube (`widgets/crisp_coach.dart`) shows one big arrow
-and one short phrase per turn, with a "2 of 4" counter and a chant for
-repeated triggers; notation and the longer "why" are behind its "?". A
-corner twist shows a "bottom looks messy" reassurance, a finished yellow
-top gets a sticker burst, and every finished example or walkthrough asks
-"Does your real cube match?" (Yes! / Show me again) before moving on. The
-finish page has five tap-to-tick real-cube challenge stars per lesson. A `×2` pill
+The stage bar joins Explanation, Examples, Practice and Next with
+reading-order arrows (no numbers). Examples count "Example X of Y" over the
+full case set; Practice is always three on-screen rounds
+(`Lesson.rounds`, fully colored, well scrambled). The coach under the cube
+(`widgets/crisp_coach.dart`, `widgets/lesson_coach.dart`) is always open:
+the algorithm's catchy name, its moves as arrowed boxes with the current one
+lit green, and a green "why" box that becomes a ✓ checklist when one piece
+takes several sub-steps. The Explanation lists each named algorithm
+(`model/lesson_algorithms.dart`) with a looping 3D preview and its moves in
+plain words. A corner twist shows a "bottom looks messy" reassurance and a
+finished yellow top gets a sticker burst. The finish page has five
+tap-to-tick real-cube challenge stars per lesson, with buttons to scan a
+real cube or practice on a scrambled 3D cube. A `×2` pill
 (`solver_3d/widgets/double_turn_badge.dart`) sits above the cube on every
 half-turn step.

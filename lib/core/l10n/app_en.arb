@@ -349,17 +349,6 @@
     }
   },
   "lessonAdvanced": "Advanced",
-  "lessonPartOf": "Part {index} of {total}",
-  "@lessonPartOf": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "lessonNext": "Next",
   "lessonPrevious": "Previous",
   "@lessonPrevious": {
@@ -371,7 +360,6 @@
   "lessonBackToAcademy": "Back to the Academy",
   "lessonTryIt": "Your turn: swipe the layer the arrow shows, or tap Next.",
   "lessonLookAround": "Drag the background to look at the cube from every side.",
-  "lessonDemoDone": "Nice! Tap Next to continue.",
   "holdPrompt": "Hold the cube with the {top} center on top and the {front} center facing you.",
   "@holdPrompt": {
     "placeholders": {
@@ -635,6 +623,38 @@
   "stepBigCenterCycleBody": "This commutator moves exactly three center pieces and leaves everything else alone, so finished centers stay finished. Use it when one stray piece won't join a bar.",
   "lessonBigEdges": "Pair the edges",
   "lessonBigEdgesDesc": "Join wings into full edges.",
+  "lessonBigSolve": "Solve the 4×4 as a 3×3",
+  "@lessonBigSolve": {
+    "description": "Title of the 4x4 lesson: finish the reduced cube like a 3x3."
+  },
+  "lessonBigSolveDesc": "Finish layer by layer, like a 3×3.",
+  "@lessonBigSolveDesc": {
+    "description": "One-line summary of the 4x4 \"solve as a 3x3\" lesson."
+  },
+  "introGoalBigSolve": "Solve the reduced 4×4 like a 3×3, layer by layer, with outer turns only.",
+  "@introGoalBigSolve": {
+    "description": "Goal of the 4x4 \"solve as a 3x3\" lesson."
+  },
+  "introHowBigSolve": "Only outer turns from now on, or paired edges split apart.\nWhite cross and corners, the middle layer, then the yellow layer.\nOne flipped edge or two swapped pieces at the end? That’s parity: the next lesson fixes it.",
+  "@introHowBigSolve": {
+    "description": "Three bullet lines (one per line) on how to finish a 4x4 as a 3x3."
+  },
+  "introHoldBigSolve": "The first layer’s color on the bottom, exactly as on a 3×3; the corner to insert at the front right.",
+  "@introHoldBigSolve": {
+    "description": "How to hold the 4x4 for the \"solve as a 3x3\" lesson."
+  },
+  "introWhyBigSolve": "Inner turns would split centers and edges again; outer turns treat each block as one 3×3 piece.",
+  "@introWhyBigSolve": {
+    "description": "Why the 4x4 can be finished like a 3x3."
+  },
+  "stepBigAsThree": "Now it is a 3×3",
+  "@stepBigAsThree": {
+    "description": "Title of the 4x4 \"solve as a 3x3\" examples."
+  },
+  "stepBigAsThreeBody": "With centers and edges done, the 4×4 behaves like a big 3×3. Use only outer turns and go layer by layer: white cross and corners, the middle layer, then the yellow layer. A 4×4 has no fixed center piece: the 2×2 center blocks you built show each face’s color.",
+  "@stepBigAsThreeBody": {
+    "description": "Explanation of finishing a 4x4 as a 3x3."
+  },
   "stepBigEdgePair": "Pair and restore",
   "stepBigEdgePairBody": "Uw' lines up two matching wings, R U R' F R' F' R swaps in an unpaired edge, and Uw brings the centers back. Always close a slice you opened.",
   "lessonBigParity": "Parity",
@@ -796,8 +816,6 @@
       }
     }
   },
-  "solveCollapse": "Hide details",
-  "solveExpand": "Show details",
   "dailyScrambleSteps": "Scramble step by step",
   "dailyScrambleGuide": "3D scramble guide",
   "dailyShowMoves": "Show text moves",
@@ -1462,8 +1480,8 @@
       }
     }
   },
-  "lessonWalkthroughOf": "Walkthrough {index} of {total}",
-  "@lessonWalkthroughOf": {
+  "lessonPracticeOf": "Practice {index} of {total}",
+  "@lessonPracticeOf": {
     "placeholders": {
       "index": {
         "type": "int"
@@ -1473,7 +1491,6 @@
       }
     }
   },
-  "lessonBonusCase": "Bonus case",
   "lessonContinueDesc": "Go straight on to {lesson}.",
   "@lessonContinueDesc": {
     "placeholders": {
@@ -1483,7 +1500,6 @@
     }
   },
   "lessonFreePractice": "Free practice",
-  "lessonFreePracticeDesc": "Solve a scrambled 3D cube on your own, from the start through this step.",
   "freePracticeBanner": "Practice freely: solve the cube from the start up through {topic}!",
   "@freePracticeBanner": {
     "placeholders": {
@@ -2359,15 +2375,15 @@
     "description": "Name of a group of moves that only turns the top layer."
   },
   "chunkCubeTurn": "Turn the whole cube",
-  "chunkRightTrigger": "Right trigger",
+  "chunkRightTrigger": "Right Hook",
   "@chunkRightTrigger": {
     "description": "Name of R U R' U' (up, left, down, right)."
   },
-  "chunkLeftTrigger": "Left trigger",
+  "chunkLeftTrigger": "Left Hook",
   "@chunkLeftTrigger": {
     "description": "Name of L' U' L U."
   },
-  "chunkDownTrigger": "Down trigger",
+  "chunkDownTrigger": "Corner Twister",
   "@chunkDownTrigger": {
     "description": "Name of R' D' R D, used to twist yellow corners."
   },
@@ -2379,35 +2395,39 @@
   "@chunkHalfTurn": {
     "description": "One face turned twice (e.g. F2)."
   },
-  "chunkYellowCross": "Yellow-cross move",
+  "chunkYellowCross": "Cross Maker",
   "@chunkYellowCross": {
     "description": "Name of F R U R' U' F'."
   },
-  "chunkSune": "Sune",
+  "chunkSune": "Fish Spin",
   "@chunkSune": {
     "description": "Algorithm name; keep the cubing term."
   },
-  "chunkEdgeSwap": "Edge swap",
-  "chunkCornerCycle": "Corner cycle",
-  "chunkEdgeRight": "Edge to the right",
-  "chunkEdgeLeft": "Edge to the left",
-  "chunkTPerm": "T-perm",
+  "chunkEdgeSwap": "Edge Swapper",
+  "chunkCornerCycle": "Corner Carousel",
+  "chunkEdgeRight": "Slide Right",
+  "chunkEdgeLeft": "Slide Left",
+  "chunkTPerm": "T-Switch",
   "@chunkTPerm": {
     "description": "Algorithm name; keep the cubing term."
   },
-  "chunkUPerm": "U-perm",
+  "chunkUPerm": "Edge Carousel",
   "@chunkUPerm": {
     "description": "Algorithm name; keep the cubing term."
   },
-  "chunkYPerm": "Y-perm",
+  "chunkYPerm": "Diagonal Jump",
   "@chunkYPerm": {
     "description": "Algorithm name; keep the cubing term."
   },
-  "chunkCenterCycle": "Center swap",
-  "chunkCenterBar": "Slide a bar",
-  "chunkEdgePair": "Edge pairing",
-  "chunkEdgeLast": "Last-edges move",
-  "chunkParity": "Parity fix",
+  "chunkCenterCycle": "Center Shuffle",
+  "chunkCenterBar": "Bar Slide",
+  "chunkEdgePair": "Edge Zipper",
+  "chunkEdgeLast": "Final Zip",
+  "chunkParity": "Edge Flip Fix",
+  "chunkPllParity": "Edge Swap Fix",
+  "@chunkPllParity": {
+    "description": "Catchy name of the PLL parity algorithm (swaps two last-layer edges on even cubes)."
+  },
   "chunkRepeat": "{name} · {index} of {count}",
   "@chunkRepeat": {
     "description": "A repeated group of moves: its name, which repetition is playing and how many there are.",
@@ -2467,6 +2487,30 @@
         "type": "String"
       }
     }
+  },
+  "capCrossSideLineUp": "Turn only the top until the {piece} edge is at the top right, its white sticker facing right.",
+  "@capCrossSideLineUp": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "capCrossSideDown": "Turn the right side down: the edge moves next to the {center} center.",
+  "@capCrossSideDown": {
+    "placeholders": {
+      "center": {
+        "type": "String"
+      }
+    }
+  },
+  "capCrossSideIn": "Turn the front once: the edge drops in, white facing down.",
+  "@capCrossSideIn": {
+    "description": "Caption: the front turn that drops a sideways white edge into the cross."
+  },
+  "capCrossSideRestore": "Turn the right side back up, so the pieces already placed return home.",
+  "@capCrossSideRestore": {
+    "description": "Caption: turning the right side back up after inserting a sideways white edge."
   },
   "capCornerLineUp": "Turn only the top until the {piece} corner sits above its slot, between {a} and {b}.",
   "@capCornerLineUp": {
@@ -2594,8 +2638,27 @@
       }
     }
   },
+  "cueCrossTopSide": "The {piece} edge is on top, but its white faces sideways. Bring it to the top right, then right side down, front, right side up: it drops in next to the {center} center.",
+  "@cueCrossTopSide": {
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "center": {
+        "type": "String"
+      }
+    }
+  },
   "stepCrossWrongSlot": "Edge in the wrong spot",
   "stepCrossFlipped": "Edge flipped in place",
+  "stepCrossTopSide": "White facing sideways",
+  "@stepCrossTopSide": {
+    "description": "Title of the white-cross example where a top edge has its white sticker facing sideways."
+  },
+  "stepCrossTopSideBody": "A white edge on top whose white sticker faces sideways would land flipped with a double turn. Instead, hold its other color’s center in front and turn the top until the edge is at the top right, white facing right. Then turn the right side down, turn the front once and turn the right side back up.",
+  "@stepCrossTopSideBody": {
+    "description": "Explanation of bringing down a top white edge whose white sticker faces sideways."
+  },
   "stepCornersFacing": "White facing you",
   "stepCornersStuck": "Corner stuck below",
   "stepMiddleStuck": "Edge stuck in its slot",
@@ -2619,6 +2682,22 @@
     }
   },
   "lessonChallengeIntro": "Grab your cube and try each move from this lesson 5 times, until your hands know them by heart.",
+  "lessonChallengeScan": "Scan my real cube",
+  "@lessonChallengeScan": {
+    "description": "Button in the lesson-complete challenge card: open the camera scanner for this cube size."
+  },
+  "lessonChallengeOnScreen": "Scrambled cube on screen",
+  "@lessonChallengeOnScreen": {
+    "description": "Button in the lesson-complete challenge card: practice the stage on a scrambled 3D cube on screen."
+  },
+  "lessonShowWord": "Show the new words",
+  "@lessonShowWord": {
+    "description": "Tooltip of the small button that reopens the closed explanation of new cubing words (daisy, petal) over the lesson cube."
+  },
+  "introAlgorithmsHeading": "Algorithms in this lesson",
+  "@introAlgorithmsHeading": {
+    "description": "Heading above the named-algorithm cards (looping 3D preview, catchy name, arrowed moves) in a lesson explanation."
+  },
   "lessonReplay": "Replay lesson",
   "cubeSecretsTitle": "Cube Secrets",
   "@cubeSecretsTitle": {
@@ -2636,6 +2715,10 @@
   "cubeSecretsExplainer": "Every video you watch to the end in CubeMentor reveals a new cube secret. How many will you discover?",
   "@cubeSecretsExplainer": {
     "description": "Banner at the top of the Cube Secrets album explaining that every ad unlocks the next secret."
+  },
+  "cubeSecretsCompare": "Compare with your friends — maybe they’ve already uncovered more secrets than you, and you can peek at theirs!",
+  "@cubeSecretsCompare": {
+    "description": "Banner at the top of the Cube Secrets album inviting the user to compare albums with friends."
   },
   "cubeSecretsNumber": "Secret #{number}",
   "@cubeSecretsNumber": {
@@ -2676,6 +2759,10 @@
         "type": "int"
       }
     }
+  },
+  "cubeSecretsThanks": "Awesome! Thanks to watching, you just unlocked a brand-new cube secret!",
+  "@cubeSecretsThanks": {
+    "description": "Line under the \"Secret Unlocked!\" title after an ad revealed a secret."
   },
   "cubeSecretsAwesome": "Awesome!",
   "@cubeSecretsAwesome": {
@@ -3108,18 +3195,6 @@
   "coachYellowDone": "Yellow face done!",
   "@coachYellowDone": {
     "description": "Short cheer with a confetti burst when the top face of the lesson cube becomes all yellow."
-  },
-  "matchCheckTitle": "Does your real cube match?",
-  "@matchCheckTitle": {
-    "description": "Checkpoint after each guided example / walkthrough of a lesson: asks the learner whether their physical cube looks like the 3D cube."
-  },
-  "matchCheckYes": "Yes!",
-  "@matchCheckYes": {
-    "description": "Checkpoint button: the real cube matches, go on to the next part."
-  },
-  "matchCheckAgain": "Show me again",
-  "@matchCheckAgain": {
-    "description": "Checkpoint button: replay this part of the lesson from the start."
   },
   "challengeStarLabel": "Real solve {number} of {total}",
   "@challengeStarLabel": {

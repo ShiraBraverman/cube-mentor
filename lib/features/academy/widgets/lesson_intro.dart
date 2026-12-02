@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/cube/cube_move.dart';
 import '../../../core/cube/cube_state.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/settings/intro_preference.dart';
@@ -11,7 +12,11 @@ import '../../../shared/widgets/game_glyphs.dart';
 import '../../../shared/widgets/info_button.dart';
 import '../../solver_3d/interaction/eager_pan.dart';
 import '../../solver_3d/render/cube_painter.dart';
+import '../model/cue_text.dart';
 import '../model/lesson.dart';
+import '../model/lesson_algorithms.dart';
+import '../model/move_chunks.dart';
+import 'lesson_coach.dart';
 import '../model/lesson_catalog.dart';
 import '../model/lesson_goal.dart';
 
@@ -32,10 +37,14 @@ class GoalPreview extends StatefulWidget {
     super.key,
     required this.data,
     this.view = GoalView.morph,
+    this.showPhase = true,
   });
 
   final GoalPreviewData data;
   final GoalView view;
+
+  /// Shows the "Start" / "Goal" pill in the corner.
+  final bool showPhase;
 
   /// Playback speed of the demonstration against a brisk demo: about half
   /// speed, so every turn can be followed.
@@ -174,7 +183,7 @@ class _GoalPreviewState extends State<GoalPreview>
                   ),
                 ),
               ),
-              if (widget.data.morphs)
+              if (widget.data.morphs && widget.showPhase)
                 PositionedDirectional(
                   top: 0,
                   start: 0,
@@ -253,6 +262,7 @@ class LessonIntroCard extends StatefulWidget {
 
 class _LessonIntroCardState extends State<LessonIntroCard> {
   late GoalPreviewData _data = GoalPreviewData.of(widget.lesson);
+  late List<LessonAlgorithm> _algorithms = lessonAlgorithms(widget.lesson);
   GoalView _view = GoalView.morph;
 
   /// The hold / how / why details are open.
@@ -263,6 +273,7 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
     super.didUpdateWidget(old);
     if (old.lesson.id != widget.lesson.id) {
       _data = GoalPreviewData.of(widget.lesson);
+      _algorithms = lessonAlgorithms(widget.lesson);
       _view = GoalView.morph;
       _details = false;
     }
@@ -447,6 +458,24 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
                     ],
                   ),
                 ),
+                // Inside a lesson: every algorithm it uses, by its catchy
+                // name, its moves as arrowed words and a looping 3D cube.
+                if (widget.objective && _algorithms.isNotEmpty) ...[
+                  const SizedBox(height: 10),
+                  _Heading(
+                    icon: Icons.auto_awesome_rounded,
+                    text: l10n.introAlgorithmsHeading,
+                    color: AppColors.accentSecondary,
+                  ),
+                  const SizedBox(height: 6),
+                  for (final (i, algorithm) in _algorithms.indexed) ...[
+                    if (i > 0) const SizedBox(height: 8),
+                    AlgorithmCard(
+                      algorithm: algorithm,
+                      size: widget.lesson.size,
+                    ),
+                  ],
+                ],
               ],
             ),
           ),
@@ -586,6 +615,95 @@ class _AutoShowSwitch extends ConsumerWidget {
                 ?.copyWith(color: AppColors.textSecondary),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// One named algorithm of a lesson: a small cube looping it (from the case
+/// it fixes to solved), its catchy name, its moves as plain words joined
+/// by reading-order arrows ("Up → Left → Down → Right") and the notation.
+class AlgorithmCard extends StatelessWidget {
+  const AlgorithmCard({super.key, required this.algorithm, required this.size});
+
+  final LessonAlgorithm algorithm;
+  final int size;
+
+  static final Map<String, GoalPreviewData> _previews = {};
+
+  GoalPreviewData get _preview =>
+      _previews.putIfAbsent('$size:${algorithm.moves}', () {
+        final moves = MoveNotation.parseSequence(algorithm.moves, size);
+        final goal = CubeState.solved(size);
+        return GoalPreviewData(
+          start: goal.applyAll(moves.reversed.map((m) => m.inverse)),
+          goal: goal,
+          moves: List.unmodifiable(moves),
+          focus: const {},
+          muted: const {},
+        );
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final moves = MoveNotation.parseSequence(algorithm.moves, size);
+    final name = chunkTitle(
+      l10n,
+      MoveChunk(kind: algorithm.kind, start: 0, end: moves.length),
+    );
+    return GlassCard(
+      key: ValueKey('algorithm-${algorithm.kind.name}'),
+      selected: true,
+      accent: AppColors.accentSecondary,
+      padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 12, 6),
+      child: Row(
+        children: [
+          SizedBox.square(
+            dimension: 92,
+            child: GoalPreview(
+              key: ValueKey('algorithm-preview-${algorithm.kind.name}'),
+              data: _preview,
+              showPhase: false,
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  name,
+                  key: const ValueKey('algorithm-name'),
+                  style: textTheme.titleMedium?.copyWith(
+                    color: AppColors.accentSecondary,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  sequenceWords(context, l10n, moves, size),
+                  key: const ValueKey('algorithm-words'),
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: AppColors.textPrimary,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  algorithm.moves,
+                  key: const ValueKey('algorithm-notation'),
+                  textDirection: TextDirection.ltr,
+                  style: textTheme.labelSmall?.copyWith(
+                    color: AppColors.textTertiary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

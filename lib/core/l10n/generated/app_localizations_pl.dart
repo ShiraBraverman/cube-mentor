@@ -635,11 +635,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get lessonAdvanced => 'Zaawansowane';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Część $index z $total';
-  }
-
-  @override
   String get lessonNext => 'Dalej';
 
   @override
@@ -664,9 +659,6 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'Przeciągnij tło, aby obejrzeć kostkę z każdej strony.';
-
-  @override
-  String get lessonDemoDone => 'Brawo! Stuknij Dalej, aby kontynuować.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1231,6 +1223,35 @@ class AppLocalizationsPl extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Połącz skrzydełka w pełne krawędzie.';
 
   @override
+  String get lessonBigSolve => 'Ułóż 4×4 jak 3×3';
+
+  @override
+  String get lessonBigSolveDesc => 'Dokończ warstwa po warstwie, jak 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Ułóż zredukowaną 4×4 jak 3×3, warstwa po warstwie, tylko zewnętrznymi ruchami.';
+
+  @override
+  String get introHowBigSolve =>
+      'Od teraz tylko zewnętrzne ruchy, inaczej sparowane krawędzie się rozejdą.\nBiały krzyż i rogi, środkowa warstwa, potem żółta warstwa.\nNa końcu jedna obrócona krawędź albo dwa zamienione elementy? To parzystość: naprawi ją następna lekcja.';
+
+  @override
+  String get introHoldBigSolve =>
+      'Kolor pierwszej warstwy na dole, jak w 3×3; wstawiany róg z przodu po prawej.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Wewnętrzne ruchy znów rozdzieliłyby środki i krawędzie; zewnętrzne traktują każdy blok jak jeden element 3×3.';
+
+  @override
+  String get stepBigAsThree => 'Teraz to 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Gdy środki i krawędzie są gotowe, 4×4 zachowuje się jak duża 3×3. Tylko zewnętrzne ruchy, warstwa po warstwie: biały krzyż i rogi, środkowa warstwa, potem żółta. Kostka 4×4 nie ma stałego środka: zbudowane bloki środków 2×2 pokazują kolor każdej ściany.';
+
+  @override
   String get stepBigEdgePair => 'Sparuj i przywróć';
 
   @override
@@ -1662,12 +1683,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Ukryj szczegóły';
-
-  @override
-  String get solveExpand => 'Pokaż szczegóły';
 
   @override
   String get dailyScrambleSteps => 'Scramble krok po kroku';
@@ -2534,12 +2549,9 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
+  String lessonPracticeOf(int index, int total) {
     return 'Ćwiczenie $index z $total';
   }
-
-  @override
-  String get lessonBonusCase => 'Przypadek bonusowy';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2548,10 +2560,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Swobodny trening';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Ułóż samodzielnie pomieszaną kostkę 3D, od początku aż do tego kroku.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3184,13 +3192,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chunkCubeTurn => 'Obrót całej kostki';
 
   @override
-  String get chunkRightTrigger => 'Prawy trigger';
+  String get chunkRightTrigger => 'Prawy sierpowy';
 
   @override
-  String get chunkLeftTrigger => 'Lewy trigger';
+  String get chunkLeftTrigger => 'Lewy sierpowy';
 
   @override
-  String get chunkDownTrigger => 'Dolny trigger';
+  String get chunkDownTrigger => 'Skręcacz rogów';
 
   @override
   String get chunkTuckIn => 'Wsunięcie';
@@ -3199,46 +3207,49 @@ class AppLocalizationsPl extends AppLocalizations {
   String get chunkHalfTurn => 'Podwójny obrót';
 
   @override
-  String get chunkYellowCross => 'Ruch żółtego krzyża';
+  String get chunkYellowCross => 'Robi-krzyż';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Rybi obrót';
 
   @override
-  String get chunkEdgeSwap => 'Zamiana krawędzi';
+  String get chunkEdgeSwap => 'Zamieniacz krawędzi';
 
   @override
-  String get chunkCornerCycle => 'Cykl rogów';
+  String get chunkCornerCycle => 'Karuzela rogów';
 
   @override
-  String get chunkEdgeRight => 'Krawędź w prawo';
+  String get chunkEdgeRight => 'Ślizg w prawo';
 
   @override
-  String get chunkEdgeLeft => 'Krawędź w lewo';
+  String get chunkEdgeLeft => 'Ślizg w lewo';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'Zwrotnica T';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Karuzela krawędzi';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Skok po skosie';
 
   @override
-  String get chunkCenterCycle => 'Zamiana środków';
+  String get chunkCenterCycle => 'Tasowanie środków';
 
   @override
-  String get chunkCenterBar => 'Przesuń pasek';
+  String get chunkCenterBar => 'Ślizg paska';
 
   @override
-  String get chunkEdgePair => 'Parowanie krawędzi';
+  String get chunkEdgePair => 'Suwak krawędzi';
 
   @override
-  String get chunkEdgeLast => 'Ruch ostatnich krawędzi';
+  String get chunkEdgeLast => 'Ostatni suwak';
 
   @override
-  String get chunkParity => 'Naprawa parzystości';
+  String get chunkParity => 'Naprawa obróconej krawędzi';
+
+  @override
+  String get chunkPllParity => 'Naprawa zamiany krawędzi';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3277,6 +3288,24 @@ class AppLocalizationsPl extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'Krawędź w kolorach $piece jest odwrócona. Obróć przód raz, aby ją wyjąć.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Kręć tylko górą, aż krawędź $piece będzie u góry po prawej, białą naklejką w prawo.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Obróć prawą stronę w dół: krawędź trafia obok środka $center.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Obróć przód raz: krawędź wskakuje, białym w dół.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Obróć prawą stronę z powrotem w górę, by ułożone już elementy wróciły na miejsce.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3385,10 +3414,22 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'Krawędź $piece jest na górze, ale białym w bok. Przenieś ją u góry na prawo, potem prawa w dół, przód, prawa w górę: wskoczy obok środka $center.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Krawędź w złym miejscu';
 
   @override
   String get stepCrossFlipped => 'Krawędź odwrócona na miejscu';
+
+  @override
+  String get stepCrossTopSide => 'Biały patrzy w bok';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Biała krawędź na górze, której biała naklejka patrzy w bok, po podwójnym ruchu wskoczy obrócona. Zamiast tego trzymaj środek jej drugiego koloru z przodu i kręć górą, aż krawędź będzie u góry po prawej, białym w prawo. Potem prawa strona w dół, przód raz i prawa strona z powrotem w górę.';
 
   @override
   String get stepCornersFacing => 'Biały patrzy na ciebie';
@@ -3439,6 +3480,18 @@ class AppLocalizationsPl extends AppLocalizations {
       'Weź kostkę i powtórz każdy ruch z tej lekcji 5 razy, aż ręce zapamiętają go na pamięć.';
 
   @override
+  String get lessonChallengeScan => 'Zeskanuj moją kostkę';
+
+  @override
+  String get lessonChallengeOnScreen => 'Pomieszana kostka na ekranie';
+
+  @override
+  String get lessonShowWord => 'Pokaż nowe słowa';
+
+  @override
+  String get introAlgorithmsHeading => 'Algorytmy w tej lekcji';
+
+  @override
   String get lessonReplay => 'Powtórz lekcję';
 
   @override
@@ -3460,6 +3513,10 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'Każdy film obejrzany do końca w CubeMentor odkrywa nowy sekret kostki. Ile ich odkryjesz?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Porównaj ze znajomymi — może odkryli już więcej sekretów niż Ty i podejrzysz ich!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3484,6 +3541,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Sekret odkryty! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Super! Dzięki obejrzeniu właśnie odblokowałeś nowy sekret kostki!';
 
   @override
   String get cubeSecretsAwesome => 'Super!';
@@ -3907,15 +3968,6 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Żółta ściana gotowa!';
-
-  @override
-  String get matchCheckTitle => 'Czy twoja prawdziwa kostka wygląda tak samo?';
-
-  @override
-  String get matchCheckYes => 'Tak!';
-
-  @override
-  String get matchCheckAgain => 'Pokaż jeszcze raz';
 
   @override
   String challengeStarLabel(int number, int total) {

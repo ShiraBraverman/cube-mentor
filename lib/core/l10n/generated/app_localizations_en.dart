@@ -625,11 +625,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lessonAdvanced => 'Advanced';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Part $index of $total';
-  }
-
-  @override
   String get lessonNext => 'Next';
 
   @override
@@ -654,9 +649,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'Drag the background to look at the cube from every side.';
-
-  @override
-  String get lessonDemoDone => 'Nice! Tap Next to continue.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1222,6 +1214,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lessonBigEdgesDesc => 'Join wings into full edges.';
 
   @override
+  String get lessonBigSolve => 'Solve the 4×4 as a 3×3';
+
+  @override
+  String get lessonBigSolveDesc => 'Finish layer by layer, like a 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Solve the reduced 4×4 like a 3×3, layer by layer, with outer turns only.';
+
+  @override
+  String get introHowBigSolve =>
+      'Only outer turns from now on, or paired edges split apart.\nWhite cross and corners, the middle layer, then the yellow layer.\nOne flipped edge or two swapped pieces at the end? That’s parity: the next lesson fixes it.';
+
+  @override
+  String get introHoldBigSolve =>
+      'The first layer’s color on the bottom, exactly as on a 3×3; the corner to insert at the front right.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Inner turns would split centers and edges again; outer turns treat each block as one 3×3 piece.';
+
+  @override
+  String get stepBigAsThree => 'Now it is a 3×3';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'With centers and edges done, the 4×4 behaves like a big 3×3. Use only outer turns and go layer by layer: white cross and corners, the middle layer, then the yellow layer. A 4×4 has no fixed center piece: the 2×2 center blocks you built show each face’s color.';
+
+  @override
   String get stepBigEdgePair => 'Pair and restore';
 
   @override
@@ -1650,12 +1671,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Hide details';
-
-  @override
-  String get solveExpand => 'Show details';
 
   @override
   String get dailyScrambleSteps => 'Scramble step by step';
@@ -2507,12 +2522,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'Walkthrough $index of $total';
+  String lessonPracticeOf(int index, int total) {
+    return 'Practice $index of $total';
   }
-
-  @override
-  String get lessonBonusCase => 'Bonus case';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2521,10 +2533,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Free practice';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Solve a scrambled 3D cube on your own, from the start through this step.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3149,13 +3157,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chunkCubeTurn => 'Turn the whole cube';
 
   @override
-  String get chunkRightTrigger => 'Right trigger';
+  String get chunkRightTrigger => 'Right Hook';
 
   @override
-  String get chunkLeftTrigger => 'Left trigger';
+  String get chunkLeftTrigger => 'Left Hook';
 
   @override
-  String get chunkDownTrigger => 'Down trigger';
+  String get chunkDownTrigger => 'Corner Twister';
 
   @override
   String get chunkTuckIn => 'Tuck-in';
@@ -3164,46 +3172,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chunkHalfTurn => 'Double turn';
 
   @override
-  String get chunkYellowCross => 'Yellow-cross move';
+  String get chunkYellowCross => 'Cross Maker';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Fish Spin';
 
   @override
-  String get chunkEdgeSwap => 'Edge swap';
+  String get chunkEdgeSwap => 'Edge Swapper';
 
   @override
-  String get chunkCornerCycle => 'Corner cycle';
+  String get chunkCornerCycle => 'Corner Carousel';
 
   @override
-  String get chunkEdgeRight => 'Edge to the right';
+  String get chunkEdgeRight => 'Slide Right';
 
   @override
-  String get chunkEdgeLeft => 'Edge to the left';
+  String get chunkEdgeLeft => 'Slide Left';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T-Switch';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Edge Carousel';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Diagonal Jump';
 
   @override
-  String get chunkCenterCycle => 'Center swap';
+  String get chunkCenterCycle => 'Center Shuffle';
 
   @override
-  String get chunkCenterBar => 'Slide a bar';
+  String get chunkCenterBar => 'Bar Slide';
 
   @override
-  String get chunkEdgePair => 'Edge pairing';
+  String get chunkEdgePair => 'Edge Zipper';
 
   @override
-  String get chunkEdgeLast => 'Last-edges move';
+  String get chunkEdgeLast => 'Final Zip';
 
   @override
-  String get chunkParity => 'Parity fix';
+  String get chunkParity => 'Edge Flip Fix';
+
+  @override
+  String get chunkPllParity => 'Edge Swap Fix';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3241,6 +3252,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'The $piece edge is upside down. Turn the front once to pop it out.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Turn only the top until the $piece edge is at the top right, its white sticker facing right.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Turn the right side down: the edge moves next to the $center center.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Turn the front once: the edge drops in, white facing down.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Turn the right side back up, so the pieces already placed return home.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3349,10 +3378,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'The $piece edge is on top, but its white faces sideways. Bring it to the top right, then right side down, front, right side up: it drops in next to the $center center.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Edge in the wrong spot';
 
   @override
   String get stepCrossFlipped => 'Edge flipped in place';
+
+  @override
+  String get stepCrossTopSide => 'White facing sideways';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'A white edge on top whose white sticker faces sideways would land flipped with a double turn. Instead, hold its other color’s center in front and turn the top until the edge is at the top right, white facing right. Then turn the right side down, turn the front once and turn the right side back up.';
 
   @override
   String get stepCornersFacing => 'White facing you';
@@ -3403,6 +3444,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Grab your cube and try each move from this lesson 5 times, until your hands know them by heart.';
 
   @override
+  String get lessonChallengeScan => 'Scan my real cube';
+
+  @override
+  String get lessonChallengeOnScreen => 'Scrambled cube on screen';
+
+  @override
+  String get lessonShowWord => 'Show the new words';
+
+  @override
+  String get introAlgorithmsHeading => 'Algorithms in this lesson';
+
+  @override
   String get lessonReplay => 'Replay lesson';
 
   @override
@@ -3422,6 +3475,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'Every video you watch to the end in CubeMentor reveals a new cube secret. How many will you discover?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Compare with your friends — maybe they’ve already uncovered more secrets than you, and you can peek at theirs!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3446,6 +3503,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Secret Unlocked! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Awesome! Thanks to watching, you just unlocked a brand-new cube secret!';
 
   @override
   String get cubeSecretsAwesome => 'Awesome!';
@@ -3869,15 +3930,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Yellow face done!';
-
-  @override
-  String get matchCheckTitle => 'Does your real cube match?';
-
-  @override
-  String get matchCheckYes => 'Yes!';
-
-  @override
-  String get matchCheckAgain => 'Show me again';
 
   @override
   String challengeStarLabel(int number, int total) {

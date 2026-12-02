@@ -630,11 +630,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get lessonAdvanced => 'Advanced';
 
   @override
-  String lessonPartOf(int index, int total) {
-    return 'Bahagi $index ng $total';
-  }
-
-  @override
   String get lessonNext => 'Susunod';
 
   @override
@@ -659,9 +654,6 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get lessonLookAround =>
       'I-drag ang background para makita ang cube mula sa lahat ng panig.';
-
-  @override
-  String get lessonDemoDone => 'Ayos! I-tap ang Susunod para magpatuloy.';
 
   @override
   String holdPrompt(String top, String front) {
@@ -1236,6 +1228,35 @@ class AppLocalizationsFil extends AppLocalizations {
       'Pagdugtungin ang mga wing para maging buong edge.';
 
   @override
+  String get lessonBigSolve => 'Lutasin ang 4×4 na parang 3×3';
+
+  @override
+  String get lessonBigSolveDesc => 'Tapusin nang layer by layer, gaya ng 3×3.';
+
+  @override
+  String get introGoalBigSolve =>
+      'Lutasin ang na-reduce na 4×4 na parang 3×3, layer by layer, panlabas na ikot lang.';
+
+  @override
+  String get introHowBigSolve =>
+      'Mula ngayon panlabas na ikot lang, kundi maghihiwalay ang mga naipares na edge.\nPuting krus at mga kanto, ang gitnang layer, saka ang dilaw na layer.\nIsang baligtad na edge o dalawang nagpalit na piraso sa dulo? Parity iyan: aayusin ng susunod na aralin.';
+
+  @override
+  String get introHoldBigSolve =>
+      'Ang kulay ng unang layer sa ibaba, gaya mismo sa 3×3; ang kantong ipapasok sa harap-kanan.';
+
+  @override
+  String get introWhyBigSolve =>
+      'Mahihiwalay ulit ng panloob na ikot ang mga center at edge; itinuturing ng panlabas na ikot ang bawat bloke bilang isang piraso ng 3×3.';
+
+  @override
+  String get stepBigAsThree => 'Ngayon, 3×3 na ito';
+
+  @override
+  String get stepBigAsThreeBody =>
+      'Kapag tapos na ang mga center at edge, kumikilos ang 4×4 na parang malaking 3×3. Panlabas na ikot lang at isa-isang layer: puting krus at mga kanto, ang gitnang layer, saka ang dilaw. Walang nakapirming center ang 4×4: ang mga 2×2 center block na binuo mo ang nagpapakita ng kulay ng bawat mukha.';
+
+  @override
   String get stepBigEdgePair => 'Ipares at ibalik';
 
   @override
@@ -1665,12 +1686,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String moveInstruction(String layer, String direction) {
     return '$layer — $direction';
   }
-
-  @override
-  String get solveCollapse => 'Itago ang detalye';
-
-  @override
-  String get solveExpand => 'Ipakita ang detalye';
 
   @override
   String get dailyScrambleSteps => 'Pag-scramble nang paisa-isa';
@@ -2506,12 +2521,9 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String lessonWalkthroughOf(int index, int total) {
-    return 'Gabay $index ng $total';
+  String lessonPracticeOf(int index, int total) {
+    return 'Pagsasanay $index ng $total';
   }
-
-  @override
-  String get lessonBonusCase => 'Bonus na kaso';
 
   @override
   String lessonContinueDesc(String lesson) {
@@ -2520,10 +2532,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get lessonFreePractice => 'Malayang praktis';
-
-  @override
-  String get lessonFreePracticeDesc =>
-      'Lutasin nang mag-isa ang isang naka-scramble na 3D cube, mula sa simula hanggang sa hakbang na ito.';
 
   @override
   String freePracticeBanner(String topic) {
@@ -3140,13 +3148,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get chunkCubeTurn => 'Ikot ng buong cube';
 
   @override
-  String get chunkRightTrigger => 'Right trigger';
+  String get chunkRightTrigger => 'Kanang kawit';
 
   @override
-  String get chunkLeftTrigger => 'Left trigger';
+  String get chunkLeftTrigger => 'Kaliwang kawit';
 
   @override
-  String get chunkDownTrigger => 'Down trigger';
+  String get chunkDownTrigger => 'Pampihit ng kanto';
 
   @override
   String get chunkTuckIn => 'Ipasok';
@@ -3155,46 +3163,49 @@ class AppLocalizationsFil extends AppLocalizations {
   String get chunkHalfTurn => 'Dobleng ikot';
 
   @override
-  String get chunkYellowCross => 'Galaw ng dilaw na krus';
+  String get chunkYellowCross => 'Gumagawa ng krus';
 
   @override
-  String get chunkSune => 'Sune';
+  String get chunkSune => 'Ikot ng isda';
 
   @override
-  String get chunkEdgeSwap => 'Palit ng edge';
+  String get chunkEdgeSwap => 'Pampalit ng edge';
 
   @override
-  String get chunkCornerCycle => 'Ikot ng mga kanto';
+  String get chunkCornerCycle => 'Ruweda ng kanto';
 
   @override
-  String get chunkEdgeRight => 'Edge pakanan';
+  String get chunkEdgeRight => 'Dausdos pakanan';
 
   @override
-  String get chunkEdgeLeft => 'Edge pakaliwa';
+  String get chunkEdgeLeft => 'Dausdos pakaliwa';
 
   @override
-  String get chunkTPerm => 'T-perm';
+  String get chunkTPerm => 'T-Switch';
 
   @override
-  String get chunkUPerm => 'U-perm';
+  String get chunkUPerm => 'Ruweda ng edge';
 
   @override
-  String get chunkYPerm => 'Y-perm';
+  String get chunkYPerm => 'Pahilis na talon';
 
   @override
-  String get chunkCenterCycle => 'Palit ng center';
+  String get chunkCenterCycle => 'Halo ng center';
 
   @override
-  String get chunkCenterBar => 'Idulas ang bar';
+  String get chunkCenterBar => 'Dausdos ng bar';
 
   @override
-  String get chunkEdgePair => 'Pagpares ng edge';
+  String get chunkEdgePair => 'Siper ng edge';
 
   @override
-  String get chunkEdgeLast => 'Galaw ng huling edge';
+  String get chunkEdgeLast => 'Huling siper';
 
   @override
-  String get chunkParity => 'Ayos ng parity';
+  String get chunkParity => 'Ayos ng baligtad na edge';
+
+  @override
+  String get chunkPllParity => 'Ayos ng palit-edge';
 
   @override
   String chunkRepeat(String name, int index, int count) {
@@ -3233,6 +3244,24 @@ class AppLocalizationsFil extends AppLocalizations {
   String capCrossPopFlipped(String piece) {
     return 'Baligtad ang edge na $piece. Paikutin nang isang beses ang harap para alisin ito.';
   }
+
+  @override
+  String capCrossSideLineUp(String piece) {
+    return 'Itaas lang ang ikutin hanggang nasa kanang itaas ang $piece na edge, nakaharap sa kanan ang puting sticker.';
+  }
+
+  @override
+  String capCrossSideDown(String center) {
+    return 'Ibaba ang kanang gilid: lilipat ang edge sa tabi ng $center na center.';
+  }
+
+  @override
+  String get capCrossSideIn =>
+      'Ikutin nang isang beses ang harap: papasok ang edge, nakaharap pababa ang puti.';
+
+  @override
+  String get capCrossSideRestore =>
+      'Itaas muli ang kanang gilid para bumalik sa puwesto ang mga nailagay na piraso.';
 
   @override
   String capCornerLineUp(String piece, String a, String b) {
@@ -3341,10 +3370,22 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String cueCrossTopSide(String piece, String center) {
+    return 'Nasa itaas ang $piece na edge, pero patagilid ang puti nito. Dalhin ito sa kanang itaas, saka kanan pababa, harap, kanan pataas: papasok ito sa tabi ng $center na center.';
+  }
+
+  @override
   String get stepCrossWrongSlot => 'Edge sa maling puwesto';
 
   @override
   String get stepCrossFlipped => 'Edge na baligtad sa puwesto';
+
+  @override
+  String get stepCrossTopSide => 'Puting nakaharap patagilid';
+
+  @override
+  String get stepCrossTopSideBody =>
+      'Ang puting edge sa itaas na nakaharap patagilid ang puting sticker ay babaligtad kapag dobleng ikot. Sa halip, iharap ang center ng kabilang kulay nito at ikutin ang itaas hanggang nasa kanang itaas ang edge, puti ay nakaharap sa kanan. Saka ibaba ang kanang gilid, ikutin nang isang beses ang harap, at itaas muli ang kanang gilid.';
 
   @override
   String get stepCornersFacing => 'Nakaharap sa iyo ang puti';
@@ -3395,6 +3436,18 @@ class AppLocalizationsFil extends AppLocalizations {
       'Kunin ang cube mo at subukan ang bawat galaw sa araling ito nang 5 beses, hanggang kabisado na ng mga kamay mo.';
 
   @override
+  String get lessonChallengeScan => 'I-scan ang totoong cube ko';
+
+  @override
+  String get lessonChallengeOnScreen => 'Ginulong cube sa screen';
+
+  @override
+  String get lessonShowWord => 'Ipakita ang mga bagong salita';
+
+  @override
+  String get introAlgorithmsHeading => 'Mga algorithm sa araling ito';
+
+  @override
   String get lessonReplay => 'Ulitin ang aralin';
 
   @override
@@ -3414,6 +3467,10 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get cubeSecretsExplainer =>
       'Bawat video na pinanood mo hanggang dulo sa CubeMentor ay nagbubukas ng bagong sikreto ng cube. Ilan ang matutuklasan mo?';
+
+  @override
+  String get cubeSecretsCompare =>
+      'Ikumpara sa mga kaibigan mo — baka mas marami na silang natuklasang sikreto, at puwede kang sumilip sa kanila!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3438,6 +3495,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String cubeSecretsUnlocked(int number) {
     return 'Nabuksan ang Sikreto! (#$number)';
   }
+
+  @override
+  String get cubeSecretsThanks =>
+      'Astig! Dahil nanood ka, nabuksan mo ang isang bagong sikreto ng cube!';
 
   @override
   String get cubeSecretsAwesome => 'Astig!';
@@ -3861,15 +3922,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get coachYellowDone => 'Tapos ang dilaw na mukha!';
-
-  @override
-  String get matchCheckTitle => 'Kapareho ba ang totoong cube mo?';
-
-  @override
-  String get matchCheckYes => 'Oo!';
-
-  @override
-  String get matchCheckAgain => 'Ipakita ulit';
 
   @override
   String challengeStarLabel(int number, int total) {

@@ -40,7 +40,12 @@ enum ChunkKind {
   centerBar,
   edgePair,
   edgeLast,
-  parity,
+
+  /// Fixes one flipped edge (OLL parity, also the 5x5 edge parity).
+  ollParity,
+
+  /// Swaps two last-layer edges (PLL parity).
+  pllParity,
 
   /// Any other single move (notation lessons, slices...).
   move,
@@ -102,10 +107,10 @@ final List<(ChunkKind, List<String>)> _named = [
     kSixInnerWingParity,
     kBigOllParity,
     kSixOllParity,
-    kBigPllParity,
-    kSixPllParity,
   ])
-    (ChunkKind.parity, _tokens(alg)),
+    (ChunkKind.ollParity, _tokens(alg)),
+  for (final alg in [kBigPllParity, kSixPllParity])
+    (ChunkKind.pllParity, _tokens(alg)),
   (ChunkKind.yPerm, _tokens(kYPerm)),
   (ChunkKind.tPerm, _tokens(kTPerm)),
   (ChunkKind.uPerm, _tokens(kUPerm)),

@@ -48,8 +48,11 @@ class CameraScanView extends StatefulWidget {
   /// Called with a message key when no usable camera exists.
   final ValueChanged<CameraProblem> onUnavailable;
 
-  /// The top overlay; gets the flashlight toggle (null without a torch).
-  final Widget Function(BuildContext context, Widget? torch) headerBuilder;
+  /// The top overlay; gets the flashlight toggle (null without a torch)
+  /// and the live colors under the grid (row-major, null until the first
+  /// frame), so the scan guide can paint them before the shutter is tapped.
+  final Widget Function(BuildContext context, Widget? torch, List<Rgb>? live)
+  headerBuilder;
 
   /// The bottom overlay; gets the shutter button to place.
   final Widget Function(BuildContext context, Widget shutter) footerBuilder;
@@ -330,16 +333,21 @@ class _CameraScanViewState extends State<CameraScanView>
             ),
           )
         : null;
-    final shutter = FloatingActionButton(
-      key: const ValueKey('scan-capture'),
-      tooltip: l10n.scanCapture,
-      shape: const CircleBorder(
-        side: BorderSide(color: Colors.white, width: 3),
+    // A big, prominent shutter: easy to hit while holding the cube.
+    final shutter = SizedBox.square(
+      dimension: 84,
+      child: FloatingActionButton.large(
+        key: const ValueKey('scan-capture'),
+        tooltip: l10n.scanCapture,
+        elevation: 8,
+        shape: const CircleBorder(
+          side: BorderSide(color: Colors.white, width: 5),
+        ),
+        onPressed: colors == null
+            ? null
+            : () => widget.onCapture(List.unmodifiable(colors)),
+        child: const Icon(Icons.camera_rounded, size: 46),
       ),
-      onPressed: colors == null
-          ? null
-          : () => widget.onCapture(List.unmodifiable(colors)),
-      child: const Icon(Icons.camera_rounded, size: 30),
     );
     return ScanLayout(
       background: ColoredBox(
@@ -357,7 +365,7 @@ class _CameraScanViewState extends State<CameraScanView>
               )
             : const Center(child: CircularProgressIndicator()),
       ),
-      header: widget.headerBuilder(context, torch),
+      header: widget.headerBuilder(context, torch, colors),
       footer: widget.footerBuilder(context, shutter),
       grid: ScanGridOverlay(
         n: widget.size,
