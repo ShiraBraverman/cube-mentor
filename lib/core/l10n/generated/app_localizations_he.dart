@@ -3931,4 +3931,132 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'הצד הלבן מוכן! הופכים את הקובייה: לבן למטה, צהוב למעלה. עכשיו סופרים כמה פינות מראות צהוב למעלה: אף אחת, אחת או שתיים. עכשיו מגיע מהלך כיפי אחד שהופך את כולן לצהובות.';
+
+  @override
+  String get stepCornersRight => 'הלבן פונה ימינה';
+
+  @override
+  String get stepMiddleWrongSlot => 'קצה במקום הלא נכון';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'קצה בלי צהוב יכול לשבת במקום של קצה אחר. שלחו לשם קצה כלשהו מלמעלה כדי לדחוף אותו החוצה, ואז יישרו אותו והכניסו אותו למקום שלו.';
+
+  @override
+  String get stepTwistThree => 'שלוש פינות מסובבות';
+
+  @override
+  String get stepTwistAll => 'כל הארבע מסובבות';
+
+  @override
+  String get stepF2lWhiteUp => 'הלבן פונה למעלה';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'פינה שהלבן שלה פונה למעלה עוד לא יכולה להיכנס. הרימו את המקום, סובבו את השכבה העליונה פעמיים והחזירו: עכשיו הלבן פונה הצידה, והפינה והקצה יוצרים זוג. ואז הכניסו את הזוג.';
+
+  @override
+  String get stepF2lSplit => 'פינה וקצה רחוקים';
+
+  @override
+  String get stepF2lSplitBody =>
+      'אם הפינה והקצה שלה רחוקים זה מזה למעלה, חברו אותם לפני שמכניסים. השתמשו במקום הריק: הרימו אותו, סובבו את השכבה העליונה כדי לקרב את שני החלקים והחזירו. כשהם צמודים כזוג, הכניסו אותם.';
+
+  @override
+  String get stepF2lStuck => 'חלק תקוע במקום';
+
+  @override
+  String get stepF2lStuckBody =>
+      'פינה או קצה שתקועים במקום, או מחוברים לחלק הלא נכון, צריכים לצאת קודם. הוציאו אותם למעלה בהכנסה קצרה, ואז חברו והכניסו כמו כל זוג.';
+
+  @override
+  String get stepOllNoneUp => 'אף פינה צהובה למעלה';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'אף פינה לא מראה צהוב למעלה? סובבו את השכבה העליונה עד שלפינה השמאלית הקדמית הצהוב פונה שמאלה, ואז בצעו ⁦Sune⁩. ספרו שוב והחזיקו לקראת ה־⁦Sune⁩ הבא: פינה אחת עם צהוב למעלה הולכת לשמאל מקדימה.';
+
+  @override
+  String get stepOllTwoUp => 'שתי פינות צהובות למעלה';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'שתי פינות מראות צהוב למעלה? סובבו את השכבה העליונה עד שלפינה השמאלית הקדמית הצהוב פונה אליכם, ואז בצעו ⁦Sune⁩. ספרו שוב וחזרו; לכל היותר שלושה.';
+
+  @override
+  String get stepPllDiagonal => 'אין פנסים';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'אין פנסים בשום צד? שתי פינות אלכסוניות צריכות להתחלף: בצעו ⁦Y-perm⁩ מכל צד. אחר כך בדקו את הקצוות: אם הם עוד לא מסודרים, סיימו עם ⁦U-perm⁩.';
+
+  @override
+  String get stepPllUTwice => 'הקצוות הלכו הפוך';
+
+  @override
+  String get stepPllNoEdge => 'אף קצה לא תואם';
+
+  @override
+  String get stepBigCenterBar => 'בונים מרכז';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'חברו שני חלקי מרכז תואמים לפס, החליקו אותו אל הפאה שלו בפרוסה פנימית, סובבו את השכבה העליונה והחזירו. בנו מרכז אחד, אחר כך את המרכז שמולו, ואז את הארבעה שמסביב.';
+
+  @override
+  String get stepLastTwoCenters => 'שני המרכזים האחרונים';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'כשנשארו רק שני מרכזים, החליפו ביניהם פסים שלמים: הרימו פס בפרוסה פנימית, סובבו את השכבה העליונה חצי סיבוב והחזירו. ארבעת המרכזים האחרים נשארים גמורים.';
+
+  @override
+  String get stepEdgeFlipped => 'כנף הפוכה';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'לפעמים הכנף התואמת הפוכה, הצבעים שלה פונים לכיוון הלא נכון ושתיהן לא מתחברות. קודם הפכו את הקצה במקום עם מהפך הכנפיים, ואז חברו כרגיל: פרוסה, החלפה, פרוסה חזרה.';
+
+  @override
+  String get stepParityCorners => 'שתי פינות מוחלפות';
+
+  @override
+  String get stepParityCornersBody =>
+      'רק שתי פינות עליונות נראות מוחלפות ושום דבר אחר? גם זה פריטי ⁦PLL⁩. החזיקו אותן מקדימה, בצעו את תיקון החלפת הקצוות, סובבו את השכבה העליונה כך שיעברו ימינה, וסיימו עם ⁦T-perm⁩.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'הקצה בצבעי $piece יושב במקום הלא נכון בשכבה האמצעית. שלחו לשם קצה כלשהו מלמעלה כדי לדחוף אותו החוצה, ואז יישרו אותו והכניסו אותו בין ה$a ל$b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'אף פינה צהובה לא פונה למעלה. סובבו את השכבה העליונה כך שלפינה השמאלית הקדמית הצהוב פונה שמאלה, כשה$front מולכם, ובצעו ⁦Sune⁩.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'שתי פינות צהובות פונות למעלה. סובבו את השכבה העליונה כך שלפינה השמאלית הקדמית הצהוב פונה אליכם, כשה$front מולכם, ובצעו ⁦Sune⁩.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'שלושת הקצוות הסתובבו בכיוון הלא נכון. השאירו את הצד הגמור מאחור ובצעו ⁦U-perm⁩ פעם נוספת.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'הכנף בצבעי $piece הפוכה ועוד לא יכולה להתחבר. הפכו את הקצה במקום עם מהפך הכנפיים, ואז חברו: פרוסה, החלפה, פרוסה חזרה.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'פריטי ⁦PLL⁩ בתחפושת: רק שתי פינות נראות מוחלפות. השאירו אותן מקדימה, בצעו את תיקון החלפת הקצוות, ואז סיימו בסיבוב של השכבה העליונה וב־⁦T-perm⁩.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'הקצה בצבעי $piece במקום הלא נכון. שלחו לשם קצה כלשהו מלמעלה כדי לדחוף אותו החוצה.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'מהפך הכנפיים';
 }

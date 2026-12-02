@@ -3952,4 +3952,132 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'Tapos na ang puting gilid mo! Baligtarin ang cube: puti sa ibaba, dilaw sa itaas. Bilangin ngayon ang mga kanto na dilaw ang nakaharap pataas: wala, isa o dalawa. Susunod ang isang masayang galaw na magpapadilaw sa lahat.';
+
+  @override
+  String get stepCornersRight => 'Puti nakaharap sa kanan';
+
+  @override
+  String get stepMiddleWrongSlot => 'Edge sa maling slot';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Ang edge na walang dilaw ay puwedeng mapunta sa slot ng ibang edge. Magpasok doon ng kahit anong edge mula sa itaas para itulak ito pataas, saka ihanay at ipasok sa tamang puwesto.';
+
+  @override
+  String get stepTwistThree => 'Tatlong kantong nakapihit';
+
+  @override
+  String get stepTwistAll => 'Lahat ng apat nakapihit';
+
+  @override
+  String get stepF2lWhiteUp => 'Puti nakaharap pataas';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Ang kantong nakaharap pataas ang puti ay hindi pa maipapasok. Iangat ang slot, ikutin nang dalawang beses ang itaas at ibalik ang slot: nakatagilid na ang puti at magkapares na ang kanto at edge. Saka ipasok ang pares.';
+
+  @override
+  String get stepF2lSplit => 'Magkahiwalay ang kanto at edge';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Kung magkahiwalay sa itaas ang kanto at ang edge nito, pagsamahin muna bago ipasok. Gamitin ang bakanteng slot: iangat ito, ikutin ang itaas para paglapitin ang dalawang piraso at ibalik. Kapag magkatabi na bilang pares, ipasok sila.';
+
+  @override
+  String get stepF2lStuck => 'Pirasong naipit sa slot';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Ang kanto o edge na naipit sa slot, o nakapares sa maling piraso, ay dapat munang ilabas. Iakyat ito gamit ang maikling pagpasok, saka ipares at ipasok gaya ng ibang pares.';
+
+  @override
+  String get stepOllNoneUp => 'Walang dilaw na kanto sa itaas';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Walang kantong may dilaw sa itaas? Ikutin ang itaas hanggang ang dilaw ng kanto sa harap-kaliwa ay nakaharap sa kaliwa, saka gawin ang Sune. Magbilang ulit at humawak para sa susunod na Sune: ang nag-iisang kantong dilaw-sa-itaas ay ilagay sa harap-kaliwa.';
+
+  @override
+  String get stepOllTwoUp => 'Dalawang dilaw na kanto sa itaas';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Dalawang kanto ang may dilaw sa itaas? Ikutin ang itaas hanggang ang dilaw ng kanto sa harap-kaliwa ay nakaharap sa iyo, saka gawin ang Sune. Magbilang ulit at ulitin; tatlong Sune ang pinakamarami.';
+
+  @override
+  String get stepPllDiagonal => 'Walang headlights';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Kapag walang headlights sa kahit anong gilid, dalawang pahilis na kanto ang dapat magpalit: gawin ang Y-perm mula sa kahit anong gilid. Saka tingnan ang mga edge: kung hindi pa tapos, tapusin gamit ang U-perm.';
+
+  @override
+  String get stepPllUTwice => 'Baligtad ang ikot ng mga edge';
+
+  @override
+  String get stepPllNoEdge => 'Walang edge na tugma';
+
+  @override
+  String get stepBigCenterBar => 'Bumuo ng center';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Pagsamahin ang dalawang magkatugmang center piece sa isang bar, ipasok ito sa mukha nito gamit ang inner slice, ikutin ang itaas at ibalik ang slice. Bumuo ng isang center, saka ang katapat nito, saka ang apat sa paligid.';
+
+  @override
+  String get stepLastTwoCenters => 'Ang huling dalawang center';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Kapag dalawang center na lang ang natitira, magpalitan sila ng buong bar: iakyat ang bar gamit ang inner slice, ikutin ang itaas nang kalahating ikot at ibalik ito. Tapos pa rin ang apat na ibang center.';
+
+  @override
+  String get stepEdgeFlipped => 'Baligtad na wing';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Minsan baligtad ang katugmang wing: mali ang harap ng mga kulay nito kaya hindi sila magdugtong. Baligtarin muna ang edge na iyon sa puwesto gamit ang Wing Flipper, saka ipares gaya ng dati: slice, palit, ibalik ang slice.';
+
+  @override
+  String get stepParityCorners => 'Dalawang kantong nagpalit';
+
+  @override
+  String get stepParityCornersBody =>
+      'Dalawang kanto lang sa itaas ang mukhang nagpalit at wala nang iba? PLL parity din iyan. Hawakan sila sa harap, gawin ang ayos ng palit-edge, ikutin ang itaas para lumipat sila sa kanan, saka tapusin gamit ang T-perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'Nasa maling slot ng gitnang layer ang edge na $piece. Magpasok doon ng kahit anong edge mula sa itaas para itulak ito palabas, saka ihanay at ipasok sa pagitan ng $a at $b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Walang dilaw na kantong nakaharap pataas. Ikutin ang itaas para makita sa kaliwa ang dilaw ng kanto sa harap-kaliwa, nakaharap sa iyo ang $front, at gawin ang Sune.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Dalawang dilaw na kanto ang nakaharap pataas. Ikutin ang itaas para nakaharap sa iyo ang dilaw ng kanto sa harap-kaliwa, nakaharap sa iyo ang $front, at gawin ang Sune.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Baligtad ang ikot ng tatlong edge. Panatilihin sa likod ang tapos na gilid at gawin ulit ang U-perm.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'Baligtad ang wing na $piece at hindi pa maipapares. Baligtarin ang edge sa puwesto gamit ang Wing Flipper, saka ipares: slice, palit, ibalik ang slice.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Nakatagong PLL parity: dalawang kanto lang ang mukhang nagpalit. Hawakan sila sa harap, gawin ang ayos ng palit-edge, saka tapusin sa isang ikot ng itaas at ang T-perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'Nasa maling slot ang edge na $piece. Magpasok doon ng kahit anong edge mula sa itaas para itulak ito palabas.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Wing Flipper';
 }

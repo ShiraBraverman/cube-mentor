@@ -3987,4 +3987,132 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'Deine weiße Seite ist fertig! Dreh den Würfel um: Weiß unten, Gelb oben. Zähl jetzt die Ecken, bei denen Gelb nach oben zeigt: keine, eine oder zwei. Gleich kommt ein lustiger Zug, der sie alle gelb macht.';
+
+  @override
+  String get stepCornersRight => 'Weiß zeigt nach rechts';
+
+  @override
+  String get stepMiddleWrongSlot => 'Kante im falschen Slot';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Eine Kante ohne Gelb kann im Slot einer anderen sitzen. Setz irgendeine obere Kante dort ein, um sie nach oben zu drücken, richte sie dann aus und setz sie an ihren Platz.';
+
+  @override
+  String get stepTwistThree => 'Drei Ecken verdreht';
+
+  @override
+  String get stepTwistAll => 'Alle vier verdreht';
+
+  @override
+  String get stepF2lWhiteUp => 'Weiß zeigt nach oben';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Eine Ecke mit Weiß nach oben kann noch nicht hinein. Heb den Slot an, dreh oben zweimal und senk den Slot wieder: Jetzt zeigt Weiß zur Seite und Ecke und Kante bilden ein Paar. Dann setz das Paar ein.';
+
+  @override
+  String get stepF2lSplit => 'Ecke und Kante getrennt';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Liegen Ecke und Kante oben getrennt, verbinde sie, bevor sie hineingehen. Nutze den leeren Slot: heb ihn an, dreh oben, damit die beiden Teile zusammenkommen, und senk ihn wieder. Liegen sie als Paar nebeneinander, setz sie ein.';
+
+  @override
+  String get stepF2lStuck => 'Teil steckt in einem Slot';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Eine Ecke oder Kante, die in einem Slot steckt oder mit dem falschen Teil gepaart ist, muss zuerst heraus. Hol sie mit einem kurzen Einsetzzug nach oben, bilde dann das Paar und setz es wie jedes andere ein.';
+
+  @override
+  String get stepOllNoneUp => 'Keine gelbe Ecke oben';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Keine Ecke zeigt oben Gelb? Dreh oben, bis die vordere linke Ecke ihr Gelb nach links zeigt, und mach Sune. Zähl neu und halte für das nächste Sune: Eine einzelne Ecke mit Gelb oben kommt nach vorne links.';
+
+  @override
+  String get stepOllTwoUp => 'Zwei gelbe Ecken oben';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Zwei Ecken zeigen oben Gelb? Dreh oben, bis die vordere linke Ecke ihr Gelb zu dir zeigt, und mach Sune. Zähl neu und wiederhole; höchstens dreimal Sune.';
+
+  @override
+  String get stepPllDiagonal => 'Keine Scheinwerfer';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Nirgends Scheinwerfer? Dann müssen zwei diagonale Ecken tauschen: Mach die Y-Perm von beliebiger Seite. Schau dann auf die Kanten: Sind sie noch nicht fertig, beende sie mit der U-Perm.';
+
+  @override
+  String get stepPllUTwice => 'Kanten falsch herum';
+
+  @override
+  String get stepPllNoEdge => 'Keine Kante passt';
+
+  @override
+  String get stepBigCenterBar => 'Eine Mitte bauen';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Füge zwei passende Mittelsteine zu einem Balken zusammen, schieb ihn mit einer inneren Schicht auf seine Seite, dreh oben und schieb zurück. Bau eine Mitte, dann die gegenüber und dann die vier rundherum.';
+
+  @override
+  String get stepLastTwoCenters => 'Die letzten zwei Mitten';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Sind nur noch zwei Mitten übrig, tausch ganze Balken zwischen ihnen: Schieb einen Balken mit einer inneren Schicht hoch, dreh oben halb herum und schieb ihn zurück. Die anderen vier Mitten bleiben fertig.';
+
+  @override
+  String get stepEdgeFlipped => 'Gekippter Flügel';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Manchmal liegt der passende Flügel gekippt: Seine Farben zeigen falsch herum und die beiden passen nicht zusammen. Kipp diese Kante zuerst an Ort und Stelle mit dem Flügelwender, dann paare wie gewohnt: Schicht, eintauschen, Schicht zurück.';
+
+  @override
+  String get stepParityCorners => 'Zwei Ecken vertauscht';
+
+  @override
+  String get stepParityCornersBody =>
+      'Nur zwei obere Ecken wirken vertauscht und sonst nichts? Auch das ist PLL-Parität. Halte sie vorne, mach den Kantentausch-Fix, dreh oben, sodass sie nach rechts wandern, und beende mit der T-Perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'Die Kante $piece sitzt im falschen Slot der Mittelschicht. Setz irgendeine obere Kante dort ein, um sie herauszudrücken, richte sie dann aus und setz sie zwischen $a und $b ein.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Keine gelbe Ecke zeigt nach oben. Dreh oben, bis die vordere linke Ecke ihr Gelb links zeigt, mit $front zu dir, und führe Sune aus.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Zwei gelbe Ecken zeigen nach oben. Dreh oben, bis die vordere linke Ecke ihr Gelb zu dir zeigt, mit $front zu dir, und führe Sune aus.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Die drei Kanten sind falsch herum gewandert. Lass die fertige Seite hinten und führe die U-Perm noch einmal aus.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'Der Flügel $piece ist gekippt und kann noch nicht gepaart werden. Kipp die Kante mit dem Flügelwender an Ort und Stelle, dann paare sie: Schicht, eintauschen, Schicht zurück.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Getarnte PLL-Parität: Nur zwei Ecken wirken vertauscht. Halte sie vorne, mach den Kantentausch-Fix und beende mit einer Drehung oben und der T-Perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'Die Kante $piece sitzt im falschen Slot. Setz irgendeine obere Kante dort ein, um sie herauszudrücken.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Flügelwender';
 }

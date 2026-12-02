@@ -3999,4 +3999,132 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'Biała strona gotowa! Odwróć kostkę: biały na dole, żółty na górze. Teraz policz rogi z żółtym do góry: zero, jeden lub dwa. Dalej poznasz jeden fajny ruch, który zrobi je wszystkie żółtymi.';
+
+  @override
+  String get stepCornersRight => 'Biały w prawo';
+
+  @override
+  String get stepMiddleWrongSlot => 'Krawędź w złym slocie';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Krawędź bez żółtego może siedzieć w slocie innej krawędzi. Wsuń tam dowolną górną krawędź, by wypchnąć ją na górę, potem ustaw ją i wstaw na swoje miejsce.';
+
+  @override
+  String get stepTwistThree => 'Trzy rogi skręcone';
+
+  @override
+  String get stepTwistAll => 'Wszystkie cztery skręcone';
+
+  @override
+  String get stepF2lWhiteUp => 'Biały do góry';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Róg z białym do góry nie wejdzie od razu. Podnieś slot, obróć górę dwa razy i opuść slot: teraz biały patrzy w bok, a róg i krawędź tworzą parę. Potem wstaw parę.';
+
+  @override
+  String get stepF2lSplit => 'Róg i krawędź osobno';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Jeśli róg i jego krawędź leżą na górze osobno, połącz je przed wstawieniem. Użyj pustego slotu: podnieś go, obróć górę, by zbliżyć oba elementy, i opuść. Gdy leżą obok siebie jako para, wstaw je.';
+
+  @override
+  String get stepF2lStuck => 'Element utknął w slocie';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Róg lub krawędź, które utknęły w slocie albo są w parze z niewłaściwym elementem, trzeba najpierw wyjąć. Podnieś element na górę krótkim ruchem wstawiania, potem złóż parę i wstaw ją jak każdą inną.';
+
+  @override
+  String get stepOllNoneUp => 'Żaden żółty róg u góry';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Żaden róg nie pokazuje żółtego na górze? Obracaj górę, aż przedni lewy róg będzie miał żółty skierowany w lewo, i wykonaj Sune. Policz ponownie i ustaw do następnego Sune: pojedynczy róg z żółtym na górze idzie z przodu po lewej.';
+
+  @override
+  String get stepOllTwoUp => 'Dwa żółte rogi u góry';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Dwa rogi pokazują żółty na górze? Obracaj górę, aż przedni lewy róg będzie miał żółty skierowany do ciebie, i wykonaj Sune. Policz ponownie i powtórz; najwyżej trzy Sune.';
+
+  @override
+  String get stepPllDiagonal => 'Bez świateł';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Brak świateł z każdej strony oznacza, że zamieniają się dwa rogi po przekątnej: zrób Y-perm z dowolnej strony. Potem sprawdź krawędzie: jeśli nie są gotowe, dokończ je U-perm.';
+
+  @override
+  String get stepPllUTwice => 'Krawędzie w złą stronę';
+
+  @override
+  String get stepPllNoEdge => 'Żadna krawędź nie pasuje';
+
+  @override
+  String get stepBigCenterBar => 'Zbuduj środek';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Połącz dwa pasujące elementy środka w pasek, wsuń go na jego ścianę wewnętrzną warstwą, obróć górę i cofnij warstwę. Zbuduj jeden środek, potem przeciwny, a potem cztery dookoła.';
+
+  @override
+  String get stepLastTwoCenters => 'Dwa ostatnie środki';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Gdy zostały tylko dwa środki, zamieniaj między nimi całe paski: podnieś pasek wewnętrzną warstwą, obróć górę o pół obrotu i opuść go z powrotem. Pozostałe cztery środki zostają ułożone.';
+
+  @override
+  String get stepEdgeFlipped => 'Odwrócone skrzydełko';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Czasem pasujące skrzydełko jest odwrócone: jego kolory patrzą w złą stronę i elementy się nie łączą. Najpierw odwróć tę krawędź w miejscu Obracaczem skrzydełek, a potem łącz jak zwykle: warstwa, zamiana, warstwa z powrotem.';
+
+  @override
+  String get stepParityCorners => 'Dwa rogi zamienione';
+
+  @override
+  String get stepParityCornersBody =>
+      'Tylko dwa górne rogi wyglądają na zamienione i nic więcej? To też PLL parity. Trzymaj je z przodu, wykonaj naprawę zamiany krawędzi, obróć górę, by przeszły w prawo, i dokończ T-perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'Krawędź w kolorach $piece siedzi w złym slocie środkowej warstwy. Wsuń tam dowolną górną krawędź, by ją wypchnąć, potem ustaw ją i wstaw między $a i $b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Żaden żółty róg nie patrzy w górę. Obróć górę tak, by przedni lewy róg pokazywał żółty po lewej, z kolorem $front przodem do siebie, i wykonaj Sune.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Dwa żółte rogi patrzą w górę. Obróć górę tak, by przedni lewy róg pokazywał żółty w twoją stronę, z kolorem $front przodem do siebie, i wykonaj Sune.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Trzy krawędzie obróciły się w złą stronę. Trzymaj gotową stronę z tyłu i wykonaj U-perm jeszcze raz.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'Skrzydełko w kolorach $piece jest odwrócone i jeszcze się nie połączy. Odwróć krawędź w miejscu Obracaczem skrzydełek, potem połącz: warstwa, zamiana, warstwa z powrotem.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Zamaskowane PLL parity: tylko dwa rogi wyglądają na zamienione. Trzymaj je z przodu, wykonaj naprawę zamiany krawędzi i dokończ obrotem góry oraz T-perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'Krawędź w kolorach $piece jest w złym slocie. Wsuń tam dowolną górną krawędź, by ją wypchnąć.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Obracacz skrzydełek';
 }

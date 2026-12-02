@@ -47,6 +47,7 @@ String cueText(
     WalkCue.middleRight => l10n.cueMiddleRight(piece, a, b),
     WalkCue.middleLeft => l10n.cueMiddleLeft(piece, a, b),
     WalkCue.middleFlipped => l10n.cueMiddleFlipped(piece, a, b),
+    WalkCue.middleWrongSlot => l10n.cueMiddleWrongSlot(piece, a, b),
     WalkCue.yellowLine => l10n.cueYellowLine(front),
     WalkCue.yellowL => l10n.cueYellowL(front),
     WalkCue.yellowDot => l10n.cueYellowDot(front),
@@ -65,8 +66,11 @@ String cueText(
     WalkCue.f2lStuck => l10n.cueF2lStuck(piece),
     WalkCue.ollSune => l10n.cueOllSune(front),
     WalkCue.ollSuneAgain => l10n.cueOllSuneAgain(front),
+    WalkCue.ollNoneUp => l10n.cueOllNoneUp(front),
+    WalkCue.ollTwoUp => l10n.cueOllTwoUp(front),
     WalkCue.pllCorners => l10n.cuePllCorners(front),
     WalkCue.pllEdges => l10n.cuePllEdges(colors(beat.backEdge)),
+    WalkCue.pllEdgesAgain => l10n.cuePllEdgesAgain,
     WalkCue.pllNoEdge => l10n.cuePllNoEdge,
     WalkCue.twoSwapAdjacent => l10n.cueTwoSwapAdjacent(front),
     WalkCue.twoSwapDiagonal => l10n.cueTwoSwapDiagonal(front),
@@ -74,8 +78,10 @@ String cueText(
     WalkCue.centerBar => l10n.cueCenterBar(pieceColor),
     WalkCue.edgePair => l10n.cueEdgePair(piece),
     WalkCue.edgeLast => l10n.cueEdgeLast(piece),
+    WalkCue.edgeFlipped => l10n.cueEdgeFlipped(piece),
     WalkCue.parityOll => l10n.cueParityOll(front),
     WalkCue.parityPll => l10n.cueParityPll,
+    WalkCue.parityCorners => l10n.cueParityCorners,
     WalkCue.parityFive => l10n.cueParityFive(front),
     WalkCue.parityInnerWing => l10n.cueParityInnerWing(front),
   };
@@ -105,6 +111,7 @@ String chunkTitle(AppLocalizations l10n, MoveChunk chunk) {
     ChunkKind.centerBar => l10n.chunkCenterBar,
     ChunkKind.edgePair => l10n.chunkEdgePair,
     ChunkKind.edgeLast => l10n.chunkEdgeLast,
+    ChunkKind.edgeFlip => l10n.chunkEdgeFlip,
     ChunkKind.ollParity => l10n.chunkParity,
     ChunkKind.pllParity => l10n.chunkPllParity,
     ChunkKind.move => '',
@@ -179,15 +186,22 @@ String chunkCaption(
         ChunkKind.rightTrigger => l10n.capCornerRepeat,
         _ => cue,
       };
-    case WalkCue.middleRight || WalkCue.middleLeft || WalkCue.middleFlipped
+    case WalkCue.middleRight ||
+            WalkCue.middleLeft ||
+            WalkCue.middleFlipped ||
+            WalkCue.middleWrongSlot
         when hasPiece:
       // A stuck edge: the first insertion only pushes it out to the top.
       final popping =
-          beat.cue == WalkCue.middleFlipped &&
+          (beat.cue == WalkCue.middleFlipped ||
+              beat.cue == WalkCue.middleWrongSlot) &&
           chunks.skip(index).any((c) => c.kind == ChunkKind.topTurn);
       return switch (kind) {
         ChunkKind.topTurn when popping || !first => l10n.capMiddleAgain(piece),
         ChunkKind.topTurn => l10n.capMiddleLineUp(piece, a),
+        ChunkKind.edgeRight || ChunkKind.edgeLeft
+            when popping && beat.cue == WalkCue.middleWrongSlot =>
+          l10n.capMiddlePopWrong(piece),
         ChunkKind.edgeRight ||
         ChunkKind.edgeLeft when popping => l10n.capMiddlePopOut(piece),
         ChunkKind.edgeRight ||

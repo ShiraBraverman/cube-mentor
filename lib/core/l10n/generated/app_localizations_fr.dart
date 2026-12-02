@@ -3986,4 +3986,132 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'Votre côté blanc est fini ! Retournez le cube : blanc en bas, jaune en haut. Comptez maintenant les coins avec le jaune vers le haut : aucun, un ou deux. Ensuite vient un mouvement amusant qui les rend tous jaunes.';
+
+  @override
+  String get stepCornersRight => 'Blanc vers la droite';
+
+  @override
+  String get stepMiddleWrongSlot => 'Arête au mauvais emplacement';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Une arête sans jaune peut se loger à la place d\'une autre. Envoyez n\'importe quelle arête du haut dans cet emplacement pour la faire remonter, puis alignez-la et insérez-la à sa place.';
+
+  @override
+  String get stepTwistThree => 'Trois coins tournés';
+
+  @override
+  String get stepTwistAll => 'Les quatre tournés';
+
+  @override
+  String get stepF2lWhiteUp => 'Blanc vers le haut';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Un coin avec le blanc vers le haut ne peut pas encore entrer. Levez l\'emplacement, tournez le dessus deux fois et redescendez : le blanc est maintenant sur le côté et le coin et l\'arête forment une paire. Insérez ensuite la paire.';
+
+  @override
+  String get stepF2lSplit => 'Coin et arête séparés';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Si le coin et son arête sont séparés en haut, réunissez-les avant de les insérer. Servez-vous de l\'emplacement vide : levez-le, tournez le dessus pour rapprocher les deux pièces et redescendez. Une fois côte à côte en paire, insérez-les.';
+
+  @override
+  String get stepF2lStuck => 'Pièce coincée dans un emplacement';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Un coin ou une arête coincé dans un emplacement, ou associé à la mauvaise pièce, doit d\'abord sortir. Remontez-le avec un court mouvement d\'insertion, puis formez la paire et insérez-la comme les autres.';
+
+  @override
+  String get stepOllNoneUp => 'Aucun coin jaune en haut';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Aucun coin ne montre du jaune en haut ? Tournez le dessus jusqu\'à ce que le coin avant gauche ait son jaune vers la gauche, puis faites le Sune. Recomptez et placez-vous pour le Sune suivant : un seul coin jaune en haut va à l\'avant gauche.';
+
+  @override
+  String get stepOllTwoUp => 'Deux coins jaunes en haut';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Deux coins montrent du jaune en haut ? Tournez le dessus jusqu\'à ce que le coin avant gauche ait son jaune vers vous, puis faites le Sune. Recomptez et recommencez ; trois Sunes au plus.';
+
+  @override
+  String get stepPllDiagonal => 'Pas de phares';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Aucun phare nulle part : deux coins en diagonale doivent s\'échanger. Faites la Y-perm de n\'importe quel côté. Regardez ensuite les arêtes : si elles ne sont pas finies, terminez avec la U-perm.';
+
+  @override
+  String get stepPllUTwice => 'Arêtes dans le mauvais sens';
+
+  @override
+  String get stepPllNoEdge => 'Aucune arête ne correspond';
+
+  @override
+  String get stepBigCenterBar => 'Construire un centre';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Associez deux pièces centrales assorties en une barre, faites-la glisser sur sa face avec une tranche intérieure, tournez le dessus et revenez. Faites un centre, puis l\'opposé, puis les quatre autour.';
+
+  @override
+  String get stepLastTwoCenters => 'Les deux derniers centres';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Quand il ne reste que deux centres, échangez des barres entières entre eux : montez une barre avec une tranche intérieure, faites un demi-tour du dessus et redescendez-la. Les quatre autres centres restent finis.';
+
+  @override
+  String get stepEdgeFlipped => 'Aile retournée';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Parfois l\'aile assortie est retournée : ses couleurs sont du mauvais côté et les deux ne s\'assemblent pas. Retournez d\'abord cette arête sur place avec le Retourne-ailes, puis appariez comme d\'habitude : tranche, échange, tranche retour.';
+
+  @override
+  String get stepParityCorners => 'Deux coins échangés';
+
+  @override
+  String get stepParityCornersBody =>
+      'Seuls deux coins du haut semblent échangés, rien d\'autre ? C\'est aussi la parité PLL. Placez-les devant, faites le correctif d\'échange d\'arêtes, tournez le dessus pour qu\'ils passent à droite, puis terminez avec la T-perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'L\'arête $piece est au mauvais emplacement de la couronne du milieu. Envoyez n\'importe quelle arête du haut dans cet emplacement pour la faire sortir, puis alignez-la et insérez-la entre $a et $b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Aucun coin jaune vers le haut. Tournez le dessus pour que le coin avant gauche montre son jaune à gauche, $front face à vous, et faites le Sune.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Deux coins jaunes vers le haut. Tournez le dessus pour que le coin avant gauche montre son jaune vers vous, $front face à vous, et faites le Sune.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Les trois arêtes ont tourné dans le mauvais sens. Gardez le côté fini derrière et refaites la U-perm une fois.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'L\'aile $piece est retournée et ne peut pas encore s\'apparier. Retournez l\'arête sur place avec le Retourne-ailes, puis appariez : tranche, échange, tranche retour.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Parité PLL déguisée : seuls deux coins semblent échangés. Gardez-les devant, faites le correctif d\'échange d\'arêtes, puis terminez par un tour du dessus et la T-perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'L\'arête $piece est au mauvais emplacement. Envoyez-y n\'importe quelle arête du haut pour la pousser dehors.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Retourne-ailes';
 }

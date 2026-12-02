@@ -3976,6 +3976,134 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'O teu lado branco está feito! Vira o cubo: branco em baixo, amarelo em cima. Agora conta os cantos com o amarelo para cima: nenhum, um ou dois. A seguir vem um movimento divertido que os põe todos amarelos.';
+
+  @override
+  String get stepCornersRight => 'Branco virado para a direita';
+
+  @override
+  String get stepMiddleWrongSlot => 'Aresta no lugar errado';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Uma aresta sem amarelo pode estar no lugar de outra. Meta lá qualquer aresta de cima para a empurrar para cima; depois alinhe-a e encaixe-a onde pertence.';
+
+  @override
+  String get stepTwistThree => 'Três cantos rodados';
+
+  @override
+  String get stepTwistAll => 'Os quatro rodados';
+
+  @override
+  String get stepF2lWhiteUp => 'Branco virado para cima';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Um canto com o branco virado para cima ainda não pode entrar. Levante o lugar, rode o topo duas vezes e volte a baixar: agora o branco fica de lado e o canto e a aresta formam um par. Depois encaixe o par.';
+
+  @override
+  String get stepF2lSplit => 'Canto e aresta separados';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Se o canto e a sua aresta estão separados em cima, junte-os antes de os encaixar. Use o lugar vazio: levante-o, rode o topo para aproximar as duas peças e volte a baixar. Quando estiverem lado a lado como par, encaixe-os.';
+
+  @override
+  String get stepF2lStuck => 'Peça presa num lugar';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Um canto ou aresta preso num lugar, ou junto à peça errada, tem de sair primeiro. Leve-o para cima com um encaixe curto; depois forme o par e encaixe-o como qualquer outro.';
+
+  @override
+  String get stepOllNoneUp => 'Nenhum canto amarelo em cima';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Nenhum canto mostra amarelo em cima? Rode o topo até o canto da frente à esquerda ter o amarelo virado para a esquerda e faça o Sune. Conte outra vez e prepare o próximo Sune: um único canto com amarelo em cima vai para a frente à esquerda.';
+
+  @override
+  String get stepOllTwoUp => 'Dois cantos amarelos em cima';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Dois cantos mostram amarelo em cima? Rode o topo até o canto da frente à esquerda ter o amarelo virado para si e faça o Sune. Conte outra vez e repita; três Sunes no máximo.';
+
+  @override
+  String get stepPllDiagonal => 'Sem faróis';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Sem faróis em lado nenhum, dois cantos em diagonal têm de trocar: faça a Y-perm de qualquer lado. Depois veja as arestas: se ainda não estiverem, acabe-as com a U-perm.';
+
+  @override
+  String get stepPllUTwice => 'Arestas ao contrário';
+
+  @override
+  String get stepPllNoEdge => 'Nenhuma aresta coincide';
+
+  @override
+  String get stepBigCenterBar => 'Construa um centro';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Junte duas peças de centro iguais numa barra, meta-a na sua face com uma camada interior, rode o topo e desfaça a camada. Faça um centro, depois o oposto e a seguir os quatro à volta.';
+
+  @override
+  String get stepLastTwoCenters => 'Os dois últimos centros';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Quando só faltam dois centros, troque barras inteiras entre eles: suba uma barra com uma camada interior, rode o topo meia volta e volte a descê-la. Os outros quatro centros ficam acabados.';
+
+  @override
+  String get stepEdgeFlipped => 'Asa virada';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Às vezes a asa que combina está virada: as cores ficam do lado errado e as duas não se juntam. Primeiro vire essa aresta no lugar com o Virador de asas e depois junte como sempre: camada, troca, camada de volta.';
+
+  @override
+  String get stepParityCorners => 'Dois cantos trocados';
+
+  @override
+  String get stepParityCornersBody =>
+      'Só dois cantos de cima parecem trocados e mais nada? Também é paridade de PLL. Ponha-os à frente, faça a correção da troca de arestas, rode o topo para passarem para a direita e acabe com a T-perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'A aresta $piece está no lugar errado da camada do meio. Meta lá qualquer aresta de cima para a empurrar para fora; depois alinhe-a e encaixe-a entre $a e $b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Nenhum canto amarelo está virado para cima. Rode o topo para o canto da frente à esquerda mostrar o amarelo à esquerda, com o $front virado para si, e faça o Sune.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Dois cantos amarelos estão virados para cima. Rode o topo para o canto da frente à esquerda mostrar o amarelo para si, com o $front virado para si, e faça o Sune.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'As três arestas rodaram ao contrário. Mantenha o lado acabado atrás e faça a U-perm mais uma vez.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'A asa $piece está virada e ainda não pode emparelhar. Vire a aresta no lugar com o Virador de asas e depois junte: camada, troca, camada de volta.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Paridade de PLL disfarçada: só dois cantos parecem trocados. Mantenha-os à frente, faça a correção da troca de arestas e acabe com uma volta do topo e a T-perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'A aresta $piece está no lugar errado. Meta lá qualquer aresta de cima para a empurrar para fora.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Virador de asas';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -7944,4 +8072,132 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get stepTwoFlipBody =>
       'Seu lado branco está pronto! Vire o cubo: branco embaixo, amarelo em cima. Agora conte as quinas com o amarelo para cima: nenhuma, uma ou duas. Depois vem um movimento divertido que deixa todas amarelas.';
+
+  @override
+  String get stepCornersRight => 'Branco virado para a direita';
+
+  @override
+  String get stepMiddleWrongSlot => 'Meio no lugar errado';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Um meio sem amarelo pode estar no lugar de outro. Coloque qualquer meio de cima ali para empurrá-lo para cima; depois alinhe-o e encaixe-o onde ele vai.';
+
+  @override
+  String get stepTwistThree => 'Três quinas giradas';
+
+  @override
+  String get stepTwistAll => 'As quatro giradas';
+
+  @override
+  String get stepF2lWhiteUp => 'Branco virado para cima';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Uma quina com o branco virado para cima ainda não pode entrar. Levante o espaço, gire o topo duas vezes e abaixe de volta: agora o branco fica de lado e a quina e o meio formam um par. Depois encaixe o par.';
+
+  @override
+  String get stepF2lSplit => 'Quina e meio separados';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Se a quina e o meio dela estão separados em cima, junte os dois antes de encaixar. Use o espaço vazio: levante-o, gire o topo para aproximar as duas peças e abaixe de volta. Quando estiverem lado a lado como par, encaixe.';
+
+  @override
+  String get stepF2lStuck => 'Peça presa num espaço';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Uma quina ou meio preso num espaço, ou junto da peça errada, precisa sair primeiro. Leve-o para cima com um encaixe curto; depois forme o par e encaixe como qualquer outro.';
+
+  @override
+  String get stepOllNoneUp => 'Nenhuma quina amarela em cima';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Nenhuma quina mostra amarelo em cima? Gire o topo até a quina da frente à esquerda ficar com o amarelo virado para a esquerda e faça o Sune. Conte de novo e prepare o próximo Sune: uma única quina com amarelo em cima vai para a frente à esquerda.';
+
+  @override
+  String get stepOllTwoUp => 'Duas quinas amarelas em cima';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Duas quinas mostram amarelo em cima? Gire o topo até a quina da frente à esquerda ficar com o amarelo virado para você e faça o Sune. Conte de novo e repita; três Sunes no máximo.';
+
+  @override
+  String get stepPllDiagonal => 'Sem faróis';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Sem faróis em nenhum lado, duas quinas na diagonal precisam trocar: faça a Y-perm de qualquer lado. Depois olhe os meios: se ainda não estiverem certos, termine com a U-perm.';
+
+  @override
+  String get stepPllUTwice => 'Meios ao contrário';
+
+  @override
+  String get stepPllNoEdge => 'Nenhum meio combina';
+
+  @override
+  String get stepBigCenterBar => 'Monte um centro';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Junte duas peças de centro iguais numa barra, leve-a para a face dela com uma camada interna, gire o topo e desfaça a camada. Faça um centro, depois o oposto e então os quatro em volta.';
+
+  @override
+  String get stepLastTwoCenters => 'Os dois últimos centros';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Quando só sobram dois centros, troque barras inteiras entre eles: suba uma barra com uma camada interna, gire o topo meia volta e desça de volta. Os outros quatro centros continuam prontos.';
+
+  @override
+  String get stepEdgeFlipped => 'Wing invertida';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Às vezes a wing que combina está invertida: as cores ficam do lado errado e as duas não se juntam. Primeiro inverta esse meio no lugar com o Virador de wings e depois junte como sempre: camada, troca, camada de volta.';
+
+  @override
+  String get stepParityCorners => 'Duas quinas trocadas';
+
+  @override
+  String get stepParityCornersBody =>
+      'Só duas quinas de cima parecem trocadas e mais nada? Também é paridade de PLL. Deixe-as na frente, faça a correção da troca de meios, gire o topo para elas irem para a direita e termine com a T-perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'O meio $piece está no lugar errado da camada do meio. Coloque qualquer meio de cima ali para empurrá-lo para fora; depois alinhe-o e encaixe-o entre $a e $b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Nenhuma quina amarela está virada para cima. Gire o topo para a quina da frente à esquerda mostrar o amarelo à esquerda, com o $front virado para você, e faça o Sune.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Duas quinas amarelas estão viradas para cima. Gire o topo para a quina da frente à esquerda mostrar o amarelo para você, com o $front virado para você, e faça o Sune.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Os três meios giraram ao contrário. Mantenha o lado pronto atrás e faça a U-perm mais uma vez.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'A wing $piece está invertida e ainda não pode parear. Inverta o meio no lugar com o Virador de wings e depois junte: camada, troca, camada de volta.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Paridade de PLL disfarçada: só duas quinas parecem trocadas. Deixe-as na frente, faça a correção da troca de meios e termine com um giro do topo e a T-perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'O meio $piece está no lugar errado. Coloque qualquer meio de cima ali para empurrá-lo para fora.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Virador de wings';
 }

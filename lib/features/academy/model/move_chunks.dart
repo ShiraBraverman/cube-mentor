@@ -41,6 +41,9 @@ enum ChunkKind {
   edgePair,
   edgeLast,
 
+  /// R U R' F R' F' R: flips one edge in place (big-cube pairing).
+  edgeFlip,
+
   /// Fixes one flipped edge (OLL parity, also the 5x5 edge parity).
   ollParity,
 
@@ -116,6 +119,7 @@ final List<(ChunkKind, List<String>)> _named = [
   (ChunkKind.uPerm, _tokens(kUPerm)),
   (ChunkKind.edgePair, _tokens(kEdgePair)),
   (ChunkKind.edgePair, _tokens(kSixEdgePair)),
+  (ChunkKind.edgeFlip, _tokens(kEdgeFlip)),
   (ChunkKind.centerCycle, _tokens(kCenterCycle)),
   (ChunkKind.centerCycle, _tokens(kSixCenterCycle)),
   (ChunkKind.edgeSwap, _tokens(kEdgeSwap)),

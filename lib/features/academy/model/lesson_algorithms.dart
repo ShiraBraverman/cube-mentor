@@ -23,6 +23,7 @@ const Set<ChunkKind> kAlgorithmKinds = {
   ChunkKind.centerBar,
   ChunkKind.edgePair,
   ChunkKind.edgeLast,
+  ChunkKind.edgeFlip,
   ChunkKind.ollParity,
   ChunkKind.pllParity,
 };

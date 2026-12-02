@@ -3741,4 +3741,132 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       '白い面ができたね！キューブをひっくり返して、白を下、黄色を上にします。黄色が上を向いているコーナーを数えよう：0個、1個、2個のどれかです。次は、ぜんぶ黄色にする楽しい手順を覚えます。';
+
+  @override
+  String get stepCornersRight => '白が右を向いている';
+
+  @override
+  String get stepMiddleWrongSlot => '違うスロットのエッジ';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      '黄色のないエッジが別のエッジのスロットに入っていることがあります。そこに上のエッジをどれか入れて上に押し出し、そろえて正しい場所に入れます。';
+
+  @override
+  String get stepTwistThree => '3つのコーナーがねじれている';
+
+  @override
+  String get stepTwistAll => '4つともねじれている';
+
+  @override
+  String get stepF2lWhiteUp => '白が上を向いている';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      '白が上を向いたコーナーはまだ入れられません。スロットを上げ、上を2回回してスロットを戻すと、白が横を向いてコーナーとエッジがペアになります。それからペアを入れます。';
+
+  @override
+  String get stepF2lSplit => 'コーナーとエッジが離れている';
+
+  @override
+  String get stepF2lSplitBody =>
+      'コーナーとそのエッジが上で離れていたら、入れる前にくっつけます。空いたスロットを使います。上げて、上を回して2つを近づけ、戻します。ペアとして並んだら入れます。';
+
+  @override
+  String get stepF2lStuck => 'スロットにはまったピース';
+
+  @override
+  String get stepF2lStuckBody =>
+      'スロットにはまったり、違うピースとペアになっているコーナーやエッジは、まず出します。短い入れる手で上に出し、ペアにしてほかのペアと同じように入れます。';
+
+  @override
+  String get stepOllNoneUp => '上が黄色のコーナーなし';
+
+  @override
+  String get stepOllNoneUpBody =>
+      '上が黄色のコーナーがない？左手前のコーナーの黄色が左を向くまで上を回してSuneをします。もう一度数えて次のSuneに備えます。上が黄色のコーナーが1つなら左手前に置きます。';
+
+  @override
+  String get stepOllTwoUp => '上が黄色のコーナー2つ';
+
+  @override
+  String get stepOllTwoUpBody =>
+      '上が黄色のコーナーが2つ？左手前のコーナーの黄色が手前を向くまで上を回してSuneをします。もう一度数えてくり返します。Suneは多くて3回です。';
+
+  @override
+  String get stepPllDiagonal => 'ヘッドライトなし';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'どの側面にもヘッドライトがなければ、対角の2つのコーナーを入れ替えます。どこからでもY-permをします。それからエッジを見て、まだならU-permで仕上げます。';
+
+  @override
+  String get stepPllUTwice => 'エッジが逆回り';
+
+  @override
+  String get stepPllNoEdge => 'そろったエッジなし';
+
+  @override
+  String get stepBigCenterBar => 'センターを作る';
+
+  @override
+  String get stepBigCenterBarBody =>
+      '同じ色のセンターピースを2つ並べてバーにし、内側の層でその面に入れ、上を回して層を戻します。センターを1つ作り、次に反対側、最後にまわりの4つを作ります。';
+
+  @override
+  String get stepLastTwoCenters => '最後の2つのセンター';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'センターが2つだけ残ったら、その間でバーごと入れ替えます。内側の層でバーを上げ、上を半回転して戻します。ほかの4つのセンターはそのままです。';
+
+  @override
+  String get stepEdgeFlipped => '反転したウイング';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      '合うウイングが反転していて、色が逆向きでくっつかないことがあります。まずウイングフリッパーでそのエッジをその場で反転させ、いつも通りペアにします。層、入れ替え、層を戻す。';
+
+  @override
+  String get stepParityCorners => '2つのコーナーが入れ替わっている';
+
+  @override
+  String get stepParityCornersBody =>
+      '上のコーナーが2つだけ入れ替わって見え、ほかは何もない？それもPLLパリティです。2つを手前に置き、エッジ入れ替え直しをして、上を回して右側に移し、T-permで仕上げます。';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return '$pieceのエッジが中段の違うスロットに入っています。そこに上のエッジをどれか入れて押し出し、そろえて$aと$bの間に入れます。';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return '上を向いた黄色のコーナーがありません。左手前のコーナーの黄色が左に見えるように上を回し、$frontを手前にしてSuneを回します。';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return '黄色のコーナーが2つ上を向いています。左手前のコーナーの黄色が手前に見えるように上を回し、$frontを手前にしてSuneを回します。';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      '3つのエッジが逆向きに回りました。完成した面を奥にしたまま、もう一度U-permをします。';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return '$pieceのウイングが反転していて、まだペアにできません。ウイングフリッパーでエッジをその場で反転させ、ペアにします。層、入れ替え、層を戻す。';
+  }
+
+  @override
+  String get cueParityCorners =>
+      '隠れたPLLパリティ：コーナーが2つだけ入れ替わって見えます。手前に置いてエッジ入れ替え直しをし、上を回してT-permで仕上げます。';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return '$pieceのエッジが違うスロットにあります。上のエッジをどれか入れて押し出します。';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'ウイングフリッパー';
 }

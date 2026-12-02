@@ -3916,4 +3916,132 @@ class AppLocalizationsTt extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'Ак ягыгыз әзер! Кубны әйләндерегез: ак аста, сары өстә. Хәзер сарысы өскә караган почмакларны санагыз: берсе дә юк, бер яки ике. Алга таба — барысын да сары итә торган бер күңелле хәрәкәт.';
+
+  @override
+  String get stepCornersRight => 'Ак уңга карый';
+
+  @override
+  String get stepMiddleWrongSlot => 'Ялгыш урындагы кыр';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Сарысыз кыр башка кырның урынында утырырга мөмкин. Аны өскә этәрү өчен анда өстән теләсә нинди кырны кертегез, аннары тигезләп, үз урынына куегыз.';
+
+  @override
+  String get stepTwistThree => 'Өч почмак борылган';
+
+  @override
+  String get stepTwistAll => 'Дүртесе дә борылган';
+
+  @override
+  String get stepF2lWhiteUp => 'Ак өскә карый';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Агы өскә караган почмакны әле кертеп булмый. Урынны күтәрегез, өсне ике тапкыр борыгыз һәм урынны кире төшерегез: хәзер ак янга карый, почмак белән кыр пар булды. Аннары парны кертегез.';
+
+  @override
+  String get stepF2lSplit => 'Почмак белән кыр аерым';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Почмак һәм аның кыры өстә аерым торса, кертер алдыннан аларны кушыгыз. Буш урынны кулланыгыз: күтәрегез, ике кисәкне якынайту өчен өсне борыгыз һәм төшерегез. Пар булып янәшә торгач, кертегез.';
+
+  @override
+  String get stepF2lStuck => 'Урында кысылган кисәк';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Урында кысылып калган яки ялгыш кисәк белән парлашкан почмак яки кыр башта чыгарга тиеш. Кыска кертү хәрәкәте белән аны өскә чыгарыгыз, аннары парлап, башка парлар кебек кертегез.';
+
+  @override
+  String get stepOllNoneUp => 'Өстә сары почмак юк';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Бер почмак та өстә сары күрсәтми? Алгы сул почмакның сарысы сулга караганчы өсне борыгыз, аннары Sune эшләгез. Яңадан санагыз һәм киләсе Sune өчен тотыгыз: өсте сары бердәнбер почмак алгы сулга куела.';
+
+  @override
+  String get stepOllTwoUp => 'Өстә ике сары почмак';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Ике почмак өстә сары күрсәтә? Алгы сул почмакның сарысы сезгә караганчы өсне борыгыз, аннары Sune эшләгез. Яңадан санагыз һәм кабатлагыз; иң күбе өч Sune.';
+
+  @override
+  String get stepPllDiagonal => 'Фаралар юк';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Бер якта да фаралар булмаса, ике диагональ почмак алышынырга тиеш: теләсә кайсы яктан Y-perm эшләгез. Аннары кырларны карагыз: әле әзер булмаса, U-perm белән тәмамлагыз.';
+
+  @override
+  String get stepPllUTwice => 'Кырлар кире якка';
+
+  @override
+  String get stepPllNoEdge => 'Бер кыр да туры килми';
+
+  @override
+  String get stepBigCenterBar => 'Үзәк җыегыз';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Ике бертөсле үзәк кисәген таякчыкка кушыгыз, эчке катлам белән аны үз ягына шуышырыгыз, өсне борып, катламны кире кайтарыгыз. Бер үзәк, аннары каршыдагысы, аннары тирәдәге дүртесе.';
+
+  @override
+  String get stepLastTwoCenters => 'Соңгы ике үзәк';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Ике үзәк кенә калганда, алар арасында бөтен таякчыкларны алыштырыгыз: эчке катлам белән таякчыкны күтәрегез, өсне ярты әйләнешкә борыгыз һәм кире төшерегез. Калган дүрт үзәк әзер килеш кала.';
+
+  @override
+  String get stepEdgeFlipped => 'Әйләнгән канат';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Кайвакыт туры килгән канат әйләнгән була: төсләре ялгыш якка карый һәм алар кушылмый. Башта ул кырны Канат әйләндергеч белән урынында әйләндерегез, аннары гадәттәгечә парлагыз: катлам, алмаштыру, катлам кире.';
+
+  @override
+  String get stepParityCorners => 'Ике почмак алышынган';
+
+  @override
+  String get stepParityCornersBody =>
+      'Өстәге ике почмак кына алышынган кебек, башка берни дә юк? Бу да PLL паритеты. Аларны алда тотыгыз, кыр алмашын төзәтүне эшләгез, уңга күчсеннәр өчен өсне борыгыз һәм T-perm белән тәмамлагыз.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return '$piece кыры урта катламның ялгыш урынында. Аны этеп чыгару өчен анда өстән теләсә нинди кырны кертегез, аннары тигезләп, $a белән $b арасына куегыз.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Өскә караган сары почмак юк. Алгы сул почмакның сарысы сулда күренсен өчен өсне борыгыз, $front сезгә карап торганда, Sune эшләгез.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Ике сары почмак өскә карый. Алгы сул почмакның сарысы сезгә карасын өчен өсне борыгыз, $front сезгә карап торганда, Sune эшләгез.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Өч кыр кире якка әйләнде. Әзер якны артта калдырып, U-perm ны тагын бер тапкыр эшләгез.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return '$piece канаты әйләнгән һәм әле парлашмый. Кырны Канат әйләндергеч белән урынында әйләндерегез, аннары парлагыз: катлам, алмаштыру, катлам кире.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Яшерен PLL паритеты: ике почмак кына алышынган кебек. Аларны алда тотыгыз, кыр алмашын төзәтүне эшләгез, аннары өсне борып, T-perm белән тәмамлагыз.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return '$piece кыры ялгыш урында. Аны этеп чыгару өчен анда өстән теләсә нинди кырны кертегез.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Канат әйләндергеч';
 }

@@ -6471,6 +6471,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your white side is done! Turn the cube over: white on the bottom, yellow on top. Now count the corners with yellow facing up: none, one or two. Next comes one fun move that turns them all yellow.'**
   String get stepTwoFlipBody;
+
+  /// Academy case title: a white corner above its slot with white facing right (one trigger).
+  ///
+  /// In en, this message translates to:
+  /// **'White facing right'**
+  String get stepCornersRight;
+
+  /// Academy case title: a middle-layer edge sitting in another edge's slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge in the wrong slot'**
+  String get stepMiddleWrongSlot;
+
+  /// Explanation of the middle-layer edge stuck in the wrong slot.
+  ///
+  /// In en, this message translates to:
+  /// **'An edge with no yellow can sit in another edge\'s slot. Send any top edge into that slot to push it out to the top, then line it up and insert it where it belongs.'**
+  String get stepMiddleWrongSlotBody;
+
+  /// Academy case title: three yellow corners need twisting.
+  ///
+  /// In en, this message translates to:
+  /// **'Three corners twisted'**
+  String get stepTwistThree;
+
+  /// Academy case title: all four yellow corners need twisting.
+  ///
+  /// In en, this message translates to:
+  /// **'All four twisted'**
+  String get stepTwistAll;
+
+  /// F2L case title: the corner shows white on top.
+  ///
+  /// In en, this message translates to:
+  /// **'White facing up'**
+  String get stepF2lWhiteUp;
+
+  /// Explanation of the F2L case with white facing up.
+  ///
+  /// In en, this message translates to:
+  /// **'A corner with white facing up can\'t go in yet. Lift the slot, turn the top twice and put the slot back: now white faces sideways and the corner and edge make a pair. Then insert the pair.'**
+  String get stepF2lWhiteUpBody;
+
+  /// F2L case title: corner and edge are apart in the top layer.
+  ///
+  /// In en, this message translates to:
+  /// **'Corner and edge apart'**
+  String get stepF2lSplit;
+
+  /// Explanation of the F2L case where corner and edge are apart.
+  ///
+  /// In en, this message translates to:
+  /// **'If the corner and its edge sit apart on top, join them before they go in. Use the empty slot: lift it, turn the top to bring the two pieces together and put it back. Once they sit side by side as a pair, insert them.'**
+  String get stepF2lSplitBody;
+
+  /// F2L case title: a corner or edge is stuck in a slot.
+  ///
+  /// In en, this message translates to:
+  /// **'Piece stuck in a slot'**
+  String get stepF2lStuck;
+
+  /// Explanation of the F2L case with a piece stuck in a slot.
+  ///
+  /// In en, this message translates to:
+  /// **'A corner or edge stuck in a slot, or paired with the wrong piece, has to come out first. Lift it to the top with a short insert move, then pair it and insert it like any other pair.'**
+  String get stepF2lStuckBody;
+
+  /// OLL case title: no top corner shows yellow on top.
+  ///
+  /// In en, this message translates to:
+  /// **'No yellow corner up'**
+  String get stepOllNoneUp;
+
+  /// How to hold the cube before Sune when no corner shows yellow on top.
+  ///
+  /// In en, this message translates to:
+  /// **'No corner shows yellow on top? Turn the top until the front-left corner has its yellow facing left, then do Sune. Count again and hold for the next Sune: a single yellow-up corner goes at the front left.'**
+  String get stepOllNoneUpBody;
+
+  /// OLL case title: two top corners show yellow on top.
+  ///
+  /// In en, this message translates to:
+  /// **'Two yellow corners up'**
+  String get stepOllTwoUp;
+
+  /// How to hold the cube before Sune when two corners show yellow on top.
+  ///
+  /// In en, this message translates to:
+  /// **'Two corners show yellow on top? Turn the top until the front-left corner has its yellow facing you, then do Sune. Count again and repeat; three Sunes at most.'**
+  String get stepOllTwoUpBody;
+
+  /// PLL case title: no headlights, two diagonal corners swap.
+  ///
+  /// In en, this message translates to:
+  /// **'No headlights'**
+  String get stepPllDiagonal;
+
+  /// Explanation of the diagonal corner swap (Y-perm) on the 3x3.
+  ///
+  /// In en, this message translates to:
+  /// **'No headlights on any side means two diagonal corners must swap: do the Y-perm from any side. Then check the edges: if they are not done yet, finish them with the U-perm.'**
+  String get stepPllDiagonalBody;
+
+  /// PLL case title: the U-perm cycled the edges the wrong way.
+  ///
+  /// In en, this message translates to:
+  /// **'Edges the wrong way'**
+  String get stepPllUTwice;
+
+  /// PLL case title: no top edge matches its center.
+  ///
+  /// In en, this message translates to:
+  /// **'No edge matches'**
+  String get stepPllNoEdge;
+
+  /// 4x4 centers case title: building a center from bars.
+  ///
+  /// In en, this message translates to:
+  /// **'Build a center'**
+  String get stepBigCenterBar;
+
+  /// Explanation of building 4x4 centers: first, opposite, then the four around.
+  ///
+  /// In en, this message translates to:
+  /// **'Join two matching center pieces into a bar, slide it onto its face with an inner slice, turn the top and slide back. Build one center, then the opposite one, then the four around the middle.'**
+  String get stepBigCenterBarBody;
+
+  /// Big-cube centers case title: the last two centers.
+  ///
+  /// In en, this message translates to:
+  /// **'The last two centers'**
+  String get stepLastTwoCenters;
+
+  /// Explanation of swapping bars between the last two centers (plain words, no notation).
+  ///
+  /// In en, this message translates to:
+  /// **'When only two centers are left, swap whole bars between them: slide a bar up with an inner slice, turn the top halfway round and slide it back. The other four centers stay finished.'**
+  String get stepLastTwoCentersBody;
+
+  /// Big-cube edge pairing case title: the matching wing is flipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Flipped wing'**
+  String get stepEdgeFlipped;
+
+  /// Explanation of flipping an edge before pairing (plain words, no notation).
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes the matching wing sits flipped, so its colors face the wrong way and the two can\'t join. Flip that edge in place first with the Wing Flipper, then pair as usual: slice, swap in, slice back.'**
+  String get stepEdgeFlippedBody;
+
+  /// Big-cube parity case title: only two corners look swapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Two corners swapped'**
+  String get stepParityCorners;
+
+  /// Explanation of PLL parity showing as two swapped corners (plain words, no notation).
+  ///
+  /// In en, this message translates to:
+  /// **'Only two top corners look swapped and nothing else? That\'s PLL parity too. Hold them at the front, do the edge swap fix, turn the top so they move to the right, then finish with the T-perm.'**
+  String get stepParityCornersBody;
+
+  /// Callout: a middle edge sits in the wrong slot; piece colors and the two centers it goes between.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} edge sits in the wrong middle slot. Send any top edge into that slot to push it out, then line it up and insert it between {a} and {b}.'**
+  String cueMiddleWrongSlot(String piece, String a, String b);
+
+  /// Callout: no corner yellow up; hold with yellow facing left at the front left.
+  ///
+  /// In en, this message translates to:
+  /// **'No yellow corner faces up. Turn the top so the front-left corner shows its yellow on the left, {front} facing you, and apply Sune.'**
+  String cueOllNoneUp(String front);
+
+  /// Callout: two corners yellow up; hold with yellow facing you at the front left.
+  ///
+  /// In en, this message translates to:
+  /// **'Two yellow corners face up. Turn the top so the front-left corner shows its yellow toward you, {front} facing you, and apply Sune.'**
+  String cueOllTwoUp(String front);
+
+  /// Callout: the U-perm went the wrong way, do it once more.
+  ///
+  /// In en, this message translates to:
+  /// **'The three edges went round the wrong way. Keep the finished side at the back and apply the U-perm once more.'**
+  String get cuePllEdgesAgain;
+
+  /// Callout: a flipped wing must be flipped before pairing.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} wing is flipped and can\'t pair yet. Flip the edge in place with the Wing Flipper, then pair it: slice, swap in, slice back.'**
+  String cueEdgeFlipped(String piece);
+
+  /// Callout: PLL parity seen as two swapped corners.
+  ///
+  /// In en, this message translates to:
+  /// **'PLL parity in disguise: only two corners look swapped. Keep them at the front, apply the edge swap fix, then finish with a top turn and the T-perm.'**
+  String get cueParityCorners;
+
+  /// Coach caption: push a middle edge out of the wrong slot.
+  ///
+  /// In en, this message translates to:
+  /// **'The {piece} edge is in the wrong slot. Send any top edge in to push it out.'**
+  String capMiddlePopWrong(String piece);
+
+  /// Catchy name of the algorithm that flips one edge in place (R U R' F R' F' R).
+  ///
+  /// In en, this message translates to:
+  /// **'Wing Flipper'**
+  String get chunkEdgeFlip;
 }
 
 class _AppLocalizationsDelegate

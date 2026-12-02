@@ -35,6 +35,10 @@ const String kCenterCycle = "2R U' 2L' U 2R' U' 2L U";
 const String kSixCenterCycle = "3R U' 3L' U 3R' U' 3L U";
 const String kEdgePair = "Uw' R U R' F R' F' R Uw";
 const String kSixEdgePair = "3Uw' R U R' F R' F' R 3Uw";
+
+/// Flips the front-right edge in place (sets up a flipped wing before the
+/// edge pairing).
+const String kEdgeFlip = "R U R' F R' F' R";
 const String kEdgeLast = "Dw R F' U R' F Dw'";
 const String kSixEdgeLast = "3Dw R F' U R' F 3Dw'";
 const String kBigOllParity =

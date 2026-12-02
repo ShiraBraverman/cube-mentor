@@ -36,6 +36,7 @@ enum WalkCue {
   middleRight,
   middleLeft,
   middleFlipped,
+  middleWrongSlot,
 
   // 3.1 Yellow cross.
   yellowLine,
@@ -61,8 +62,11 @@ enum WalkCue {
   f2lStuck,
   ollSune,
   ollSuneAgain,
+  ollNoneUp,
+  ollTwoUp,
   pllCorners,
   pllEdges,
+  pllEdgesAgain,
   pllNoEdge,
 
   // 2x2.
@@ -74,8 +78,10 @@ enum WalkCue {
   centerBar,
   edgePair,
   edgeLast,
+  edgeFlipped,
   parityOll,
   parityPll,
+  parityCorners,
   parityFive,
   parityInnerWing,
 }

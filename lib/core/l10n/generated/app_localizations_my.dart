@@ -3950,4 +3950,132 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'သင့်အဖြူဘက် ပြီးပါပြီ! ကုဗကို လှန်ပါ- အဖြူ အောက်၊ အဝါ အပေါ်။ အခု အဝါ အပေါ်မူနေသော ထောင့်များကို ရေတွက်ပါ- မရှိ၊ တစ်ခု သို့မဟုတ် နှစ်ခု။ နောက်တွင် အားလုံးကို အဝါဖြစ်စေမည့် ပျော်စရာ လှည့်ကွက်တစ်ခု လာပါမည်။';
+
+  @override
+  String get stepCornersRight => 'အဖြူ ညာဘက်မူ';
+
+  @override
+  String get stepMiddleWrongSlot => 'နေရာမှားနေသော အနား';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'အဝါမပါသော အနားသည် အခြားအနား၏ နေရာတွင် ရောက်နေနိုင်သည်။ ၎င်းကို အပေါ်တွန်းထုတ်ရန် အပေါ်အနား တစ်ခုခုကို ထိုနေရာ ထည့်ပါ၊ ပြီးလျှင် ညှိ၍ ၎င်း၏နေရာသို့ ထည့်ပါ။';
+
+  @override
+  String get stepTwistThree => 'ထောင့်သုံးခု လှည့်နေ';
+
+  @override
+  String get stepTwistAll => 'လေးခုလုံး လှည့်နေ';
+
+  @override
+  String get stepF2lWhiteUp => 'အဖြူ အပေါ်မူ';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'အဖြူ အပေါ်မူနေသော ထောင့်ကို မထည့်နိုင်သေးပါ။ နေရာကို မြှင့်၊ အပေါ်ကို နှစ်ကြိမ်လှည့်ပြီး နေရာကို ပြန်ချပါ- ယခု အဖြူ ဘေးမူပြီး ထောင့်နှင့်အနား တစ်တွဲဖြစ်သည်။ ထို့နောက် တွဲကို ထည့်ပါ။';
+
+  @override
+  String get stepF2lSplit => 'ထောင့်နှင့်အနား ခွဲနေ';
+
+  @override
+  String get stepF2lSplitBody =>
+      'ထောင့်နှင့် ၎င်း၏အနား အပေါ်တွင် ခွဲနေလျှင် မထည့်မီ ပေါင်းပါ။ နေရာလွတ်ကို သုံးပါ- မြှင့်၊ အပိုင်းနှစ်ခု နီးလာစေရန် အပေါ်ကိုလှည့်ပြီး ပြန်ချပါ။ တွဲအဖြစ် ဘေးချင်းကပ်လျှင် ထည့်ပါ။';
+
+  @override
+  String get stepF2lStuck => 'နေရာတွင် ပိတ်မိသော အပိုင်း';
+
+  @override
+  String get stepF2lStuckBody =>
+      'နေရာတွင် ပိတ်မိနေသော သို့မဟုတ် မှားသောအပိုင်းနှင့် တွဲနေသော ထောင့် သို့မဟုတ် အနားကို အရင်ထုတ်ရမည်။ တိုတောင်းသော ထည့်လှည့်ကွက်ဖြင့် အပေါ်တင်ပြီး တွဲကာ အခြားတွဲများကဲ့သို့ ထည့်ပါ။';
+
+  @override
+  String get stepOllNoneUp => 'အပေါ်အဝါ ထောင့် မရှိ';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'အပေါ်တွင် အဝါပြသော ထောင့် မရှိလား။ ရှေ့ဘယ်ထောင့်၏ အဝါ ဘယ်ဘက်မူသည်အထိ အပေါ်ကိုလှည့်ပြီး Sune လုပ်ပါ။ ပြန်ရေတွက်ပြီး နောက် Sune အတွက် ကိုင်ပါ- အပေါ်အဝါ ထောင့်တစ်ခုတည်းကို ရှေ့ဘယ်တွင် ထားပါ။';
+
+  @override
+  String get stepOllTwoUp => 'အပေါ်အဝါ ထောင့်နှစ်ခု';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'ထောင့်နှစ်ခု အပေါ်တွင် အဝါပြသလား။ ရှေ့ဘယ်ထောင့်၏ အဝါ သင့်ဘက်မူသည်အထိ အပေါ်ကိုလှည့်ပြီး Sune လုပ်ပါ။ ပြန်ရေတွက်ပြီး ထပ်လုပ်ပါ; Sune အများဆုံး သုံးကြိမ်။';
+
+  @override
+  String get stepPllDiagonal => 'headlights မရှိ';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'မည်သည့်ဘက်တွင်မှ headlights မရှိလျှင် ထောင့်ဖြတ်ထောင့်နှစ်ခုကို လဲရမည်- မည်သည့်ဘက်မှမဆို Y-perm လုပ်ပါ။ ပြီးလျှင် အနားများကို ကြည့်ပါ- မပြီးသေးလျှင် U-perm ဖြင့် အပြီးသတ်ပါ။';
+
+  @override
+  String get stepPllUTwice => 'အနားများ ပြောင်းပြန်လည်';
+
+  @override
+  String get stepPllNoEdge => 'ကိုက်သော အနား မရှိ';
+
+  @override
+  String get stepBigCenterBar => 'အလယ်တစ်ခု တည်ဆောက်';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'အရောင်တူ အလယ်အပိုင်း နှစ်ခုကို ဘားတစ်ခုအဖြစ် ပေါင်း၊ အတွင်းအလွှာဖြင့် ၎င်း၏မျက်နှာပြင်သို့ ထိုးသွင်း၊ အပေါ်ကိုလှည့်ပြီး အလွှာကို ပြန်လှည့်ပါ။ အလယ်တစ်ခု၊ ထို့နောက် ဆန့်ကျင်ဘက်အလယ်၊ ထို့နောက် ပတ်လည်ရှိ လေးခု။';
+
+  @override
+  String get stepLastTwoCenters => 'နောက်ဆုံး အလယ်နှစ်ခု';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'အလယ်နှစ်ခုသာ ကျန်လျှင် ၎င်းတို့ကြား ဘားတစ်ခုလုံးကို လဲပါ- အတွင်းအလွှာဖြင့် ဘားကို မြှင့်၊ အပေါ်ကို တစ်ဝက်လှည့်ပြီး ပြန်ချပါ။ ကျန်အလယ်လေးခု ပြီးဆဲ ရှိနေသည်။';
+
+  @override
+  String get stepEdgeFlipped => 'လှန်နေသော အတောင်';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'တစ်ခါတစ်ရံ ကိုက်ညီသော အတောင် လှန်နေပြီး အရောင်များ မှားဘက်မူကာ နှစ်ခု မပေါင်းနိုင်ပါ။ အတောင်လှန်စက်ဖြင့် ထိုအနားကို နေရာတွင် အရင်လှန်ပြီး ပုံမှန်အတိုင်း တွဲပါ- အလွှာ၊ လဲ၊ အလွှာပြန်။';
+
+  @override
+  String get stepParityCorners => 'ထောင့်နှစ်ခု လဲနေ';
+
+  @override
+  String get stepParityCornersBody =>
+      'အပေါ်ထောင့် နှစ်ခုသာ လဲနေပုံရပြီး အခြား ဘာမှ မရှိလား။ ၎င်းလည်း PLL parity ဖြစ်သည်။ ရှေ့တွင်ကိုင်၊ အနားလဲ ပြင်ဆင်ချက် လုပ်၊ ညာဘက်ရွှေ့စေရန် အပေါ်ကိုလှည့်ပြီး T-perm ဖြင့် အပြီးသတ်ပါ။';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return '$piece အနားသည် အလယ်အလွှာ၏ နေရာမှားတွင် ရှိနေသည်။ ၎င်းကို တွန်းထုတ်ရန် အပေါ်အနား တစ်ခုခုကို ထိုနေရာ ထည့်ပြီး ညှိကာ $a နှင့် $b ကြား ထည့်ပါ။';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'အပေါ်မူသော အဝါထောင့် မရှိပါ။ ရှေ့ဘယ်ထောင့်၏ အဝါ ဘယ်ဘက်တွင် ပေါ်စေရန် အပေါ်ကိုလှည့်၊ $front ကို သင့်ဘက်ထား၍ Sune လုပ်ပါ။';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'အဝါထောင့် နှစ်ခု အပေါ်မူနေသည်။ ရှေ့ဘယ်ထောင့်၏ အဝါ သင့်ဘက်မူစေရန် အပေါ်ကိုလှည့်၊ $front ကို သင့်ဘက်ထား၍ Sune လုပ်ပါ။';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'အနားသုံးခု ပြောင်းပြန်လည်သွားသည်။ ပြီးသောဘက်ကို နောက်တွင်ထားပြီး U-perm ကို နောက်တစ်ကြိမ် လုပ်ပါ။';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return '$piece အတောင် လှန်နေ၍ မတွဲနိုင်သေးပါ။ အတောင်လှန်စက်ဖြင့် အနားကို နေရာတွင်လှန်ပြီး တွဲပါ- အလွှာ၊ လဲ၊ အလွှာပြန်။';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'ဖုံးကွယ်ထားသော PLL parity- ထောင့်နှစ်ခုသာ လဲနေပုံရသည်။ ရှေ့တွင်ထားပြီး အနားလဲ ပြင်ဆင်ချက် လုပ်ကာ အပေါ်လှည့်ခြင်းနှင့် T-perm ဖြင့် အပြီးသတ်ပါ။';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return '$piece အနား နေရာမှားတွင် ရှိသည်။ ထုတ်ရန် အပေါ်အနား တစ်ခုခုကို ထိုနေရာ ထည့်ပါ။';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'အတောင်လှန်စက်';
 }

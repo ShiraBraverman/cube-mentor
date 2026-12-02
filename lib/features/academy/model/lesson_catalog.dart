@@ -30,6 +30,7 @@ const _diagonalSwap = kYPerm;
 const _centerCycle = kCenterCycle;
 const _edgePair = kEdgePair;
 const _edgeLast = kEdgeLast;
+const _edgeFlip = kEdgeFlip;
 
 // Scrambles of everything a step has not reached yet. Each keeps the
 // earlier steps solved: the cross (conjugated top turns), the first layer
@@ -125,6 +126,65 @@ LessonStep _case(
   parts: parts,
 );
 
+/// Orienting the last corners with Sune alone: with none or two yellow
+/// corners up, the hold before the first Sune decides (yellow facing left,
+/// or facing you, at the front left).
+const List<LessonStep> _suneHoldCases = [
+  LessonStep(
+    'ollNoneUp',
+    setup: 'z2',
+    top: _yellow,
+    front: _green,
+    cue: WalkCue.ollNoneUp,
+    extra: true,
+    parts: [
+      WalkSegment(_sune, WalkCue.ollNoneUp),
+      WalkSegment(_sune, WalkCue.ollSune),
+    ],
+  ),
+  LessonStep(
+    'ollTwoUp',
+    setup: 'z2',
+    top: _yellow,
+    front: _green,
+    cue: WalkCue.ollTwoUp,
+    extra: true,
+    parts: [
+      WalkSegment(_sune, WalkCue.ollTwoUp),
+      WalkSegment(_sune, WalkCue.ollSune),
+      WalkSegment("U2 $_sune", WalkCue.ollSuneAgain),
+    ],
+  ),
+];
+
+/// The 3x3 two-look OLL corner cases: two Sunes in a row, then the holds
+/// for none or two corners up.
+const List<LessonStep> _suneCases = [
+  LessonStep(
+    'twoSuneTwice',
+    setup: 'z2',
+    top: _yellow,
+    front: _green,
+    cue: WalkCue.ollSune,
+    extra: true,
+    parts: [
+      WalkSegment(_sune, WalkCue.ollSune),
+      WalkSegment("U2 $_sune", WalkCue.ollSuneAgain),
+    ],
+  ),
+  ..._suneHoldCases,
+];
+
+/// PLL parity that shows up as two swapped corners and nothing else: the
+/// parity swap with them at the front, then a quarter top turn and the
+/// T-perm finish it like a 3x3.
+LessonStep _parityCorners(String parity) => _case('parityCorners', [
+  WalkSegment(parity, WalkCue.parityCorners),
+  const WalkSegment("U'", WalkCue.turnTop),
+  const WalkSegment(_tPerm, WalkCue.pllCorners),
+  const WalkSegment('U', WalkCue.alignTop),
+], setup: '');
+
 /// Every lesson, in teaching order.
 final List<Lesson> kLessons = List.unmodifiable([
   Lesson(
@@ -214,6 +274,7 @@ final List<Lesson> kLessons = List.unmodifiable([
     subStep: 2,
     steps: [
       _example('cornersInsert', "U R U' R'", WalkCue.cornerTop),
+      _example('cornersRight', _sexy, WalkCue.cornerTop, extra: true),
       _example('cornersRepeat', _sexy3, WalkCue.cornerTop),
       _example('cornersFacing', "U2 $_sexy5", WalkCue.cornerTop, extra: true),
       _example(
@@ -249,6 +310,16 @@ final List<Lesson> kLessons = List.unmodifiable([
         WalkCue.middleFlipped,
         extra: true,
       ),
+      // An edge in another edge's slot: a yellow top edge pushes it out
+      // and it goes in where it belongs, then the edge left on top fills
+      // the slot it came from.
+      _case('middleWrongSlot', const [
+        WalkSegment(
+          "U R U' R' U' F' U F U L' U L U F U' F'",
+          WalkCue.middleWrongSlot,
+        ),
+        WalkSegment(_middleRight, WalkCue.middleRight),
+      ]),
     ],
     practice: const [
       Walkthrough(
@@ -403,6 +474,24 @@ final List<Lesson> kLessons = List.unmodifiable([
         WalkSegment(_twist2, WalkCue.twistCorner),
         WalkSegment('U2', WalkCue.alignTop),
       ]),
+      _case('twistThree', const [
+        WalkSegment(_twist2, WalkCue.twistCorner),
+        WalkSegment('U', WalkCue.twistNext),
+        WalkSegment(_twist2, WalkCue.twistCorner),
+        WalkSegment('U', WalkCue.twistNext),
+        WalkSegment(_twist2, WalkCue.twistCorner),
+        WalkSegment('U2', WalkCue.alignTop),
+      ]),
+      _case('twistAll', const [
+        WalkSegment(_twist2, WalkCue.twistCorner),
+        WalkSegment('U', WalkCue.twistNext),
+        WalkSegment(_twist2, WalkCue.twistCorner),
+        WalkSegment('U', WalkCue.twistNext),
+        WalkSegment(_twist4, WalkCue.twistFour),
+        WalkSegment('U', WalkCue.twistNext),
+        WalkSegment(_twist4, WalkCue.twistFour),
+        WalkSegment('U', WalkCue.alignTop),
+      ]),
     ],
     practice: const [
       Walkthrough(
@@ -467,6 +556,17 @@ final List<Lesson> kLessons = List.unmodifiable([
     steps: [
       _example('f2lRight', "U R U' R'", WalkCue.f2lPair),
       _example('f2lLeft', "y' U' L' U L y", WalkCue.f2lPair),
+      // White facing up: split the pair with a double top turn first.
+      _example('f2lWhiteUp', "R U2 R' U' R U R'", WalkCue.f2lPair, extra: true),
+      // Corner and edge apart on top: join them, then insert.
+      _example(
+        'f2lSplit',
+        "U' R U R' U2 R U' R'",
+        WalkCue.f2lPair,
+        extra: true,
+      ),
+      // A piece stuck in a slot comes out to the top first.
+      _example('f2lStuck', "R U' R' U R U' R'", WalkCue.f2lStuck, extra: true),
     ],
     practice: const [
       Walkthrough(
@@ -502,7 +602,17 @@ final List<Lesson> kLessons = List.unmodifiable([
     advanced: true,
     steps: [
       _example('ollCross', _yellowCross, WalkCue.yellowLine),
+      _case('yellowL', const [
+        WalkSegment("U $_yellowCross", WalkCue.yellowL),
+        WalkSegment(_yellowCross, WalkCue.yellowLine),
+      ]),
+      _case('yellowDot', const [
+        WalkSegment(_yellowCross, WalkCue.yellowDot),
+        WalkSegment("U2 $_yellowCross", WalkCue.yellowL),
+        WalkSegment(_yellowCross, WalkCue.yellowLine),
+      ]),
       _example('ollSune', _sune, WalkCue.ollSune),
+      ..._suneCases,
     ],
     practice: const [
       Walkthrough(
@@ -530,7 +640,26 @@ final List<Lesson> kLessons = List.unmodifiable([
     advanced: true,
     steps: [
       _example('pllT', _tPerm, WalkCue.pllCorners),
+      // No headlights anywhere: two diagonal corners swap.
+      _example(
+        'pllDiagonal',
+        _diagonalSwap,
+        WalkCue.twoSwapDiagonal,
+        extra: true,
+      ),
       _example('pllU', _uPerm, WalkCue.pllEdges),
+      // The edges went round the wrong way: once more.
+      _case('pllUTwice', const [
+        WalkSegment(_uPerm, WalkCue.pllEdges),
+        WalkSegment(_uPerm, WalkCue.pllEdgesAgain),
+      ]),
+      // No edge matches (opposite or neighbor swaps): any side first.
+      _case('pllNoEdge', const [
+        WalkSegment(_uPerm, WalkCue.pllNoEdge),
+        WalkSegment('U', WalkCue.turnTop),
+        WalkSegment(_uPerm, WalkCue.pllEdges),
+        WalkSegment("U'", WalkCue.alignTop),
+      ]),
     ],
     practice: const [
       Walkthrough(
@@ -561,6 +690,7 @@ final List<Lesson> kLessons = List.unmodifiable([
     steps: [
       const LessonStep('twoIntro', top: _white, front: _green),
       _example('twoCorner', "U R U' R'", WalkCue.cornerTop),
+      _example('cornersRight', _sexy, WalkCue.cornerTop, extra: true),
       _example('twoCorner', _sexy3, WalkCue.cornerTop, extra: true),
       _example('cornersFacing', "U2 $_sexy5", WalkCue.cornerTop, extra: true),
     ],
@@ -585,6 +715,7 @@ final List<Lesson> kLessons = List.unmodifiable([
         WalkSegment(_sune, WalkCue.ollSune),
         WalkSegment("U2 $_sune", WalkCue.ollSuneAgain),
       ]),
+      ..._suneHoldCases,
     ],
     practice: const [
       Walkthrough(
@@ -667,9 +798,11 @@ final List<Lesson> kLessons = List.unmodifiable([
     size: 4,
     advanced: true,
     steps: [
+      // First center, then the opposite one: bars slid in with a slice.
+      _example('bigCenterBar', "2R U 2R'", WalkCue.centerBar, setup: ''),
       _example('bigCenterCycle', _centerCycle, WalkCue.centerCycle, setup: ''),
       _example(
-        'bigCenterCycle',
+        'lastTwoCenters',
         "2R U2 2R'",
         WalkCue.centerBar,
         setup: '',
@@ -705,6 +838,13 @@ final List<Lesson> kLessons = List.unmodifiable([
         'bigEdgePair',
         _edgeLast,
         WalkCue.edgeLast,
+        setup: '',
+        extra: true,
+      ),
+      _example(
+        'edgeFlipped',
+        "$_edgeFlip $_edgePair",
+        WalkCue.edgeFlipped,
         setup: '',
         extra: true,
       ),
@@ -752,6 +892,7 @@ final List<Lesson> kLessons = List.unmodifiable([
     steps: [
       _example('bigOllParity', _bigOllParity, WalkCue.parityOll, setup: ''),
       _example('bigPllParity', _bigPllParity, WalkCue.parityPll, setup: ''),
+      _parityCorners(_bigPllParity),
     ],
     practice: const [
       Walkthrough(
@@ -810,6 +951,13 @@ final List<Lesson> kLessons = List.unmodifiable([
     steps: [
       _example('fiveCenterBar', "2R U 2R'", WalkCue.centerBar, setup: ''),
       _example('fiveCenterSwap', _centerCycle, WalkCue.centerCycle, setup: ''),
+      _example(
+        'lastTwoCenters',
+        "2R U2 2R'",
+        WalkCue.centerBar,
+        setup: '',
+        extra: true,
+      ),
     ],
     practice: const [
       Walkthrough(
@@ -836,6 +984,13 @@ final List<Lesson> kLessons = List.unmodifiable([
     steps: [
       _example('fiveEdgePair', _edgePair, WalkCue.edgePair, setup: ''),
       _example('fiveEdgeLast', _edgeLast, WalkCue.edgeLast, setup: ''),
+      _example(
+        'edgeFlipped',
+        "$_edgeFlip $_edgePair",
+        WalkCue.edgeFlipped,
+        setup: '',
+        extra: true,
+      ),
     ],
     practice: const [
       Walkthrough(
@@ -955,6 +1110,13 @@ final List<Lesson> kLessons = List.unmodifiable([
         WalkCue.centerCycle,
         setup: '',
       ),
+      _example(
+        'lastTwoCenters',
+        "3R U2 3R'",
+        WalkCue.centerBar,
+        setup: '',
+        extra: true,
+      ),
     ],
     practice: const [
       Walkthrough(
@@ -981,6 +1143,13 @@ final List<Lesson> kLessons = List.unmodifiable([
     steps: [
       _example('sixEdgePair', _sixEdgePair, WalkCue.edgePair, setup: ''),
       _example('sixEdgeLast', _sixEdgeLast, WalkCue.edgeLast, setup: ''),
+      _example(
+        'edgeFlipped',
+        "$_edgeFlip $_sixEdgePair",
+        WalkCue.edgeFlipped,
+        setup: '',
+        extra: true,
+      ),
     ],
     practice: const [
       Walkthrough(
@@ -1039,6 +1208,7 @@ final List<Lesson> kLessons = List.unmodifiable([
         setup: '',
       ),
       _example('sixPllParity', _sixPllParity, WalkCue.parityPll, setup: ''),
+      _parityCorners(_sixPllParity),
     ],
     practice: const [
       Walkthrough(
@@ -1395,6 +1565,22 @@ String lessonStepTitle(AppLocalizations l10n, String id) => switch (id) {
   'cornersNoneHome' => l10n.stepCornersNoneHome,
   'twistMore' => l10n.stepTwistMore,
   'twoSuneTwice' => l10n.stepTwoSuneTwice,
+  'cornersRight' => l10n.stepCornersRight,
+  'middleWrongSlot' => l10n.stepMiddleWrongSlot,
+  'twistThree' => l10n.stepTwistThree,
+  'twistAll' => l10n.stepTwistAll,
+  'f2lWhiteUp' => l10n.stepF2lWhiteUp,
+  'f2lSplit' => l10n.stepF2lSplit,
+  'f2lStuck' => l10n.stepF2lStuck,
+  'ollNoneUp' => l10n.stepOllNoneUp,
+  'ollTwoUp' => l10n.stepOllTwoUp,
+  'pllDiagonal' => l10n.stepPllDiagonal,
+  'pllUTwice' => l10n.stepPllUTwice,
+  'pllNoEdge' => l10n.stepPllNoEdge,
+  'bigCenterBar' => l10n.stepBigCenterBar,
+  'lastTwoCenters' => l10n.stepLastTwoCenters,
+  'edgeFlipped' => l10n.stepEdgeFlipped,
+  'parityCorners' => l10n.stepParityCorners,
   _ => id,
 };
 
@@ -1469,6 +1655,22 @@ String lessonStepBody(AppLocalizations l10n, String id) => switch (id) {
   'cornersNoneHome' => l10n.stepPlaceCornersBody,
   'twistMore' => l10n.stepTwistCornersBody,
   'twoSuneTwice' => l10n.stepTwoSuneBody,
+  'cornersRight' => l10n.stepCornersRepeatBody,
+  'middleWrongSlot' => l10n.stepMiddleWrongSlotBody,
+  'twistThree' => l10n.stepTwistCornersBody,
+  'twistAll' => l10n.stepTwistCornersBody,
+  'f2lWhiteUp' => l10n.stepF2lWhiteUpBody,
+  'f2lSplit' => l10n.stepF2lSplitBody,
+  'f2lStuck' => l10n.stepF2lStuckBody,
+  'ollNoneUp' => l10n.stepOllNoneUpBody,
+  'ollTwoUp' => l10n.stepOllTwoUpBody,
+  'pllDiagonal' => l10n.stepPllDiagonalBody,
+  'pllUTwice' => l10n.stepPllUBody,
+  'pllNoEdge' => l10n.stepPllUBody,
+  'bigCenterBar' => l10n.stepBigCenterBarBody,
+  'lastTwoCenters' => l10n.stepLastTwoCentersBody,
+  'edgeFlipped' => l10n.stepEdgeFlippedBody,
+  'parityCorners' => l10n.stepParityCornersBody,
   _ => id,
 };
 

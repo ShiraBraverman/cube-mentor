@@ -140,6 +140,27 @@ Cubie _at(CubeState cube, IVec3 p) =>
 
 /// Whether the two top corners on the side [normal] show the same color
 /// there (headlights).
+bool _yellowUp(Cubie c) => c.stickers[kNormalUp] == StickerColor.yellow;
+
+/// Top corners showing yellow on top.
+int _yellowCornersUp(CubeState cube) => cube.cubies
+    .where(
+      (c) =>
+          c.stickers.length == 3 &&
+          c.position.$2 == cube.size - 1 &&
+          _yellowUp(c),
+    )
+    .length;
+
+/// Where the yellow sticker of the top front-left corner faces.
+IVec3? _frontLeftYellow(CubeState cube) {
+  final m = cube.size - 1;
+  for (final e in _at(cube, (-m, m, m)).stickers.entries) {
+    if (e.value == StickerColor.yellow) return e.key;
+  }
+  return null;
+}
+
 bool _headlights(CubeState cube, IVec3 normal) {
   final colors = [
     for (final c in cube.cubies)
@@ -246,14 +267,42 @@ void main() {
             final piece = _pieceBefore(f);
             expect(_atHome(piece, f.homeBefore), isTrue, reason: why);
             expect(_oriented(piece, f.homeBefore), isFalse, reason: why);
+          case WalkCue.middleWrongSlot:
+            // In the middle layer, but in another edge's slot.
+            final piece = _pieceBefore(f);
+            expect(piece.position, (max, 0, max), reason: why);
+            expect(_atHome(piece, f.homeBefore), isFalse, reason: why);
           case WalkCue.f2lStuck:
             expect(_atHome(_pieceBefore(f), f.homeBefore), isTrue, reason: why);
+          case WalkCue.ollSune:
+            // One yellow corner up, held at the front left.
+            final cube = _afterLeadingTopTurns(f, size);
+            expect(_yellowCornersUp(cube), 1, reason: why);
+            expect(_frontLeftYellow(cube), kNormalUp, reason: why);
+          case WalkCue.ollNoneUp:
+            final cube = _afterLeadingTopTurns(f, size);
+            expect(_yellowCornersUp(cube), 0, reason: why);
+            expect(_frontLeftYellow(cube), kNormalLeft, reason: why);
+          case WalkCue.ollTwoUp:
+            final cube = _afterLeadingTopTurns(f, size);
+            expect(_yellowCornersUp(cube), 2, reason: why);
+            expect(_frontLeftYellow(cube), kNormalFront, reason: why);
+          case WalkCue.parityCorners:
+            // Only two top corners are off, side by side at the front.
+            final pieces = piecesByPosition(f.before);
+            final home = piecesByPosition(f.homeBefore);
+            final wrong = {
+              for (final position in pieces.keys)
+                if (!looksHome(pieces, home, position)) position,
+            };
+            expect(wrong, {(max, max, max), (-max, max, max)}, reason: why);
           case WalkCue.crossBottom ||
               WalkCue.edgesMatch ||
               WalkCue.centerCycle ||
               WalkCue.centerBar ||
               WalkCue.edgePair ||
-              WalkCue.edgeLast:
+              WalkCue.edgeLast ||
+              WalkCue.edgeFlipped:
             expect(beat.piece, isNotEmpty, reason: why);
           case WalkCue.yellowLine:
             final cube = _afterLeadingTopTurns(f, size);
@@ -335,7 +384,7 @@ void main() {
             ]) {
               expect(_headlights(f.before, side), isFalse, reason: why);
             }
-          case WalkCue.pllEdges:
+          case WalkCue.pllEdges || WalkCue.pllEdgesAgain:
             // The back is one finished block: corners and edge match.
             final back = [
               for (final c in f.before.cubies)
@@ -375,7 +424,6 @@ void main() {
           case WalkCue.trigger ||
               WalkCue.turnTop ||
               WalkCue.twistNext ||
-              WalkCue.ollSune ||
               WalkCue.ollSuneAgain ||
               WalkCue.parityOll ||
               WalkCue.parityPll ||

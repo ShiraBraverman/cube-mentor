@@ -3699,6 +3699,133 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       '白色面完成了！把魔方翻过来：白色朝下，黄色朝上。现在数一数黄色朝上的角块：0 个、1 个或 2 个。接下来学一个好玩的公式，把它们全变成黄色。';
+
+  @override
+  String get stepCornersRight => '白色朝右';
+
+  @override
+  String get stepMiddleWrongSlot => '棱块在错误的槽位';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      '没有黄色的棱块可能待在别的棱块的槽位里。随便把一个顶层棱块放进那个槽位，把它顶到顶层，再对齐并放回它该去的地方。';
+
+  @override
+  String get stepTwistThree => '三个角块需要翻转';
+
+  @override
+  String get stepTwistAll => '四个都需要翻转';
+
+  @override
+  String get stepF2lWhiteUp => '白色朝上';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      '白色朝上的角块还不能直接放入。抬起槽位，顶层转两下，再把槽位放回：现在白色朝向侧面，角块和棱块组成一对。然后把这一对放入。';
+
+  @override
+  String get stepF2lSplit => '角块和棱块分开';
+
+  @override
+  String get stepF2lSplitBody =>
+      '如果角块和它的棱块在顶层分开，放入前先把它们合在一起。利用空槽位：抬起它，转动顶层让两块靠拢，再放回。等它们并排成对，就放入。';
+
+  @override
+  String get stepF2lStuck => '卡在槽位里的块';
+
+  @override
+  String get stepF2lStuckBody =>
+      '卡在槽位里、或者和错误的块配在一起的角块或棱块，要先拿出来。用一个简短的放入动作把它带到顶层，再配对，像其他组合一样放入。';
+
+  @override
+  String get stepOllNoneUp => '没有黄色朝上的角块';
+
+  @override
+  String get stepOllNoneUpBody =>
+      '没有角块的黄色朝上？转动顶层，直到左前角块的黄色朝左，然后做 Sune。再数一遍，为下一次 Sune 摆好：只有一个黄色朝上的角块时，放在左前。';
+
+  @override
+  String get stepOllTwoUp => '两个黄色朝上的角块';
+
+  @override
+  String get stepOllTwoUpBody =>
+      '有两个角块的黄色朝上？转动顶层，直到左前角块的黄色朝向你，然后做 Sune。再数一遍并重复；最多三次 Sune。';
+
+  @override
+  String get stepPllDiagonal => '没有车灯';
+
+  @override
+  String get stepPllDiagonalBody =>
+      '哪一面都没有车灯，就是两个对角的角块要交换：从任意一面做 Y-perm。然后看棱块：如果还没好，用 U-perm 完成。';
+
+  @override
+  String get stepPllUTwice => '棱块转反了';
+
+  @override
+  String get stepPllNoEdge => '没有棱块对上';
+
+  @override
+  String get stepBigCenterBar => '拼一个中心';
+
+  @override
+  String get stepBigCenterBarBody =>
+      '把两个同色中心块拼成一条，用内层把它滑到对应的面上，转顶层再把内层转回。先拼一个中心，再拼对面的，然后是周围四个。';
+
+  @override
+  String get stepLastTwoCenters => '最后两个中心';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      '只剩两个中心时，在它们之间整条交换：用内层把一条抬上去，顶层转半圈，再转回来。另外四个中心保持完好。';
+
+  @override
+  String get stepEdgeFlipped => '翼棱翻反了';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      '有时配对的翼棱是翻反的：颜色朝错方向，两块合不上。先用翼棱翻转器把这条棱原地翻过来，再照常配对：转内层、换入、转回内层。';
+
+  @override
+  String get stepParityCorners => '两个角块互换';
+
+  @override
+  String get stepParityCornersBody =>
+      '只有两个顶层角块看起来互换了，其他都好？这也是 PLL 奇偶。把它们放在前面，做棱块交换修复，转动顶层让它们移到右边，再用 T-perm 完成。';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return '$piece棱块在中层错误的槽位里。随便把一个顶层棱块放进那个槽位把它顶出来，再对齐并放到$a和$b之间。';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return '没有黄色朝上的角块。转动顶层，让左前角块的黄色朝左，保持$front色朝向你，做 Sune。';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return '有两个黄色朝上的角块。转动顶层，让左前角块的黄色朝向你，保持$front色朝向你，做 Sune。';
+  }
+
+  @override
+  String get cuePllEdgesAgain => '三个棱块转错了方向。把拼好的一面留在后面，再做一次 U-perm。';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return '$piece翼棱翻反了，还不能配对。先用翼棱翻转器把这条棱原地翻过来，再配对：转内层、换入、转回内层。';
+  }
+
+  @override
+  String get cueParityCorners =>
+      '伪装的 PLL 奇偶：看起来只有两个角块互换。把它们放在前面，做棱块交换修复，再转顶层并做 T-perm 完成。';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return '$piece棱块在错误的槽位里。随便塞一个顶层棱块进去，把它顶出来。';
+  }
+
+  @override
+  String get chunkEdgeFlip => '翼棱翻转器';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7409,4 +7536,131 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   @override
   String get stepTwoFlipBody =>
       '白色面完成了！把方塊翻過來：白色朝下，黃色朝上。現在數一數黃色朝上的角塊：0 個、1 個或 2 個。接下來學一個好玩的公式，把它們全變成黃色。';
+
+  @override
+  String get stepCornersRight => '白色朝右';
+
+  @override
+  String get stepMiddleWrongSlot => '邊塊在錯誤的槽位';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      '沒有黃色的邊塊可能待在別的邊塊的槽位裡。隨便把一個頂層邊塊放進那個槽位，把它頂到頂層，再對齊並放回它該去的地方。';
+
+  @override
+  String get stepTwistThree => '三個角塊需要翻轉';
+
+  @override
+  String get stepTwistAll => '四個都需要翻轉';
+
+  @override
+  String get stepF2lWhiteUp => '白色朝上';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      '白色朝上的角塊還不能直接放入。抬起槽位，頂層轉兩下，再把槽位放回：現在白色朝向側面，角塊和邊塊組成一對。然後把這一對放入。';
+
+  @override
+  String get stepF2lSplit => '角塊和邊塊分開';
+
+  @override
+  String get stepF2lSplitBody =>
+      '如果角塊和它的邊塊在頂層分開，放入前先把它們合在一起。利用空槽位：抬起它，轉動頂層讓兩塊靠攏，再放回。等它們並排成對，就放入。';
+
+  @override
+  String get stepF2lStuck => '卡在槽位裡的塊';
+
+  @override
+  String get stepF2lStuckBody =>
+      '卡在槽位裡、或和錯誤的塊配在一起的角塊或邊塊，要先拿出來。用一個簡短的放入動作把它帶到頂層，再配對，像其他組合一樣放入。';
+
+  @override
+  String get stepOllNoneUp => '沒有黃色朝上的角塊';
+
+  @override
+  String get stepOllNoneUpBody =>
+      '沒有角塊的黃色朝上？轉動頂層，直到左前角塊的黃色朝左，然後做 Sune。再數一遍，為下一次 Sune 擺好：只有一個黃色朝上的角塊時，放在左前。';
+
+  @override
+  String get stepOllTwoUp => '兩個黃色朝上的角塊';
+
+  @override
+  String get stepOllTwoUpBody =>
+      '有兩個角塊的黃色朝上？轉動頂層，直到左前角塊的黃色朝向你，然後做 Sune。再數一遍並重複；最多三次 Sune。';
+
+  @override
+  String get stepPllDiagonal => '沒有車燈';
+
+  @override
+  String get stepPllDiagonalBody =>
+      '每一面都沒有車燈，就是兩個對角的角塊要交換：從任一面做 Y-perm。然後看邊塊：如果還沒好，用 U-perm 完成。';
+
+  @override
+  String get stepPllUTwice => '邊塊轉反了';
+
+  @override
+  String get stepPllNoEdge => '沒有邊塊對上';
+
+  @override
+  String get stepBigCenterBar => '拼一個中心';
+
+  @override
+  String get stepBigCenterBarBody =>
+      '把兩個同色中心塊拼成一條，用內層把它滑到對應的面上，轉頂層再把內層轉回。先拼一個中心，再拼對面的，然後是周圍四個。';
+
+  @override
+  String get stepLastTwoCenters => '最後兩個中心';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      '只剩兩個中心時，在它們之間整條交換：用內層把一條抬上去，頂層轉半圈，再轉回來。另外四個中心保持完好。';
+
+  @override
+  String get stepEdgeFlipped => '翼邊翻反了';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      '有時配對的翼邊是翻反的：顏色朝錯方向，兩塊合不上。先用翼邊翻轉器把這條邊原地翻過來，再照常配對：轉內層、換入、轉回內層。';
+
+  @override
+  String get stepParityCorners => '兩個角塊對調';
+
+  @override
+  String get stepParityCornersBody =>
+      '只有兩個頂層角塊看起來對調了，其他都好？這也是 PLL Parity。把它們放在前面，做邊塊交換修正，轉動頂層讓它們移到右邊，再用 T-perm 完成。';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return '$piece邊塊在中層錯誤的槽位裡。隨便把一個頂層邊塊放進那個槽位把它頂出來，再對齊並放到$a和$b之間。';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return '沒有黃色朝上的角塊。轉動頂層，讓左前角塊的黃色朝左，保持$front色朝向你，做 Sune。';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return '有兩個黃色朝上的角塊。轉動頂層，讓左前角塊的黃色朝向你，保持$front色朝向你，做 Sune。';
+  }
+
+  @override
+  String get cuePllEdgesAgain => '三個邊塊轉錯了方向。把拼好的一面留在後面，再做一次 U-perm。';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return '$piece翼邊翻反了，還不能配對。先用翼邊翻轉器把這條邊原地翻過來，再配對：轉內層、換入、轉回內層。';
+  }
+
+  @override
+  String get cueParityCorners =>
+      '偽裝的 PLL Parity：看起來只有兩個角塊對調。把它們放在前面，做邊塊交換修正，再轉頂層並做 T-perm 完成。';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return '$piece邊塊在錯誤的槽位裡。隨便塞一個頂層邊塊進去，把它頂出來。';
+  }
+
+  @override
+  String get chunkEdgeFlip => '翼邊翻轉器';
 }

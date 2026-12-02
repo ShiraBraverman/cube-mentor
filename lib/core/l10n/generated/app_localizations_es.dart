@@ -3978,4 +3978,132 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       '¡Tu lado blanco está listo! Dale la vuelta al cubo: blanco abajo, amarillo arriba. Ahora cuenta las esquinas con el amarillo hacia arriba: ninguna, una o dos. Luego viene un movimiento divertido que las pone todas amarillas.';
+
+  @override
+  String get stepCornersRight => 'Blanco hacia la derecha';
+
+  @override
+  String get stepMiddleWrongSlot => 'Arista en el hueco equivocado';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Una arista sin amarillo puede estar en el hueco de otra. Mete cualquier arista de arriba en ese hueco para sacarla arriba; luego alinéala e insértala donde va.';
+
+  @override
+  String get stepTwistThree => 'Tres esquinas giradas';
+
+  @override
+  String get stepTwistAll => 'Las cuatro giradas';
+
+  @override
+  String get stepF2lWhiteUp => 'Blanco hacia arriba';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Una esquina con el blanco hacia arriba aún no puede entrar. Levanta el hueco, gira la capa de arriba dos veces y baja el hueco: ahora el blanco mira de lado y la esquina y la arista forman pareja. Luego inserta la pareja.';
+
+  @override
+  String get stepF2lSplit => 'Esquina y arista separadas';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Si la esquina y su arista están separadas arriba, júntalas antes de meterlas. Usa el hueco vacío: levántalo, gira arriba para acercar las dos piezas y bájalo. Cuando estén juntas como pareja, insértalas.';
+
+  @override
+  String get stepF2lStuck => 'Pieza atascada en un hueco';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Una esquina o arista atascada en un hueco, o emparejada con la pieza equivocada, tiene que salir primero. Súbela con un movimiento corto de inserción; luego emparéjala e insértala como cualquier pareja.';
+
+  @override
+  String get stepOllNoneUp => 'Ninguna esquina amarilla arriba';
+
+  @override
+  String get stepOllNoneUpBody =>
+      '¿Ninguna esquina muestra amarillo arriba? Gira la capa de arriba hasta que la esquina delantera izquierda tenga el amarillo hacia la izquierda y haz Sune. Vuelve a contar y colócala para el siguiente Sune: una sola esquina con amarillo arriba va delante a la izquierda.';
+
+  @override
+  String get stepOllTwoUp => 'Dos esquinas amarillas arriba';
+
+  @override
+  String get stepOllTwoUpBody =>
+      '¿Dos esquinas muestran amarillo arriba? Gira la capa de arriba hasta que la esquina delantera izquierda tenga el amarillo hacia ti y haz Sune. Vuelve a contar y repite; tres Sunes como mucho.';
+
+  @override
+  String get stepPllDiagonal => 'Sin faros';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Si no hay faros en ningún lado, dos esquinas en diagonal deben cambiarse: haz la Y-perm desde cualquier lado. Luego mira las aristas: si aún no están, termínalas con la U-perm.';
+
+  @override
+  String get stepPllUTwice => 'Aristas al revés';
+
+  @override
+  String get stepPllNoEdge => 'Ninguna arista coincide';
+
+  @override
+  String get stepBigCenterBar => 'Forma un centro';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Junta dos piezas de centro iguales en una barra, deslízala a su cara con una capa interna, gira arriba y deshaz la capa. Haz un centro, luego el opuesto y después los cuatro de alrededor.';
+
+  @override
+  String get stepLastTwoCenters => 'Los dos últimos centros';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Cuando solo quedan dos centros, intercambia barras enteras entre ellos: sube una barra con una capa interna, gira arriba media vuelta y bájala. Los otros cuatro centros siguen terminados.';
+
+  @override
+  String get stepEdgeFlipped => 'Ala volteada';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'A veces el ala que encaja está volteada: sus colores miran al revés y las dos no se juntan. Primero voltea esa arista en su sitio con el Volteador de alas y luego empareja como siempre: capa, cambio, capa de vuelta.';
+
+  @override
+  String get stepParityCorners => 'Dos esquinas intercambiadas';
+
+  @override
+  String get stepParityCornersBody =>
+      '¿Solo dos esquinas de arriba parecen intercambiadas y nada más? También es paridad PLL. Ponlas delante, haz el arreglo de cambio de aristas, gira arriba para que pasen a la derecha y termina con la T-perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'La arista $piece está en el hueco equivocado de la capa media. Mete cualquier arista de arriba en ese hueco para sacarla y luego alinéala e insértala entre $a y $b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Ninguna esquina amarilla mira arriba. Gira la capa de arriba para que la esquina delantera izquierda muestre su amarillo a la izquierda, con el $front hacia ti, y haz Sune.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Dos esquinas amarillas miran arriba. Gira la capa de arriba para que la esquina delantera izquierda muestre su amarillo hacia ti, con el $front hacia ti, y haz Sune.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Las tres aristas giraron al revés. Deja el lado terminado detrás y haz la U-perm una vez más.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'El ala $piece está volteada y aún no puede emparejarse. Voltea la arista en su sitio con el Volteador de alas y luego empareja: capa, cambio, capa de vuelta.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Paridad PLL disfrazada: solo dos esquinas parecen intercambiadas. Déjalas delante, haz el arreglo de cambio de aristas y termina con un giro de arriba y la T-perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'La arista $piece está en el hueco equivocado. Mete cualquier arista de arriba para sacarla.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Volteador de alas';
 }

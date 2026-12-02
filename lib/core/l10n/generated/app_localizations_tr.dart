@@ -3930,4 +3930,132 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'Beyaz yüzün tamam! Küpü ters çevir: beyaz altta, sarı üstte. Şimdi sarısı yukarı bakan köşeleri say: hiç, bir ya da iki. Sırada hepsini sarı yapan eğlenceli bir hamle var.';
+
+  @override
+  String get stepCornersRight => 'Beyaz sağa bakıyor';
+
+  @override
+  String get stepMiddleWrongSlot => 'Yanlış yuvadaki kenar';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Sarısı olmayan bir kenar başka bir kenarın yuvasında durabilir. Onu üste itmek için oraya üstten herhangi bir kenar gönder, sonra hizala ve ait olduğu yere yerleştir.';
+
+  @override
+  String get stepTwistThree => 'Üç köşe dönmüş';
+
+  @override
+  String get stepTwistAll => 'Dördü de dönmüş';
+
+  @override
+  String get stepF2lWhiteUp => 'Beyaz yukarı bakıyor';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Beyazı yukarı bakan köşe henüz giremez. Yuvayı kaldır, üstü iki kez çevir ve yuvayı geri indir: artık beyaz yana bakıyor ve köşeyle kenar bir çift oldu. Sonra çifti yerleştir.';
+
+  @override
+  String get stepF2lSplit => 'Köşe ve kenar ayrı';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Köşe ve kenarı üstte ayrı duruyorsa, yerleştirmeden önce onları birleştir. Boş yuvayı kullan: kaldır, iki parçayı yaklaştırmak için üstü çevir ve geri indir. Yan yana bir çift olunca yerleştir.';
+
+  @override
+  String get stepF2lStuck => 'Yuvada sıkışan parça';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Bir yuvada sıkışan ya da yanlış parçayla eşleşen köşe veya kenar önce çıkmalı. Kısa bir yerleştirme hamlesiyle onu üste al, sonra çift yap ve her çift gibi yerleştir.';
+
+  @override
+  String get stepOllNoneUp => 'Üstte sarı köşe yok';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Hiçbir köşe üstte sarı göstermiyor mu? Sol ön köşenin sarısı sola bakana kadar üstü çevir, sonra Sune yap. Yeniden say ve sonraki Sune için tut: üstü sarı tek köşe sol öne gelir.';
+
+  @override
+  String get stepOllTwoUp => 'Üstte iki sarı köşe';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'İki köşe üstte sarı mı gösteriyor? Sol ön köşenin sarısı sana bakana kadar üstü çevir, sonra Sune yap. Yeniden say ve tekrarla; en fazla üç Sune.';
+
+  @override
+  String get stepPllDiagonal => 'Far yok';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Hiçbir yanda far yoksa çapraz iki köşe yer değiştirmelidir: herhangi bir yandan Y-perm yap. Sonra kenarlara bak: henüz bitmediyse U-perm ile tamamla.';
+
+  @override
+  String get stepPllUTwice => 'Kenarlar ters yönde';
+
+  @override
+  String get stepPllNoEdge => 'Hiçbir kenar eşleşmiyor';
+
+  @override
+  String get stepBigCenterBar => 'Bir merkez kur';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'İki eşleşen merkez parçasını bir çubukta birleştir, iç katmanla yüzüne kaydır, üstü çevir ve katmanı geri al. Bir merkez kur, sonra karşısındakini, sonra çevredeki dördü.';
+
+  @override
+  String get stepLastTwoCenters => 'Son iki merkez';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Yalnızca iki merkez kaldığında aralarında bütün çubukları değiştir: iç katmanla bir çubuğu kaldır, üstü yarım tur çevir ve geri indir. Diğer dört merkez bitmiş kalır.';
+
+  @override
+  String get stepEdgeFlipped => 'Ters kanat';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Bazen eşleşen kanat ters durur: renkleri yanlış yöne bakar ve ikisi birleşemez. Önce o kenarı Kanat Çevirici ile yerinde çevir, sonra her zamanki gibi eşleştir: katman, takas, katman geri.';
+
+  @override
+  String get stepParityCorners => 'İki köşe yer değiştirmiş';
+
+  @override
+  String get stepParityCornersBody =>
+      'Yalnızca iki üst köşe yer değiştirmiş görünüyor, başka bir şey yok mu? Bu da PLL parity. Onları önde tut, kenar takas düzeltmesini yap, sağa geçmeleri için üstü çevir ve T-perm ile bitir.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return '$piece kenarı orta katmanın yanlış yuvasında. Onu dışarı itmek için oraya üstten herhangi bir kenar gönder, sonra hizala ve $a ile $b arasına yerleştir.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Hiçbir sarı köşe yukarı bakmıyor. Sol ön köşe sarısını solda gösterecek şekilde üstü çevir, $front sana dönükken Sune uygula.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'İki sarı köşe yukarı bakıyor. Sol ön köşe sarısını sana gösterecek şekilde üstü çevir, $front sana dönükken Sune uygula.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Üç kenar ters yönde döndü. Biten tarafı arkada tut ve U-perm\'i bir kez daha uygula.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return '$piece kanadı ters ve henüz eşleşemez. Kenarı Kanat Çevirici ile yerinde çevir, sonra eşleştir: katman, takas, katman geri.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Kılık değiştirmiş PLL parity: yalnızca iki köşe yer değiştirmiş görünüyor. Onları önde tut, kenar takas düzeltmesini yap, sonra bir üst çevirme ve T-perm ile bitir.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return '$piece kenarı yanlış yuvada. Dışarı itmek için oraya üstten herhangi bir kenar gönder.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Kanat Çevirici';
 }

@@ -3940,4 +3940,132 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'आपकी सफ़ेद साइड तैयार है! क्यूब पलटें: सफ़ेद नीचे, पीला ऊपर। अब गिनें कि कितने कोनों का पीला ऊपर है: कोई नहीं, एक या दो। आगे एक मज़ेदार चाल आती है जो सबको पीला कर देती है।';
+
+  @override
+  String get stepCornersRight => 'सफ़ेद दाईं ओर';
+
+  @override
+  String get stepMiddleWrongSlot => 'गलत स्लॉट में एज';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'बिना पीले वाला एज किसी दूसरे एज के स्लॉट में बैठ सकता है। उसे ऊपर धकेलने के लिए ऊपर का कोई भी एज वहाँ डालें, फिर उसे सीध में लाकर सही जगह डालें।';
+
+  @override
+  String get stepTwistThree => 'तीन कोने मुड़े हुए';
+
+  @override
+  String get stepTwistAll => 'चारों मुड़े हुए';
+
+  @override
+  String get stepF2lWhiteUp => 'सफ़ेद ऊपर की ओर';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'जिस कोने का सफ़ेद ऊपर हो, वह अभी अंदर नहीं जा सकता। स्लॉट उठाएँ, ऊपर को दो बार घुमाएँ और स्लॉट वापस रखें: अब सफ़ेद बगल की ओर है और कोना व एज जोड़ी बन गए। फिर जोड़ी डालें।';
+
+  @override
+  String get stepF2lSplit => 'कोना और एज अलग';
+
+  @override
+  String get stepF2lSplitBody =>
+      'अगर कोना और उसका एज ऊपर अलग-अलग हैं, तो डालने से पहले उन्हें जोड़ें। खाली स्लॉट का उपयोग करें: उसे उठाएँ, दोनों टुकड़ों को पास लाने के लिए ऊपर घुमाएँ और वापस रखें। जब वे जोड़ी बनकर अगल-बगल हों, उन्हें डालें।';
+
+  @override
+  String get stepF2lStuck => 'स्लॉट में फँसा टुकड़ा';
+
+  @override
+  String get stepF2lStuckBody =>
+      'स्लॉट में फँसा कोना या एज, या गलत टुकड़े से जुड़ा हुआ, पहले बाहर निकालना होगा। छोटी डालने वाली चाल से उसे ऊपर लाएँ, फिर जोड़ी बनाकर किसी भी जोड़ी की तरह डालें।';
+
+  @override
+  String get stepOllNoneUp => 'कोई पीला कोना ऊपर नहीं';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'कोई कोना ऊपर पीला नहीं दिखाता? ऊपर को तब तक घुमाएँ जब तक आगे-बाएँ कोने का पीला बाईं ओर न हो, फिर Sune करें। दोबारा गिनें और अगले Sune के लिए पकड़ें: अकेला ऊपर-पीला कोना आगे-बाएँ जाता है।';
+
+  @override
+  String get stepOllTwoUp => 'दो पीले कोने ऊपर';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'दो कोने ऊपर पीला दिखाते हैं? ऊपर को तब तक घुमाएँ जब तक आगे-बाएँ कोने का पीला आपकी ओर न हो, फिर Sune करें। दोबारा गिनें और दोहराएँ; ज़्यादा से ज़्यादा तीन Sune।';
+
+  @override
+  String get stepPllDiagonal => 'कोई हेडलाइट नहीं';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'किसी भी साइड पर हेडलाइट्स नहीं, तो दो तिरछे कोने बदलने हैं: किसी भी तरफ़ से Y-perm करें। फिर एज देखें: अगर वे अभी ठीक नहीं हैं, तो U-perm से पूरा करें।';
+
+  @override
+  String get stepPllUTwice => 'एज उल्टी दिशा में';
+
+  @override
+  String get stepPllNoEdge => 'कोई एज नहीं मिलता';
+
+  @override
+  String get stepBigCenterBar => 'एक केंद्र बनाएँ';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'दो मिलते केंद्र टुकड़ों को पट्टी में जोड़ें, अंदरूनी स्लाइस से उसके फलक पर लाएँ, ऊपर घुमाएँ और स्लाइस वापस करें। एक केंद्र बनाएँ, फिर उसके सामने वाला, फिर बीच के चारों।';
+
+  @override
+  String get stepLastTwoCenters => 'आखिरी दो केंद्र';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'जब सिर्फ़ दो केंद्र बचें, उनके बीच पूरी पट्टियाँ बदलें: अंदरूनी स्लाइस से पट्टी ऊपर लाएँ, ऊपर को आधा घुमाएँ और वापस लाएँ। बाकी चार केंद्र बने रहते हैं।';
+
+  @override
+  String get stepEdgeFlipped => 'पलटा हुआ विंग';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'कभी-कभी मिलता हुआ विंग पलटा होता है: उसके रंग गलत दिशा में होते हैं और दोनों जुड़ नहीं पाते। पहले उस एज को विंग फ्लिपर से उसी जगह पलटें, फिर हमेशा की तरह जोड़ें: स्लाइस, बदलें, स्लाइस वापस।';
+
+  @override
+  String get stepParityCorners => 'दो कोने बदले हुए';
+
+  @override
+  String get stepParityCornersBody =>
+      'सिर्फ़ दो ऊपरी कोने बदले दिखते हैं और कुछ नहीं? यह भी PLL पैरिटी है। उन्हें आगे रखें, एज अदला-बदली सुधार करें, ऊपर को घुमाएँ ताकि वे दाईं ओर जाएँ, फिर T-perm से पूरा करें।';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return '$piece एज बीच की परत के गलत स्लॉट में है। उसे बाहर धकेलने के लिए ऊपर का कोई भी एज वहाँ डालें, फिर उसे सीध में लाकर $a और $b के बीच डालें।';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'कोई पीला कोना ऊपर नहीं है। ऊपर को घुमाएँ ताकि आगे-बाएँ कोने का पीला बाईं ओर दिखे, $front आपकी ओर रखकर Sune करें।';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'दो पीले कोने ऊपर हैं। ऊपर को घुमाएँ ताकि आगे-बाएँ कोने का पीला आपकी ओर दिखे, $front आपकी ओर रखकर Sune करें।';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'तीनों एज उल्टी दिशा में घूमे। बना हुआ साइड पीछे रखें और एक बार फिर U-perm करें।';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return '$piece विंग पलटा है और अभी जुड़ नहीं सकता। विंग फ्लिपर से एज को उसी जगह पलटें, फिर जोड़ें: स्लाइस, बदलें, स्लाइस वापस।';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'छिपी हुई PLL पैरिटी: सिर्फ़ दो कोने बदले दिखते हैं। उन्हें आगे रखें, एज अदला-बदली सुधार करें, फिर ऊपर घुमाकर T-perm से पूरा करें।';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return '$piece एज गलत स्लॉट में है। उसे बाहर धकेलने के लिए ऊपर का कोई भी एज वहाँ डालें।';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'विंग फ्लिपर';
 }

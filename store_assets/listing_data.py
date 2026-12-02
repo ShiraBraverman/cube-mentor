@@ -54,7 +54,7 @@ SCAN ANY CUBE WITH YOUR CAMERA
 • 4x4 solver, 5x5 solver and 6x6 solver using the reduction method: centers, edge pairing, then the 3x3 stage, with parity fixes
 • Standard notation (R, U', Rw, 2R...) for every turn
 
-STEP-BY-STEP CUBE ACADEMY: 29 LESSONS
+STEP-BY-STEP CUBE ACADEMY: 30 LESSONS
 • Beginner 3x3 course, one lesson per step: white cross, white corners, middle layer, yellow cross, yellow edges, yellow corners and the final twist
 • Each lesson shows the goal on a 3D cube, how to hold your cube and why every algorithm works, then lets you practice it
 • Extra courses for the 2x2, the CFOP speed method (F2L, OLL, PLL) and the 4x4, 5x5 and 6x6: centers, edge pairing and parity
@@ -104,7 +104,7 @@ Download CubeMentor now, grab your cube and solve it today: your first solved cu
 • פותר 4x4, פותר 5x5 ופותר 6x6 בשיטת הרדוקציה: מרכזים, חיבור צלעות ואז שלב ה־3x3, כולל תיקוני פריטי
 • כתיב סטנדרטי (R, U', Rw, 2R...) לכל סיבוב
 
-אקדמיית קובייה צעד אחר צעד: 29 שיעורים
+אקדמיית קובייה צעד אחר צעד: 30 שיעורים
 • קורס מתחילים ל־3x3, שיעור לכל שלב: צלב לבן, פינות לבנות, שכבה אמצעית, צלב צהוב, צלעות צהובות, פינות צהובות והסיבוב האחרון
 • כל שיעור מציג את המטרה על קובייה תלת־ממדית, איך להחזיק את הקובייה ולמה כל אלגוריתם עובד, ואז נותן לתרגל
 • קורסים נוספים ל־2x2, לשיטת המהירות CFOP (F2L,‏ OLL,‏ PLL) ול־4x4, 5x5 ו־6x6: מרכזים, חיבור צלעות ופריטי
@@ -154,7 +154,7 @@ SOLUCIONADOR DE CUBO 3D PASO A PASO
 • Solucionador de 4x4, 5x5 y 6x6 con el método de reducción: centros, emparejar aristas y la etapa 3x3, con corrección de paridad
 • Notación estándar (R, U', Rw, 2R...) en cada giro
 
-ACADEMIA DEL CUBO PASO A PASO: 29 LECCIONES
+ACADEMIA DEL CUBO PASO A PASO: 30 LECCIONES
 • Curso principiante de 3x3, una lección por paso: cruz blanca, esquinas blancas, capa media, cruz amarilla, aristas amarillas, esquinas amarillas y el giro final
 • Cada lección muestra el objetivo en un cubo 3D, cómo sujetar el cubo y por qué funciona cada algoritmo, y luego te deja practicarlo
 • Cursos extra para el 2x2, el método de speedcubing CFOP (F2L, OLL, PLL) y el 4x4, 5x5 y 6x6: centros, aristas y paridad
@@ -238,7 +238,7 @@ RESOLVEDOR DE CUBO 3D PASSO A PASSO
 • Resolvedor de 4x4, 5x5 e 6x6 pelo método de redução: centros, pareamento de arestas e a etapa 3x3, com correção de paridade
 • Notação padrão (R, U', Rw, 2R...) em cada giro
 
-ACADEMIA DO CUBO PASSO A PASSO: 29 AULAS
+ACADEMIA DO CUBO PASSO A PASSO: 30 AULAS
 • Curso iniciante de 3x3, uma aula por etapa: cruz branca, cantos brancos, camada do meio, cruz amarela, arestas amarelas, cantos amarelos e o giro final
 • Cada aula mostra o objetivo num cubo 3D, como segurar o cubo e por que cada algoritmo funciona, e depois deixa você praticar
 • Cursos extras para o 2x2, o método de speedcubing CFOP (F2L, OLL, PLL) e o 4x4, 5x5 e 6x6: centros, arestas e paridade
@@ -288,7 +288,7 @@ PEMECAH KUBUS 3D LANGKAH DEMI LANGKAH
 • Pemecah 4x4, 5x5, dan 6x6 dengan metode reduksi: pusat, memasangkan tepi, lalu tahap 3x3, termasuk perbaikan paritas
 • Notasi standar (R, U', Rw, 2R...) untuk setiap putaran
 
-AKADEMI KUBUS LANGKAH DEMI LANGKAH: 29 PELAJARAN
+AKADEMI KUBUS LANGKAH DEMI LANGKAH: 30 PELAJARAN
 • Kursus pemula 3x3, satu pelajaran per langkah: silang putih, sudut putih, lapisan tengah, silang kuning, tepi kuning, sudut kuning, dan putaran terakhir
 • Setiap pelajaran menampilkan tujuannya di kubus 3D, cara memegang kubus, dan alasan setiap algoritma bekerja, lalu kamu bisa berlatih
 • Kursus tambahan untuk 2x2, metode speedcubing CFOP (F2L, OLL, PLL), serta 4x4, 5x5, dan 6x6: pusat, pasangan tepi, dan paritas
@@ -338,7 +338,7 @@ Unduh CubeMentor sekarang, ambil kubusmu dan selesaikan hari ini juga: kubus per
 • 4x4, 5x5 और 6x6 सॉल्वर रिडक्शन विधि से: सेंटर, एज पेयरिंग, फिर 3x3 चरण, पैरिटी सुधार सहित
 • हर घुमाव के लिए मानक नोटेशन (R, U', Rw, 2R...)
 
-कदम-दर-कदम क्यूब अकादमी: 29 पाठ
+कदम-दर-कदम क्यूब अकादमी: 30 पाठ
 • 3x3 शुरुआती कोर्स, हर चरण का एक पाठ: सफ़ेद क्रॉस, सफ़ेद कोने, बीच की परत, पीला क्रॉस, पीले किनारे, पीले कोने और आख़िरी घुमाव
 • हर पाठ 3D क्यूब पर लक्ष्य, क्यूब पकड़ने का तरीका और हर एल्गोरिदम क्यों काम करता है, यह दिखाता है, फिर अभ्यास कराता है
 • 2x2, CFOP स्पीड विधि (F2L, OLL, PLL) और 4x4, 5x5 व 6x6 के अतिरिक्त कोर्स: सेंटर, एज पेयरिंग और पैरिटी
@@ -422,7 +422,7 @@ I-download na ang CubeMentor, kunin ang iyong cube at lutasin ito ngayon din: il
 • حلّال 4x4 و5x5 و6x6 بطريقة الاختزال: المراكز ثم تزويج الحواف ثم مرحلة 3x3، مع تصحيح التكافؤ (الباريتي)
 • ترميز قياسي (R وU' وRw و2R...) لكل دورة
 
-أكاديمية المكعب خطوة بخطوة: 29 درسًا
+أكاديمية المكعب خطوة بخطوة: 30 درسًا
 • دورة المبتدئين لمكعب 3x3، درس لكل خطوة: الصليب الأبيض، الزوايا البيضاء، الطبقة الوسطى، الصليب الأصفر، الحواف الصفراء، الزوايا الصفراء والدورة الأخيرة
 • يعرض كل درس الهدف على مكعب ثلاثي الأبعاد، وكيف تمسك المكعب، ولماذا تعمل كل خوارزمية، ثم يتيح لك التدرّب
 • دورات إضافية لمكعب 2x2 وطريقة السرعة CFOP ‏(F2L وOLL وPLL) ولمكعبات 4x4 و5x5 و6x6: المراكز والحواف والتكافؤ
@@ -540,7 +540,7 @@ Lade CubeMentor jetzt herunter, schnapp dir deinen Würfel und löse ihn noch he
 • Решатель 4x4, 5x5 и 6x6 методом редукции: центры, сборка рёбер, затем этап 3x3 с исправлением паритета
 • Стандартная нотация (R, U', Rw, 2R...) для каждого поворота
 
-ПОШАГОВАЯ АКАДЕМИЯ КУБИКА: 29 УРОКОВ
+ПОШАГОВАЯ АКАДЕМИЯ КУБИКА: 30 УРОКОВ
 • Курс 3x3 для начинающих, по уроку на этап: белый крест, белые углы, средний слой, жёлтый крест, жёлтые рёбра, жёлтые углы и финальный поворот
 • Каждый урок показывает цель на 3D-кубике, как держать кубик и почему работает каждый алгоритм, а затем даёт потренироваться
 • Дополнительные курсы для 2x2, скоростного метода CFOP (F2L, OLL, PLL) и для 4x4, 5x5 и 6x6: центры, рёбра и паритет

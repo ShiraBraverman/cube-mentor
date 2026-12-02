@@ -3752,4 +3752,132 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       '흰색 면이 완성됐어요! 큐브를 뒤집어 흰색은 아래, 노란색은 위로 해요. 이제 노란색이 위를 보는 코너를 세어 봐요: 0개, 1개 또는 2개. 다음엔 모두 노랗게 만드는 재미있는 동작이 나와요.';
+
+  @override
+  String get stepCornersRight => '흰색이 오른쪽을 볼 때';
+
+  @override
+  String get stepMiddleWrongSlot => '엉뚱한 자리의 엣지';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      '노란색 없는 엣지가 다른 엣지 자리에 들어가 있을 수 있어요. 위에 있는 아무 엣지나 그 자리에 넣어 위로 밀어낸 뒤, 맞춰서 제자리에 넣어요.';
+
+  @override
+  String get stepTwistThree => '코너 세 개가 틀어졌을 때';
+
+  @override
+  String get stepTwistAll => '네 개 모두 틀어졌을 때';
+
+  @override
+  String get stepF2lWhiteUp => '흰색이 위를 볼 때';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      '흰색이 위를 보는 코너는 아직 넣을 수 없어요. 자리를 들어 올리고 윗면을 두 번 돌린 뒤 내려요. 이제 흰색이 옆을 보고 코너와 엣지가 짝이 돼요. 그다음 짝을 넣어요.';
+
+  @override
+  String get stepF2lSplit => '코너와 엣지가 떨어져 있을 때';
+
+  @override
+  String get stepF2lSplitBody =>
+      '코너와 그 엣지가 윗면에서 떨어져 있으면 넣기 전에 붙여요. 빈 자리를 이용해요: 들어 올리고, 윗면을 돌려 두 조각을 모은 뒤 내려요. 짝으로 나란히 붙으면 넣어요.';
+
+  @override
+  String get stepF2lStuck => '자리에 낀 조각';
+
+  @override
+  String get stepF2lStuckBody =>
+      '자리에 끼어 있거나 엉뚱한 조각과 짝이 된 코너나 엣지는 먼저 빼내야 해요. 짧은 넣기 동작으로 위로 올린 뒤, 짝을 지어 다른 짝처럼 넣어요.';
+
+  @override
+  String get stepOllNoneUp => '위가 노란 코너 없음';
+
+  @override
+  String get stepOllNoneUpBody =>
+      '위가 노란 코너가 하나도 없나요? 왼쪽 앞 코너의 노란색이 왼쪽을 볼 때까지 윗면을 돌리고 Sune을 해요. 다시 세고 다음 Sune을 준비해요. 위가 노란 코너가 하나면 왼쪽 앞에 둬요.';
+
+  @override
+  String get stepOllTwoUp => '위가 노란 코너 두 개';
+
+  @override
+  String get stepOllTwoUpBody =>
+      '위가 노란 코너가 두 개인가요? 왼쪽 앞 코너의 노란색이 나를 볼 때까지 윗면을 돌리고 Sune을 해요. 다시 세고 반복해요. Sune은 많아야 세 번이에요.';
+
+  @override
+  String get stepPllDiagonal => '헤드라이트 없음';
+
+  @override
+  String get stepPllDiagonalBody =>
+      '어느 면에도 헤드라이트가 없으면 대각선 코너 두 개를 바꿔야 해요: 아무 방향에서나 Y-perm을 해요. 그다음 엣지를 보고, 아직이면 U-perm으로 마무리해요.';
+
+  @override
+  String get stepPllUTwice => '엣지가 반대로 돌았을 때';
+
+  @override
+  String get stepPllNoEdge => '맞는 엣지가 없을 때';
+
+  @override
+  String get stepBigCenterBar => '센터 만들기';
+
+  @override
+  String get stepBigCenterBarBody =>
+      '같은 색 센터 조각 두 개를 막대로 붙이고, 안쪽 층으로 그 면에 밀어 넣은 뒤 위를 돌리고 층을 되돌려요. 센터 하나, 그 반대편, 그다음 주변 네 개 순서로 만들어요.';
+
+  @override
+  String get stepLastTwoCenters => '마지막 두 센터';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      '센터가 두 개만 남으면 둘 사이에서 막대를 통째로 바꿔요: 안쪽 층으로 막대를 올리고, 위를 반 바퀴 돌린 뒤 되돌려요. 나머지 네 센터는 그대로 완성돼 있어요.';
+
+  @override
+  String get stepEdgeFlipped => '뒤집힌 윙';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      '맞는 윙이 뒤집혀 있어 색이 반대로 보이고 둘이 붙지 않을 때가 있어요. 먼저 윙 뒤집개로 그 엣지를 제자리에서 뒤집은 뒤, 평소처럼 짝지어요: 층, 교환, 층 되돌리기.';
+
+  @override
+  String get stepParityCorners => '코너 두 개가 바뀌었을 때';
+
+  @override
+  String get stepParityCornersBody =>
+      '위 코너 두 개만 바뀐 것처럼 보이고 다른 건 멀쩡한가요? 그것도 PLL 패리티예요. 두 코너를 앞에 두고 엣지 교환 고치기를 한 뒤, 윗면을 돌려 오른쪽으로 보내고 T-perm으로 마무리해요.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return '$piece 엣지가 가운데 층의 엉뚱한 자리에 있어요. 위에 있는 아무 엣지나 그 자리에 넣어 밀어낸 뒤, 맞춰서 $a과 $b 사이에 넣어요.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return '위를 보는 노란 코너가 없어요. 왼쪽 앞 코너의 노란색이 왼쪽에 보이게 윗면을 돌리고, $front 색을 앞에 두고 Sune을 하세요.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return '노란 코너 두 개가 위를 봐요. 왼쪽 앞 코너의 노란색이 나를 보게 윗면을 돌리고, $front 색을 앞에 두고 Sune을 하세요.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      '엣지 세 개가 반대 방향으로 돌았어요. 완성된 면을 뒤에 둔 채 U-perm을 한 번 더 하세요.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return '$piece 윙이 뒤집혀 있어서 아직 짝지을 수 없어요. 윙 뒤집개로 엣지를 제자리에서 뒤집은 뒤 짝지어요: 층, 교환, 층 되돌리기.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      '숨은 PLL 패리티: 코너 두 개만 바뀐 것처럼 보여요. 앞에 두고 엣지 교환 고치기를 한 뒤, 윗면을 돌리고 T-perm으로 마무리해요.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return '$piece 엣지가 엉뚱한 자리에 있어요. 위에 있는 아무 엣지나 넣어서 밀어내요.';
+  }
+
+  @override
+  String get chunkEdgeFlip => '윙 뒤집개';
 }

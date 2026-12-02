@@ -3933,4 +3933,132 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'Sisi putihmu sudah jadi! Balik kubusnya: putih di bawah, kuning di atas. Sekarang hitung sudut yang kuningnya menghadap atas: nol, satu, atau dua. Berikutnya ada satu gerakan seru yang membuat semuanya kuning.';
+
+  @override
+  String get stepCornersRight => 'Putih menghadap kanan';
+
+  @override
+  String get stepMiddleWrongSlot => 'Rusuk di slot yang salah';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Rusuk tanpa kuning bisa duduk di slot rusuk lain. Masukkan rusuk mana pun dari atas ke slot itu untuk mendorongnya ke atas, lalu sejajarkan dan masukkan ke tempatnya.';
+
+  @override
+  String get stepTwistThree => 'Tiga sudut terpuntir';
+
+  @override
+  String get stepTwistAll => 'Keempatnya terpuntir';
+
+  @override
+  String get stepF2lWhiteUp => 'Putih menghadap atas';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Sudut dengan putih menghadap atas belum bisa masuk. Angkat slotnya, putar atas dua kali, lalu turunkan lagi: kini putih menghadap samping dan sudut serta rusuk menjadi pasangan. Lalu masukkan pasangannya.';
+
+  @override
+  String get stepF2lSplit => 'Sudut dan rusuk terpisah';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Jika sudut dan rusuknya terpisah di atas, satukan dulu sebelum dimasukkan. Gunakan slot kosong: angkat, putar atas untuk mendekatkan kedua keping, lalu turunkan. Setelah bersebelahan sebagai pasangan, masukkan.';
+
+  @override
+  String get stepF2lStuck => 'Keping tersangkut di slot';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Sudut atau rusuk yang tersangkut di slot, atau berpasangan dengan keping yang salah, harus dikeluarkan dulu. Angkat ke atas dengan gerakan masuk yang pendek, lalu pasangkan dan masukkan seperti pasangan lain.';
+
+  @override
+  String get stepOllNoneUp => 'Tak ada sudut kuning di atas';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Tak ada sudut yang menunjukkan kuning di atas? Putar atas sampai sudut depan-kiri punya kuning menghadap kiri, lalu jalankan Sune. Hitung lagi dan atur untuk Sune berikutnya: satu sudut kuning-atas ditaruh di depan-kiri.';
+
+  @override
+  String get stepOllTwoUp => 'Dua sudut kuning di atas';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Dua sudut menunjukkan kuning di atas? Putar atas sampai sudut depan-kiri punya kuning menghadapmu, lalu jalankan Sune. Hitung lagi dan ulangi; paling banyak tiga Sune.';
+
+  @override
+  String get stepPllDiagonal => 'Tanpa lampu depan';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Tak ada lampu depan di sisi mana pun berarti dua sudut diagonal harus ditukar: lakukan Y-perm dari sisi mana saja. Lalu periksa rusuknya: jika belum beres, selesaikan dengan U-perm.';
+
+  @override
+  String get stepPllUTwice => 'Rusuk berputar terbalik';
+
+  @override
+  String get stepPllNoEdge => 'Tak ada rusuk yang cocok';
+
+  @override
+  String get stepBigCenterBar => 'Bangun sebuah pusat';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Gabungkan dua keping pusat yang sama menjadi batang, geser ke sisinya dengan lapisan dalam, putar atas, lalu kembalikan lapisannya. Bangun satu pusat, lalu yang berseberangan, lalu empat di sekelilingnya.';
+
+  @override
+  String get stepLastTwoCenters => 'Dua pusat terakhir';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Saat tinggal dua pusat, tukar batang utuh di antara keduanya: naikkan batang dengan lapisan dalam, putar atas setengah putaran, lalu turunkan lagi. Empat pusat lainnya tetap jadi.';
+
+  @override
+  String get stepEdgeFlipped => 'Sayap terbalik';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Kadang sayap yang cocok terbalik: warnanya menghadap arah yang salah sehingga keduanya tak bisa menyatu. Balik dulu rusuk itu di tempat dengan Pembalik Sayap, lalu pasangkan seperti biasa: lapisan, tukar, lapisan kembali.';
+
+  @override
+  String get stepParityCorners => 'Dua sudut tertukar';
+
+  @override
+  String get stepParityCornersBody =>
+      'Hanya dua sudut atas yang tampak tertukar dan tak ada yang lain? Itu juga PLL parity. Pegang di depan, lakukan perbaikan tukar rusuk, putar atas agar keduanya pindah ke kanan, lalu selesaikan dengan T-perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'Rusuk $piece ada di slot lapisan tengah yang salah. Masukkan rusuk mana pun dari atas ke slot itu untuk mendorongnya keluar, lalu sejajarkan dan masukkan di antara $a dan $b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Tak ada sudut kuning yang menghadap atas. Putar atas agar sudut depan-kiri menunjukkan kuningnya di kiri, dengan $front menghadapmu, lalu jalankan Sune.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Dua sudut kuning menghadap atas. Putar atas agar sudut depan-kiri menunjukkan kuningnya ke arahmu, dengan $front menghadapmu, lalu jalankan Sune.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Ketiga rusuk berputar ke arah yang salah. Pertahankan sisi yang sudah jadi di belakang dan jalankan U-perm sekali lagi.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'Sayap $piece terbalik dan belum bisa dipasangkan. Balik rusuk itu di tempat dengan Pembalik Sayap, lalu pasangkan: lapisan, tukar, lapisan kembali.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'PLL parity yang menyamar: hanya dua sudut tampak tertukar. Pegang di depan, lakukan perbaikan tukar rusuk, lalu selesaikan dengan putaran atas dan T-perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'Rusuk $piece ada di slot yang salah. Masukkan rusuk mana pun dari atas untuk mendorongnya keluar.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Pembalik Sayap';
 }

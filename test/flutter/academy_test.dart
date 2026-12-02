@@ -611,6 +611,7 @@ void main() {
       'sixOllParity',
       'sixInnerWingParity',
       'sixPllParity',
+      'parityCorners',
     ]);
     const max = 5;
     final solved = CubeState.solved(6);
@@ -675,14 +676,14 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('lesson-stage-1')));
       await _advance(tester, 4);
-      expect(find.text('Example 1 of 3'), findsOneWidget);
+      expect(find.text('Example 1 of 4'), findsOneWidget);
       // Skip through the 3Rw OLL parity demo to the inner-wing example.
       for (var i = 0; i < 40; i++) {
-        if (find.text('Example 2 of 3').evaluate().isNotEmpty) break;
+        if (find.text('Example 2 of 4').evaluate().isNotEmpty) break;
         await tester.tap(find.byKey(const ValueKey('lesson-next')));
         await _advance(tester, 12);
       }
-      expect(find.text('Example 2 of 3'), findsOneWidget);
+      expect(find.text('Example 2 of 4'), findsOneWidget);
       expect(find.text('Two inner wings flipped'), findsOneWidget);
       expect(
         find.textContaining('Inner-wing parity: only the 2'),

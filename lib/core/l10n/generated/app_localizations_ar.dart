@@ -3987,4 +3987,132 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'اكتمل جانبك الأبيض! اقلب المكعب: الأبيض في الأسفل والأصفر في الأعلى. الآن عُدّ الزوايا التي يتجه أصفرها للأعلى: لا شيء أو واحدة أو اثنتان. بعد ذلك تأتي حركة ممتعة واحدة تجعلها كلها صفراء.';
+
+  @override
+  String get stepCornersRight => 'الأبيض نحو اليمين';
+
+  @override
+  String get stepMiddleWrongSlot => 'حافة في المكان الخطأ';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'قد تجلس حافة بلا أصفر في مكان حافة أخرى. أدخِل أي حافة من الأعلى هناك لتدفعها إلى الأعلى، ثم حاذِها وأدخلها في مكانها.';
+
+  @override
+  String get stepTwistThree => 'ثلاث زوايا ملتوية';
+
+  @override
+  String get stepTwistAll => 'الأربع ملتوية';
+
+  @override
+  String get stepF2lWhiteUp => 'الأبيض نحو الأعلى';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'الزاوية التي أبيضها للأعلى لا تدخل بعد. ارفع الموضع، أدر الطبقة العليا مرتين ثم أعِده: صار الأبيض جانبيًا وصارت الزاوية والحافة زوجًا. ثم أدخل الزوج.';
+
+  @override
+  String get stepF2lSplit => 'الزاوية والحافة متباعدتان';
+
+  @override
+  String get stepF2lSplitBody =>
+      'إذا كانت الزاوية وحافتها متباعدتين في الأعلى، فاجمعهما قبل إدخالهما. استخدم الموضع الفارغ: ارفعه، أدر الأعلى لتقريب القطعتين ثم أعِده. حين تصبحان متجاورتين كزوج، أدخلهما.';
+
+  @override
+  String get stepF2lStuck => 'قطعة عالقة في موضع';
+
+  @override
+  String get stepF2lStuckBody =>
+      'الزاوية أو الحافة العالقة في موضع، أو المقترنة بالقطعة الخطأ، يجب إخراجها أولًا. ارفعها إلى الأعلى بحركة إدخال قصيرة، ثم كوّن الزوج وأدخله كأي زوج.';
+
+  @override
+  String get stepOllNoneUp => 'لا زاوية صفراء للأعلى';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'لا تُظهر أي زاوية الأصفر في الأعلى؟ أدر الطبقة العليا حتى يتجه أصفر الزاوية الأمامية اليسرى إلى اليسار، ثم طبّق ⁦Sune⁩. عُدّ مجددًا واستعد لـ⁦Sune⁩ التالي: الزاوية الوحيدة ذات الأصفر للأعلى توضع في الأمام يسارًا.';
+
+  @override
+  String get stepOllTwoUp => 'زاويتان صفراوان للأعلى';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'زاويتان تُظهران الأصفر في الأعلى؟ أدر الطبقة العليا حتى يتجه أصفر الزاوية الأمامية اليسرى نحوك، ثم طبّق ⁦Sune⁩. عُدّ مجددًا وكرّر؛ ثلاث مرات على الأكثر.';
+
+  @override
+  String get stepPllDiagonal => 'لا مصابيح';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'عدم وجود مصابيح في أي جانب يعني أن زاويتين قطريتين يجب أن تتبادلا: نفّذ ⁦Y-perm⁩ من أي جهة. ثم افحص الحواف: إن لم تكتمل بعد، فأنهِها بـ⁦U-perm⁩.';
+
+  @override
+  String get stepPllUTwice => 'الحواف دارت بالعكس';
+
+  @override
+  String get stepPllNoEdge => 'لا حافة متطابقة';
+
+  @override
+  String get stepBigCenterBar => 'ابنِ مركزًا';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'اجمع قطعتي مركز متطابقتين في شريط، أدخله إلى وجهه بشريحة داخلية، أدر الأعلى ثم أعِد الشريحة. ابنِ مركزًا، ثم المقابل له، ثم الأربعة من حوله.';
+
+  @override
+  String get stepLastTwoCenters => 'آخر مركزين';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'عندما يتبقى مركزان فقط، بادل بينهما أشرطة كاملة: ارفع شريطًا بشريحة داخلية، أدر الأعلى نصف دورة ثم أعِده. تبقى المراكز الأربعة الأخرى مكتملة.';
+
+  @override
+  String get stepEdgeFlipped => 'جناح مقلوب';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'أحيانًا يكون الجناح المطابق مقلوبًا: ألوانه في الاتجاه الخطأ فلا يتصلان. اقلب تلك الحافة في مكانها أولًا بقالب الأجنحة، ثم اقرن كالمعتاد: شريحة، تبديل، شريحة للخلف.';
+
+  @override
+  String get stepParityCorners => 'زاويتان متبادلتان';
+
+  @override
+  String get stepParityCornersBody =>
+      'تبدو زاويتان علويتان فقط متبادلتين ولا شيء غيرهما؟ هذا أيضًا تكافؤ ⁦PLL⁩. أمسكهما في الأمام، نفّذ إصلاح تبديل الحواف، أدر الأعلى لتنتقلا إلى اليمين، ثم أنهِ بـ⁦T-perm⁩.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'الحافة $piece في المكان الخطأ من الطبقة الوسطى. أدخِل أي حافة من الأعلى هناك لتدفعها للخارج، ثم حاذِها وأدخلها بين $a و$b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'لا زاوية صفراء متجهة للأعلى. أدر الطبقة العليا ليظهر أصفر الزاوية الأمامية اليسرى على اليسار، والمركز $front مواجه لك، وطبّق ⁦Sune⁩.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'زاويتان صفراوان متجهتان للأعلى. أدر الطبقة العليا ليتجه أصفر الزاوية الأمامية اليسرى نحوك، والمركز $front مواجه لك، وطبّق ⁦Sune⁩.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'دارت الحواف الثلاث في الاتجاه الخطأ. أبقِ الجانب المكتمل في الخلف وطبّق ⁦U-perm⁩ مرة أخرى.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'الجناح $piece مقلوب ولا يمكن قرنه بعد. اقلب الحافة في مكانها بقالب الأجنحة، ثم اقرنها: شريحة، تبديل، شريحة للخلف.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'تكافؤ ⁦PLL⁩ متنكّر: زاويتان فقط تبدوان متبادلتين. أبقِهما في الأمام، نفّذ إصلاح تبديل الحواف، ثم أنهِ بتدوير الأعلى و⁦T-perm⁩.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'الحافة $piece في المكان الخطأ. أدخل أي حافة من الأعلى لدفعها إلى الخارج.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'قالب الأجنحة';
 }

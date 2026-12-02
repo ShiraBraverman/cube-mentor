@@ -3243,5 +3243,176 @@
   "stepTwoFlipBody": "Your white side is done! Turn the cube over: white on the bottom, yellow on top. Now count the corners with yellow facing up: none, one or two. Next comes one fun move that turns them all yellow.",
   "@stepTwoFlipBody": {
     "description": "Body of the 2x2 \"Turn it over\" part: white down, yellow up, count the yellow-up corners before learning the Sune."
+  },
+  "stepCornersRight": "White facing right",
+  "@stepCornersRight": {
+    "description": "Academy case title: a white corner above its slot with white facing right (one trigger)."
+  },
+  "stepMiddleWrongSlot": "Edge in the wrong slot",
+  "@stepMiddleWrongSlot": {
+    "description": "Academy case title: a middle-layer edge sitting in another edge's slot."
+  },
+  "stepMiddleWrongSlotBody": "An edge with no yellow can sit in another edge's slot. Send any top edge into that slot to push it out to the top, then line it up and insert it where it belongs.",
+  "@stepMiddleWrongSlotBody": {
+    "description": "Explanation of the middle-layer edge stuck in the wrong slot."
+  },
+  "stepTwistThree": "Three corners twisted",
+  "@stepTwistThree": {
+    "description": "Academy case title: three yellow corners need twisting."
+  },
+  "stepTwistAll": "All four twisted",
+  "@stepTwistAll": {
+    "description": "Academy case title: all four yellow corners need twisting."
+  },
+  "stepF2lWhiteUp": "White facing up",
+  "@stepF2lWhiteUp": {
+    "description": "F2L case title: the corner shows white on top."
+  },
+  "stepF2lWhiteUpBody": "A corner with white facing up can't go in yet. Lift the slot, turn the top twice and put the slot back: now white faces sideways and the corner and edge make a pair. Then insert the pair.",
+  "@stepF2lWhiteUpBody": {
+    "description": "Explanation of the F2L case with white facing up."
+  },
+  "stepF2lSplit": "Corner and edge apart",
+  "@stepF2lSplit": {
+    "description": "F2L case title: corner and edge are apart in the top layer."
+  },
+  "stepF2lSplitBody": "If the corner and its edge sit apart on top, join them before they go in. Use the empty slot: lift it, turn the top to bring the two pieces together and put it back. Once they sit side by side as a pair, insert them.",
+  "@stepF2lSplitBody": {
+    "description": "Explanation of the F2L case where corner and edge are apart."
+  },
+  "stepF2lStuck": "Piece stuck in a slot",
+  "@stepF2lStuck": {
+    "description": "F2L case title: a corner or edge is stuck in a slot."
+  },
+  "stepF2lStuckBody": "A corner or edge stuck in a slot, or paired with the wrong piece, has to come out first. Lift it to the top with a short insert move, then pair it and insert it like any other pair.",
+  "@stepF2lStuckBody": {
+    "description": "Explanation of the F2L case with a piece stuck in a slot."
+  },
+  "stepOllNoneUp": "No yellow corner up",
+  "@stepOllNoneUp": {
+    "description": "OLL case title: no top corner shows yellow on top."
+  },
+  "stepOllNoneUpBody": "No corner shows yellow on top? Turn the top until the front-left corner has its yellow facing left, then do Sune. Count again and hold for the next Sune: a single yellow-up corner goes at the front left.",
+  "@stepOllNoneUpBody": {
+    "description": "How to hold the cube before Sune when no corner shows yellow on top."
+  },
+  "stepOllTwoUp": "Two yellow corners up",
+  "@stepOllTwoUp": {
+    "description": "OLL case title: two top corners show yellow on top."
+  },
+  "stepOllTwoUpBody": "Two corners show yellow on top? Turn the top until the front-left corner has its yellow facing you, then do Sune. Count again and repeat; three Sunes at most.",
+  "@stepOllTwoUpBody": {
+    "description": "How to hold the cube before Sune when two corners show yellow on top."
+  },
+  "stepPllDiagonal": "No headlights",
+  "@stepPllDiagonal": {
+    "description": "PLL case title: no headlights, two diagonal corners swap."
+  },
+  "stepPllDiagonalBody": "No headlights on any side means two diagonal corners must swap: do the Y-perm from any side. Then check the edges: if they are not done yet, finish them with the U-perm.",
+  "@stepPllDiagonalBody": {
+    "description": "Explanation of the diagonal corner swap (Y-perm) on the 3x3."
+  },
+  "stepPllUTwice": "Edges the wrong way",
+  "@stepPllUTwice": {
+    "description": "PLL case title: the U-perm cycled the edges the wrong way."
+  },
+  "stepPllNoEdge": "No edge matches",
+  "@stepPllNoEdge": {
+    "description": "PLL case title: no top edge matches its center."
+  },
+  "stepBigCenterBar": "Build a center",
+  "@stepBigCenterBar": {
+    "description": "4x4 centers case title: building a center from bars."
+  },
+  "stepBigCenterBarBody": "Join two matching center pieces into a bar, slide it onto its face with an inner slice, turn the top and slide back. Build one center, then the opposite one, then the four around the middle.",
+  "@stepBigCenterBarBody": {
+    "description": "Explanation of building 4x4 centers: first, opposite, then the four around."
+  },
+  "stepLastTwoCenters": "The last two centers",
+  "@stepLastTwoCenters": {
+    "description": "Big-cube centers case title: the last two centers."
+  },
+  "stepLastTwoCentersBody": "When only two centers are left, swap whole bars between them: slide a bar up with an inner slice, turn the top halfway round and slide it back. The other four centers stay finished.",
+  "@stepLastTwoCentersBody": {
+    "description": "Explanation of swapping bars between the last two centers (plain words, no notation)."
+  },
+  "stepEdgeFlipped": "Flipped wing",
+  "@stepEdgeFlipped": {
+    "description": "Big-cube edge pairing case title: the matching wing is flipped."
+  },
+  "stepEdgeFlippedBody": "Sometimes the matching wing sits flipped, so its colors face the wrong way and the two can't join. Flip that edge in place first with the Wing Flipper, then pair as usual: slice, swap in, slice back.",
+  "@stepEdgeFlippedBody": {
+    "description": "Explanation of flipping an edge before pairing (plain words, no notation)."
+  },
+  "stepParityCorners": "Two corners swapped",
+  "@stepParityCorners": {
+    "description": "Big-cube parity case title: only two corners look swapped."
+  },
+  "stepParityCornersBody": "Only two top corners look swapped and nothing else? That's PLL parity too. Hold them at the front, do the edge swap fix, turn the top so they move to the right, then finish with the T-perm.",
+  "@stepParityCornersBody": {
+    "description": "Explanation of PLL parity showing as two swapped corners (plain words, no notation)."
+  },
+  "cueMiddleWrongSlot": "The {piece} edge sits in the wrong middle slot. Send any top edge into that slot to push it out, then line it up and insert it between {a} and {b}.",
+  "@cueMiddleWrongSlot": {
+    "description": "Callout: a middle edge sits in the wrong slot; piece colors and the two centers it goes between.",
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "a": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "cueOllNoneUp": "No yellow corner faces up. Turn the top so the front-left corner shows its yellow on the left, {front} facing you, and apply Sune.",
+  "@cueOllNoneUp": {
+    "description": "Callout: no corner yellow up; hold with yellow facing left at the front left.",
+    "placeholders": {
+      "front": {
+        "type": "String"
+      }
+    }
+  },
+  "cueOllTwoUp": "Two yellow corners face up. Turn the top so the front-left corner shows its yellow toward you, {front} facing you, and apply Sune.",
+  "@cueOllTwoUp": {
+    "description": "Callout: two corners yellow up; hold with yellow facing you at the front left.",
+    "placeholders": {
+      "front": {
+        "type": "String"
+      }
+    }
+  },
+  "cuePllEdgesAgain": "The three edges went round the wrong way. Keep the finished side at the back and apply the U-perm once more.",
+  "@cuePllEdgesAgain": {
+    "description": "Callout: the U-perm went the wrong way, do it once more."
+  },
+  "cueEdgeFlipped": "The {piece} wing is flipped and can't pair yet. Flip the edge in place with the Wing Flipper, then pair it: slice, swap in, slice back.",
+  "@cueEdgeFlipped": {
+    "description": "Callout: a flipped wing must be flipped before pairing.",
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "cueParityCorners": "PLL parity in disguise: only two corners look swapped. Keep them at the front, apply the edge swap fix, then finish with a top turn and the T-perm.",
+  "@cueParityCorners": {
+    "description": "Callout: PLL parity seen as two swapped corners."
+  },
+  "capMiddlePopWrong": "The {piece} edge is in the wrong slot. Send any top edge in to push it out.",
+  "@capMiddlePopWrong": {
+    "description": "Coach caption: push a middle edge out of the wrong slot.",
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "chunkEdgeFlip": "Wing Flipper",
+  "@chunkEdgeFlip": {
+    "description": "Catchy name of the algorithm that flips one edge in place (R U R' F R' F' R)."
   }
 }

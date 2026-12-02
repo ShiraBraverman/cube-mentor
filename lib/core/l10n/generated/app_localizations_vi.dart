@@ -3920,4 +3920,132 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'Mặt trắng đã xong! Lật khối lại: trắng ở dưới, vàng ở trên. Giờ đếm số góc có màu vàng hướng lên: không, một hoặc hai. Tiếp theo là một bước xoay vui giúp tất cả thành màu vàng.';
+
+  @override
+  String get stepCornersRight => 'Trắng hướng sang phải';
+
+  @override
+  String get stepMiddleWrongSlot => 'Cạnh nằm sai ô';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'Một cạnh không có màu vàng có thể nằm trong ô của cạnh khác. Đưa một cạnh bất kỳ từ trên vào ô đó để đẩy nó lên trên, rồi căn thẳng và đưa nó vào đúng chỗ.';
+
+  @override
+  String get stepTwistThree => 'Ba góc bị xoắn';
+
+  @override
+  String get stepTwistAll => 'Cả bốn góc bị xoắn';
+
+  @override
+  String get stepF2lWhiteUp => 'Trắng hướng lên trên';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'Góc có màu trắng hướng lên chưa thể đưa vào. Nâng ô lên, xoay tầng trên hai lần rồi hạ ô xuống: giờ màu trắng quay sang bên và góc với cạnh thành một cặp. Sau đó đưa cặp vào.';
+
+  @override
+  String get stepF2lSplit => 'Góc và cạnh tách rời';
+
+  @override
+  String get stepF2lSplitBody =>
+      'Nếu góc và cạnh của nó nằm tách rời ở tầng trên, hãy ghép chúng trước khi đưa vào. Dùng ô trống: nâng nó lên, xoay tầng trên để kéo hai viên lại gần rồi hạ xuống. Khi chúng nằm cạnh nhau thành cặp, đưa vào.';
+
+  @override
+  String get stepF2lStuck => 'Viên bị kẹt trong ô';
+
+  @override
+  String get stepF2lStuckBody =>
+      'Góc hoặc cạnh bị kẹt trong ô, hoặc ghép nhầm viên, phải được lấy ra trước. Đưa nó lên trên bằng một động tác chèn ngắn, rồi ghép cặp và đưa vào như mọi cặp khác.';
+
+  @override
+  String get stepOllNoneUp => 'Không góc vàng nào hướng lên';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'Không góc nào có màu vàng ở trên? Xoay tầng trên đến khi màu vàng của góc trước-trái hướng sang trái, rồi làm Sune. Đếm lại và cầm cho lần Sune tiếp theo: một góc vàng-hướng-lên duy nhất đặt ở trước-trái.';
+
+  @override
+  String get stepOllTwoUp => 'Hai góc vàng hướng lên';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Có hai góc có màu vàng ở trên? Xoay tầng trên đến khi màu vàng của góc trước-trái hướng về bạn, rồi làm Sune. Đếm lại và lặp lại; nhiều nhất ba lần Sune.';
+
+  @override
+  String get stepPllDiagonal => 'Không có headlights';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'Không có headlights ở mặt nào nghĩa là hai góc chéo nhau cần đổi chỗ: làm Y-perm từ bất kỳ phía nào. Sau đó xem các cạnh: nếu chưa xong, hoàn tất bằng U-perm.';
+
+  @override
+  String get stepPllUTwice => 'Cạnh xoay ngược chiều';
+
+  @override
+  String get stepPllNoEdge => 'Không cạnh nào khớp';
+
+  @override
+  String get stepBigCenterBar => 'Ghép một tâm';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Ghép hai mảnh tâm cùng màu thành một thanh, trượt nó lên mặt của nó bằng lát trong, xoay tầng trên rồi trả lát. Ghép một tâm, rồi tâm đối diện, rồi bốn tâm xung quanh.';
+
+  @override
+  String get stepLastTwoCenters => 'Hai tâm cuối cùng';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'Khi chỉ còn hai tâm, đổi nguyên thanh giữa chúng: nâng một thanh bằng lát trong, xoay tầng trên nửa vòng rồi trả lại. Bốn tâm còn lại vẫn hoàn chỉnh.';
+
+  @override
+  String get stepEdgeFlipped => 'Cánh bị lật';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Đôi khi cánh khớp màu bị lật: màu của nó quay sai hướng nên hai viên không ghép được. Trước tiên lật cạnh đó tại chỗ bằng Máy lật cánh, rồi ghép như thường lệ: lát, đổi vào, trả lát.';
+
+  @override
+  String get stepParityCorners => 'Hai góc bị đổi chỗ';
+
+  @override
+  String get stepParityCornersBody =>
+      'Chỉ hai góc trên trông như bị đổi chỗ và không có gì khác? Đó cũng là parity PLL. Giữ chúng ở phía trước, làm công thức sửa đổi chỗ cạnh, xoay tầng trên để chúng sang bên phải, rồi kết thúc bằng T-perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'Cạnh $piece nằm sai ô ở tầng giữa. Đưa một cạnh bất kỳ từ trên vào ô đó để đẩy nó ra, rồi căn thẳng và đưa nó vào giữa $a và $b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'Không góc vàng nào hướng lên. Xoay tầng trên để góc trước-trái hiện màu vàng ở bên trái, với $front hướng về bạn, rồi làm Sune.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Hai góc vàng hướng lên. Xoay tầng trên để góc trước-trái hiện màu vàng về phía bạn, với $front hướng về bạn, rồi làm Sune.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'Ba cạnh đã xoay ngược chiều. Giữ mặt đã xong ở phía sau và làm U-perm thêm một lần.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'Cánh $piece bị lật nên chưa ghép được. Lật cạnh tại chỗ bằng Máy lật cánh, rồi ghép: lát, đổi vào, trả lát.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'Parity PLL trá hình: chỉ hai góc trông như bị đổi chỗ. Giữ chúng ở trước, làm công thức sửa đổi chỗ cạnh, rồi kết thúc bằng một lần xoay tầng trên và T-perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'Cạnh $piece nằm sai ô. Đưa một cạnh bất kỳ từ trên vào để đẩy nó ra.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Máy lật cánh';
 }

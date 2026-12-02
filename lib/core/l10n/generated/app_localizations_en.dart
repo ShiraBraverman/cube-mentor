@@ -3960,4 +3960,132 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'Your white side is done! Turn the cube over: white on the bottom, yellow on top. Now count the corners with yellow facing up: none, one or two. Next comes one fun move that turns them all yellow.';
+
+  @override
+  String get stepCornersRight => 'White facing right';
+
+  @override
+  String get stepMiddleWrongSlot => 'Edge in the wrong slot';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'An edge with no yellow can sit in another edge\'s slot. Send any top edge into that slot to push it out to the top, then line it up and insert it where it belongs.';
+
+  @override
+  String get stepTwistThree => 'Three corners twisted';
+
+  @override
+  String get stepTwistAll => 'All four twisted';
+
+  @override
+  String get stepF2lWhiteUp => 'White facing up';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'A corner with white facing up can\'t go in yet. Lift the slot, turn the top twice and put the slot back: now white faces sideways and the corner and edge make a pair. Then insert the pair.';
+
+  @override
+  String get stepF2lSplit => 'Corner and edge apart';
+
+  @override
+  String get stepF2lSplitBody =>
+      'If the corner and its edge sit apart on top, join them before they go in. Use the empty slot: lift it, turn the top to bring the two pieces together and put it back. Once they sit side by side as a pair, insert them.';
+
+  @override
+  String get stepF2lStuck => 'Piece stuck in a slot';
+
+  @override
+  String get stepF2lStuckBody =>
+      'A corner or edge stuck in a slot, or paired with the wrong piece, has to come out first. Lift it to the top with a short insert move, then pair it and insert it like any other pair.';
+
+  @override
+  String get stepOllNoneUp => 'No yellow corner up';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'No corner shows yellow on top? Turn the top until the front-left corner has its yellow facing left, then do Sune. Count again and hold for the next Sune: a single yellow-up corner goes at the front left.';
+
+  @override
+  String get stepOllTwoUp => 'Two yellow corners up';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'Two corners show yellow on top? Turn the top until the front-left corner has its yellow facing you, then do Sune. Count again and repeat; three Sunes at most.';
+
+  @override
+  String get stepPllDiagonal => 'No headlights';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'No headlights on any side means two diagonal corners must swap: do the Y-perm from any side. Then check the edges: if they are not done yet, finish them with the U-perm.';
+
+  @override
+  String get stepPllUTwice => 'Edges the wrong way';
+
+  @override
+  String get stepPllNoEdge => 'No edge matches';
+
+  @override
+  String get stepBigCenterBar => 'Build a center';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'Join two matching center pieces into a bar, slide it onto its face with an inner slice, turn the top and slide back. Build one center, then the opposite one, then the four around the middle.';
+
+  @override
+  String get stepLastTwoCenters => 'The last two centers';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'When only two centers are left, swap whole bars between them: slide a bar up with an inner slice, turn the top halfway round and slide it back. The other four centers stay finished.';
+
+  @override
+  String get stepEdgeFlipped => 'Flipped wing';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'Sometimes the matching wing sits flipped, so its colors face the wrong way and the two can\'t join. Flip that edge in place first with the Wing Flipper, then pair as usual: slice, swap in, slice back.';
+
+  @override
+  String get stepParityCorners => 'Two corners swapped';
+
+  @override
+  String get stepParityCornersBody =>
+      'Only two top corners look swapped and nothing else? That\'s PLL parity too. Hold them at the front, do the edge swap fix, turn the top so they move to the right, then finish with the T-perm.';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return 'The $piece edge sits in the wrong middle slot. Send any top edge into that slot to push it out, then line it up and insert it between $a and $b.';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'No yellow corner faces up. Turn the top so the front-left corner shows its yellow on the left, $front facing you, and apply Sune.';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'Two yellow corners face up. Turn the top so the front-left corner shows its yellow toward you, $front facing you, and apply Sune.';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'The three edges went round the wrong way. Keep the finished side at the back and apply the U-perm once more.';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return 'The $piece wing is flipped and can\'t pair yet. Flip the edge in place with the Wing Flipper, then pair it: slice, swap in, slice back.';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'PLL parity in disguise: only two corners look swapped. Keep them at the front, apply the edge swap fix, then finish with a top turn and the T-perm.';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return 'The $piece edge is in the wrong slot. Send any top edge in to push it out.';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'Wing Flipper';
 }

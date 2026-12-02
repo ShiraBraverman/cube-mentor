@@ -3919,4 +3919,132 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get stepTwoFlipBody =>
       'আপনার সাদা দিক তৈরি! কিউবটি উল্টে দিন: সাদা নিচে, হলুদ উপরে। এবার গুনুন কতগুলো কোণের হলুদ উপরের দিকে: একটিও না, একটি বা দুটি। এরপর আসছে একটি মজার চাল, যা সবগুলোকে হলুদ করে দেয়।';
+
+  @override
+  String get stepCornersRight => 'সাদা ডানদিকে';
+
+  @override
+  String get stepMiddleWrongSlot => 'ভুল স্লটে কিনারা';
+
+  @override
+  String get stepMiddleWrongSlotBody =>
+      'হলুদ ছাড়া কিনারা অন্য কিনারার স্লটে বসে থাকতে পারে। সেটিকে উপরে ঠেলতে উপরের যেকোনো কিনারা সেখানে ঢোকান, তারপর মিলিয়ে তার নিজের জায়গায় বসান।';
+
+  @override
+  String get stepTwistThree => 'তিনটি কোণ মোচড়ানো';
+
+  @override
+  String get stepTwistAll => 'চারটিই মোচড়ানো';
+
+  @override
+  String get stepF2lWhiteUp => 'সাদা উপরের দিকে';
+
+  @override
+  String get stepF2lWhiteUpBody =>
+      'সাদা উপরে থাকা কোণ এখনই ঢোকানো যায় না। স্লট তুলুন, উপর দুবার ঘোরান আর স্লট নামান: এখন সাদা পাশে, আর কোণ ও কিনারা জোড়া হয়ে গেছে। তারপর জোড়াটি বসান।';
+
+  @override
+  String get stepF2lSplit => 'কোণ আর কিনারা আলাদা';
+
+  @override
+  String get stepF2lSplitBody =>
+      'কোণ আর তার কিনারা উপরে আলাদা থাকলে ঢোকানোর আগে জোড়া লাগান। খালি স্লট ব্যবহার করুন: তুলুন, দুটি টুকরো কাছে আনতে উপর ঘোরান আর নামান। জোড়া হয়ে পাশাপাশি এলে বসান।';
+
+  @override
+  String get stepF2lStuck => 'স্লটে আটকে থাকা টুকরো';
+
+  @override
+  String get stepF2lStuckBody =>
+      'স্লটে আটকে থাকা, বা ভুল টুকরোর সাথে জোড়া কোণ বা কিনারা আগে বের করতে হবে। ছোট একটি বসানোর চালে সেটিকে উপরে আনুন, তারপর জোড়া বানিয়ে অন্য জোড়ার মতো বসান।';
+
+  @override
+  String get stepOllNoneUp => 'উপরে কোনো হলুদ কোণ নেই';
+
+  @override
+  String get stepOllNoneUpBody =>
+      'কোনো কোণ উপরে হলুদ দেখাচ্ছে না? সামনের-বাঁ কোণের হলুদ বাঁদিকে না আসা পর্যন্ত উপর ঘোরান, তারপর Sune করুন। আবার গুনুন আর পরের Sune-এর জন্য ধরুন: একটিমাত্র উপরে-হলুদ কোণ সামনে-বাঁয়ে যায়।';
+
+  @override
+  String get stepOllTwoUp => 'উপরে দুটি হলুদ কোণ';
+
+  @override
+  String get stepOllTwoUpBody =>
+      'দুটি কোণ উপরে হলুদ দেখাচ্ছে? সামনের-বাঁ কোণের হলুদ আপনার দিকে না আসা পর্যন্ত উপর ঘোরান, তারপর Sune করুন। আবার গুনুন আর আবার করুন; বড়জোর তিনবার Sune।';
+
+  @override
+  String get stepPllDiagonal => 'হেডলাইট নেই';
+
+  @override
+  String get stepPllDiagonalBody =>
+      'কোনো দিকেই হেডলাইট না থাকলে দুটি কোনাকুনি কোণ বদলাতে হবে: যেকোনো দিক থেকে Y-perm করুন। তারপর কিনারাগুলো দেখুন: এখনও না মিললে U-perm দিয়ে শেষ করুন।';
+
+  @override
+  String get stepPllUTwice => 'কিনারা উল্টো দিকে ঘুরেছে';
+
+  @override
+  String get stepPllNoEdge => 'কোনো কিনারা মেলেনি';
+
+  @override
+  String get stepBigCenterBar => 'একটি কেন্দ্র বানান';
+
+  @override
+  String get stepBigCenterBarBody =>
+      'দুটি মেলা কেন্দ্রের টুকরো জুড়ে একটি বার বানান, ভেতরের স্লাইসে সেটিকে তার মুখে আনুন, উপর ঘোরান আর স্লাইস ফেরান। একটি কেন্দ্র, তারপর তার বিপরীতটি, তারপর চারপাশের চারটি বানান।';
+
+  @override
+  String get stepLastTwoCenters => 'শেষ দুটি কেন্দ্র';
+
+  @override
+  String get stepLastTwoCentersBody =>
+      'শুধু দুটি কেন্দ্র বাকি থাকলে তাদের মধ্যে পুরো বার বদলান: ভেতরের স্লাইসে একটি বার তুলুন, উপর আধা পাক ঘোরান আর ফিরিয়ে আনুন। বাকি চারটি কেন্দ্র তৈরিই থাকে।';
+
+  @override
+  String get stepEdgeFlipped => 'উল্টানো উইং';
+
+  @override
+  String get stepEdgeFlippedBody =>
+      'কখনো মেলা উইংটি উল্টানো থাকে: রং ভুল দিকে, তাই দুটি জোড়া লাগে না। আগে উইং ফ্লিপার দিয়ে সেই কিনারাটি জায়গায় উল্টে নিন, তারপর যেমন জোড়া লাগান: স্লাইস, বদল, স্লাইস ফেরত।';
+
+  @override
+  String get stepParityCorners => 'দুটি কোণ বদলানো';
+
+  @override
+  String get stepParityCornersBody =>
+      'শুধু উপরের দুটি কোণ বদলানো মনে হচ্ছে, আর কিছু নয়? এটাও PLL প্যারিটি। সেগুলো সামনে রাখুন, কিনারা বদল সারাই করুন, উপর ঘুরিয়ে সেগুলো ডানে আনুন, তারপর T-perm দিয়ে শেষ করুন।';
+
+  @override
+  String cueMiddleWrongSlot(String piece, String a, String b) {
+    return '$piece কিনারা মাঝের স্তরের ভুল স্লটে আছে। সেটিকে ঠেলে বের করতে উপরের যেকোনো কিনারা সেখানে ঢোকান, তারপর মিলিয়ে $a আর $b-এর মাঝে বসান।';
+  }
+
+  @override
+  String cueOllNoneUp(String front) {
+    return 'কোনো হলুদ কোণ উপরের দিকে নেই। উপর ঘোরান যাতে সামনের-বাঁ কোণের হলুদ বাঁদিকে দেখা যায়, $front আপনার দিকে রেখে Sune করুন।';
+  }
+
+  @override
+  String cueOllTwoUp(String front) {
+    return 'দুটি হলুদ কোণ উপরের দিকে। উপর ঘোরান যাতে সামনের-বাঁ কোণের হলুদ আপনার দিকে থাকে, $front আপনার দিকে রেখে Sune করুন।';
+  }
+
+  @override
+  String get cuePllEdgesAgain =>
+      'তিনটি কিনারা উল্টো দিকে ঘুরেছে। তৈরি দিকটি পেছনে রেখে আরেকবার U-perm করুন।';
+
+  @override
+  String cueEdgeFlipped(String piece) {
+    return '$piece উইং উল্টানো, তাই এখনো জোড়া লাগবে না। উইং ফ্লিপার দিয়ে কিনারাটি জায়গায় উল্টে নিন, তারপর জোড়া লাগান: স্লাইস, বদল, স্লাইস ফেরত।';
+  }
+
+  @override
+  String get cueParityCorners =>
+      'ছদ্মবেশী PLL প্যারিটি: শুধু দুটি কোণ বদলানো মনে হচ্ছে। সেগুলো সামনে রাখুন, কিনারা বদল সারাই করুন, তারপর উপর ঘুরিয়ে T-perm দিয়ে শেষ করুন।';
+
+  @override
+  String capMiddlePopWrong(String piece) {
+    return '$piece কিনারা ভুল স্লটে আছে। ঠেলে বের করতে উপরের যেকোনো কিনারা সেখানে ঢোকান।';
+  }
+
+  @override
+  String get chunkEdgeFlip => 'উইং ফ্লিপার';
 }
