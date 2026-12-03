@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "{piece} kanadı ters ve henüz eşleşemez. Kenarı Kanat Çevirici ile yerinde çevir, sonra eşleştir: katman, takas, katman geri.",
   "cueParityCorners": "Kılık değiştirmiş PLL parity: yalnızca iki köşe yer değiştirmiş görünüyor. Onları önde tut, kenar takas düzeltmesini yap, sonra bir üst çevirme ve T-perm ile bitir.",
   "capMiddlePopWrong": "{piece} kenarı yanlış yuvada. Dışarı itmek için oraya üstten herhangi bir kenar gönder.",
-  "chunkEdgeFlip": "Kanat Çevirici"
+  "chunkEdgeFlip": "Kanat Çevirici",
+  "holdPillHint": "3B küpü bu görünüme geri döndürmek için dokunun",
+  "algorithmPractice": "Algoritmayı çalış",
+  "algorithmPracticeAgain": "Tekrar çalış",
+  "lessonExampleDone": "Örnek {index} tamam — harika iş!",
+  "lessonPracticeDone": "Alıştırma {index} tamam — müthişsin!"
 }

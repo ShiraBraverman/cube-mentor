@@ -422,8 +422,8 @@ void main() {
       await advance(tester, 20);
       expect(find.byKey(const ValueKey('hold-cube')), findsNothing);
 
-      // A visible Reset view button over the cube.
-      expect(find.byKey(const ValueKey('reset-view')), findsOneWidget);
+      // A tappable "Top · Front" pill over the cube re-centers the view.
+      expect(find.byKey(const ValueKey('solver-hold-pill')), findsOneWidget);
 
       // Back returns to the scanned net, not Home, with the scan kept.
       await tester.pageBack();

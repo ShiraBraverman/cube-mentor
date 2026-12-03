@@ -3869,4 +3869,23 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'ウイングフリッパー';
+
+  @override
+  String get holdPillHint => 'タップすると3Dキューブがこの向きに戻ります';
+
+  @override
+  String get algorithmPractice => '手順を練習';
+
+  @override
+  String get algorithmPracticeAgain => 'もう一度練習';
+
+  @override
+  String lessonExampleDone(int index) {
+    return '例 $index クリア！よくできました！';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return '練習 $index クリア！お見事！';
+  }
 }

@@ -254,7 +254,8 @@ void main() {
     expect(find.textContaining('Step 1 of'), findsNothing);
     expect(find.byKey(const ValueKey('stage-progress')), findsOneWidget);
     expect(find.byKey(const ValueKey('crown-1')), findsOneWidget);
-    expect(find.byKey(const ValueKey('solve-mode')), findsOneWidget);
+    // The mode was chosen after the scan: no Guided / Fast switch here.
+    expect(find.byKey(const ValueKey('solve-mode')), findsNothing);
     expect(
       find.textContaining('Bring the white-red edge down'),
       findsOneWidget,
@@ -372,13 +373,13 @@ void main() {
     expect(container.read(cubeSessionProvider(3)).cube.isSolved, isFalse);
     expect(find.text('1.2 First layer corners'), findsOneWidget);
 
-    // The toggle re-solves from here with the fast solver, and remembers it.
-    await tester.tap(find.byKey(const ValueKey('solve-mode-fast')));
+    // Re-solved from here with the fast solver (e.g. a new scan in Fast).
+    await container
+        .read(cubeSessionProvider(3).notifier)
+        .resolveWith(SolveMethod.fast);
     await _advance(tester, 8);
     expect(solver.calls, [SolveMethod.layerByLayer, SolveMethod.fast]);
     expect(container.read(cubeSessionProvider(3)).solvedWith, SolveMethod.fast);
-    final prefs = container.read(sharedPreferencesProvider);
-    expect(prefs.getString('solve_method'), 'fast');
     // Fast solutions show a live "Move X / Y" counter and nothing else:
     // no stage title, explanation or method switch.
     final fastSession = container.read(cubeSessionProvider(3));

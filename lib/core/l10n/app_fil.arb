@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "Baligtad ang wing na {piece} at hindi pa maipapares. Baligtarin ang edge sa puwesto gamit ang Wing Flipper, saka ipares: slice, palit, ibalik ang slice.",
   "cueParityCorners": "Nakatagong PLL parity: dalawang kanto lang ang mukhang nagpalit. Hawakan sila sa harap, gawin ang ayos ng palit-edge, saka tapusin sa isang ikot ng itaas at ang T-perm.",
   "capMiddlePopWrong": "Nasa maling slot ang edge na {piece}. Magpasok doon ng kahit anong edge mula sa itaas para itulak ito palabas.",
-  "chunkEdgeFlip": "Wing Flipper"
+  "chunkEdgeFlip": "Wing Flipper",
+  "holdPillHint": "I-tap para ibalik ang 3D cube sa view na ito",
+  "algorithmPractice": "Sanayin ang algorithm",
+  "algorithmPracticeAgain": "Sanayin ulit",
+  "lessonExampleDone": "Tapos na ang halimbawa {index} — ang galing!",
+  "lessonPracticeDone": "Tapos na ang pagsasanay {index} — napakahusay!"
 }

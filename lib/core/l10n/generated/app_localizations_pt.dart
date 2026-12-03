@@ -4104,6 +4104,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'Virador de asas';
+
+  @override
+  String get holdPillHint =>
+      'Toque para voltar a rodar o cubo 3D para esta vista';
+
+  @override
+  String get algorithmPractice => 'Praticar algoritmo';
+
+  @override
+  String get algorithmPracticeAgain => 'Praticar outra vez';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'Exemplo $index concluído — bom trabalho!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'Prática $index concluída — arrasaste!';
+  }
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -8200,4 +8220,24 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get chunkEdgeFlip => 'Virador de wings';
+
+  @override
+  String get holdPillHint =>
+      'Toque para girar o cubo 3D de volta para esta visão';
+
+  @override
+  String get algorithmPractice => 'Praticar algoritmo';
+
+  @override
+  String get algorithmPracticeAgain => 'Praticar de novo';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'Exemplo $index concluído — mandou bem!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'Prática $index concluída — arrasou!';
+  }
 }

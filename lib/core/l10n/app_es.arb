@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "El ala {piece} está volteada y aún no puede emparejarse. Voltea la arista en su sitio con el Volteador de alas y luego empareja: capa, cambio, capa de vuelta.",
   "cueParityCorners": "Paridad PLL disfrazada: solo dos esquinas parecen intercambiadas. Déjalas delante, haz el arreglo de cambio de aristas y termina con un giro de arriba y la T-perm.",
   "capMiddlePopWrong": "La arista {piece} está en el hueco equivocado. Mete cualquier arista de arriba para sacarla.",
-  "chunkEdgeFlip": "Volteador de alas"
+  "chunkEdgeFlip": "Volteador de alas",
+  "holdPillHint": "Toca para volver a girar el cubo 3D a esta vista",
+  "algorithmPractice": "Practicar algoritmo",
+  "algorithmPracticeAgain": "Practicar de nuevo",
+  "lessonExampleDone": "¡Ejemplo {index} listo, buen trabajo!",
+  "lessonPracticeDone": "¡Práctica {index} lista, lo bordaste!"
 }

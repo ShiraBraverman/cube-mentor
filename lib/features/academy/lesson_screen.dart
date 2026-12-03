@@ -201,7 +201,11 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
 
   void _goTo(int index) {
     if (index == _page) return;
-    setState(() => _page = index);
+    setState(() {
+      _page = index;
+      // A cheer belongs to the page it was earned on.
+      _roundBursts = 0;
+    });
     final page = _pages[index];
     _load(page);
     if (page.isDone) _complete();
@@ -265,6 +269,21 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
   /// Bumped when the top turns all yellow during a demonstration: the
   /// celebratory sticker burst over the cube.
   int _yellowBursts = 0;
+
+  /// Bumped when an example or practice round is stepped through to its
+  /// last move: a celebration card with confetti over the cube.
+  int _roundBursts = 0;
+
+  /// Pages already celebrated in this run of the lesson (once each).
+  final Set<int> _celebrated = {};
+
+  /// The cheer of the last finished example or practice round.
+  String _roundMessage(AppLocalizations l10n) {
+    final page = _current;
+    return page.stage == LessonStage.practice
+        ? l10n.lessonPracticeDone(page.index + 1)
+        : l10n.lessonExampleDone(page.index + 1);
+  }
 
   /// Lessons whose job is the all-yellow top: finishing it bursts.
   static const _yellowFaceLessons = {'twistCorners', 'twoOll', 'oll'};
@@ -432,9 +451,29 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       (previous, next) {
         if (previous == null || previous.$1 != next.$1) return;
         if (!_yellowFaceLessons.contains(_lesson.id)) return;
+        // The last move of a demonstration gets the round's own cheer.
+        if (ref.read(cubeSessionProvider(size)).isComplete) return;
         if (!previous.$2 && next.$2 && _current.hasDemo) {
           setState(() => _yellowBursts++);
         }
+      },
+    );
+
+    // An example or practice round was stepped through to its last move:
+    // a cheerful card and confetti before moving on to the next one.
+    ref.listen(
+      cubeSessionProvider(size)
+          .select((s) => (s.epoch, s.isComplete && s.isIdle)),
+      (previous, next) {
+        if (previous == null || previous.$1 != next.$1) return;
+        if (previous.$2 || !next.$2) return;
+        final stage = _current.stage;
+        if (stage != LessonStage.examples && stage != LessonStage.practice) {
+          return;
+        }
+        if (!_celebrated.add(_page)) return;
+        ref.read(feedbackProvider).success();
+        setState(() => _roundBursts++);
       },
     );
 
@@ -446,7 +485,13 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         onStart: _ticked(() => _goTo(1)),
       );
     } else if (page.isDone) {
-      body = _NextStage(lesson: _lesson, onReplay: _ticked(() => _goTo(0)));
+      body = _NextStage(
+        lesson: _lesson,
+        onReplay: _ticked(() {
+          _celebrated.clear();
+          _goTo(0);
+        }),
+      );
     } else {
       final scheme = StickerPalette.schemeOf(context);
       // How to hold the cube: as the current stretch starts (walkthroughs
@@ -471,6 +516,13 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                       key: const ValueKey('lesson-hold'),
                       top: top,
                       front: front,
+                      // Turns the camera back to this exact hold.
+                      onTap: () {
+                        ref.read(feedbackProvider).tap();
+                        ref
+                            .read(cubeSessionProvider(size).notifier)
+                            .resetView();
+                      },
                     ),
                   ),
                 ),
@@ -596,6 +648,15 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             Positioned.fill(
               child: IgnorePointer(
                 child: _YellowDoneBurst(key: ValueKey(_yellowBursts)),
+              ),
+            ),
+          if (_roundBursts > 0)
+            Positioned.fill(
+              child: IgnorePointer(
+                child: _RoundDoneBurst(
+                  key: ValueKey('round-done-$_roundBursts'),
+                  message: _roundMessage(l10n),
+                ),
               ),
             ),
         ],
@@ -1353,6 +1414,64 @@ class _YellowDoneBurstState extends State<_YellowDoneBurst> {
                 color: AppColors.onAccent,
                 fontWeight: FontWeight.w900,
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// How long the "Example 2 done!" card stays over the cube.
+const Duration kRoundDoneDuration = Duration(milliseconds: 2600);
+
+/// "Example 2 done — great job!": the app's celebration card (gold badge,
+/// cheer and sticker confetti) popping in over the cube once an example or
+/// practice round is stepped through, then fading away by itself.
+class _RoundDoneBurst extends StatefulWidget {
+  const _RoundDoneBurst({super.key, required this.message});
+
+  final String message;
+
+  @override
+  State<_RoundDoneBurst> createState() => _RoundDoneBurstState();
+}
+
+class _RoundDoneBurstState extends State<_RoundDoneBurst> {
+  bool _visible = true;
+  Timer? _hide;
+
+  @override
+  void initState() {
+    super.initState();
+    _hide = Timer(kRoundDoneDuration, () {
+      if (mounted) setState(() => _visible = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _hide?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedOpacity(
+      opacity: _visible ? 1 : 0,
+      duration: const Duration(milliseconds: 260),
+      child: Align(
+        alignment: const Alignment(0, -0.35),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpace.sm),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: CelebrationCard(
+              key: const ValueKey('lesson-round-done'),
+              compact: true,
+              solid: true,
+              message: widget.message,
+              glyph: Glyph.burst,
             ),
           ),
         ),

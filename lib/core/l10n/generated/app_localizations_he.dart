@@ -4059,4 +4059,24 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'מהפך הכנפיים';
+
+  @override
+  String get holdPillHint =>
+      'הקישו כדי להחזיר את הקובייה התלת־ממדית לתצוגה הזו';
+
+  @override
+  String get algorithmPractice => 'תרגלו אלגוריתם';
+
+  @override
+  String get algorithmPracticeAgain => 'לתרגל שוב';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'דוגמה $index הושלמה — כל הכבוד!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'תרגול $index הושלם — אלופים!';
+  }
 }

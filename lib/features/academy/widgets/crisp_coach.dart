@@ -10,7 +10,7 @@ import 'lesson_coach.dart';
 
 /// Total height of the coach under the lesson cube: fixed, so the cube
 /// never jumps between moves.
-const double kCoachHeight = 196;
+const double kCoachHeight = 212;
 
 /// The lesson coach under the cube, always open (nothing hides behind a
 /// "?"): the catchy name of the algorithm on screen with a "2 of 4"

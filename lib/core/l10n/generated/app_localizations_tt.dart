@@ -4044,4 +4044,23 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'Канат әйләндергеч';
+
+  @override
+  String get holdPillHint => '3D кубикны бу күренешкә кире бору өчен басыгыз';
+
+  @override
+  String get algorithmPractice => 'Алгоритмны күнегү';
+
+  @override
+  String get algorithmPracticeAgain => 'Тагын күнегү';
+
+  @override
+  String lessonExampleDone(int index) {
+    return '$index нче мисал әзер — афәрин!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return '$index нче күнегү әзер — бик шәп!';
+  }
 }

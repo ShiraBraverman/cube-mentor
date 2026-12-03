@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "L'aile {piece} est retournée et ne peut pas encore s'apparier. Retournez l'arête sur place avec le Retourne-ailes, puis appariez : tranche, échange, tranche retour.",
   "cueParityCorners": "Parité PLL déguisée : seuls deux coins semblent échangés. Gardez-les devant, faites le correctif d'échange d'arêtes, puis terminez par un tour du dessus et la T-perm.",
   "capMiddlePopWrong": "L'arête {piece} est au mauvais emplacement. Envoyez-y n'importe quelle arête du haut pour la pousser dehors.",
-  "chunkEdgeFlip": "Retourne-ailes"
+  "chunkEdgeFlip": "Retourne-ailes",
+  "holdPillHint": "Touchez pour ramener le cube 3D à cette vue",
+  "algorithmPractice": "S'entraîner à l'algorithme",
+  "algorithmPracticeAgain": "Recommencer",
+  "lessonExampleDone": "Exemple {index} terminé — bravo !",
+  "lessonPracticeDone": "Pratique {index} terminée — génial !"
 }

@@ -4048,4 +4048,23 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'Máy lật cánh';
+
+  @override
+  String get holdPillHint => 'Chạm để xoay khối 3D về lại góc nhìn này';
+
+  @override
+  String get algorithmPractice => 'Luyện công thức';
+
+  @override
+  String get algorithmPracticeAgain => 'Luyện lại';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'Xong ví dụ $index — giỏi lắm!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'Xong bài luyện tập $index — tuyệt vời!';
+  }
 }

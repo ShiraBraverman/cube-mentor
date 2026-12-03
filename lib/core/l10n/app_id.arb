@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "Sayap {piece} terbalik dan belum bisa dipasangkan. Balik rusuk itu di tempat dengan Pembalik Sayap, lalu pasangkan: lapisan, tukar, lapisan kembali.",
   "cueParityCorners": "PLL parity yang menyamar: hanya dua sudut tampak tertukar. Pegang di depan, lakukan perbaikan tukar rusuk, lalu selesaikan dengan putaran atas dan T-perm.",
   "capMiddlePopWrong": "Rusuk {piece} ada di slot yang salah. Masukkan rusuk mana pun dari atas untuk mendorongnya keluar.",
-  "chunkEdgeFlip": "Pembalik Sayap"
+  "chunkEdgeFlip": "Pembalik Sayap",
+  "holdPillHint": "Ketuk untuk memutar kubus 3D kembali ke tampilan ini",
+  "algorithmPractice": "Latih algoritma",
+  "algorithmPracticeAgain": "Latih lagi",
+  "lessonExampleDone": "Contoh {index} selesai — kerja bagus!",
+  "lessonPracticeDone": "Latihan {index} selesai — keren sekali!"
 }

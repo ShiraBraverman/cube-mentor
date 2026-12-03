@@ -16,6 +16,7 @@ import '../model/cue_text.dart';
 import '../model/lesson.dart';
 import '../model/lesson_algorithms.dart';
 import '../model/move_chunks.dart';
+import 'algorithm_practice.dart';
 import 'lesson_coach.dart';
 import '../model/lesson_catalog.dart';
 import '../model/lesson_goal.dart';
@@ -471,6 +472,7 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
                   for (final (i, algorithm) in _algorithms.indexed) ...[
                     if (i > 0) const SizedBox(height: 8),
                     AlgorithmCard(
+                      lessonId: widget.lesson.id,
                       algorithm: algorithm,
                       size: widget.lesson.size,
                     ),
@@ -620,29 +622,22 @@ class _AutoShowSwitch extends ConsumerWidget {
   }
 }
 
-/// One named algorithm of a lesson: a small cube looping it (from the case
-/// it fixes to solved), its catchy name, its moves as plain words joined
-/// by reading-order arrows ("Up → Left → Down → Right") and the notation.
+/// One named algorithm of a lesson: a small cube looping it (held the way
+/// the lesson plays it, from the case it fixes to that stage solved), its
+/// catchy name, its moves as plain words joined by reading-order arrows
+/// ("Up → Left → Down → Right"), the notation and a "Practice algorithm"
+/// button opening a hands-on mini practice on a live 3D cube.
 class AlgorithmCard extends StatelessWidget {
-  const AlgorithmCard({super.key, required this.algorithm, required this.size});
+  const AlgorithmCard({
+    super.key,
+    required this.lessonId,
+    required this.algorithm,
+    required this.size,
+  });
 
+  final String lessonId;
   final LessonAlgorithm algorithm;
   final int size;
-
-  static final Map<String, GoalPreviewData> _previews = {};
-
-  GoalPreviewData get _preview =>
-      _previews.putIfAbsent('$size:${algorithm.moves}', () {
-        final moves = MoveNotation.parseSequence(algorithm.moves, size);
-        final goal = CubeState.solved(size);
-        return GoalPreviewData(
-          start: goal.applyAll(moves.reversed.map((m) => m.inverse)),
-          goal: goal,
-          moves: List.unmodifiable(moves),
-          focus: const {},
-          muted: const {},
-        );
-      });
 
   @override
   Widget build(BuildContext context) {
@@ -657,50 +652,87 @@ class AlgorithmCard extends StatelessWidget {
       key: ValueKey('algorithm-${algorithm.kind.name}'),
       selected: true,
       accent: AppColors.accentSecondary,
-      padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 12, 6),
-      child: Row(
+      padding: const EdgeInsetsDirectional.fromSTEB(6, 6, 12, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SizedBox.square(
-            dimension: 92,
-            child: GoalPreview(
-              key: ValueKey('algorithm-preview-${algorithm.kind.name}'),
-              data: _preview,
-              showPhase: false,
-            ),
+          Row(
+            children: [
+              SizedBox.square(
+                dimension: 92,
+                child: GoalPreview(
+                  key: ValueKey('algorithm-preview-${algorithm.kind.name}'),
+                  data: algorithmPreview(lessonId, algorithm, size),
+                  showPhase: false,
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      name,
+                      key: const ValueKey('algorithm-name'),
+                      style: textTheme.titleMedium?.copyWith(
+                        color: AppColors.accentSecondary,
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      sequenceWords(context, l10n, moves, size),
+                      key: const ValueKey('algorithm-words'),
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: AppColors.textPrimary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      algorithm.moves,
+                      key: const ValueKey('algorithm-notation'),
+                      textDirection: TextDirection.ltr,
+                      style: textTheme.labelSmall?.copyWith(
+                        color: AppColors.textTertiary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  name,
-                  key: const ValueKey('algorithm-name'),
-                  style: textTheme.titleMedium?.copyWith(
-                    color: AppColors.accentSecondary,
-                    fontWeight: FontWeight.w900,
-                  ),
+          const SizedBox(height: 8),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 6),
+            child: FilledButton.tonalIcon(
+              key: ValueKey('algorithm-practice-${algorithm.kind.name}'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(44),
+                backgroundColor: AppColors.accentSecondary.withValues(
+                  alpha: 0.18,
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  sequenceWords(context, l10n, moves, size),
-                  key: const ValueKey('algorithm-words'),
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textPrimary,
-                    fontWeight: FontWeight.w700,
-                  ),
+                foregroundColor: AppColors.accentSecondary,
+                side: BorderSide(
+                  color: AppColors.accentSecondary.withValues(alpha: 0.6),
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  algorithm.moves,
-                  key: const ValueKey('algorithm-notation'),
-                  textDirection: TextDirection.ltr,
-                  style: textTheme.labelSmall?.copyWith(
-                    color: AppColors.textTertiary,
-                  ),
+              ),
+              onPressed: () => showAlgorithmPractice(
+                context,
+                lessonId: lessonId,
+                algorithm: algorithm,
+                size: size,
+              ),
+              icon: const Icon(Icons.fitness_center_rounded, size: 18),
+              label: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  l10n.algorithmPractice,
+                  maxLines: 1,
+                  style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
-              ],
+              ),
             ),
           ),
         ],

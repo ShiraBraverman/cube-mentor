@@ -700,6 +700,42 @@ void main() {
     );
     await _advance(t, 20);
   });
+  // An algorithm card's hands-on practice, two moves in.
+  shot('49_algorithm_practice', (t) async {
+    await _show(
+      t,
+      LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'yellowCross')),
+    );
+    final button = find.byKey(const ValueKey('algorithm-practice-yellowCross'));
+    await t.scrollUntilVisible(
+      button,
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await _tap(t, 'algorithm-practice-yellowCross', 20);
+    await _tap(t, 'algorithm-practice-next', 14);
+    await _tap(t, 'algorithm-practice-next', 14);
+    await _advance(t, 20);
+  });
+  // The cheer after the last move of example 1.
+  shot('50_lesson_example_done', (t) async {
+    await _show(
+      t,
+      LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'yellowCross')),
+    );
+    await _startLesson(t);
+    await _tap(t, 'lesson-stage-1', 20);
+    for (var i = 0; i < 40; i++) {
+      if (find
+          .byKey(const ValueKey('lesson-round-done'))
+          .evaluate()
+          .isNotEmpty) {
+        break;
+      }
+      await _tap(t, 'lesson-next', 14);
+    }
+    await _advance(t, 12);
+  });
   shot('14_lesson_complete', (t) async {
     await _show(t, LessonScreen(lesson: lesson));
     await _startLesson(t);

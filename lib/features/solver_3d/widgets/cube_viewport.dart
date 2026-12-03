@@ -216,6 +216,12 @@ class _CubeViewportState extends ConsumerState<CubeViewport>
       _cancelHandTurn();
       setState(() => _activeMove = null);
     }
+    // Someone (e.g. the "Top · Front" pill) asked for the default view.
+    if (previous != null &&
+        next.epoch == previous.epoch &&
+        next.viewResets != previous.viewResets) {
+      _resetView();
+    }
     if (previous != null && next.rejectedMoves != previous.rejectedMoves) {
       _shake.forward(from: 0);
       ref.read(feedbackProvider).wrong();

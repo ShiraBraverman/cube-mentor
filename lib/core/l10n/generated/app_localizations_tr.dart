@@ -4058,4 +4058,23 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'Kanat Çevirici';
+
+  @override
+  String get holdPillHint => '3B küpü bu görünüme geri döndürmek için dokunun';
+
+  @override
+  String get algorithmPractice => 'Algoritmayı çalış';
+
+  @override
+  String get algorithmPracticeAgain => 'Tekrar çalış';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'Örnek $index tamam — harika iş!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'Alıştırma $index tamam — müthişsin!';
+  }
 }

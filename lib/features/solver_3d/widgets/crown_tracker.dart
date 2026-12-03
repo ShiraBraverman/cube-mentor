@@ -1,13 +1,7 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/crown_words.dart';
-import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/settings/solve_preference.dart';
-import '../../../core/solver/cube_solver.dart';
-import '../../../core/solver/solve_step.dart';
 import '../../../core/theme/app_colors.dart';
-import '../model/cube_session.dart';
 
 /// Three crown badges: finished crowns get a check, the [active] one is lit,
 /// later ones are dim. [active] greater than 3 marks all three finished.
@@ -147,113 +141,4 @@ class _CrownPainter extends CustomPainter {
   @override
   bool shouldRepaint(_CrownPainter old) =>
       old.color != color || old.label != label;
-}
-
-/// Pill switching the loaded solution between the guided stages and the
-/// fast solver. Shown only for solver results on cube sizes offering both
-/// (2x2 and 3x3, see `kFastSolveSizes`); 4x4-6x6 stay guided.
-class SolveMethodToggle extends ConsumerWidget {
-  const SolveMethodToggle({super.key, required this.size});
-
-  final int size;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final session = ref.watch(cubeSessionProvider(size));
-    final current = session.solvedWith;
-    final solver = ref.watch(cubeSolverProvider);
-    if (current == null ||
-        !session.hasPlayback ||
-        !kFastSolveSizes.contains(size) ||
-        !solver.supports(size, SolveMethod.layerByLayer) ||
-        !solver.supports(size, SolveMethod.fast)) {
-      return const SizedBox.shrink();
-    }
-    final busy = !session.isIdle || session.isSolving;
-
-    Widget option(SolveMethod method, IconData icon, String label, Key key) {
-      final selected = current == method;
-      return Expanded(
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            key: key,
-            borderRadius: BorderRadius.circular(14),
-            onTap: selected || busy
-                ? null
-                : () {
-                    ref.read(solvePreferenceProvider.notifier).set(method);
-                    ref
-                        .read(cubeSessionProvider(size).notifier)
-                        .resolveWith(method);
-                  },
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              constraints: const BoxConstraints(minHeight: 40),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(14),
-                color: selected
-                    ? AppColors.accent.withValues(alpha: 0.3)
-                    : Colors.transparent,
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    icon,
-                    size: 15,
-                    color: selected ? Colors.white : AppColors.textSecondary,
-                  ),
-                  const SizedBox(width: 4),
-                  Flexible(
-                    child: Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: selected
-                            ? Colors.white
-                            : AppColors.textSecondary,
-                        fontWeight: selected
-                            ? FontWeight.w700
-                            : FontWeight.w500,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Container(
-      key: const ValueKey('solve-mode'),
-      padding: const EdgeInsets.all(2),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        color: AppColors.glassFill,
-        border: Border.all(color: AppColors.glassBorder),
-      ),
-      child: Row(
-        children: [
-          option(
-            SolveMethod.layerByLayer,
-            Icons.stairs_rounded,
-            l10n.solveModeGuided,
-            const ValueKey('solve-mode-guided'),
-          ),
-          option(
-            SolveMethod.fast,
-            Icons.bolt_rounded,
-            l10n.solveModeFast,
-            const ValueKey('solve-mode-fast'),
-          ),
-        ],
-      ),
-    );
-  }
 }

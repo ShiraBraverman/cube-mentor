@@ -36,14 +36,26 @@ class HoldSwatch extends StatelessWidget {
   }
 }
 
-/// The lesson's fixed orientation anchor: the top/front swatch and
+/// The fixed orientation anchor: the top/front swatch and
 /// "Top: yellow · Front: green", always in the same place above the cube,
 /// so the learner never loses track of how to hold it.
+///
+/// With [onTap] it is a clearly tappable pill (accent border, raised fill,
+/// ripple and a re-center icon): tapping it turns the 3D camera back to
+/// exactly that hold.
 class HoldPill extends StatelessWidget {
-  const HoldPill({super.key, required this.top, required this.front});
+  const HoldPill({
+    super.key,
+    required this.top,
+    required this.front,
+    this.onTap,
+  });
 
   final StickerColor top;
   final StickerColor front;
+
+  /// Re-centers the 3D cube on this hold; null shows a plain label.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -53,43 +65,91 @@ class HoldPill extends StatelessWidget {
       colorName(l10n, top, scheme: scheme),
       colorName(l10n, front, scheme: scheme),
     );
-    return Tooltip(
-      message: holdPrompt(l10n, top, front, scheme: scheme),
-      child: Semantics(
-        label: holdPrompt(l10n, top, front, scheme: scheme),
-        excludeSemantics: true,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsetsDirectional.fromSTEB(6, 2, 10, 2),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.pill),
-            color: AppColors.glassFill,
-            border: Border.all(color: AppColors.glassBorder),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              HoldSwatch(top: top, front: front),
-              const SizedBox(width: 6),
-              // Shrinks rather than wraps or clips in long languages.
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    label,
-                    key: const ValueKey('lesson-hold-label'),
-                    maxLines: 1,
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                      color: AppColors.textPrimary,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+    final prompt = holdPrompt(l10n, top, front, scheme: scheme);
+    final tappable = onTap != null;
+    final radius = BorderRadius.circular(AppRadius.pill);
+    final pill = AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      constraints: BoxConstraints(minHeight: tappable ? 34 : 0),
+      padding: EdgeInsetsDirectional.fromSTEB(6, 2, tappable ? 6 : 10, 2),
+      decoration: BoxDecoration(
+        borderRadius: radius,
+        color: tappable ? AppColors.surfaceRaised : AppColors.glassFill,
+        border: Border.all(
+          color: tappable
+              ? AppColors.accent.withValues(alpha: 0.75)
+              : AppColors.glassBorder,
+          width: tappable ? 1.4 : 1,
+        ),
+        boxShadow: tappable
+            ? [
+                BoxShadow(
+                  color: AppColors.accent.withValues(alpha: 0.22),
+                  blurRadius: 10,
+                  spreadRadius: -2,
+                ),
+              ]
+            : null,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          HoldSwatch(top: top, front: front),
+          const SizedBox(width: 6),
+          // Shrinks rather than wraps or clips in long languages.
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                label,
+                key: const ValueKey('lesson-hold-label'),
+                maxLines: 1,
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: AppColors.textPrimary,
+                  fontWeight: FontWeight.w700,
                 ),
               ),
-            ],
+            ),
           ),
-        ),
+          if (tappable) ...[
+            const SizedBox(width: 6),
+            Container(
+              key: const ValueKey('hold-pill-recenter'),
+              width: 24,
+              height: 24,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.accent.withValues(alpha: 0.22),
+              ),
+              child: const Icon(
+                Icons.my_location_rounded,
+                size: 15,
+                color: AppColors.accent,
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+    return Tooltip(
+      message: tappable ? '$prompt\n${l10n.holdPillHint}' : prompt,
+      child: Semantics(
+        label: prompt,
+        hint: tappable ? l10n.holdPillHint : null,
+        button: tappable,
+        excludeSemantics: true,
+        child: tappable
+            ? Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  key: const ValueKey('hold-pill-tap'),
+                  borderRadius: radius,
+                  onTap: onTap,
+                  child: pill,
+                ),
+              )
+            : pill,
       ),
     );
   }

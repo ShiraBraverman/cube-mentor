@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "Der Flügel {piece} ist gekippt und kann noch nicht gepaart werden. Kipp die Kante mit dem Flügelwender an Ort und Stelle, dann paare sie: Schicht, eintauschen, Schicht zurück.",
   "cueParityCorners": "Getarnte PLL-Parität: Nur zwei Ecken wirken vertauscht. Halte sie vorne, mach den Kantentausch-Fix und beende mit einer Drehung oben und der T-Perm.",
   "capMiddlePopWrong": "Die Kante {piece} sitzt im falschen Slot. Setz irgendeine obere Kante dort ein, um sie herauszudrücken.",
-  "chunkEdgeFlip": "Flügelwender"
+  "chunkEdgeFlip": "Flügelwender",
+  "holdPillHint": "Tippen, um den 3D-Würfel zurück in diese Ansicht zu drehen",
+  "algorithmPractice": "Algorithmus üben",
+  "algorithmPracticeAgain": "Nochmal üben",
+  "lessonExampleDone": "Beispiel {index} geschafft – super!",
+  "lessonPracticeDone": "Übung {index} geschafft – klasse gemacht!"
 }

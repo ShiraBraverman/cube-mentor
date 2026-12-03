@@ -4078,4 +4078,23 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'အတောင်လှန်စက်';
+
+  @override
+  String get holdPillHint => '3D ကုဗကို ဤမြင်ကွင်းသို့ ပြန်လှည့်ရန် နှိပ်ပါ';
+
+  @override
+  String get algorithmPractice => 'algorithm ကို လေ့ကျင့်ရန်';
+
+  @override
+  String get algorithmPracticeAgain => 'ထပ်လေ့ကျင့်ရန်';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'ဥပမာ $index ပြီးပါပြီ — တော်လိုက်တာ။';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'လေ့ကျင့်ခန်း $index ပြီးပါပြီ — အရမ်းတော်တယ်။';
+  }
 }

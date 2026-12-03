@@ -105,11 +105,15 @@ void main() {
   });
 
   for (final size in [2, 3]) {
-    testWidgets('$size×$size shows the Guided / Fast toggle', (tester) async {
+    testWidgets('$size×$size keeps the mode chosen after the scan', (
+      tester,
+    ) async {
       final calls = await _solve(tester, size, pick: SolveMethod.layerByLayer);
       expect(calls, [SolveMethod.layerByLayer]);
-      expect(find.byKey(const ValueKey('solve-mode')), findsOneWidget);
-      expect(find.byKey(const ValueKey('solve-mode-fast')), findsOneWidget);
+      // The mode was picked on the choice sheet: no switch in the dock.
+      expect(find.byKey(const ValueKey('solve-dock')), findsOneWidget);
+      expect(find.byKey(const ValueKey('solve-mode')), findsNothing);
+      expect(find.byKey(const ValueKey('solve-mode-fast')), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }

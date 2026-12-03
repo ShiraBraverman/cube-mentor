@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "{piece}翼邊翻反了，還不能配對。先用翼邊翻轉器把這條邊原地翻過來，再配對：轉內層、換入、轉回內層。",
   "cueParityCorners": "偽裝的 PLL Parity：看起來只有兩個角塊對調。把它們放在前面，做邊塊交換修正，再轉頂層並做 T-perm 完成。",
   "capMiddlePopWrong": "{piece}邊塊在錯誤的槽位裡。隨便塞一個頂層邊塊進去，把它頂出來。",
-  "chunkEdgeFlip": "翼邊翻轉器"
+  "chunkEdgeFlip": "翼邊翻轉器",
+  "holdPillHint": "點一下即可把 3D 魔術方塊轉回這個視角",
+  "algorithmPractice": "練習公式",
+  "algorithmPracticeAgain": "再練一次",
+  "lessonExampleDone": "範例 {index} 完成，真棒！",
+  "lessonPracticeDone": "練習 {index} 完成，太厲害了！"
 }

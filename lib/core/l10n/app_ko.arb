@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "{piece} 윙이 뒤집혀 있어서 아직 짝지을 수 없어요. 윙 뒤집개로 엣지를 제자리에서 뒤집은 뒤 짝지어요: 층, 교환, 층 되돌리기.",
   "cueParityCorners": "숨은 PLL 패리티: 코너 두 개만 바뀐 것처럼 보여요. 앞에 두고 엣지 교환 고치기를 한 뒤, 윗면을 돌리고 T-perm으로 마무리해요.",
   "capMiddlePopWrong": "{piece} 엣지가 엉뚱한 자리에 있어요. 위에 있는 아무 엣지나 넣어서 밀어내요.",
-  "chunkEdgeFlip": "윙 뒤집개"
+  "chunkEdgeFlip": "윙 뒤집개",
+  "holdPillHint": "탭하면 3D 큐브가 이 방향으로 돌아와요",
+  "algorithmPractice": "공식 연습하기",
+  "algorithmPracticeAgain": "다시 연습하기",
+  "lessonExampleDone": "예시 {index} 완료 — 잘했어요!",
+  "lessonPracticeDone": "연습 {index} 완료 — 최고예요!"
 }

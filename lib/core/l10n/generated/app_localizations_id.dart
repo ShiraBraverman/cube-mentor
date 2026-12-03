@@ -4061,4 +4061,24 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'Pembalik Sayap';
+
+  @override
+  String get holdPillHint =>
+      'Ketuk untuk memutar kubus 3D kembali ke tampilan ini';
+
+  @override
+  String get algorithmPractice => 'Latih algoritma';
+
+  @override
+  String get algorithmPracticeAgain => 'Latih lagi';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'Contoh $index selesai — kerja bagus!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'Latihan $index selesai — keren sekali!';
+  }
 }

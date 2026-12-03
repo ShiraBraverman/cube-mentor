@@ -20,7 +20,12 @@ class CelebrationCard extends ConsumerWidget {
     this.compact = false,
     this.trailing,
     this.footer,
+    this.solid = false,
   });
+
+  /// An opaque base under the glowing gradient, for a card floating over
+  /// the 3D cube (the cube must not show through it).
+  final bool solid;
 
   /// What was achieved, e.g. "Cube solved!".
   final String message;
@@ -66,9 +71,13 @@ class CelebrationCard extends ConsumerWidget {
               begin: AlignmentDirectional.topStart,
               end: AlignmentDirectional.bottomEnd,
               colors: [
-                AppColors.gold.withValues(alpha: 0.30),
-                accent.withValues(alpha: 0.20),
-                AppColors.accent.withValues(alpha: 0.16),
+                for (final color in [
+                  AppColors.gold.withValues(alpha: 0.30),
+                  accent.withValues(alpha: 0.20),
+                  AppColors.accent.withValues(alpha: 0.16),
+                ])
+                  // Over the cube: the same tint on an opaque surface.
+                  solid ? Color.alphaBlend(color, AppColors.surface) : color,
               ],
             ),
             border: Border.all(color: AppColors.gold.withValues(alpha: 0.65)),
@@ -85,7 +94,10 @@ class CelebrationCard extends ConsumerWidget {
                 offset: const Offset(0, 10),
               ),
             ],
-            color: AppColors.surface.withValues(alpha: 0.92),
+            // The paint's alpha also scales the gradient: opaque when solid.
+            color: solid
+                ? AppColors.surface
+                : AppColors.surface.withValues(alpha: 0.92),
           ),
           child: Row(
             children: [

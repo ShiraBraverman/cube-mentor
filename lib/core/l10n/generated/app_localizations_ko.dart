@@ -3880,4 +3880,23 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => '윙 뒤집개';
+
+  @override
+  String get holdPillHint => '탭하면 3D 큐브가 이 방향으로 돌아와요';
+
+  @override
+  String get algorithmPractice => '공식 연습하기';
+
+  @override
+  String get algorithmPracticeAgain => '다시 연습하기';
+
+  @override
+  String lessonExampleDone(int index) {
+    return '예시 $index 완료 — 잘했어요!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return '연습 $index 완료 — 최고예요!';
+  }
 }

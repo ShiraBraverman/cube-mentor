@@ -4114,4 +4114,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'Retourne-ailes';
+
+  @override
+  String get holdPillHint => 'Touchez pour ramener le cube 3D à cette vue';
+
+  @override
+  String get algorithmPractice => 'S\'entraîner à l\'algorithme';
+
+  @override
+  String get algorithmPracticeAgain => 'Recommencer';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'Exemple $index terminé — bravo !';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'Pratique $index terminée — génial !';
+  }
 }

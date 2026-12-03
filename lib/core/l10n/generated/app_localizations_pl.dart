@@ -4127,4 +4127,24 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'Obracacz skrzydełek';
+
+  @override
+  String get holdPillHint =>
+      'Stuknij, aby obrócić kostkę 3D z powrotem do tego widoku';
+
+  @override
+  String get algorithmPractice => 'Ćwicz algorytm';
+
+  @override
+  String get algorithmPracticeAgain => 'Ćwicz jeszcze raz';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'Przykład $index gotowy — świetna robota!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'Ćwiczenie $index gotowe — brawo!';
+  }
 }

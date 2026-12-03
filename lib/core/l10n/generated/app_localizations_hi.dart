@@ -4068,4 +4068,24 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'विंग फ्लिपर';
+
+  @override
+  String get holdPillHint =>
+      '3D क्यूब को वापस इसी व्यू में घुमाने के लिए टैप करें';
+
+  @override
+  String get algorithmPractice => 'एल्गोरिदम का अभ्यास करें';
+
+  @override
+  String get algorithmPracticeAgain => 'फिर से अभ्यास करें';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'उदाहरण $index पूरा — बहुत बढ़िया!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'अभ्यास $index पूरा — कमाल कर दिया!';
+  }
 }

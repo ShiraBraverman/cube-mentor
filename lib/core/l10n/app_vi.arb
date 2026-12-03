@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "Cánh {piece} bị lật nên chưa ghép được. Lật cạnh tại chỗ bằng Máy lật cánh, rồi ghép: lát, đổi vào, trả lát.",
   "cueParityCorners": "Parity PLL trá hình: chỉ hai góc trông như bị đổi chỗ. Giữ chúng ở trước, làm công thức sửa đổi chỗ cạnh, rồi kết thúc bằng một lần xoay tầng trên và T-perm.",
   "capMiddlePopWrong": "Cạnh {piece} nằm sai ô. Đưa một cạnh bất kỳ từ trên vào để đẩy nó ra.",
-  "chunkEdgeFlip": "Máy lật cánh"
+  "chunkEdgeFlip": "Máy lật cánh",
+  "holdPillHint": "Chạm để xoay khối 3D về lại góc nhìn này",
+  "algorithmPractice": "Luyện công thức",
+  "algorithmPracticeAgain": "Luyện lại",
+  "lessonExampleDone": "Xong ví dụ {index} — giỏi lắm!",
+  "lessonPracticeDone": "Xong bài luyện tập {index} — tuyệt vời!"
 }

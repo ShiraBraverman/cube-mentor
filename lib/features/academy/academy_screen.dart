@@ -89,36 +89,48 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
               children: [
                 _ProgressPill(progress: progress),
                 const SizedBox(height: AppSpace.sm),
-                // One swipeable row of size chips, so the lessons start
-                // right below it.
-                SingleChildScrollView(
+                // One compact row of equal two-line chips (size over its
+                // progress) that fits a 360 dp phone edge to edge, like the
+                // Pattern Library, so the lessons start right below it.
+                Row(
                   key: const ValueKey('academy-sizes'),
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    spacing: AppSpace.xs,
-                    children: [
-                      ChoiceChip(
-                        key: const ValueKey('academy-size-all'),
-                        label: Text(l10n.academyAllSizes),
+                  children: [
+                    Expanded(
+                      flex: 5,
+                      child: _SizeFilterChip(
+                        chipKey: const ValueKey('academy-size-all'),
+                        title: l10n.academyAllSizes,
+                        done: progress.completedCount,
+                        total: kLessons.length,
+                        semantics: l10n.academyProgress(
+                          progress.completedCount,
+                          kLessons.length,
+                        ),
                         selected: _size == null,
-                        onSelected: (_) => setState(() => _size = null),
+                        onSelected: () => setState(() => _size = null),
                       ),
-                      // Each size with its own count: "3×3 • 2 / 8 completed".
-                      for (final size in _sizes)
-                        ChoiceChip(
-                          key: ValueKey('academy-size-$size'),
-                          label: Text(
-                            l10n.academySizeProgress(
-                              l10n.cubeSizeLabel(size),
-                              progress.completedOfSize(size),
-                              lessonsOfSize(size),
-                            ),
+                    ),
+                    // Each size with its own count: "3×3" over "2 / 8".
+                    for (final size in _sizes) ...[
+                      const SizedBox(width: AppSpace.xxs),
+                      Expanded(
+                        flex: 4,
+                        child: _SizeFilterChip(
+                          chipKey: ValueKey('academy-size-$size'),
+                          title: l10n.cubeSizeLabel(size),
+                          done: progress.completedOfSize(size),
+                          total: lessonsOfSize(size),
+                          semantics: l10n.academySizeProgress(
+                            l10n.cubeSizeLabel(size),
+                            progress.completedOfSize(size),
+                            lessonsOfSize(size),
                           ),
                           selected: _size == size,
-                          onSelected: (_) => setState(() => _size = size),
+                          onSelected: () => setState(() => _size = size),
                         ),
+                      ),
                     ],
-                  ),
+                  ],
                 ),
                 for (final track in LessonTrack.values)
                   if (lessons.any((l) => l.track == track)) ...[
@@ -178,6 +190,96 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
                     ],
                   ],
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// A size filter chip in two lines: the size (or "All sizes") in bold over
+/// its completed count, with a check once every lesson of it is done. The
+/// full "3×3 • 2 / 8 completed" is spelled out for screen readers.
+class _SizeFilterChip extends StatelessWidget {
+  const _SizeFilterChip({
+    required this.chipKey,
+    required this.title,
+    required this.done,
+    required this.total,
+    required this.semantics,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  /// Key of the chip itself (tests read its selected state).
+  final Key chipKey;
+  final String title;
+  final int done;
+  final int total;
+  final String semantics;
+  final bool selected;
+  final VoidCallback onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final color = selected ? AppColors.textPrimary : AppColors.textSecondary;
+    final complete = total > 0 && done >= total;
+    return Tooltip(
+      message: semantics,
+      excludeFromSemantics: true,
+      child: Semantics(
+        label: semantics,
+        excludeSemantics: true,
+        selected: selected,
+        button: true,
+        child: ChoiceChip(
+          key: chipKey,
+          showCheckmark: false,
+          visualDensity: VisualDensity.compact,
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          labelPadding: const EdgeInsets.symmetric(horizontal: 5),
+          selected: selected,
+          onSelected: (_) => onSelected(),
+          label: SizedBox(
+            width: double.infinity,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    style: textTheme.labelLarge?.copyWith(
+                      color: color,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        complete
+                            ? Icons.check_circle_rounded
+                            : Icons.school_rounded,
+                        size: 11,
+                        color: complete ? AppColors.accentSecondary : color,
+                      ),
+                      const SizedBox(width: 3),
+                      Text(
+                        '$done / $total',
+                        textDirection: TextDirection.ltr,
+                        style: textTheme.labelSmall?.copyWith(
+                          color: color,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),

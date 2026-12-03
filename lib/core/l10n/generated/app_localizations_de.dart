@@ -4115,4 +4115,24 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'Flügelwender';
+
+  @override
+  String get holdPillHint =>
+      'Tippen, um den 3D-Würfel zurück in diese Ansicht zu drehen';
+
+  @override
+  String get algorithmPractice => 'Algorithmus üben';
+
+  @override
+  String get algorithmPracticeAgain => 'Nochmal üben';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'Beispiel $index geschafft – super!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'Übung $index geschafft – klasse gemacht!';
+  }
 }

@@ -144,6 +144,7 @@ class CubeSession {
     this.rejectedMoves = 0,
     this.solvedWith,
     this.partial = const [],
+    this.viewResets = 0,
   });
 
   /// State with every animation already committed.
@@ -186,6 +187,10 @@ class CubeSession {
 
   final int playbackIndex;
   final bool isPlaying;
+
+  /// Bumped to ask the viewport to turn the camera back to the default
+  /// view (the hold the step asks for), e.g. from the "Top · Front" pill.
+  final int viewResets;
 
   /// Animation speed multiplier.
   final double speed;
@@ -291,6 +296,7 @@ class CubeSession {
     int? rejectedMoves,
     SolveMethod? solvedWith,
     List<CubeMove>? partial,
+    int? viewResets,
   }) => CubeSession(
     cube: cube ?? this.cube,
     queue: queue ?? this.queue,
@@ -307,6 +313,7 @@ class CubeSession {
     isHandTurning: isHandTurning ?? this.isHandTurning,
     rejectedMoves: rejectedMoves ?? this.rejectedMoves,
     solvedWith: solvedWith ?? this.solvedWith,
+    viewResets: viewResets ?? this.viewResets,
     // A new solution or step always starts afresh.
     partial:
         partial ??
@@ -689,6 +696,10 @@ class CubeSessionController extends Notifier<CubeSession> {
     state = state.copyWith(speed: value);
     unawaited(ref.read(appSettingsProvider.notifier).setAnimationSpeed(value));
   }
+
+  /// Smoothly turns the 3D camera back to the default view, where the
+  /// cube shows the hold the current step asks for.
+  void resetView() => state = state.copyWith(viewResets: state.viewResets + 1);
 
   void toggleXray() => state = state.copyWith(xray: !state.xray);
 

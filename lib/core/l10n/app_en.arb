@@ -3414,5 +3414,35 @@
   "chunkEdgeFlip": "Wing Flipper",
   "@chunkEdgeFlip": {
     "description": "Catchy name of the algorithm that flips one edge in place (R U R' F R' F' R)."
+  },
+  "holdPillHint": "Tap to turn the 3D cube back to this view",
+  "@holdPillHint": {
+    "description": "Tooltip / screen-reader hint of the tappable 'Top: X · Front: Y' pill: tapping turns the 3D cube camera back to that hold."
+  },
+  "algorithmPractice": "Practice algorithm",
+  "@algorithmPractice": {
+    "description": "Button on an algorithm card in a lesson's explanation: opens a hands-on mini practice of that algorithm on a live 3D cube."
+  },
+  "algorithmPracticeAgain": "Practice again",
+  "@algorithmPracticeAgain": {
+    "description": "Button restarting the algorithm mini practice from its first move."
+  },
+  "lessonExampleDone": "Example {index} done — great job!",
+  "@lessonExampleDone": {
+    "description": "Cheerful celebration shown with confetti when the learner finishes stepping through one guided example of a lesson.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "lessonPracticeDone": "Practice round {index} done — you nailed it!",
+  "@lessonPracticeDone": {
+    "description": "Cheerful celebration shown with confetti when the learner finishes one practice round of a lesson.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
   }
 }

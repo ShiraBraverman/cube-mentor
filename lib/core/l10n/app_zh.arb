@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "{piece}翼棱翻反了，还不能配对。先用翼棱翻转器把这条棱原地翻过来，再配对：转内层、换入、转回内层。",
   "cueParityCorners": "伪装的 PLL 奇偶：看起来只有两个角块互换。把它们放在前面，做棱块交换修复，再转顶层并做 T-perm 完成。",
   "capMiddlePopWrong": "{piece}棱块在错误的槽位里。随便塞一个顶层棱块进去，把它顶出来。",
-  "chunkEdgeFlip": "翼棱翻转器"
+  "chunkEdgeFlip": "翼棱翻转器",
+  "holdPillHint": "点按即可把 3D 魔方转回这个视角",
+  "algorithmPractice": "练习公式",
+  "algorithmPracticeAgain": "再练一次",
+  "lessonExampleDone": "示例 {index} 完成，真棒！",
+  "lessonPracticeDone": "练习 {index} 完成，太厉害了！"
 }

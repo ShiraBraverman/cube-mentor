@@ -6681,6 +6681,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wing Flipper'**
   String get chunkEdgeFlip;
+
+  /// Tooltip / screen-reader hint of the tappable 'Top: X · Front: Y' pill: tapping turns the 3D cube camera back to that hold.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to turn the 3D cube back to this view'**
+  String get holdPillHint;
+
+  /// Button on an algorithm card in a lesson's explanation: opens a hands-on mini practice of that algorithm on a live 3D cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice algorithm'**
+  String get algorithmPractice;
+
+  /// Button restarting the algorithm mini practice from its first move.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice again'**
+  String get algorithmPracticeAgain;
+
+  /// Cheerful celebration shown with confetti when the learner finishes stepping through one guided example of a lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Example {index} done — great job!'**
+  String lessonExampleDone(int index);
+
+  /// Cheerful celebration shown with confetti when the learner finishes one practice round of a lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice round {index} done — you nailed it!'**
+  String lessonPracticeDone(int index);
 }
 
 class _AppLocalizationsDelegate

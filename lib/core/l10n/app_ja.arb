@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "{piece}のウイングが反転していて、まだペアにできません。ウイングフリッパーでエッジをその場で反転させ、ペアにします。層、入れ替え、層を戻す。",
   "cueParityCorners": "隠れたPLLパリティ：コーナーが2つだけ入れ替わって見えます。手前に置いてエッジ入れ替え直しをし、上を回してT-permで仕上げます。",
   "capMiddlePopWrong": "{piece}のエッジが違うスロットにあります。上のエッジをどれか入れて押し出します。",
-  "chunkEdgeFlip": "ウイングフリッパー"
+  "chunkEdgeFlip": "ウイングフリッパー",
+  "holdPillHint": "タップすると3Dキューブがこの向きに戻ります",
+  "algorithmPractice": "手順を練習",
+  "algorithmPracticeAgain": "もう一度練習",
+  "lessonExampleDone": "例 {index} クリア！よくできました！",
+  "lessonPracticeDone": "練習 {index} クリア！お見事！"
 }

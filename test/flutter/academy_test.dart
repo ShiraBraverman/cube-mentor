@@ -494,9 +494,11 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('1 of 30 lessons completed'), findsOneWidget);
-    // Every size chip counts its own lessons.
-    expect(find.text('3×3 • 1 / 12 completed'), findsOneWidget);
-    expect(find.text('2×2 • 0 / 3 completed'), findsOneWidget);
+    // Every size chip counts its own lessons: the size over "1 / 12",
+    // spelled out in full in its tooltip.
+    expect(_tip('3×3 • 1 / 12 completed'), findsOneWidget);
+    expect(_tip('2×2 • 0 / 3 completed'), findsOneWidget);
+    expect(find.text('1 / 12'), findsOneWidget);
 
     // Home shows the overall count on the Academy card.
     Navigator.of(tester.element(find.byKey(const ValueKey('academy-progress'))))
@@ -774,3 +776,7 @@ final Finder _academyList = find
       matching: find.byType(Scrollable),
     )
     .first;
+
+/// The tooltip spelling out [message] in full.
+Finder _tip(String message) =>
+    find.byWidgetPredicate((w) => w is Tooltip && w.message == message);

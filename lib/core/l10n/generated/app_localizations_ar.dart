@@ -4115,4 +4115,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'قالب الأجنحة';
+
+  @override
+  String get holdPillHint => 'انقر لإعادة المكعب ثلاثي الأبعاد إلى هذا العرض';
+
+  @override
+  String get algorithmPractice => 'تدرّب على الخوارزمية';
+
+  @override
+  String get algorithmPracticeAgain => 'تدرّب مجددًا';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'اكتمل المثال $index — عمل رائع!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'اكتمل التمرين $index — أحسنت!';
+  }
 }

@@ -5,7 +5,6 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/move_words.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../solver_3d/widgets/move_instruction.dart';
-import 'fit_text.dart';
 
 /// Where a sub-step of an explanation stands.
 enum CoachItemState { done, current, upcoming }
@@ -223,14 +222,16 @@ class RhythmChips extends StatelessWidget {
 /// The green explanation box under the move boxes: why the moves on screen
 /// are played and which piece they bring home. Several sub-steps are a
 /// checklist, one bulleted line each, with a green check once done; a
-/// single one is one plain sentence. Long checklists show a window of
-/// [maxVisible] lines around the current one.
-class CoachChecklist extends StatelessWidget {
+/// single one is one plain sentence.
+///
+/// The text is large and never shrinks: the box scrolls instead. The
+/// learner can scroll it freely, and whenever the current sub-step changes
+/// it smoothly scrolls that line into view.
+class CoachChecklist extends StatefulWidget {
   const CoachChecklist({
     super.key,
     required this.items,
     this.leading,
-    this.maxVisible = 3,
     this.dense = false,
   });
 
@@ -238,68 +239,149 @@ class CoachChecklist extends StatelessWidget {
 
   /// Replaces the checklist (e.g. a hint while a half turn is made by hand).
   final Widget? leading;
-  final int maxVisible;
 
-  /// Smaller text (big cubes, the solver dock).
+  /// Slightly smaller text (big cubes, the solver dock).
   final bool dense;
 
+  /// How long the box takes to bring the current line into view.
+  static const Duration scrollDuration = Duration(milliseconds: 320);
+
+  @override
+  State<CoachChecklist> createState() => _CoachChecklistState();
+}
+
+class _CoachChecklistState extends State<CoachChecklist> {
   static const Color _green = AppColors.accentSecondary;
+
+  final ScrollController _scroll = ScrollController();
+  final Map<int, GlobalKey> _lineKeys = {};
+
+  /// The line last scrolled into view, and the list it belonged to.
+  int _focused = -1;
+  int _listHash = 0;
+
+  int get _focus {
+    final items = widget.items;
+    final current = items.indexWhere((i) => i.state == CoachItemState.current);
+    return current < 0 ? items.length - 1 : current;
+  }
+
+  /// The texts of the list (not their states): a new list starts on top.
+  int get _hash => Object.hashAll(widget.items.map((i) => i.text));
+
+  @override
+  void initState() {
+    super.initState();
+    _listHash = _hash;
+    _scheduleFocus(animate: false);
+  }
+
+  @override
+  void didUpdateWidget(CoachChecklist old) {
+    super.didUpdateWidget(old);
+    final hash = _hash;
+    if (hash != _listHash) {
+      _listHash = hash;
+      _focused = -1;
+      // A new list starts on top (after this frame: never mid-build).
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _scroll.hasClients) _scroll.jumpTo(0);
+      });
+    }
+    _scheduleFocus(animate: true);
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Brings the current line into view after this frame, smoothly unless
+  /// the box just appeared.
+  void _scheduleFocus({required bool animate}) {
+    final focus = _focus;
+    if (focus == _focused || widget.leading != null) return;
+    _focused = focus;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients) return;
+      final line = _lineKeys[focus]?.currentContext;
+      if (line == null) return;
+      // The line before stays peeking in above the current one.
+      Scrollable.ensureVisible(
+        line,
+        alignment: focus == 0 ? 0 : 0.2,
+        duration: animate ? CoachChecklist.scrollDuration : Duration.zero,
+        curve: Curves.easeOutCubic,
+      );
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final style = (dense ? textTheme.bodySmall : textTheme.bodyMedium)
-        ?.copyWith(color: AppColors.textPrimary, fontWeight: FontWeight.w600);
-    final current = items.indexWhere((i) => i.state == CoachItemState.current);
-    final focus = current < 0 ? items.length - 1 : current;
-    var first = 0;
-    if (items.length > maxVisible) {
-      first = (focus - 1).clamp(0, items.length - maxVisible);
-    }
-    final shown = items.skip(first).take(maxVisible).toList();
+    final base = widget.dense ? textTheme.bodyMedium : textTheme.bodyLarge;
+    final style = base?.copyWith(
+      color: AppColors.textPrimary,
+      fontWeight: FontWeight.w600,
+      fontSize: widget.dense ? 14.5 : 16.5,
+      height: 1.3,
+    );
+    final items = widget.items;
     final Widget content;
-    if (leading case final leading?) {
+    if (widget.leading case final leading?) {
       content = Align(
         alignment: AlignmentDirectional.centerStart,
         child: leading,
       );
-    } else if (shown.length == 1) {
-      content = Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: FitText(
-          shown.single.text,
-          key: const ValueKey('lesson-caption'),
-          maxLines: 3,
-          minFontSize: 10,
-          style: style,
-        ),
-      );
     } else {
-      content = Column(
-        key: const ValueKey('coach-checklist'),
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          for (final item in shown) Flexible(child: _line(item, style)),
-        ],
+      final single = items.length == 1;
+      // Its own scrolling stays inside: the app bar must not read it as
+      // the page scrolling under it.
+      content = NotificationListener<ScrollMetricsNotification>(
+        onNotification: (_) => true,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (_) => true,
+          child: Scrollbar(
+            controller: _scroll,
+            thumbVisibility: !single,
+            child: SingleChildScrollView(
+              key: const ValueKey('coach-scroll'),
+              controller: _scroll,
+              padding: const EdgeInsetsDirectional.only(end: 6),
+              child: single
+                  ? Text(
+                      items.single.text,
+                      key: const ValueKey('lesson-caption'),
+                      style: style,
+                    )
+                  : Column(
+                      key: const ValueKey('coach-checklist'),
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        for (final (i, item) in items.indexed)
+                          KeyedSubtree(
+                            key: _lineKeys.putIfAbsent(i, GlobalKey.new),
+                            child: _line(item, style),
+                          ),
+                      ],
+                    ),
+            ),
+          ),
+        ),
       );
     }
     return Container(
       key: const ValueKey('lesson-cue'),
       width: double.infinity,
-      padding: const EdgeInsetsDirectional.fromSTEB(10, 5, 8, 5),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 4, 6),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.sm),
         color: _green.withValues(alpha: 0.12),
         border: BorderDirectional(start: BorderSide(color: _green, width: 3)),
       ),
-      child: AnimatedSwitcher(
-        duration: const Duration(milliseconds: 180),
-        child: KeyedSubtree(
-          key: ValueKey(Object.hashAll([...shown, leading?.key])),
-          child: content,
-        ),
-      ),
+      child: content,
     );
   }
 
@@ -317,28 +399,32 @@ class CoachChecklist extends StatelessWidget {
       CoachItemState.current => const ValueKey('coach-item-current'),
       CoachItemState.upcoming => const ValueKey('coach-item-upcoming'),
     };
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 1),
+    final current = item.state == CoachItemState.current;
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 200),
+      margin: const EdgeInsets.symmetric(vertical: 1.5),
+      padding: const EdgeInsetsDirectional.fromSTEB(4, 3, 4, 3),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(8),
+        color: current ? _green.withValues(alpha: 0.14) : Colors.transparent,
+      ),
       child: Row(
         key: key,
-        crossAxisAlignment: CrossAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, size: 16, color: color),
-          const SizedBox(width: 6),
+          Padding(
+            padding: const EdgeInsetsDirectional.only(top: 2),
+            child: Icon(icon, size: 18, color: color),
+          ),
+          const SizedBox(width: 8),
           Expanded(
-            child: FitText(
+            child: Text(
               item.text,
-              maxLines: 2,
-              minFontSize: 9,
               style: style?.copyWith(
-                color: item.state == CoachItemState.upcoming
-                    ? AppColors.textSecondary
-                    : (item.state == CoachItemState.done
-                          ? AppColors.textSecondary
-                          : AppColors.textPrimary),
-                fontWeight: item.state == CoachItemState.current
-                    ? FontWeight.w800
-                    : FontWeight.w600,
+                color: current
+                    ? AppColors.textPrimary
+                    : AppColors.textSecondary,
+                fontWeight: current ? FontWeight.w800 : FontWeight.w600,
               ),
             ),
           ),

@@ -488,6 +488,44 @@ void main() {
       await _startLesson(tester);
       expect(find.byKey(const ValueKey('wing-parity-rule')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'six wing rule');
+      // The hands-on practice of an explanation's algorithm card, played to
+      // its cheer, then example 1 played to its celebration card.
+      await show(
+        LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'yellowCross')),
+        scroll: false,
+      );
+      final practiceButton = find.byKey(
+        const ValueKey('algorithm-practice-yellowCross'),
+      );
+      await tester.ensureVisible(practiceButton);
+      await tester.pump();
+      await tester.tap(practiceButton);
+      await _advance(tester, 12);
+      expect(find.byKey(const ValueKey('algorithm-practice')), findsOneWidget);
+      for (var i = 0; i < 6; i++) {
+        await tester.tap(find.byKey(const ValueKey('algorithm-practice-next')));
+        await _advance(tester, 14);
+      }
+      expect(
+        find.byKey(const ValueKey('algorithm-practice-again')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull, reason: 'algorithm practice');
+      await tester.tap(find.byKey(const ValueKey('algorithm-practice-close')));
+      await _advance(tester, 12);
+      await _startLesson(tester);
+      var moves = 0;
+      while (find
+              .byKey(const ValueKey('lesson-round-done'))
+              .evaluate()
+              .isEmpty &&
+          moves++ < 60) {
+        await tester.tap(find.byKey(const ValueKey('lesson-next')));
+        await _advance(tester, 12);
+      }
+      expect(find.byKey(const ValueKey('lesson-round-done')), findsOneWidget);
+      expect(tester.takeException(), isNull, reason: 'example celebration');
+      await _advance(tester, 60);
       // Free practice from a finished lesson, with its goal banner.
       final practice = lookupAppLocalizations(language.locale);
       await show(
@@ -671,7 +709,8 @@ void main() {
       expect(tester.takeException(), isNull, reason: 'post-scan hold');
       await tester.tap(find.byKey(const ValueKey('hold-cube-ready')));
       await _advance(tester, 10);
-      expect(find.byKey(const ValueKey('reset-view')), findsOneWidget);
+      // Odd cubes: the tappable "Top · Front" pill re-centers the view.
+      expect(find.byKey(const ValueKey('solver-hold-pill')), findsOneWidget);
       final solveScope = ProviderScope.containerOf(
         tester.element(find.byType(Solver3DScreen)),
       );
@@ -898,7 +937,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('solve-choice-guided')));
       await _advance(tester, 8);
       expect(find.byKey(const ValueKey('stage-title')), findsOneWidget);
-      expect(find.byKey(const ValueKey('solve-mode')), findsOneWidget);
+      expect(find.byKey(const ValueKey('solve-mode')), findsNothing);
       expect(tester.takeException(), isNull, reason: 'guided banner');
       // Fast mode: the move-count headline (past the 1.1 goal card).
       if (find.byKey(const ValueKey('intro-start')).evaluate().isNotEmpty) {
@@ -906,7 +945,9 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('intro-start')));
         await _advance(tester, 8);
       }
-      await tester.tap(find.byKey(const ValueKey('solve-mode-fast')));
+      await ProviderScope.containerOf(
+        tester.element(find.byType(Solver3DScreen)),
+      ).read(cubeSessionProvider(3).notifier).resolveWith(SolveMethod.fast);
       await _advance(tester, 8);
       expect(find.byKey(const ValueKey('fast-move-count')), findsOneWidget);
       expect(tester.takeException(), isNull, reason: 'fast move count');

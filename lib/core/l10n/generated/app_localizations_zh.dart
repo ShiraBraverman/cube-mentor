@@ -3826,6 +3826,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => '翼棱翻转器';
+
+  @override
+  String get holdPillHint => '点按即可把 3D 魔方转回这个视角';
+
+  @override
+  String get algorithmPractice => '练习公式';
+
+  @override
+  String get algorithmPracticeAgain => '再练一次';
+
+  @override
+  String lessonExampleDone(int index) {
+    return '示例 $index 完成，真棒！';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return '练习 $index 完成，太厉害了！';
+  }
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7663,4 +7682,23 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get chunkEdgeFlip => '翼邊翻轉器';
+
+  @override
+  String get holdPillHint => '點一下即可把 3D 魔術方塊轉回這個視角';
+
+  @override
+  String get algorithmPractice => '練習公式';
+
+  @override
+  String get algorithmPracticeAgain => '再練一次';
+
+  @override
+  String lessonExampleDone(int index) {
+    return '範例 $index 完成，真棒！';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return '練習 $index 完成，太厲害了！';
+  }
 }

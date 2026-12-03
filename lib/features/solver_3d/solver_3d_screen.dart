@@ -20,6 +20,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/cube_icons/cube_icons.dart';
+import '../academy/widgets/hold_prompt.dart';
 import '../academy/widgets/lesson_intro.dart';
 import '../timer/model/timer_stats.dart';
 import 'model/cube_session.dart';
@@ -396,6 +397,7 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
     final session = ref.watch(cubeSessionProvider(size));
     final controller = ref.read(cubeSessionProvider(size).notifier);
     final solved = session.isIdle && session.cube.isSolved;
+    final hold = _holdOf(session.cube);
 
     ref.listen(cubeSessionProvider(size).select((s) => s.solveError), (
       _,
@@ -614,7 +616,8 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                       Positioned.fill(
                         child: CubeViewport(
                           size: size,
-                          showResetView: true,
+                          // Odd cubes re-center from the hold pill instead.
+                          showResetView: hold == null,
                           victorySpin: _victorySpins,
                           onVictorySpinDone: _onVictorySpinDone,
                         ),
@@ -654,16 +657,36 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                           end: AppSpace.sm,
                           child: _RescueButton(onPressed: _offerRescan),
                         ),
+                      // How the cube is held right now; a tap turns the
+                      // camera back to exactly that view.
+                      if (hold case (final top, final front))
+                        PositionedDirectional(
+                          top: AppSpace.xs,
+                          start: AppSpace.sm,
+                          end: AppSpace.sm,
+                          child: Align(
+                            alignment: AlignmentDirectional.centerStart,
+                            child: HoldPill(
+                              key: const ValueKey('solver-hold-pill'),
+                              top: top,
+                              front: front,
+                              onTap: () {
+                                ref.read(feedbackProvider).tap();
+                                controller.resetView();
+                              },
+                            ),
+                          ),
+                        ),
                       // A half turn is called out right above the cube.
                       PositionedDirectional(
-                        top: AppSpace.xs,
+                        top: hold == null ? AppSpace.xs : AppSpace.xs + 42,
                         start: AppSpace.md,
                         end: AppSpace.md,
                         child: Center(child: DoubleTurnBadge(size: size)),
                       ),
                       // Non-blocking notice under the app bar.
                       PositionedDirectional(
-                        top: AppSpace.xs,
+                        top: hold == null ? AppSpace.xs : AppSpace.xs + 42,
                         start: AppSpace.lg,
                         end: AppSpace.lg,
                         child: IgnorePointer(
@@ -761,6 +784,18 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       ),
     );
   }
+}
+
+/// The top and front center colors of an odd [cube] (how it is held in
+/// the default view); null for even cubes, which have no fixed centers.
+(StickerColor, StickerColor)? _holdOf(CubeState cube) {
+  final n = cube.size;
+  if (n.isEven) return null;
+  final middle = n * n ~/ 2;
+  return (
+    cube.faceColors(kNormalUp)[middle],
+    cube.faceColors(kNormalFront)[middle],
+  );
 }
 
 /// "Something went wrong?": a compact pill over the cube's lower corner.

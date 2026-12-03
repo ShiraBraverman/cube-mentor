@@ -249,7 +249,7 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
     if (fast) {
       // Fast Solve stays bare: the live "Move 3 / 17" counter, the move to
       // make and, mid double turn, the hand hint. No stage title,
-      // explanation or Guided / Fast switch.
+      // explanation.
       return GlassCard(
         key: const ValueKey('solve-dock'),
         selected: true,
@@ -452,8 +452,10 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
           SizedBox(height: compact ? 4 : 6),
           ConstrainedBox(
             constraints: BoxConstraints(
-              minHeight: compact ? 40 : 48,
-              maxHeight: compact ? 72 : 92,
+              // The method was chosen after the scan (no switch here): the
+              // room goes to the larger, scrolling checklist.
+              minHeight: compact ? 48 : 60,
+              maxHeight: compact ? 84 : 112,
             ),
             child: CoachChecklist(
               key: const ValueKey('solve-explanation'),
@@ -480,12 +482,6 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
                 key: const ValueKey('solve-howto'),
                 style: secondary,
               ),
-            ),
-          // Guided solves can still switch to Fast (2x2 and 3x3 only).
-          if (kFastSolveSizes.contains(size) && session.solvedWith != null)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(top: AppSpace.xs),
-              child: SolveMethodToggle(size: size),
             ),
         ],
       ),

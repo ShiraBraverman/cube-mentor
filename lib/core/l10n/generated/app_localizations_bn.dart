@@ -4047,4 +4047,23 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'উইং ফ্লিপার';
+
+  @override
+  String get holdPillHint => '3D কিউবটিকে আবার এই ভিউতে ঘোরাতে ট্যাপ করুন';
+
+  @override
+  String get algorithmPractice => 'অ্যালগরিদম অনুশীলন করুন';
+
+  @override
+  String get algorithmPracticeAgain => 'আবার অনুশীলন করুন';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'উদাহরণ $index শেষ — দারুণ!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'অনুশীলন $index শেষ — চমৎকার!';
+  }
 }

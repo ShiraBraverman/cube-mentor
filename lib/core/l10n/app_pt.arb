@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "A asa {piece} está virada e ainda não pode emparelhar. Vire a aresta no lugar com o Virador de asas e depois junte: camada, troca, camada de volta.",
   "cueParityCorners": "Paridade de PLL disfarçada: só dois cantos parecem trocados. Mantenha-os à frente, faça a correção da troca de arestas e acabe com uma volta do topo e a T-perm.",
   "capMiddlePopWrong": "A aresta {piece} está no lugar errado. Meta lá qualquer aresta de cima para a empurrar para fora.",
-  "chunkEdgeFlip": "Virador de asas"
+  "chunkEdgeFlip": "Virador de asas",
+  "holdPillHint": "Toque para voltar a rodar o cubo 3D para esta vista",
+  "algorithmPractice": "Praticar algoritmo",
+  "algorithmPracticeAgain": "Praticar outra vez",
+  "lessonExampleDone": "Exemplo {index} concluído — bom trabalho!",
+  "lessonPracticeDone": "Prática {index} concluída — arrasaste!"
 }

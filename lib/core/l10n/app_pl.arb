@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "Skrzydełko w kolorach {piece} jest odwrócone i jeszcze się nie połączy. Odwróć krawędź w miejscu Obracaczem skrzydełek, potem połącz: warstwa, zamiana, warstwa z powrotem.",
   "cueParityCorners": "Zamaskowane PLL parity: tylko dwa rogi wyglądają na zamienione. Trzymaj je z przodu, wykonaj naprawę zamiany krawędzi i dokończ obrotem góry oraz T-perm.",
   "capMiddlePopWrong": "Krawędź w kolorach {piece} jest w złym slocie. Wsuń tam dowolną górną krawędź, by ją wypchnąć.",
-  "chunkEdgeFlip": "Obracacz skrzydełek"
+  "chunkEdgeFlip": "Obracacz skrzydełek",
+  "holdPillHint": "Stuknij, aby obrócić kostkę 3D z powrotem do tego widoku",
+  "algorithmPractice": "Ćwicz algorytm",
+  "algorithmPracticeAgain": "Ćwicz jeszcze raz",
+  "lessonExampleDone": "Przykład {index} gotowy — świetna robota!",
+  "lessonPracticeDone": "Ćwiczenie {index} gotowe — brawo!"
 }

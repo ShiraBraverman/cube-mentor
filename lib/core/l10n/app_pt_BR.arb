@@ -1090,5 +1090,10 @@
   "cueEdgeFlipped": "A wing {piece} está invertida e ainda não pode parear. Inverta o meio no lugar com o Virador de wings e depois junte: camada, troca, camada de volta.",
   "cueParityCorners": "Paridade de PLL disfarçada: só duas quinas parecem trocadas. Deixe-as na frente, faça a correção da troca de meios e termine com um giro do topo e a T-perm.",
   "capMiddlePopWrong": "O meio {piece} está no lugar errado. Coloque qualquer meio de cima ali para empurrá-lo para fora.",
-  "chunkEdgeFlip": "Virador de wings"
+  "chunkEdgeFlip": "Virador de wings",
+  "holdPillHint": "Toque para girar o cubo 3D de volta para esta visão",
+  "algorithmPractice": "Praticar algoritmo",
+  "algorithmPracticeAgain": "Praticar de novo",
+  "lessonExampleDone": "Exemplo {index} concluído — mandou bem!",
+  "lessonPracticeDone": "Prática {index} concluída — arrasou!"
 }

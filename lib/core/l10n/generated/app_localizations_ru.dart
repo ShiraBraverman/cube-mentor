@@ -4125,4 +4125,23 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chunkEdgeFlip => 'Переворот крыла';
+
+  @override
+  String get holdPillHint => 'Нажмите, чтобы вернуть 3D-кубик в этот вид';
+
+  @override
+  String get algorithmPractice => 'Потренировать алгоритм';
+
+  @override
+  String get algorithmPracticeAgain => 'Ещё раз';
+
+  @override
+  String lessonExampleDone(int index) {
+    return 'Пример $index пройден — отлично!';
+  }
+
+  @override
+  String lessonPracticeDone(int index) {
+    return 'Практика $index пройдена — так держать!';
+  }
 }
