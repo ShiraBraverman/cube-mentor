@@ -62,7 +62,8 @@ SolveResult solveCube(int size, SolveMethod method, const std::string& facelets)
                                                   : Solver2x2::solve(facelets);
   } else if (size == 3) {
     result = method == SolveMethod::kLayerByLayer ? LblSolver::solve(facelets)
-                                                  : KociembaSolver::solve(facelets);
+                                                  : KociembaSolver::solve(
+                                                        facelets, KociembaOptions::twentyMoves());
   } else if (size >= 4 && size <= 6) {
     result = ReductionSolver::solve(size, facelets, method);
   } else {

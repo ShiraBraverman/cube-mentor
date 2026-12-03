@@ -7,8 +7,9 @@
 //   phase 1: slice x twist, slice x flip, twist x flip
 //   phase 2: slice permutation x corner permutation,
 //            slice permutation x U/D edge permutation
-// After the first solution the search keeps looking for shorter ones until
-// the time budget runs out or the target length is reached.
+// solve() searches six orientations at once (each axis vertical, for the cube
+// and for its inverse) and, after the first solution, keeps looking for
+// shorter ones until the time budget runs out or the target length is reached.
 #pragma once
 
 #include <string>
@@ -27,7 +28,35 @@ struct KociembaOptions {
   double improveBudgetMs = 1.5;
   /// Longest phase-2 search tried for each phase-1 solution.
   int maxPhase2 = 12;
+  /// Hard cap on the whole search, counted from its start (milliseconds,
+  /// 0 = none). Only enforced once a solution exists, so a solve never fails
+  /// on time; the first solution takes a few milliseconds.
+  double maxMillis = 0;
+  /// Once a solution reaches targetLength, keep improving it until this long
+  /// after the start of the search (milliseconds, 0 = stop at once), so easy
+  /// scrambles get their short solutions.
+  double polishUntilMs = 0;
+
+  /// The user-facing "Fast" 3x3 solve: once a solution of at most 20 moves
+  /// (God's number) exists, keep improving it until 250 ms after the start;
+  /// a deep scramble still short of 20 moves keeps searching up to 1.5 s and
+  /// returns the shortest found. Shallow scrambles finish much sooner: the
+  /// search ends by itself once every phase-1 depth below the best length was
+  /// tried, which proves a solution of up to 13 moves optimal.
+  static KociembaOptions twentyMoves() {
+    KociembaOptions options;
+    options.targetLength = 20;
+    options.improveBudgetMs = 1500;
+    options.maxMillis = 1500;
+    options.polishUntilMs = 250;
+    return options;
+  }
 };
+
+/// Shortens a face-turn sequence: merges turns of the same face, also across
+/// turns of the opposite face (`U D U'` becomes `D`), and drops turns that
+/// cancel out.
+std::vector<int> simplifyFaceTurns(const std::vector<int>& moves);
 
 class KociembaSolver {
  public:

@@ -2,9 +2,13 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <chrono>
 #include <cstdint>
+#include <functional>
 #include <mutex>
+#include <system_error>
+#include <thread>
 
 #include "../core/coords.hpp"
 #include "../core/notation.hpp"
@@ -229,20 +233,68 @@ inline bool redundant(int face, int lastFace) {
 
 // ---- Search ----------------------------------------------------------------
 
-// Best solution shared by the searches over several cube orientations.
+// Best solution shared by the searches over several cube orientations, which
+// may run on several threads.
 struct SharedBest {
   KociembaOptions options;
+  std::mutex mutex;  // guards moves, phase1Length and orientation
   std::vector<int> moves;
   int phase1Length = 0;
   int orientation = -1;
-  int length = 31;
-  bool found = false;
-  bool stop = false;
-  long nodes = 0;
-  Clock::time_point deadline = Clock::time_point::max();
+  std::atomic<int> length{31};
+  std::atomic<bool> found{false};
+  std::atomic<bool> stop{false};
+  std::atomic<Clock::rep> deadline{Clock::time_point::max().time_since_epoch().count()};
 
-  void tick() {
-    if ((++nodes & 1023) == 0 && found && Clock::now() > deadline) stop = true;
+  /// Called with the start of the search: arms the hard cap.
+  void begin(Clock::time_point start) {
+    started = start;
+    if (options.maxMillis > 0) {
+      deadline = (start + budget(options.maxMillis)).time_since_epoch().count();
+    }
+  }
+
+  /// Moves the deadline to [millis] from now unless it is already sooner.
+  void shortenDeadline(double millis) { shortenDeadline(Clock::now() + budget(millis)); }
+
+  void shortenDeadline(Clock::time_point at) {
+    const Clock::rep wanted = at.time_since_epoch().count();
+    Clock::rep current = deadline.load();
+    while (wanted < current && !deadline.compare_exchange_weak(current, wanted)) {
+    }
+  }
+
+  bool pastDeadline() const { return Clock::now().time_since_epoch().count() > deadline.load(); }
+
+  /// Records a solution if it beats the best one so far.
+  void offer(const std::array<int, 32>& path1, int depth1, const std::array<int, 32>& path2,
+             int depth2, int orientationIndex) {
+    std::lock_guard<std::mutex> lock(mutex);
+    const int total = depth1 + depth2;
+    if (total >= length.load()) return;
+    moves.assign(path1.begin(), path1.begin() + depth1);
+    moves.insert(moves.end(), path2.begin(), path2.begin() + depth2);
+    phase1Length = depth1;
+    orientation = orientationIndex;
+    length = total;
+    if (!found.exchange(true)) shortenDeadline(options.improveBudgetMs);
+    if (total <= options.targetLength) {
+      // Good enough: keep polishing until polishUntilMs after the start, so
+      // easy scrambles get their much shorter solutions (R U must not come
+      // back as 8 moves), then stop.
+      if (options.polishUntilMs > 0) {
+        shortenDeadline(started + budget(options.polishUntilMs));
+      } else {
+        stop = true;
+      }
+    }
+  }
+
+  Clock::time_point started = Clock::now();
+
+  static Clock::duration budget(double millis) {
+    return std::chrono::duration_cast<Clock::duration>(
+        std::chrono::duration<double, std::milli>(millis));
   }
 };
 
@@ -261,6 +313,10 @@ class Search {
   void searchDepth(int depth1) { phase1(twist_, flip_, slice_, 0, depth1, -1); }
 
  private:
+  void tick() {
+    if ((++nodes_ & 1023) == 0 && shared_.found && shared_.pastDeadline()) shared_.stop = true;
+  }
+
   void phase1(int twist, int flip, int slice, int depth, int togo, int lastFace) {
     if (togo == 0) {
       if (twist == 0 && flip == 0 && slice == sliceIndex().goal) {
@@ -271,7 +327,7 @@ class Search {
       }
       return;
     }
-    shared_.tick();
+    tick();
     for (int m = 0; m < kMoves && !shared_.stop; ++m) {
       const int face = turnFace(m);
       if (redundant(face, lastFace)) continue;
@@ -301,24 +357,14 @@ class Search {
     const int lastFace = depth1 > 0 ? turnFace(path1_[depth1 - 1]) : -1;
     for (int depth2 = h; depth2 <= maxDepth2 && !shared_.stop; ++depth2) {
       if (!search2(cp, ep, sp, 0, depth2, lastFace)) continue;
-      shared_.moves.assign(path1_.begin(), path1_.begin() + depth1);
-      shared_.moves.insert(shared_.moves.end(), path2_.begin(), path2_.begin() + depth2);
-      shared_.length = depth1 + depth2;
-      shared_.phase1Length = depth1;
-      shared_.orientation = orientation_;
-      if (!shared_.found) {
-        shared_.found = true;
-        shared_.deadline = Clock::now() + std::chrono::microseconds(static_cast<long long>(
-                                              shared_.options.improveBudgetMs * 1000));
-      }
-      if (shared_.length <= shared_.options.targetLength) shared_.stop = true;
+      shared_.offer(path1_, depth1, path2_, depth2, orientation_);
       return;
     }
   }
 
   bool search2(int cp, int ep, int sp, int depth, int togo, int lastFace) {
     if (togo == 0) return cp == 0 && ep == 0 && sp == 0;
-    shared_.tick();
+    tick();
     if (shared_.stop) return false;
     for (int m : kPhase2Moves) {
       const int face = turnFace(m);
@@ -341,30 +387,103 @@ class Search {
   int twist_;
   int flip_;
   int slice_;
+  long nodes_ = 0;
   std::array<int, 32> path1_{};
   std::array<int, 32> path2_{};
 };
 
-/// Interleaves the searches by phase-1 depth so that whichever orientation
-/// is easiest finds the first solution.
+/// Interleaves [searches] by phase-1 depth so that whichever orientation is
+/// easiest finds the first solution.
+void interleave(std::vector<Search*> searches, SharedBest& shared) {
+  for (int depth1 = 0; depth1 <= 20 && depth1 < shared.length && !shared.stop; ++depth1) {
+    for (Search* search : searches) {
+      if (shared.stop || depth1 >= shared.length) break;
+      search->searchDepth(depth1);
+    }
+  }
+}
+
+/// Searches every orientation, spread over up to one thread per core. The
+/// tables are read-only, so the threads share them.
 void runSearches(const std::vector<CubieCube>& cubes, SharedBest& shared) {
   const Tables& t = tables();
   std::vector<Search> searches;
+  searches.reserve(cubes.size());
   for (size_t i = 0; i < cubes.size(); ++i) {
     searches.emplace_back(t, cubes[i], static_cast<int>(i), shared);
   }
-  for (int depth1 = 0; depth1 <= 20 && depth1 < shared.length && !shared.stop; ++depth1) {
-    for (Search& search : searches) {
-      if (shared.stop || depth1 >= shared.length) break;
-      search.searchDepth(depth1);
+  const size_t cores = std::max(1u, std::thread::hardware_concurrency());
+  const size_t threads = std::min(searches.size(), cores);
+  std::vector<std::vector<Search*>> groups(threads);
+  for (size_t i = 0; i < searches.size(); ++i) groups[i % threads].push_back(&searches[i]);
+
+  std::vector<std::thread> workers;
+  for (size_t g = 1; g < groups.size(); ++g) {
+    try {
+      workers.emplace_back(interleave, groups[g], std::ref(shared));
+    } catch (const std::system_error&) {
+      // No thread available: this group runs on the calling thread instead.
+      groups[0].insert(groups[0].end(), groups[g].begin(), groups[g].end());
     }
   }
+  interleave(groups[0], shared);
+  for (std::thread& worker : workers) worker.join();
 }
 
 // Whole-cube rotations that put each axis vertical in turn.
 constexpr const char* kOrientations[] = {"", "z", "x"};
 
+/// The cube that undoes [c]: c * inverse(c) is the identity.
+CubieCube inverse(const CubieCube& c) {
+  CubieCube inv;
+  for (int i = 0; i < 8; ++i) {
+    inv.cp[c.cp[i]] = static_cast<uint8_t>(i);
+    inv.co[c.cp[i]] = static_cast<uint8_t>((3 - c.co[i]) % 3);
+  }
+  for (int i = 0; i < 12; ++i) {
+    inv.ep[c.ep[i]] = static_cast<uint8_t>(i);
+    inv.eo[c.ep[i]] = c.eo[i];
+  }
+  return inv;
+}
+
+/// True for the moves of G1 about [axis] (0 = U/D, 1 = R/L, 2 = F/B), e.g.
+/// <U, D, R2, L2, F2, B2> for axis 0.
+bool isPhase2Move(int m, int axis) { return turnFace(m) % 3 == axis || turnPower(m) == 2; }
+
 }  // namespace
+
+std::vector<int> simplifyFaceTurns(const std::vector<int>& moves) {
+  // Each entry is (face, quarter turns 1..3).
+  std::vector<std::pair<int, int>> out;
+  for (int m : moves) {
+    const int face = turnFace(m);
+    int turns = turnPower(m);
+    // Same face on top, or on the one below when the top is its opposite
+    // face (opposite faces commute).
+    int at = -1;
+    const int n = static_cast<int>(out.size());
+    if (n >= 1 && out[n - 1].first == face) {
+      at = n - 1;
+    } else if (n >= 2 && out[n - 1].first % 3 == face % 3 && out[n - 2].first == face) {
+      at = n - 2;
+    }
+    if (at < 0) {
+      out.emplace_back(face, turns);
+      continue;
+    }
+    turns = (out[at].second + turns) % 4;
+    if (turns == 0) {
+      out.erase(out.begin() + at);
+    } else {
+      out[at].second = turns;
+    }
+  }
+  std::vector<int> result;
+  result.reserve(out.size());
+  for (const auto& [face, turns] : out) result.push_back(face * 3 + turns - 1);
+  return result;
+}
 
 void KociembaSolver::prepare() { tables(); }
 
@@ -372,6 +491,7 @@ bool KociembaSolver::solveCubie(const CubieCube& cube, const KociembaOptions& op
                                 std::vector<int>& moves, int& phase1Length) {
   SharedBest shared;
   shared.options = options;
+  shared.begin(Clock::now());
   runSearches({cube}, shared);
   if (!shared.found) return false;
   moves = shared.moves;
@@ -399,10 +519,13 @@ SolveResult KociembaSolver::solve(const std::string& facelets, const KociembaOpt
     return result;
   }
 
-  // The same cube seen with each axis vertical; faceMap[o][f] is the face
-  // of the real cube that plays face f in orientation o.
+  // The same cube seen with each axis vertical, then the inverse of each:
+  // a solution of the inverse cube, reversed and inverted, solves the cube,
+  // and is often shorter. faceMap[o][f] is the face of the real cube that
+  // plays face f in orientation o.
   std::vector<CubieCube> cubes;
   std::vector<std::array<int, 6>> faceMap;
+  std::vector<bool> inverted;
   for (const char* token : kOrientations) {
     FaceletCube rotated{3, facelets};
     std::array<int, 6> map = {0, 1, 2, 3, 4, 5};
@@ -421,21 +544,46 @@ SolveResult KociembaSolver::solve(const std::string& facelets, const KociembaOpt
     }
     cubes.push_back(c);
     faceMap.push_back(map);
+    inverted.push_back(false);
+  }
+  const size_t axes = cubes.size();
+  for (size_t o = 0; o < axes; ++o) {
+    cubes.push_back(inverse(cubes[o]));
+    faceMap.push_back(faceMap[o]);
+    inverted.push_back(true);
   }
 
   SharedBest shared;
   shared.options = options;
+  shared.begin(start);
   runSearches(cubes, shared);
   if (!shared.found) {
     result.error = "notFound";
     return result;
   }
   const std::array<int, 6>& map = faceMap[shared.orientation];
-  for (size_t i = 0; i < shared.moves.size(); ++i) {
-    const int m = shared.moves[i];
+  std::vector<int> moves;
+  if (inverted[shared.orientation]) {
+    for (auto it = shared.moves.rbegin(); it != shared.moves.rend(); ++it) {
+      moves.push_back(turnFace(*it) * 3 + (2 - *it % 3));
+    }
+  } else {
+    moves = shared.moves;
+  }
+  for (int& m : moves) m = map[turnFace(m)] * 3 + m % 3;
+  moves = simplifyFaceTurns(moves);
+  // Phase 2 is the longest tail of quarter turns about the searched vertical
+  // axis and half turns: from there on the cube is oriented, with the
+  // middle-layer edges in the middle layer. For a solution of the cube itself
+  // this is exactly the searched phase 2; inverse solutions get the same
+  // state-based split.
+  const int axis = map[0] % 3;
+  size_t phase2Start = moves.size();
+  while (phase2Start > 0 && isPhase2Move(moves[phase2Start - 1], axis)) --phase2Start;
+  for (size_t i = 0; i < moves.size(); ++i) {
     SolveStep step;
-    step.move = faceTurnName(map[turnFace(m)] * 3 + m % 3);
-    const bool first = static_cast<int>(i) < shared.phase1Length;
+    step.move = faceTurnName(moves[i]);
+    const bool first = i < phase2Start;
     step.phase = first ? "kociembaPhase1" : "kociembaPhase2";
     step.explanation = first ? "kociembaPhase1Explain" : "kociembaPhase2Explain";
     result.steps.push_back(step);

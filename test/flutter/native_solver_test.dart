@@ -3,6 +3,7 @@
 // They need the native library built by the C++ test project:
 //   cmake -S test/cpp -B build/cpp && cmake --build build/cpp --config Release
 // and are skipped (with a message) when it is missing.
+import 'dart:async';
 import 'dart:math';
 
 import 'package:cube_mentor/core/cube/cube_move.dart';
@@ -89,7 +90,7 @@ void main() {
       final cube = scrambled(3, random);
       final plan = solve(cube, SolveMethod.fast);
       expect(plan.method, 'kociemba');
-      expect(plan.steps.length, lessThanOrEqualTo(30));
+      expect(plan.steps.length, lessThanOrEqualTo(20));
       expect(plan.steps.first.phaseName, 'kociembaPhase1');
       expectSolves(cube, plan);
     }
@@ -170,6 +171,91 @@ void main() {
       () => solver.solve(CubeState.solved(7), SolveMethod.fast),
       throwsA(isA<SolveException>()),
     );
+  }, skip: missing);
+
+  test(
+    '3x3 Fast benchmark: 50 scrambles, <= 20 moves, < 2 s, UI free',
+    () async {
+      final solver = NativeCubeSolver();
+      await solver.prepare(3);
+      // Random-state scrambles (the app's generator), then deep random-move
+      // scrambles from the Dart model.
+      final cubes = [
+        for (var seed = 1; seed <= 40; seed++)
+          CubeState.solved(3).applyAll(
+            MoveNotation.parseSequence(bindings!.scramble(3, 7000 + seed), 3),
+          ),
+        for (var i = 0; i < 10; i++) scrambled(3, Random(900 + i)),
+      ];
+      // The calling isolate stands in for the UI: its timer must keep firing
+      // while the searches run on a background isolate.
+      var ticks = 0;
+      var longestGap = 0;
+      final clock = Stopwatch()..start();
+      var lastTick = 0;
+      final ui = Timer.periodic(const Duration(milliseconds: 4), (_) {
+        ticks++;
+        longestGap = max(longestGap, clock.elapsedMilliseconds - lastTick);
+        lastTick = clock.elapsedMilliseconds;
+      });
+      final total = Stopwatch()..start();
+      var moves = 0;
+      var longest = 0;
+      var slowest = 0;
+      for (final cube in cubes) {
+        final watch = Stopwatch()..start();
+        final plan = await solver.solve(cube, SolveMethod.fast);
+        final ms = watch.elapsedMilliseconds;
+        expectSolves(cube, plan);
+        expect(plan.steps.length, lessThanOrEqualTo(20));
+        expect(ms, lessThan(2000));
+        moves += plan.steps.length;
+        longest = max(longest, plan.steps.length);
+        slowest = max(slowest, ms);
+      }
+      total.stop();
+      ui.cancel();
+      final elapsed = total.elapsedMilliseconds;
+      // The event loop never stalled for anything like a solve (OS timer
+      // resolution is ~16 ms on Windows).
+      expect(ticks, greaterThan(0));
+      expect(longestGap, lessThan(100));
+      // ignore: avoid_print
+      print(
+        '3x3 Fast via isolate (${cubes.length}): '
+        'avg ${(moves / cubes.length).toStringAsFixed(2)} moves, '
+        'max $longest moves, '
+        'avg ${(elapsed / cubes.length).toStringAsFixed(1)} ms, '
+        'max $slowest ms, longest UI stall $longestGap ms',
+      );
+    },
+    skip: missing,
+  );
+
+  test('3x3 Fast: 6- and 10-move scrambles get <= 6 / <= 10 moves', () async {
+    final solver = NativeCubeSolver();
+    await solver.prepare(3);
+    final random = Random(610);
+    const faces = ['U', 'D', 'R', 'L', 'F', 'B'];
+    const turns = ['', "'", '2'];
+    for (final length in [6, 10]) {
+      for (var i = 0; i < 10; i++) {
+        // Random face turns, never the same face twice in a row.
+        final moves = <String>[];
+        while (moves.length < length) {
+          final face = faces[random.nextInt(6)];
+          if (moves.isNotEmpty && moves.last.startsWith(face)) continue;
+          moves.add(face + turns[random.nextInt(3)]);
+        }
+        final cube = CubeState.solved(3)
+            .applyAll(MoveNotation.parseSequence(moves.join(' '), 3));
+        final watch = Stopwatch()..start();
+        final plan = await solver.solve(cube, SolveMethod.fast);
+        expect(watch.elapsedMilliseconds, lessThan(400));
+        expect(plan.steps.length, lessThanOrEqualTo(length), reason: '$moves');
+        expectSolves(cube, plan);
+      }
+    }
   }, skip: missing);
 
   test('4x4-6x6 reduction solutions replay in Dart with metadata', () {
