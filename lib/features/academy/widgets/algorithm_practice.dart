@@ -126,24 +126,29 @@ class _AlgorithmPracticeSheetState
     );
 
     final screen = MediaQuery.sizeOf(context);
-    final cubeHeight = (screen.height * 0.38).clamp(200.0, 340.0);
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 560),
-      child: Container(
-        key: const ValueKey('algorithm-practice'),
-        margin: const EdgeInsets.all(AppSpace.xs),
-        padding: const EdgeInsetsDirectional.fromSTEB(
-          AppSpace.md,
-          AppSpace.xs,
-          AppSpace.xs,
-          AppSpace.md,
-        ),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
-          color: AppColors.backgroundTop.withValues(alpha: 0.97),
-          border: Border.all(color: AppColors.glassBorder),
-        ),
-        child: SingleChildScrollView(
+    // The cube's preferred height; Flexible below shrinks it further when
+    // the header, chips, hint and buttons would not fit otherwise.
+    final cubeHeight = (screen.height * 0.34).clamp(180.0, 300.0);
+    // The modal route keeps only the top inset: keep the card (and its
+    // Previous / Next row) above the system navigation bar ourselves.
+    return SafeArea(
+      top: false,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 560),
+        child: Container(
+          key: const ValueKey('algorithm-practice'),
+          margin: const EdgeInsets.all(AppSpace.xs),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpace.md,
+            AppSpace.xs,
+            AppSpace.xs,
+            AppSpace.sm,
+          ),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            color: AppColors.backgroundTop.withValues(alpha: 0.97),
+            border: Border.all(color: AppColors.glassBorder),
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -193,43 +198,45 @@ class _AlgorithmPracticeSheetState
                 ),
               ),
               const SizedBox(height: AppSpace.xs),
-              SizedBox(
-                height: cubeHeight,
-                child: Stack(
-                  children: [
-                    const Positioned.fill(child: CubeStage(intensity: 0.7)),
-                    Positioned.fill(
-                      child: CubeViewport(size: size, muted: preview.muted),
-                    ),
-                    PositionedDirectional(
-                      top: AppSpace.xs,
-                      start: 0,
-                      end: 0,
-                      child: Center(child: DoubleTurnBadge(size: size)),
-                    ),
-                    if (_cheers > 0)
+              Flexible(
+                child: SizedBox(
+                  height: cubeHeight,
+                  child: Stack(
+                    children: [
+                      const Positioned.fill(child: CubeStage(intensity: 0.7)),
                       Positioned.fill(
-                        child: IgnorePointer(
-                          child: Align(
-                            alignment: const Alignment(0, -0.2),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: AppSpace.xs,
-                              ),
-                              child: CelebrationCard(
-                                key: ValueKey(
-                                  'algorithm-practice-done-$_cheers',
+                        child: CubeViewport(size: size, muted: preview.muted),
+                      ),
+                      PositionedDirectional(
+                        top: AppSpace.xs,
+                        start: 0,
+                        end: 0,
+                        child: Center(child: DoubleTurnBadge(size: size)),
+                      ),
+                      if (_cheers > 0)
+                        Positioned.fill(
+                          child: IgnorePointer(
+                            child: Align(
+                              alignment: const Alignment(0, -0.2),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: AppSpace.xs,
                                 ),
-                                compact: true,
-                                solid: true,
-                                message: name,
-                                glyph: Glyph.burst,
+                                child: CelebrationCard(
+                                  key: ValueKey(
+                                    'algorithm-practice-done-$_cheers',
+                                  ),
+                                  compact: true,
+                                  solid: true,
+                                  message: name,
+                                  glyph: Glyph.burst,
+                                ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpace.xs),

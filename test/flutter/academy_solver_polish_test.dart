@@ -131,6 +131,37 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('algorithm practice buttons clear the navigation bar ($code)', (
+      tester,
+    ) async {
+      final lesson = kLessons.firstWhere((l) => l.id == 'yellowCross');
+      // A 360 x 780 phone with a 48 dp system navigation bar and status bar.
+      tester.view.padding = const FakeViewPadding(top: 24 * 3, bottom: 48 * 3);
+      tester.view.viewPadding = const FakeViewPadding(
+        top: 24 * 3,
+        bottom: 48 * 3,
+      );
+      await _pump(tester, LessonScreen(lesson: lesson), locale: locale);
+      final button = find.byKey(
+        const ValueKey('algorithm-practice-yellowCross'),
+      );
+      await tester.ensureVisible(button);
+      await _advance(tester, 2);
+      await tester.tap(button);
+      await _advance(tester, 20);
+      const navBarTop = 780.0 - 48;
+      for (final key in const [
+        'algorithm-practice-prev',
+        'algorithm-practice-next',
+      ]) {
+        final rect = tester.getRect(find.byKey(ValueKey(key)));
+        expect(rect.height, greaterThanOrEqualTo(48), reason: key);
+        final gap = navBarTop - rect.bottom;
+        expect(gap, inInclusiveRange(16, 24), reason: '$key gap $gap');
+      }
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('Academy size chips fit edge to edge on two lines ($code)', (
       tester,
     ) async {
