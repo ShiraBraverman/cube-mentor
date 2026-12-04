@@ -1003,7 +1003,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tournez le dessus jusqu\'à ce que le coin blanc soit juste au-dessus de sa place, entre les deux centres de ses couleurs latérales. Ici, un tour du dessus et R U\' R\' suffisent : U amène le coin au-dessus et R U\' R\' l\'insère, blanc vers le bas.';
 
   @override
-  String get stepCornersRepeat => 'Répétez le trigger';
+  String get stepCornersRepeat => 'Blanc vers le haut';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1038,14 +1038,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tournez le dessus jusqu\'à ce que deux arêtes correspondent à leurs centres. Avec l\'une derrière et l\'autre à droite, R U R\' U R U2 R\' U échange l\'arête avant et l\'arête gauche.';
 
   @override
-  String get stepPlaceCorners => 'Placez-les';
+  String get stepPlaceCorners => 'Cycle une fois';
 
   @override
   String get stepPlaceCornersBody =>
       'Un coin est placé quand ses couleurs correspondent aux trois centres autour, même mal orienté. Tenez un coin placé devant à droite : U R U\' L\' U R\' U\' L fait tourner les trois autres. Répétez jusqu\'à ce que les quatre soient placés.';
 
   @override
-  String get stepTwistCorners => 'Orientez-les';
+  String get stepTwistCorners => 'Deux coins tournés';
 
   @override
   String get stepTwistCornersBody =>
@@ -1065,7 +1065,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les speedcubers résolvent la croix, associent chaque coin de la première couche à son arête du milieu (F2L), orientent la dernière couche (OLL) puis la permutent (PLL).';
 
   @override
-  String get stepCfopCross => 'Planifiez la croix';
+  String get stepCfopCross => 'Planifiez une croix en trois mouvements';
+
+  @override
+  String get stepCfopCrossTwo => 'Planifiez une croix en deux mouvements';
 
   @override
   String get stepCfopCrossBody =>
@@ -1098,14 +1101,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lessonOllDesc => 'Rendez le dessus entièrement jaune.';
 
   @override
-  String get stepOllCross => 'D\'abord les arêtes';
-
-  @override
-  String get stepOllCrossBody =>
-      'L\'OLL en deux temps commence par l\'algorithme de la croix jaune que vous connaissez déjà.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'Un coin jaune en haut';
 
   @override
   String get stepOllSuneBody =>
@@ -1145,25 +1141,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un 2×2, ce ne sont que huit coins : ni arêtes, ni centres. Construisez la couronne blanche en bas avec des côtés voisins assortis, puis finissez par une seule voie : Sune pour un dessus jaune, puis la T-perm ou la Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Insérez les coins';
-
-  @override
-  String get stepTwoCornerBody =>
-      'Comme les coins blancs du 3×3 : amenez un coin au-dessus de sa place vide devant à droite et insérez-le, ici avec U R U\' R\' ou en répétant R U R\' U\' jusqu\'à ce que le blanc soit en bas. Vérifiez ses côtés avec son voisin.';
-
-  @override
   String get lessonTwoOll => 'Le dessus tout jaune';
 
   @override
   String get lessonTwoOllDesc =>
       'Retournez-le, puis un mouvement amusant jusqu’à un dessus tout jaune.';
-
-  @override
-  String get stepTwoSune => 'Encore le Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Comptez les stickers jaunes tournés vers le haut. Placez le seul coin jaune en haut devant à gauche et faites Sune (R U R\' U R U2 R\'). Recomptez et repositionnez ; trois Sune au maximum. Entre deux, tournez seulement le dessus.';
 
   @override
   String get lessonTwoPbl => 'Échangez les derniers coins';
@@ -1200,6 +1182,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Tours larges et internes';
+
+  @override
+  String get stepSlicesInner => 'Tours internes sur deux faces';
 
   @override
   String get stepBigSlicesBody =>
@@ -2030,6 +2015,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Échanger les ailes de la dernière arête';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Arête cassée à l\'arrière';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3455,7 +3443,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stepTwistMore => 'Un coin qui en demande quatre';
 
   @override
-  String get stepTwoSuneTwice => 'Deux Sunes';
+  String get stepTwoSuneTwice => 'Un coin en haut, en miroir';
 
   @override
   String get lessonChallengeTitle => 'Défi sur un vrai cube';

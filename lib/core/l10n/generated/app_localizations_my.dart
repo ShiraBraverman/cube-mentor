@@ -995,7 +995,7 @@ class AppLocalizationsMy extends AppLocalizations {
       'အဖြူထောင့်သည် ၎င်း၏ ဘေးအရောင်တူ အလယ်နှစ်ခုကြားရှိ နေရာ အပေါ်တည့်တည့် ရောက်သည်အထိ အပေါ်အလွှာကို လှည့်ပါ။ ဤနေရာတွင် အပေါ်တစ်ချက်နှင့် R U\' R\' လုံလောက်သည်- U က ထောင့်ကို နေရာအပေါ် ယူလာပြီး R U\' R\' က အဖြူ အောက်မူ၍ ထည့်သည်။';
 
   @override
-  String get stepCornersRepeat => 'အစီအစဉ်ကို ထပ်လုပ်';
+  String get stepCornersRepeat => 'အဖြူ အပေါ်မူ';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1030,14 +1030,14 @@ class AppLocalizationsMy extends AppLocalizations {
       'အနားနှစ်ခု ၎င်းတို့၏ အလယ်များနှင့် ကိုက်သည်အထိ အပေါ်ကို လှည့်ပါ။ တစ်ခု နောက်၊ တစ်ခု ညာတွင်ရှိလျှင် R U R\' U R U2 R\' U က ရှေ့နှင့်ဘယ် အနားများကို လဲပေးသည်။';
 
   @override
-  String get stepPlaceCorners => 'နေရာချ';
+  String get stepPlaceCorners => 'တစ်ပတ် လှည့်';
 
   @override
   String get stepPlaceCornersBody =>
       'ထောင့်၏ အရောင်များ ပတ်လည် အလယ်သုံးခုနှင့် ကိုက်လျှင် လိမ်နေသော်လည်း နေရာမှန်ဖြစ်သည်။ ထိုထောင့်ကို ရှေ့-ညာတွင်ထားပါ- U R U\' L\' U R\' U\' L က ကျန်သုံးခုကို လည်စေသည်။ လေးခုလုံး နေရာရောက်သည်အထိ ထပ်လုပ်ပါ။';
 
   @override
-  String get stepTwistCorners => 'လှည့်ညှိ';
+  String get stepTwistCorners => 'ထောင့်နှစ်ခု လှည့်နေ';
 
   @override
   String get stepTwistCornersBody =>
@@ -1057,7 +1057,10 @@ class AppLocalizationsMy extends AppLocalizations {
       'Speedcuber များသည် ကြက်ခြေကို ဖြေရှင်းပြီး ပထမအလွှာ ထောင့်တစ်ခုစီကို ၎င်း၏ အလယ်အနားနှင့် တွဲကာ (F2L)၊ နောက်ဆုံးအလွှာ၏ ဦးတည်ရာကို ညှိ (OLL) ပြီး နောက်ဆုံးတွင် နေရာချ (PLL) သည်။';
 
   @override
-  String get stepCfopCross => 'ကြက်ခြေကို စီစဉ်';
+  String get stepCfopCross => 'သုံးလှည့်ဖြင့် ကြက်ခြေကို စီစဉ်';
+
+  @override
+  String get stepCfopCrossTwo => 'နှစ်လှည့်ဖြင့် ကြက်ခြေကို စီစဉ်';
 
   @override
   String get stepCfopCrossBody =>
@@ -1090,14 +1093,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get lessonOllDesc => 'အပေါ်ကို အဝါဖြစ်စေပါ။';
 
   @override
-  String get stepOllCross => 'အနားများ အရင်';
-
-  @override
-  String get stepOllCrossBody =>
-      'နှစ်ကြိမ်ကြည့် OLL သည် သင်သိပြီးသား အဝါကြက်ခြေ ဖော်မြူလာဖြင့် စသည်။';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'အပေါ်အဝါ ထောင့်တစ်ခု';
 
   @override
   String get stepOllSuneBody =>
@@ -1138,25 +1134,11 @@ class AppLocalizationsMy extends AppLocalizations {
       '2×2 တွင် ထောင့်ရှစ်ခုသာ ရှိသည်- အနားလည်း မရှိ၊ အလယ်လည်း မရှိ။ ကပ်လျက်ဘေးအရောင်များ ကိုက်အောင် အဖြူအလွှာကို အောက်တွင်ဖွဲ့ပြီး လမ်းကြောင်းတစ်ခုတည်းဖြင့် ပြီးပါ- အပေါ်အဝါအတွက် Sune၊ ထို့နောက် T-perm သို့မဟုတ် Y-perm။';
 
   @override
-  String get stepTwoCorner => 'ထောင့်များ ထည့်';
-
-  @override
-  String get stepTwoCornerBody =>
-      '3×3 ၏ အဖြူထောင့်များကဲ့သို့- ထောင့်ကို ရှေ့-ညာ နေရာလွတ်အပေါ် ယူလာပြီး ထည့်ပါ၊ ဤတွင် U R U\' R\' ဖြင့် သို့မဟုတ် အဖြူ အောက်မူသည်အထိ R U R\' U\' ထပ်လုပ်၍။ ဘေးအရောင်ကို အိမ်နီးချင်းနှင့် တိုက်စစ်ပါ။';
-
-  @override
   String get lessonTwoOll => 'အပေါ်ကို အဝါဖြစ်အောင်';
 
   @override
   String get lessonTwoOllDesc =>
       'လှန်ပြီး အပေါ်တစ်ခုလုံး အဝါဖြစ်သည်အထိ ပျော်စရာ လှည့်ကွက်တစ်ခု။';
-
-  @override
-  String get stepTwoSune => 'Sune ပြန်လာပြီ';
-
-  @override
-  String get stepTwoSuneBody =>
-      'အပေါ်မူသော အဝါစတစ်ကာများကို ရေတွက်ပါ။ အဝါ အပေါ်မူသော တစ်ခုတည်းသောထောင့်ကို ရှေ့-ဘယ်တွင်ထားပြီး Sune (R U R\' U R U2 R\') လုပ်ပါ။ ပြန်ရေ၍ ပြန်ကိုင်ပါ၊ Sune အများဆုံး သုံးကြိမ်၊ ကြားတွင် အပေါ်အလွှာကိုသာ လှည့်ပါ။';
 
   @override
   String get lessonTwoPbl => 'နောက်ဆုံးထောင့်များကို လဲပါ';
@@ -1194,6 +1176,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'နှစ်ထပ်နှင့် အတွင်း လှည့်ခြင်း';
+
+  @override
+  String get stepSlicesInner => 'မျက်နှာနှစ်ဖက်တွင် အတွင်း လှည့်ခြင်း';
 
   @override
   String get stepBigSlicesBody =>
@@ -2021,6 +2006,9 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'နောက်ဆုံးအနား၏ အတောင်များကို နေရာလဲ';
+
+  @override
+  String get stepFiveEdgeParityBack => 'ပျက်နေသော အနား နောက်ဘက်တွင်';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3419,7 +3407,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get stepTwistMore => 'လေးကြိမ် လိုသော ထောင့်';
 
   @override
-  String get stepTwoSuneTwice => 'Sune နှစ်ကြိမ်';
+  String get stepTwoSuneTwice => 'ထောင့်တစ်ခု အပေါ်မူ၊ ပြောင်းပြန်';
 
   @override
   String get lessonChallengeTitle => 'တကယ့်ကုဗ စိန်ခေါ်မှု';

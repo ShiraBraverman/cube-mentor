@@ -1002,7 +1002,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dreh die obere Ebene, bis die weiße Ecke genau über ihrem Platz steht, zwischen den zwei Mitten ihrer Seitenfarben. Hier reichen eine obere Drehung und R U\' R\': U bringt die Ecke über den Platz, R U\' R\' setzt sie mit Weiß nach unten ein.';
 
   @override
-  String get stepCornersRepeat => 'Trigger wiederholen';
+  String get stepCornersRepeat => 'Weiß zeigt nach oben';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1037,14 +1037,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dreh die obere Ebene, bis zwei Kanten zu ihren Mitten passen. Ist eine hinten und eine rechts, tauscht R U R\' U R U2 R\' U die vordere und die linke Kante.';
 
   @override
-  String get stepPlaceCorners => 'Platzieren';
+  String get stepPlaceCorners => 'Einmal kreiseln';
 
   @override
   String get stepPlaceCornersBody =>
       'Eine Ecke sitzt richtig, wenn ihre Farben zu den drei Mitten um sie passen, auch verdreht. Halte so eine Ecke vorne rechts: U R U\' L\' U R\' U\' L tauscht die anderen drei im Kreis. Wiederhole, bis alle vier sitzen.';
 
   @override
-  String get stepTwistCorners => 'Drehen';
+  String get stepTwistCorners => 'Zwei Ecken verdreht';
 
   @override
   String get stepTwistCornersBody =>
@@ -1064,7 +1064,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Speedcuber lösen das Kreuz, paaren jede Ecke der ersten Ebene mit ihrer Mittelkante (F2L), orientieren die letzte Ebene (OLL) und permutieren sie schließlich (PLL).';
 
   @override
-  String get stepCfopCross => 'Das Kreuz planen';
+  String get stepCfopCross => 'Kreuz in drei Zügen planen';
+
+  @override
+  String get stepCfopCrossTwo => 'Kreuz in zwei Zügen planen';
 
   @override
   String get stepCfopCrossBody =>
@@ -1097,14 +1100,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get lessonOllDesc => 'Mach die Oberseite gelb.';
 
   @override
-  String get stepOllCross => 'Zuerst die Kanten';
-
-  @override
-  String get stepOllCrossBody =>
-      '2-Look-OLL beginnt mit dem Gelbes-Kreuz-Algorithmus, den du schon kennst.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'Eine gelbe Ecke oben';
 
   @override
   String get stepOllSuneBody =>
@@ -1144,25 +1140,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein 2×2 besteht nur aus acht Ecken: keine Kanten, keine Mitten. Bau unten die weiße Ebene mit passenden Nachbarfarben und löse dann auf einem Weg: Sune für eine gelbe Oberseite, danach T-Perm oder Y-Perm.';
 
   @override
-  String get stepTwoCorner => 'Ecken einsetzen';
-
-  @override
-  String get stepTwoCornerBody =>
-      'Wie die weißen Ecken beim 3×3: Bring eine Ecke über ihren leeren Platz vorne rechts und setz sie ein, hier mit U R U\' R\' oder durch Wiederholen von R U R\' U\', bis Weiß unten ist. Prüf die Seitenfarben am Nachbarn.';
-
-  @override
   String get lessonTwoOll => 'Oben alles gelb';
 
   @override
   String get lessonTwoOllDesc =>
       'Umdrehen, dann ein lustiger Zug, bis oben alles gelb ist.';
-
-  @override
-  String get stepTwoSune => 'Wieder Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Zähle die gelben Sticker, die nach oben zeigen. Halte die einzige Ecke mit Gelb oben vorne links und mach den Sune (R U R\' U R U2 R\'). Neu zählen, neu halten; höchstens drei Sunes. Dazwischen nur oben drehen.';
 
   @override
   String get lessonTwoPbl => 'Die letzten Ecken tauschen';
@@ -1200,6 +1182,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Breite und innere Drehungen';
+
+  @override
+  String get stepSlicesInner => 'Innere Drehungen an zwei Seiten';
 
   @override
   String get stepBigSlicesBody =>
@@ -2029,6 +2014,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Flügel der letzten Kante tauschen';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Kaputte Kante hinten';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3456,7 +3444,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stepTwistMore => 'Eine Ecke braucht vier';
 
   @override
-  String get stepTwoSuneTwice => 'Zwei Sunes';
+  String get stepTwoSuneTwice => 'Eine Ecke oben, gespiegelt';
 
   @override
   String get lessonChallengeTitle => 'Echter-Würfel-Challenge';

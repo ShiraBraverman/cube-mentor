@@ -987,7 +987,7 @@ class AppLocalizationsTt extends AppLocalizations {
       'Ак почмак ян төсләренә туры килгән ике үзәк арасындагы урыны өстенә килгәнче өске катламны борыгыз. Монда бер өске борылыш һәм R U\' R\' җитә: U почмакны урын өстенә китерә, R U\' R\' аны агы аска карап кертә.';
 
   @override
-  String get stepCornersRepeat => 'Триггерны кабатлагыз';
+  String get stepCornersRepeat => 'Ак өскә карый';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1022,14 +1022,14 @@ class AppLocalizationsTt extends AppLocalizations {
       'Ике кыр үз үзәкләренә туры килгәнче өсне борыгыз. Берсе артта, берсе уңда булганда, R U R\' U R U2 R\' U алгы һәм сул кырларны алыштыра.';
 
   @override
-  String get stepPlaceCorners => 'Урынга кую';
+  String get stepPlaceCorners => 'Бер тапкыр әйләндерү';
 
   @override
   String get stepPlaceCornersBody =>
       'Почмакның төсләре тирәдәге өч үзәккә туры килсә, ул борылган булса да урынында. Андый почмакны алгы-уңда тотыгыз: U R U\' L\' U R\' U\' L калган өчесен әйләндерә. Дүртесе дә урынга килгәнче кабатлагыз.';
 
   @override
-  String get stepTwistCorners => 'Почмакларны бору';
+  String get stepTwistCorners => 'Ике почмак борылган';
 
   @override
   String get stepTwistCornersBody =>
@@ -1049,7 +1049,10 @@ class AppLocalizationsTt extends AppLocalizations {
       'Спидкуберлар хачны җыя, аннары беренче катламның һәр почмагын үзенең урта кыры белән парлый (F2L), соңгы катламны юнәлтә (OLL) һәм ахырда урыннарына куя (PLL).';
 
   @override
-  String get stepCfopCross => 'Хачны планлаштыру';
+  String get stepCfopCross => 'Өч хәрәкәтле хачны планлаштыру';
+
+  @override
+  String get stepCfopCrossTwo => 'Ике хәрәкәтле хачны планлаштыру';
 
   @override
   String get stepCfopCrossBody =>
@@ -1082,14 +1085,7 @@ class AppLocalizationsTt extends AppLocalizations {
   String get lessonOllDesc => 'Өске якны сары итегез.';
 
   @override
-  String get stepOllCross => 'Башта кырлар';
-
-  @override
-  String get stepOllCrossBody =>
-      'Ике карашлы OLL сезгә таныш сары хач алгоритмыннан башлана.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'Өстә бер сары почмак';
 
   @override
   String get stepOllSuneBody =>
@@ -1129,25 +1125,11 @@ class AppLocalizationsTt extends AppLocalizations {
       '2×2 — сигез почмак кына: кырлар да, үзәкләр дә юк. Күрше ян төсләр туры килерлек итеп ак катламны аста җыегыз, аннары бер юл белән тәмамлагыз: сары өс өчен Sune, аннары T-perm яки Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Почмакларны кую';
-
-  @override
-  String get stepTwoCornerBody =>
-      '3×3 тагы ак почмаклар кебек: почмакны алгы-уңдагы буш урын өстенә китереп кертегез, монда U R U\' R\' белән яки ак аска караганчы R U R\' U\' кабатлап. Ян төсләрен күршесе белән чагыштырыгыз.';
-
-  @override
   String get lessonTwoOll => 'Өскене сары итегез';
 
   @override
   String get lessonTwoOllDesc =>
       'Әйләндерегез, аннары өске як тулысынча сары булганчы бер күңелле хәрәкәт.';
-
-  @override
-  String get stepTwoSune => 'Тагын Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Өскә караган сары стикерларны санагыз. Сарысы өскә караган бердәнбер почмакны алгы-сулга куеп, Sune (R U R\' U R U2 R\') эшләгез. Яңадан санап, яңадан тотыгыз; Sune иң күбе өч тапкыр. Арада өсне генә борыгыз.';
 
   @override
   String get lessonTwoPbl => 'Соңгы почмакларны алмаштырыгыз';
@@ -1184,6 +1166,9 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Киң һәм эчке борылышлар';
+
+  @override
+  String get stepSlicesInner => 'Ике якта эчке борылышлар';
 
   @override
   String get stepBigSlicesBody =>
@@ -2006,6 +1991,9 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Соңгы кырның канатларын алмаштыру';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Ватылган кыр артта';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3387,7 +3375,7 @@ class AppLocalizationsTt extends AppLocalizations {
   String get stepTwistMore => 'Дүртне сорый торган почмак';
 
   @override
-  String get stepTwoSuneTwice => 'Ике Sune';
+  String get stepTwoSuneTwice => 'Өстә бер почмак, көзгедәге кебек';
 
   @override
   String get lessonChallengeTitle => 'Чын куб белән бирем';

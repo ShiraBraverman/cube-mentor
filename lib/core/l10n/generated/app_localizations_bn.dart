@@ -987,7 +987,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'উপরের স্তর ঘোরান যতক্ষণ না সাদা কোণ তার পাশের রঙের দুই কেন্দ্রের মাঝে নিজের জায়গার ঠিক উপরে আসে। এখানে একটি উপরের মুভ আর R U\' R\' যথেষ্ট: U কোণটি জায়গার উপরে আনে, R U\' R\' সাদা নিচে রেখে বসায়।';
 
   @override
-  String get stepCornersRepeat => 'ট্রিগার বারবার করুন';
+  String get stepCornersRepeat => 'সাদা উপরের দিকে';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1022,14 +1022,14 @@ class AppLocalizationsBn extends AppLocalizations {
       'উপরের স্তর ঘোরান যতক্ষণ না দুটি কিনারা নিজেদের কেন্দ্রের সঙ্গে মেলে। একটি পেছনে আর একটি ডানে থাকলে R U R\' U R U2 R\' U সামনের আর বাঁয়ের কিনারা বদলে দেয়।';
 
   @override
-  String get stepPlaceCorners => 'জায়গায় বসান';
+  String get stepPlaceCorners => 'একবার চক্র';
 
   @override
   String get stepPlaceCornersBody =>
       'কোণের রং চারপাশের তিন কেন্দ্রের সঙ্গে মিললে সেটি জায়গায় আছে, মোচড়ানো হলেও। এমন কোণ সামনে-ডানে রাখুন: U R U\' L\' U R\' U\' L বাকি তিনটি ঘোরায়। চারটিই না বসা পর্যন্ত করুন।';
 
   @override
-  String get stepTwistCorners => 'মোচড় দিন';
+  String get stepTwistCorners => 'দুটি কোণ মোচড়ানো';
 
   @override
   String get stepTwistCornersBody =>
@@ -1049,7 +1049,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'স্পিডকিউবাররা প্রথমে ক্রস বানান, তারপর প্রথম স্তরের প্রতিটি কোণকে তার মাঝের কিনারার সাথে জোড়া লাগান (F2L), শেষ স্তরের দিক ঠিক করেন (OLL) আর অবশেষে জায়গামতো বসান (PLL)।';
 
   @override
-  String get stepCfopCross => 'ক্রসের পরিকল্পনা';
+  String get stepCfopCross => 'তিন চালে ক্রসের পরিকল্পনা';
+
+  @override
+  String get stepCfopCrossTwo => 'দুই চালে ক্রসের পরিকল্পনা';
 
   @override
   String get stepCfopCrossBody =>
@@ -1082,14 +1085,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get lessonOllDesc => 'উপরের দিক হলুদ করুন।';
 
   @override
-  String get stepOllCross => 'আগে কিনারা';
-
-  @override
-  String get stepOllCrossBody =>
-      'টু-লুক OLL শুরু হয় আপনার জানা হলুদ ক্রসের অ্যালগরিদম দিয়ে।';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'উপরে একটি হলুদ কোণ';
 
   @override
   String get stepOllSuneBody =>
@@ -1129,25 +1125,11 @@ class AppLocalizationsBn extends AppLocalizations {
       '2×2 শুধু আটটি কোণ: কোনো কিনারা বা কেন্দ্র নেই। নিচে সাদা স্তর এমনভাবে বানান যাতে পাশাপাশি রং মেলে, তারপর একটিই পথে শেষ করুন: হলুদ উপরের জন্য Sune, তারপর T-perm বা Y-perm।';
 
   @override
-  String get stepTwoCorner => 'কোণ বসান';
-
-  @override
-  String get stepTwoCornerBody =>
-      '3×3-এর সাদা কোণের মতো: একটি কোণ সামনে-ডানে খালি জায়গার উপরে এনে বসান, এখানে U R U\' R\' দিয়ে বা সাদা নিচে না আসা পর্যন্ত R U R\' U\' করে। পাশের রং প্রতিবেশীর সঙ্গে মিলিয়ে নিন।';
-
-  @override
   String get lessonTwoOll => 'উপরটা হলুদ করুন';
 
   @override
   String get lessonTwoOllDesc =>
       'উল্টে দিন, তারপর একটি মজার চাল যতক্ষণ না উপরটা পুরো হলুদ হয়।';
-
-  @override
-  String get stepTwoSune => 'আবার Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      'উপরের দিকে থাকা হলুদ স্টিকার গুনুন। হলুদ-উপরে থাকা একমাত্র কোণটি সামনে-বাঁয়ে রেখে Sune করুন (R U R\' U R U2 R\')। আবার গুনুন আর ধরুন; বড়জোর তিনবার Sune। মাঝে শুধু উপরের স্তর ঘোরান।';
 
   @override
   String get lessonTwoPbl => 'শেষ কোণগুলো বদলান';
@@ -1184,6 +1166,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'ওয়াইড আর ভেতরের টার্ন';
+
+  @override
+  String get stepSlicesInner => 'দুই দিকে ভেতরের টার্ন';
 
   @override
   String get stepBigSlicesBody =>
@@ -2008,6 +1993,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'শেষ কিনারার উইং অদলবদল করুন';
+
+  @override
+  String get stepFiveEdgeParityBack => 'ভাঙা কিনারা পেছনে';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3388,7 +3376,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get stepTwistMore => 'চারবার লাগে এমন কোণ';
 
   @override
-  String get stepTwoSuneTwice => 'দুবার Sune';
+  String get stepTwoSuneTwice => 'উপরে একটি কোণ, উল্টো দিকে';
 
   @override
   String get lessonChallengeTitle => 'আসল কিউবে চ্যালেঞ্জ';

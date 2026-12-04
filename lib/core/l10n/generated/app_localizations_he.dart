@@ -978,7 +978,7 @@ class AppLocalizationsHe extends AppLocalizations {
       'סובבו את השורה העליונה עד שהפינה הלבנה בדיוק מעל המקום שלה, בין שני המרכזים שתואמים את צבעי הצד שלה. כאן מספיקים סיבוב אחד למעלה ו־⁦R U\' R\'⁩: ⁦U⁩ מביא את הפינה מעל המקום ו־⁦R U\' R\'⁩ מכניס אותה, הלבן כלפי מטה.';
 
   @override
-  String get stepCornersRepeat => 'חוזרים על הטריגר';
+  String get stepCornersRepeat => 'הלבן פונה למעלה';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1013,14 +1013,14 @@ class AppLocalizationsHe extends AppLocalizations {
       'סובבו את השורה העליונה עד ששני קצוות תואמים את מרכזי הצד שלהם. כשאחד מאחור ואחד מימין, ⁦R U R\' U R U2 R\' U⁩ מחליף את הקצה הקדמי והשמאלי.';
 
   @override
-  String get stepPlaceCorners => 'ממקמים';
+  String get stepPlaceCorners => 'סבב פעם אחת';
 
   @override
   String get stepPlaceCornersBody =>
       'פינה נמצאת בבית כשהצבעים שלה תואמים את שלושת המרכזים סביבה, גם אם היא מסובבת. החזיקו פינה שבבית קדימה מימין: ⁦U R U\' L\' U R\' U\' L⁩ מזיז את שלוש האחרות במעגל. חזרו עד שכל הארבע בבית.';
 
   @override
-  String get stepTwistCorners => 'מסובבים';
+  String get stepTwistCorners => 'שתי פינות מסובבות';
 
   @override
   String get stepTwistCornersBody =>
@@ -1040,7 +1040,10 @@ class AppLocalizationsHe extends AppLocalizations {
       'ספידקיוברים פותרים צלב, מצמידים כל פינה של השכבה הראשונה לקצה האמצעי שלה (F2L), מכוונים את השכבה האחרונה (OLL) ולבסוף ממקמים אותה (PLL).';
 
   @override
-  String get stepCfopCross => 'מתכננים את הפלוס';
+  String get stepCfopCross => 'מתכננים פלוס בשלושה מהלכים';
+
+  @override
+  String get stepCfopCrossTwo => 'מתכננים פלוס בשני מהלכים';
 
   @override
   String get stepCfopCrossBody =>
@@ -1073,14 +1076,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get lessonOllDesc => 'צובעים את הפאה העליונה בצהוב.';
 
   @override
-  String get stepOllCross => 'קודם הקצוות';
-
-  @override
-  String get stepOllCrossBody =>
-      'OLL בשני מבטים מתחיל באלגוריתם של הצלב הצהוב שכבר מכירים.';
-
-  @override
-  String get stepOllSune => 'סון (Sune)';
+  String get stepOllSune => 'פינה צהובה אחת למעלה';
 
   @override
   String get stepOllSuneBody =>
@@ -1120,25 +1116,11 @@ class AppLocalizationsHe extends AppLocalizations {
       '‏2×2 הוא רק שמונה פינות: בלי קצוות ובלי מרכזים. בונים את השכבה הלבנה למטה כך שצבעי הצד של שכנות תואמים, ואז מסיימים במסלול אחד: Sune לפאה עליונה צהובה, ואז ⁦T-perm⁩ או ⁦Y-perm⁩.';
 
   @override
-  String get stepTwoCorner => 'מכניסים פינות';
-
-  @override
-  String get stepTwoCornerBody =>
-      'כמו הפינות הלבנות ב־3×3: מביאים פינה מעל המקום הריק שלה קדימה מימין ומכניסים אותה, כאן עם ⁦U R U\' R\'⁩ או בחזרה על ⁦R U R\' U\'⁩ עד שהלבן למטה. בדקו את צבעי הצד שלה מול השכנה.';
-
-  @override
   String get lessonTwoOll => 'צובעים את הפאה העליונה בצהוב';
 
   @override
   String get lessonTwoOllDesc =>
       'הופכים את הקובייה, ואז מהלך כיפי אחד עד שכל הפאה העליונה צהובה.';
-
-  @override
-  String get stepTwoSune => 'שוב סון';
-
-  @override
-  String get stepTwoSuneBody =>
-      'ספרו כמה מדבקות צהובות פונות למעלה. החזיקו את הפינה היחידה עם צהוב למעלה קדימה משמאל ובצעו Sune ‏(⁦R U R\' U R U2 R\'⁩). ספרו שוב והחזיקו מחדש; לכל היותר שלושה Sune. ביניהם מסובבים רק את השכבה העליונה.';
 
   @override
   String get lessonTwoPbl => 'מחליפים את הפינות האחרונות';
@@ -1175,6 +1157,9 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'סיבובים רחבים ופנימיים';
+
+  @override
+  String get stepSlicesInner => 'סיבובים פנימיים בשתי פאות';
 
   @override
   String get stepBigSlicesBody =>
@@ -1995,6 +1980,9 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'מחליפים את כנפי הקצה האחרון';
+
+  @override
+  String get stepFiveEdgeParityBack => 'הקצה השבור מאחור';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3404,7 +3392,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get stepTwistMore => 'פינה שצריכה ארבעה';
 
   @override
-  String get stepTwoSuneTwice => 'שני ⁦Sune⁩';
+  String get stepTwoSuneTwice => 'פינה אחת למעלה, בתמונת ראי';
 
   @override
   String get lessonChallengeTitle => 'אתגר על קובייה אמיתית';

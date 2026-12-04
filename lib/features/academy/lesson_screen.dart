@@ -211,6 +211,12 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     if (page.isDone) _complete();
   }
 
+  /// Jumps to example (or practice round) [index] of [stage].
+  void _jumpWithin(LessonStage stage, int index) {
+    ref.read(feedbackProvider).step();
+    _goTo(_pages.indexWhere((p) => p.stage == stage && p.index == index));
+  }
+
   /// Jumps to the first page of [stage].
   void _openStage(LessonStage stage) {
     ref.read(feedbackProvider).step();
@@ -560,6 +566,24 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
               ),
             ),
           ),
+          // One dot per example (or practice round): tap any to jump
+          // straight there. The row is kept on every page so the cube
+          // never changes size.
+          SizedBox(
+            height: _kPageDotsHeight,
+            child: label == null || page.count < 2
+                ? null
+                : _PageDots(
+                    index: page.index,
+                    count: page.count,
+                    labelOf: (i) => page.stage == LessonStage.practice
+                        ? l10n.lessonPracticeOf(i + 1, page.count)
+                        : l10n.lessonExampleOf(i + 1, page.count),
+                    onSelect: session.isHandTurning || session.isPreviewing
+                        ? null
+                        : (i) => _jumpWithin(page.stage, i),
+                  ),
+          ),
         ],
       );
       // Explanation and examples: pieces that do not matter yet are gray,
@@ -864,6 +888,76 @@ class LessonStageBar extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Height of the example / practice-round dots under the case title.
+const double _kPageDotsHeight = 30;
+
+/// One dot per example (or practice round) of the stage on screen: the
+/// current one is a lit pill, the ones already seen are tinted, and any
+/// of them can be tapped to jump there (forward or back) without stepping
+/// through the moves in between. Follows the reading direction.
+class _PageDots extends StatelessWidget {
+  const _PageDots({
+    required this.index,
+    required this.count,
+    required this.labelOf,
+    required this.onSelect,
+  });
+
+  final int index;
+  final int count;
+
+  /// "Example 3 of 7" for the screen reader.
+  final String Function(int index) labelOf;
+
+  /// Null while the cube is busy (a hand turn or a preview).
+  final ValueChanged<int>? onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      key: const ValueKey('lesson-dots'),
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        for (var i = 0; i < count; i++)
+          Semantics(
+            button: true,
+            selected: i == index,
+            label: labelOf(i),
+            excludeSemantics: true,
+            child: InkWell(
+              key: ValueKey('lesson-dot-$i'),
+              customBorder: const StadiumBorder(),
+              onTap: onSelect == null || i == index ? null : () => onSelect!(i),
+              child: SizedBox(
+                width: 34,
+                height: _kPageDotsHeight,
+                child: Center(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    width: i == index ? 22 : 9,
+                    height: 9,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(5),
+                      color: i == index
+                          ? AppColors.accent
+                          : (i < index
+                                ? AppColors.accentSecondary.withValues(
+                                    alpha: 0.7,
+                                  )
+                                : AppColors.textTertiary.withValues(
+                                    alpha: 0.55,
+                                  )),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
     );
   }
 }

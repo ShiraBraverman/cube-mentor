@@ -1001,7 +1001,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Kręć górą, aż biały róg stanie dokładnie nad swoim miejscem, między dwoma środkami jego kolorów bocznych. Tu wystarczy jeden ruch górą i R U\' R\': U stawia róg nad miejscem, a R U\' R\' wsuwa go białym w dół.';
 
   @override
-  String get stepCornersRepeat => 'Powtarzaj sekwencję';
+  String get stepCornersRepeat => 'Biały do góry';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1036,14 +1036,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Kręć górą, aż dwie krawędzie pasują do swoich środków. Gdy jedna jest z tyłu, a druga po prawej, R U R\' U R U2 R\' U zamienia przednią i lewą.';
 
   @override
-  String get stepPlaceCorners => 'Ustaw je';
+  String get stepPlaceCorners => 'Cykl raz';
 
   @override
   String get stepPlaceCornersBody =>
       'Róg jest na miejscu, gdy jego kolory pasują do trzech środków wokół, nawet jeśli jest obrócony. Trzymaj taki róg z przodu po prawej: U R U\' L\' U R\' U\' L przesuwa pozostałe trzy. Powtarzaj, aż wszystkie cztery będą na miejscu.';
 
   @override
-  String get stepTwistCorners => 'Skręć je';
+  String get stepTwistCorners => 'Dwa rogi skręcone';
 
   @override
   String get stepTwistCornersBody =>
@@ -1063,7 +1063,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Speedcuberzy układają krzyż, potem parują każdy róg pierwszej warstwy z krawędzią środkowej warstwy (F2L), orientują ostatnią warstwę (OLL) i na koniec ją permutują (PLL).';
 
   @override
-  String get stepCfopCross => 'Zaplanuj krzyż';
+  String get stepCfopCross => 'Zaplanuj krzyż w trzech ruchach';
+
+  @override
+  String get stepCfopCrossTwo => 'Zaplanuj krzyż w dwóch ruchach';
 
   @override
   String get stepCfopCrossBody =>
@@ -1096,14 +1099,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get lessonOllDesc => 'Zrób żółtą górę.';
 
   @override
-  String get stepOllCross => 'Najpierw krawędzie';
-
-  @override
-  String get stepOllCrossBody =>
-      'Dwuetapowy OLL zaczyna się od znanego ci już algorytmu żółtego krzyża.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'Jeden żółty róg u góry';
 
   @override
   String get stepOllSuneBody =>
@@ -1143,25 +1139,11 @@ class AppLocalizationsPl extends AppLocalizations {
       'Kostka 2×2 to tylko osiem rogów: bez krawędzi i środków. Ułóż białą warstwę na dole z pasującymi kolorami sąsiadów i skończ jedną drogą: Sune dla żółtej góry, potem T-perm albo Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Wstawianie rogów';
-
-  @override
-  String get stepTwoCornerBody =>
-      'Jak białe rogi w 3×3: przenieś róg nad puste miejsce z przodu po prawej i wsuń go, tu ruchami U R U\' R\' albo powtarzając R U R\' U\', aż biały będzie na dole. Sprawdź kolory boczne z sąsiadem.';
-
-  @override
   String get lessonTwoOll => 'Żółta góra';
 
   @override
   String get lessonTwoOllDesc =>
       'Odwróć kostkę i powtarzaj jeden fajny ruch, aż góra będzie cała żółta.';
-
-  @override
-  String get stepTwoSune => 'Znowu Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Policz żółte naklejki skierowane w górę. Jedyny róg z żółtym do góry trzymaj z przodu po lewej i zrób Sune (R U R\' U R U2 R\'). Policz i chwyć od nowa; najwyżej trzy Sune. Pomiędzy kręć tylko górą.';
 
   @override
   String get lessonTwoPbl => 'Zamień ostatnie rogi';
@@ -1198,6 +1180,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Ruchy szerokie i wewnętrzne';
+
+  @override
+  String get stepSlicesInner => 'Ruchy wewnętrzne na dwóch ścianach';
 
   @override
   String get stepBigSlicesBody =>
@@ -2026,6 +2011,9 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Zamień skrzydełka ostatniej krawędzi';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Zepsuta krawędź z tyłu';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3465,7 +3453,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get stepTwistMore => 'Róg potrzebuje czterech';
 
   @override
-  String get stepTwoSuneTwice => 'Dwa Sune';
+  String get stepTwoSuneTwice => 'Jeden róg u góry, odbicie lustrzane';
 
   @override
   String get lessonChallengeTitle => 'Wyzwanie na prawdziwej kostce';

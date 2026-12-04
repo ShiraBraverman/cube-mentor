@@ -1768,10 +1768,10 @@ abstract class AppLocalizations {
   /// **'Turn the top until the white corner sits right above its slot, between the two centers that match its side colors. Here one top turn and R U\' R\' are enough: U brings the corner over its slot and R U\' R\' tucks it in, white facing down.'**
   String get stepCornersInsertBody;
 
-  /// No description provided for @stepCornersRepeat.
+  /// Academy case title: a white corner above its slot with white facing up (three triggers).
   ///
   /// In en, this message translates to:
-  /// **'Repeat the trigger'**
+  /// **'White facing up'**
   String get stepCornersRepeat;
 
   /// No description provided for @stepCornersRepeatBody.
@@ -1831,7 +1831,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepPlaceCorners.
   ///
   /// In en, this message translates to:
-  /// **'Place them'**
+  /// **'Cycle once'**
   String get stepPlaceCorners;
 
   /// No description provided for @stepPlaceCornersBody.
@@ -1843,7 +1843,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepTwistCorners.
   ///
   /// In en, this message translates to:
-  /// **'Twist them'**
+  /// **'Two corners twisted'**
   String get stepTwistCorners;
 
   /// No description provided for @stepTwistCornersBody.
@@ -1879,8 +1879,14 @@ abstract class AppLocalizations {
   /// No description provided for @stepCfopCross.
   ///
   /// In en, this message translates to:
-  /// **'Plan the cross'**
+  /// **'Plan a three-move cross'**
   String get stepCfopCross;
+
+  /// Academy case title (CFOP intro): a cross planned and built in two moves.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a two-move cross'**
+  String get stepCfopCrossTwo;
 
   /// No description provided for @stepCfopCrossBody.
   ///
@@ -1936,22 +1942,10 @@ abstract class AppLocalizations {
   /// **'Make the top yellow.'**
   String get lessonOllDesc;
 
-  /// No description provided for @stepOllCross.
-  ///
-  /// In en, this message translates to:
-  /// **'Edges first'**
-  String get stepOllCross;
-
-  /// No description provided for @stepOllCrossBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Two-look OLL starts with the yellow-cross algorithm you already know.'**
-  String get stepOllCrossBody;
-
   /// No description provided for @stepOllSune.
   ///
   /// In en, this message translates to:
-  /// **'Sune'**
+  /// **'One yellow corner up'**
   String get stepOllSune;
 
   /// No description provided for @stepOllSuneBody.
@@ -2020,18 +2014,6 @@ abstract class AppLocalizations {
   /// **'A 2×2 is only eight corners: no edges, no centers. Build the white layer on the bottom so neighbouring side colors match, then finish on one route: Sune for a yellow top, then the T-perm or Y-perm.'**
   String get stepTwoIntroBody;
 
-  /// No description provided for @stepTwoCorner.
-  ///
-  /// In en, this message translates to:
-  /// **'Insert corners'**
-  String get stepTwoCorner;
-
-  /// No description provided for @stepTwoCornerBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Like the 3×3 white corners: bring a corner above its empty slot at the front right and tuck it in, with U R U\' R\' here or by repeating R U R\' U\' until white faces down. Check its side colors against its neighbour.'**
-  String get stepTwoCornerBody;
-
   /// No description provided for @lessonTwoOll.
   ///
   /// In en, this message translates to:
@@ -2043,18 +2025,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn it over, then one fun move until the top is all yellow.'**
   String get lessonTwoOllDesc;
-
-  /// No description provided for @stepTwoSune.
-  ///
-  /// In en, this message translates to:
-  /// **'Sune again'**
-  String get stepTwoSune;
-
-  /// No description provided for @stepTwoSuneBody.
-  ///
-  /// In en, this message translates to:
-  /// **'Count the yellow stickers facing up. Hold the one yellow-up corner at the front left and do Sune (R U R\' U R U2 R\'). Count again and re-hold; it takes three Sunes at most. Turn only the top between them.'**
-  String get stepTwoSuneBody;
 
   /// No description provided for @lessonTwoPbl.
   ///
@@ -2121,6 +2091,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wide and inner turns'**
   String get stepBigSlices;
+
+  /// Academy case title (4x4/5x5/6x6 intro): inner slice turns on the right and top faces.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner turns on two faces'**
+  String get stepSlicesInner;
 
   /// No description provided for @stepBigSlicesBody.
   ///
@@ -3477,6 +3453,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swap the last edge\'s wings'**
   String get stepFiveEdgeParity;
+
+  /// Academy case title (5x5 parity): the edge with swapped wings sits at the back, so the top turns it to the front first.
+  ///
+  /// In en, this message translates to:
+  /// **'Broken edge at the back'**
+  String get stepFiveEdgeParityBack;
 
   /// No description provided for @stepFiveEdgeParityBody.
   ///
@@ -5677,7 +5659,7 @@ abstract class AppLocalizations {
   /// No description provided for @stepTwoSuneTwice.
   ///
   /// In en, this message translates to:
-  /// **'Two Sunes'**
+  /// **'One corner up, mirrored'**
   String get stepTwoSuneTwice;
 
   /// No description provided for @lessonChallengeTitle.

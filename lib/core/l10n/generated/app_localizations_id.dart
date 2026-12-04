@@ -993,7 +993,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Putar lapisan atas sampai sudut putih tepat di atas slotnya, di antara dua pusat yang sewarna dengan warna sampingnya. Di sini cukup satu putaran atas dan R U\' R\': U membawa sudut ke atas slot, R U\' R\' memasukkannya dengan putih di bawah.';
 
   @override
-  String get stepCornersRepeat => 'Ulangi pemicunya';
+  String get stepCornersRepeat => 'Putih menghadap atas';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1028,14 +1028,14 @@ class AppLocalizationsId extends AppLocalizations {
       'Putar lapisan atas sampai dua rusuk cocok dengan pusatnya. Dengan satu di belakang dan satu di kanan, R U R\' U R U2 R\' U menukar rusuk depan dan kiri.';
 
   @override
-  String get stepPlaceCorners => 'Tempatkan';
+  String get stepPlaceCorners => 'Putar sudut sekali';
 
   @override
   String get stepPlaceCornersBody =>
       'Sudut sudah di tempatnya jika warnanya cocok dengan tiga pusat di sekitarnya, meski terpelintir. Pegang sudut seperti itu di depan kanan: U R U\' L\' U R\' U\' L memutar tiga lainnya. Ulangi sampai keempatnya di tempat.';
 
   @override
-  String get stepTwistCorners => 'Putar';
+  String get stepTwistCorners => 'Dua sudut terpuntir';
 
   @override
   String get stepTwistCornersBody =>
@@ -1055,7 +1055,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Speedcuber menyelesaikan silang, memasangkan setiap sudut lapisan pertama dengan rusuk tengahnya (F2L), mengorientasikan lapisan terakhir (OLL), lalu mempermutasikannya (PLL).';
 
   @override
-  String get stepCfopCross => 'Rencanakan silang';
+  String get stepCfopCross => 'Rencanakan silang tiga langkah';
+
+  @override
+  String get stepCfopCrossTwo => 'Rencanakan silang dua langkah';
 
   @override
   String get stepCfopCrossBody =>
@@ -1088,14 +1091,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get lessonOllDesc => 'Buat bagian atas menjadi kuning.';
 
   @override
-  String get stepOllCross => 'Rusuk lebih dulu';
-
-  @override
-  String get stepOllCrossBody =>
-      'OLL dua tahap dimulai dengan algoritma silang kuning yang sudah kamu kenal.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'Satu sudut kuning di atas';
 
   @override
   String get stepOllSuneBody =>
@@ -1135,25 +1131,11 @@ class AppLocalizationsId extends AppLocalizations {
       '2×2 hanyalah delapan sudut: tanpa rusuk dan tanpa pusat. Bangun lapisan putih di bawah dengan warna samping tetangga yang cocok, lalu selesaikan lewat satu jalur: Sune untuk atas kuning, kemudian T-perm atau Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Masukkan sudut';
-
-  @override
-  String get stepTwoCornerBody =>
-      'Seperti sudut putih di 3×3: bawa sudut ke atas slot kosongnya di depan kanan lalu masukkan, di sini dengan U R U\' R\' atau dengan mengulang R U R\' U\' sampai putih di bawah. Cocokkan warna sampingnya dengan tetangganya.';
-
-  @override
   String get lessonTwoOll => 'Buat bagian atas kuning';
 
   @override
   String get lessonTwoOllDesc =>
       'Balik kubusnya, lalu satu gerakan seru sampai bagian atas kuning semua.';
-
-  @override
-  String get stepTwoSune => 'Sune lagi';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Hitung stiker kuning yang menghadap atas. Pegang satu-satunya sudut dengan kuning di atas di depan kiri dan lakukan Sune (R U R\' U R U2 R\'). Hitung dan pegang ulang; paling banyak tiga Sune. Di antaranya putar hanya lapisan atas.';
 
   @override
   String get lessonTwoPbl => 'Tukar sudut terakhir';
@@ -1191,6 +1173,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Putaran lebar dan dalam';
+
+  @override
+  String get stepSlicesInner => 'Putaran dalam di dua sisi';
 
   @override
   String get stepBigSlicesBody =>
@@ -2019,6 +2004,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Tukar sayap rusuk terakhir';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Rusuk rusak di belakang';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3403,7 +3391,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get stepTwistMore => 'Sudut yang butuh empat';
 
   @override
-  String get stepTwoSuneTwice => 'Dua Sune';
+  String get stepTwoSuneTwice => 'Satu sudut di atas, versi cermin';
 
   @override
   String get lessonChallengeTitle => 'Tantangan kubus asli';

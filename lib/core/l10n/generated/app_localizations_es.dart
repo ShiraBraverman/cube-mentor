@@ -997,7 +997,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Gira la capa superior hasta que la esquina blanca quede justo encima de su hueco, entre los dos centros de sus colores laterales. Aquí basta un giro de arriba y R U\' R\': U la pone sobre su hueco y R U\' R\' la mete con el blanco abajo.';
 
   @override
-  String get stepCornersRepeat => 'Repite el gatillo';
+  String get stepCornersRepeat => 'Blanco hacia arriba';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1032,14 +1032,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Gira la capa superior hasta que dos aristas coincidan con sus centros. Con una atrás y otra a la derecha, R U R\' U R U2 R\' U intercambia la de delante y la de la izquierda.';
 
   @override
-  String get stepPlaceCorners => 'Colócalas';
+  String get stepPlaceCorners => 'Ciclo una vez';
 
   @override
   String get stepPlaceCornersBody =>
       'Una esquina está en su sitio cuando sus colores coinciden con los tres centros que la rodean, aunque esté girada. Pon una así delante a la derecha: U R U\' L\' U R\' U\' L mueve las otras tres. Repite hasta que estén las cuatro.';
 
   @override
-  String get stepTwistCorners => 'Oriéntalas';
+  String get stepTwistCorners => 'Dos esquinas giradas';
 
   @override
   String get stepTwistCornersBody =>
@@ -1059,7 +1059,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los speedcubers resuelven la cruz, emparejan cada esquina de la primera capa con su arista media (F2L), orientan la última capa (OLL) y por último la permutan (PLL).';
 
   @override
-  String get stepCfopCross => 'Planifica la cruz';
+  String get stepCfopCross => 'Planifica una cruz en tres movimientos';
+
+  @override
+  String get stepCfopCrossTwo => 'Planifica una cruz en dos movimientos';
 
   @override
   String get stepCfopCrossBody =>
@@ -1092,14 +1095,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lessonOllDesc => 'Pon toda la cara superior amarilla.';
 
   @override
-  String get stepOllCross => 'Primero las aristas';
-
-  @override
-  String get stepOllCrossBody =>
-      'El OLL en dos pasos empieza con el algoritmo de la cruz amarilla que ya conoces.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'Una esquina amarilla arriba';
 
   @override
   String get stepOllSuneBody =>
@@ -1139,25 +1135,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un 2×2 son solo ocho esquinas: sin aristas ni centros. Haz la capa blanca abajo con los colores laterales de las vecinas iguales y termina por una sola ruta: Sune para el amarillo arriba y luego la T-perm o la Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Inserta esquinas';
-
-  @override
-  String get stepTwoCornerBody =>
-      'Como las esquinas blancas del 3×3: lleva una esquina sobre su hueco vacío delante a la derecha y métela, aquí con U R U\' R\' o repitiendo R U R\' U\' hasta que el blanco mire abajo. Compara sus laterales con la vecina.';
-
-  @override
   String get lessonTwoOll => 'Pon amarilla la cara de arriba';
 
   @override
   String get lessonTwoOllDesc =>
       'Dale la vuelta y repite un movimiento divertido hasta que arriba sea todo amarillo.';
-
-  @override
-  String get stepTwoSune => 'Otra vez el Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Cuenta las pegatinas amarillas hacia arriba. Pon la única esquina con amarillo arriba delante a la izquierda y haz Sune (R U R\' U R U2 R\'). Vuelve a contar y a sujetar; tres Sunes como mucho. Entre medias gira solo la capa de arriba.';
 
   @override
   String get lessonTwoPbl => 'Cambia las últimas esquinas';
@@ -1196,6 +1178,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Giros dobles e internos';
+
+  @override
+  String get stepSlicesInner => 'Giros internos en dos caras';
 
   @override
   String get stepBigSlicesBody =>
@@ -2021,6 +2006,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Cambiar las alas de la última arista';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Arista rota detrás';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3447,7 +3435,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stepTwistMore => 'Una esquina que necesita cuatro';
 
   @override
-  String get stepTwoSuneTwice => 'Dos Sunes';
+  String get stepTwoSuneTwice => 'Una esquina arriba, en espejo';
 
   @override
   String get lessonChallengeTitle => 'Reto con tu cubo real';

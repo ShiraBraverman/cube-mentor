@@ -930,7 +930,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '转动顶层，让白色角块正好在它的位置上方，也就是和它侧面颜色相同的两个中心之间。这里转一下顶层加 R U\' R\' 就够了：U 把角块带到位置上方，R U\' R\' 把它白色朝下放进去。';
 
   @override
-  String get stepCornersRepeat => '重复基本动作';
+  String get stepCornersRepeat => '白色朝上';
 
   @override
   String get stepCornersRepeatBody =>
@@ -965,14 +965,14 @@ class AppLocalizationsZh extends AppLocalizations {
       '转动顶层，直到两个棱块和中心对上。一个在后面、一个在右边时，R U R\' U R U2 R\' U 会交换前面和左边的棱块。';
 
   @override
-  String get stepPlaceCorners => '归位';
+  String get stepPlaceCorners => '轮换一次';
 
   @override
   String get stepPlaceCornersBody =>
       '角块颜色和周围三个中心一致，就算没翻正也已经归位。把这样的角块放在右前方：U R U\' L\' U R\' U\' L 让另外三个轮换。重复到四个都归位。';
 
   @override
-  String get stepTwistCorners => '翻转';
+  String get stepTwistCorners => '两个角块需要翻转';
 
   @override
   String get stepTwistCornersBody =>
@@ -992,7 +992,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '速拧玩家先做十字，再把第一层的每个角块和对应的中层棱块配对放入（F2L），然后调整顶层朝向（OLL），最后调整顶层位置（PLL）。';
 
   @override
-  String get stepCfopCross => '规划十字';
+  String get stepCfopCross => '规划三步十字';
+
+  @override
+  String get stepCfopCrossTwo => '规划两步十字';
 
   @override
   String get stepCfopCrossBody => '在 CFOP 中，十字在观察时间内规划好，然后用大约八步在底面完成。';
@@ -1023,13 +1026,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lessonOllDesc => '让顶面全变成黄色。';
 
   @override
-  String get stepOllCross => '先做棱块';
-
-  @override
-  String get stepOllCrossBody => '两步 OLL 从你已经学会的黄色十字公式开始。';
-
-  @override
-  String get stepOllSune => '小鱼公式';
+  String get stepOllSune => '一个黄色朝上的角块';
 
   @override
   String get stepOllSuneBody =>
@@ -1067,24 +1064,10 @@ class AppLocalizationsZh extends AppLocalizations {
       '2×2 只有八个角块：没有棱块也没有中心块。先在底面拼出白色层，让相邻的侧面颜色对上，然后只走一条路线：小鱼让顶面变黄，再用 T-perm 或 Y-perm。';
 
   @override
-  String get stepTwoCorner => '插入角块';
-
-  @override
-  String get stepTwoCornerBody =>
-      '和 3×3 的白色角块一样：把角块转到右前方空位上方再放进去，这里用 U R U\' R\'，或重复 R U R\' U\' 直到白色朝下。再和旁边的角块核对侧面颜色。';
-
-  @override
   String get lessonTwoOll => '把顶面变黄';
 
   @override
   String get lessonTwoOllDesc => '翻过来，再用一个好玩的公式，直到顶面全黄。';
-
-  @override
-  String get stepTwoSune => '又是小鱼';
-
-  @override
-  String get stepTwoSuneBody =>
-      '数一数朝上的黄色贴纸。把唯一黄色朝上的角块放在左前方，做小鱼（R U R\' U R U2 R\'）。再数、再调整拿法；最多做三次小鱼，中间只转顶层。';
 
   @override
   String get lessonTwoPbl => '交换最后的角块';
@@ -1121,6 +1104,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get stepBigSlices => '双层转动与内层转动';
+
+  @override
+  String get stepSlicesInner => '两个面的内层转动';
 
   @override
   String get stepBigSlicesBody => 'Rw 同时转动右侧两层。2R 只转动从右数第二层。这些转动会移动中心块和翼棱。';
@@ -1854,6 +1840,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => '换回最后一条棱的翼棱';
+
+  @override
+  String get stepFiveEdgeParityBack => '出错的棱在后面';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3177,7 +3166,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stepTwistMore => '需要四遍的角块';
 
   @override
-  String get stepTwoSuneTwice => '两次 Sune';
+  String get stepTwoSuneTwice => '一个角块朝上（镜像）';
 
   @override
   String get lessonChallengeTitle => '真魔方挑战';
@@ -4771,7 +4760,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '轉動頂層，讓白色角塊正好在它的位置上方，也就是和它側面顏色相同的兩個中心之間。這裡轉一下頂層加 R U\' R\' 就夠了：U 把角塊帶到位置上方，R U\' R\' 把它白色朝下放進去。';
 
   @override
-  String get stepCornersRepeat => '重複這組動作';
+  String get stepCornersRepeat => '白色朝上';
 
   @override
   String get stepCornersRepeatBody =>
@@ -4806,14 +4795,14 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '轉動頂層，直到兩個邊塊和中心對齊。一個在後面、一個在右邊時，R U R\' U R U2 R\' U 會交換前面和左邊的邊塊。';
 
   @override
-  String get stepPlaceCorners => '歸位角塊';
+  String get stepPlaceCorners => '輪換一次';
 
   @override
   String get stepPlaceCornersBody =>
       '角塊顏色和周圍三個中心一致，就算方向不對也已經歸位。把這樣的角塊放在右前方：U R U\' L\' U R\' U\' L 讓另外三個輪換。重複到四個都歸位。';
 
   @override
-  String get stepTwistCorners => '翻轉角塊';
+  String get stepTwistCorners => '兩個角塊需要翻轉';
 
   @override
   String get stepTwistCornersBody =>
@@ -4833,7 +4822,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '速解玩家先完成十字，再把每個第一層角塊和對應的中層邊塊配對（F2L），接著調整最後一層的方向（OLL），最後交換位置（PLL）。';
 
   @override
-  String get stepCfopCross => '規劃十字';
+  String get stepCfopCross => '規劃三步十字';
+
+  @override
+  String get stepCfopCrossTwo => '規劃兩步十字';
 
   @override
   String get stepCfopCrossBody => '在 CFOP 中，十字會在觀察時規劃好，並在底部用大約八步完成。';
@@ -4864,13 +4856,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get lessonOllDesc => '讓頂面全黃。';
 
   @override
-  String get stepOllCross => '先做邊塊';
-
-  @override
-  String get stepOllCrossBody => '兩段式 OLL 從你已經學會的黃色十字公式開始。';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => '一個黃色朝上的角塊';
 
   @override
   String get stepOllSuneBody =>
@@ -4908,24 +4894,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '2×2 只有八個角塊：沒有邊塊也沒有中心塊。先在底面拼出白色層，讓相鄰的側面顏色對齊，然後只走一條路線：小魚讓頂面變黃，再用 T-perm 或 Y-perm。';
 
   @override
-  String get stepTwoCorner => '放入角塊';
-
-  @override
-  String get stepTwoCornerBody =>
-      '和 3×3 的白色角塊一樣：把角塊轉到右前方空位上方再放進去，這裡用 U R U\' R\'，或重複 R U R\' U\' 直到白色朝下。再和旁邊的角塊核對側面顏色。';
-
-  @override
   String get lessonTwoOll => '把頂面變黃';
 
   @override
   String get lessonTwoOllDesc => '翻過來，再用一個好玩的公式，直到頂面全黃。';
-
-  @override
-  String get stepTwoSune => '又是 Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      '數一數朝上的黃色貼紙。把唯一黃色朝上的角塊放在左前方，做小魚（R U R\' U R U2 R\'）。再數、再調整拿法；最多做三次小魚，中間只轉頂層。';
 
   @override
   String get lessonTwoPbl => '交換最後的角塊';
@@ -4962,6 +4934,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get stepBigSlices => '雙層與內層轉動';
+
+  @override
+  String get stepSlicesInner => '兩個面的內層轉動';
 
   @override
   String get stepBigSlicesBody => 'Rw 同時轉動右邊兩層。2R 只轉右邊數來第二層。這些轉動會移動中心塊和翼邊。';
@@ -5695,6 +5670,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get stepFiveEdgeParity => '交換最後一條邊的翼邊';
+
+  @override
+  String get stepFiveEdgeParityBack => '出錯的邊塊在後面';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -7033,7 +7011,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get stepTwistMore => '需要四遍的角塊';
 
   @override
-  String get stepTwoSuneTwice => '兩次 Sune';
+  String get stepTwoSuneTwice => '一個角塊朝上（鏡像）';
 
   @override
   String get lessonChallengeTitle => '真方塊挑戰';

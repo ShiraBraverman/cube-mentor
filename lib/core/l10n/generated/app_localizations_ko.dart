@@ -935,7 +935,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '윗층을 돌려 흰색 코너를 옆면 색과 같은 두 센터 사이, 제자리 바로 위에 맞춰요. 여기서는 위 한 번과 R U\' R\'면 돼요: U로 코너를 자리 위로 옮기고, R U\' R\'로 흰색이 아래로 가게 넣어요.';
 
   @override
-  String get stepCornersRepeat => '트리거 반복';
+  String get stepCornersRepeat => '흰색이 위를 볼 때';
 
   @override
   String get stepCornersRepeatBody =>
@@ -970,14 +970,14 @@ class AppLocalizationsKo extends AppLocalizations {
       '윗층을 돌려 엣지 두 개를 센터에 맞춰요. 하나는 뒤, 하나는 오른쪽에 있으면 R U R\' U R U2 R\' U가 앞과 왼쪽 엣지를 바꿔요.';
 
   @override
-  String get stepPlaceCorners => '위치 맞추기';
+  String get stepPlaceCorners => '한 번 돌리기';
 
   @override
   String get stepPlaceCornersBody =>
       '코너 색이 둘레의 세 센터와 맞으면, 꼬여 있어도 제자리예요. 그런 코너를 오른쪽 앞에 두면 U R U\' L\' U R\' U\' L이 나머지 셋을 돌려요. 네 개가 모두 제자리일 때까지 반복해요.';
 
   @override
-  String get stepTwistCorners => '방향 맞추기';
+  String get stepTwistCorners => '코너 두 개가 틀어졌을 때';
 
   @override
   String get stepTwistCornersBody =>
@@ -997,7 +997,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '스피드큐버는 십자를 맞추고, 첫 층 코너를 가운데 엣지와 짝지어 넣고(F2L), 마지막 층의 방향을 맞춘 뒤(OLL), 마지막으로 위치를 맞춥니다(PLL).';
 
   @override
-  String get stepCfopCross => '십자 계획하기';
+  String get stepCfopCross => '세 수로 십자 계획하기';
+
+  @override
+  String get stepCfopCrossTwo => '두 수로 십자 계획하기';
 
   @override
   String get stepCfopCrossBody =>
@@ -1029,13 +1032,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get lessonOllDesc => '윗면을 노란색으로 만드세요.';
 
   @override
-  String get stepOllCross => '엣지 먼저';
-
-  @override
-  String get stepOllCrossBody => '2-룩 OLL은 이미 알고 있는 노란색 십자 공식으로 시작합니다.';
-
-  @override
-  String get stepOllSune => '수네';
+  String get stepOllSune => '위가 노란 코너 한 개';
 
   @override
   String get stepOllSuneBody =>
@@ -1075,24 +1072,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '2×2는 코너 여덟 개뿐이에요: 엣지도 센터도 없어요. 이웃 옆면 색이 맞게 흰색 층을 아래에 만들고, 한 가지 방법으로 마무리해요: Sune으로 윗면을 노랗게, 그다음 T-perm이나 Y-perm.';
 
   @override
-  String get stepTwoCorner => '코너 넣기';
-
-  @override
-  String get stepTwoCornerBody =>
-      '3×3 흰색 코너와 같아요: 코너를 오른쪽 앞 빈자리 위로 가져와 넣어요. 여기선 U R U\' R\', 또는 흰색이 아래를 볼 때까지 R U R\' U\' 반복. 옆면 색을 이웃과 비교해 보세요.';
-
-  @override
   String get lessonTwoOll => '윗면을 노랗게';
 
   @override
   String get lessonTwoOllDesc => '뒤집은 다음, 윗면이 모두 노래질 때까지 재미있는 동작 하나를 반복해요.';
-
-  @override
-  String get stepTwoSune => '다시 수네';
-
-  @override
-  String get stepTwoSuneBody =>
-      '위를 보는 노란 스티커를 세요. 노란색이 위인 유일한 코너를 왼쪽 앞에 두고 Sune(R U R\' U R U2 R\')을 해요. 다시 세고 다시 잡아요. Sune은 최대 3번, 사이에는 윗층만 돌려요.';
 
   @override
   String get lessonTwoPbl => '마지막 코너 바꾸기';
@@ -1129,6 +1112,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get stepBigSlices => '와이드 회전과 안쪽 회전';
+
+  @override
+  String get stepSlicesInner => '두 면의 안쪽 회전';
 
   @override
   String get stepBigSlicesBody =>
@@ -1893,6 +1879,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => '마지막 엣지의 윙 바꾸기';
+
+  @override
+  String get stepFiveEdgeParityBack => '깨진 엣지가 뒤에 있을 때';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3228,7 +3217,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get stepTwistMore => '네 번 필요한 코너';
 
   @override
-  String get stepTwoSuneTwice => 'Sune 두 번';
+  String get stepTwoSuneTwice => '코너 한 개, 거울 모양';
 
   @override
   String get lessonChallengeTitle => '진짜 큐브 도전';

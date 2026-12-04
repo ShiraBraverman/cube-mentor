@@ -1001,7 +1001,7 @@ class AppLocalizationsRu extends AppLocalizations {
       'Крутите верх, пока белый угол не встанет прямо над своим местом, между двумя центрами его боковых цветов. Здесь хватает одного поворота верха и R U\' R\': U ставит угол над местом, а R U\' R\' вводит его белым вниз.';
 
   @override
-  String get stepCornersRepeat => 'Повторяйте триггер';
+  String get stepCornersRepeat => 'Белый смотрит вверх';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1036,14 +1036,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Крутите верх, пока два ребра не совпадут со своими центрами. Когда одно сзади, а другое справа, R U R\' U R U2 R\' U меняет местами переднее и левое рёбра.';
 
   @override
-  String get stepPlaceCorners => 'Расставьте';
+  String get stepPlaceCorners => 'Цикл один раз';
 
   @override
   String get stepPlaceCornersBody =>
       'Угол на месте, если его цвета совпадают с тремя центрами вокруг, даже если он повёрнут. Держите такой угол спереди справа: U R U\' L\' U R\' U\' L переставит три других по кругу. Повторяйте, пока все четыре не встанут.';
 
   @override
-  String get stepTwistCorners => 'Разверните';
+  String get stepTwistCorners => 'Два угла повёрнуты';
 
   @override
   String get stepTwistCornersBody =>
@@ -1063,7 +1063,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Спидкуберы собирают крест, затем соединяют каждый угол первого слоя с его средним ребром (F2L), ориентируют последний слой (OLL) и наконец переставляют его детали (PLL).';
 
   @override
-  String get stepCfopCross => 'Спланируйте крест';
+  String get stepCfopCross => 'Спланируйте крест в три хода';
+
+  @override
+  String get stepCfopCrossTwo => 'Спланируйте крест в два хода';
 
   @override
   String get stepCfopCrossBody =>
@@ -1096,14 +1099,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get lessonOllDesc => 'Сделайте верх жёлтым.';
 
   @override
-  String get stepOllCross => 'Сначала рёбра';
-
-  @override
-  String get stepOllCrossBody =>
-      'Двухэтапный OLL начинается с уже знакомого вам алгоритма жёлтого креста.';
-
-  @override
-  String get stepOllSune => 'Суне';
+  String get stepOllSune => 'Один жёлтый угол сверху';
 
   @override
   String get stepOllSuneBody =>
@@ -1143,25 +1139,11 @@ class AppLocalizationsRu extends AppLocalizations {
       '2×2 — это только восемь углов: ни рёбер, ни центров. Соберите белый слой внизу так, чтобы боковые цвета соседей совпадали, и закончите одним путём: рыбка для жёлтого верха, затем T-perm или Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Вставьте углы';
-
-  @override
-  String get stepTwoCornerBody =>
-      'Как белые углы на 3×3: подведите угол к пустому месту спереди справа и вставьте его — здесь ходами U R U\' R\' или повторяя R U R\' U\', пока белый не окажется внизу. Сверьте боковые цвета с соседом.';
-
-  @override
   String get lessonTwoOll => 'Сделайте верх жёлтым';
 
   @override
   String get lessonTwoOllDesc =>
       'Переверните кубик и повторяйте один весёлый приём, пока верх не станет жёлтым.';
-
-  @override
-  String get stepTwoSune => 'Снова Суне';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Посчитайте жёлтые стикеры, смотрящие вверх. Единственный угол с жёлтым вверх держите спереди слева и делайте рыбку (R U R\' U R U2 R\'). Пересчитайте и перехватите; максимум три рыбки. Между ними крутите только верх.';
 
   @override
   String get lessonTwoPbl => 'Поменяйте последние углы';
@@ -1198,6 +1180,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Широкие и внутренние ходы';
+
+  @override
+  String get stepSlicesInner => 'Внутренние ходы с двух сторон';
 
   @override
   String get stepBigSlicesBody =>
@@ -2024,6 +2009,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Меняем крылья последнего ребра';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Сломанное ребро сзади';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3464,7 +3452,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get stepTwistMore => 'Углу нужно четыре';
 
   @override
-  String get stepTwoSuneTwice => 'Два Sune';
+  String get stepTwoSuneTwice => 'Один угол сверху, зеркально';
 
   @override
   String get lessonChallengeTitle => 'Задание на настоящем кубике';

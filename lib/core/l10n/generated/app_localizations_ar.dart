@@ -996,7 +996,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'أدر الطبقة العليا حتى تصبح الزاوية البيضاء فوق مكانها، بين المركزين المطابقين لألوانها الجانبية. هنا تكفي دورة علوية و⁦R U\' R\'⁩: ⁦U⁩ تضع الزاوية فوق مكانها و⁦R U\' R\'⁩ تُدخلها والأبيض للأسفل.';
 
   @override
-  String get stepCornersRepeat => 'كرّر الحركة';
+  String get stepCornersRepeat => 'الأبيض نحو الأعلى';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1031,14 +1031,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'أدر الطبقة العليا حتى تطابق حافتان مركزيهما الجانبيين. حين تكون واحدة في الخلف وأخرى على اليمين، تبادل ⁦R U R\' U R U2 R\' U⁩ الحافتين الأمامية واليسرى.';
 
   @override
-  String get stepPlaceCorners => 'رتّبها';
+  String get stepPlaceCorners => 'تدوير مرة واحدة';
 
   @override
   String get stepPlaceCornersBody =>
       'تكون الزاوية في مكانها حين تطابق ألوانها المراكز الثلاثة حولها، حتى لو كانت ملتوية. أمسك زاوية في مكانها في الأمام يمينًا: ⁦U R U\' L\' U R\' U\' L⁩ تدوّر الثلاث الأخرى. كرر حتى تستقر الأربع.';
 
   @override
-  String get stepTwistCorners => 'دوّرها';
+  String get stepTwistCorners => 'زاويتان ملتويتان';
 
   @override
   String get stepTwistCornersBody =>
@@ -1058,7 +1058,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'يحل لاعبو السرعة الصليب أولًا، ثم يقرنون كل زاوية من الطبقة الأولى بحافتها الوسطى (F2L)، ثم يوجّهون الطبقة الأخيرة (OLL)، وأخيرًا يرتّبون قطعها (PLL).';
 
   @override
-  String get stepCfopCross => 'خطّط للصليب';
+  String get stepCfopCross => 'خطّط لصليب من ثلاث حركات';
+
+  @override
+  String get stepCfopCrossTwo => 'خطّط لصليب من حركتين';
 
   @override
   String get stepCfopCrossBody =>
@@ -1091,14 +1094,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lessonOllDesc => 'اجعل الوجه العلوي أصفر.';
 
   @override
-  String get stepOllCross => 'الحواف أولًا';
-
-  @override
-  String get stepOllCrossBody =>
-      'تبدأ طريقة OLL على مرحلتين بخوارزمية الصليب الأصفر التي تعرفها بالفعل.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'زاوية صفراء واحدة للأعلى';
 
   @override
   String get stepOllSuneBody =>
@@ -1138,25 +1134,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'المكعب 2×2 مجرد ثماني زوايا: بلا حواف ولا مراكز. ابنِ الطبقة البيضاء في الأسفل بحيث تتطابق الألوان الجانبية المتجاورة، ثم أكمِل بمسار واحد: ⁦Sune⁩ لأعلى أصفر، ثم ⁦T-perm⁩ أو ⁦Y-perm⁩.';
 
   @override
-  String get stepTwoCorner => 'أدخل الزوايا';
-
-  @override
-  String get stepTwoCornerBody =>
-      'مثل الزوايا البيضاء في 3×3: أحضر زاوية فوق مكانها الفارغ في الأمام يمينًا وأدخلها، هنا بـ⁦U R U\' R\'⁩ أو بتكرار ⁦R U R\' U\'⁩ حتى يتجه الأبيض للأسفل. قارن ألوانها الجانبية بجارتها.';
-
-  @override
   String get lessonTwoOll => 'اجعل الوجه العلوي أصفر';
 
   @override
   String get lessonTwoOllDesc =>
       'اقلب المكعب، ثم حركة ممتعة واحدة حتى يصبح الوجه العلوي أصفر بالكامل.';
-
-  @override
-  String get stepTwoSune => 'Sune مرة أخرى';
-
-  @override
-  String get stepTwoSuneBody =>
-      'عُدّ الملصقات الصفراء المتجهة للأعلى. أمسك الزاوية الوحيدة ذات الأصفر العلوي في الأمام يسارًا ونفّذ ⁦Sune⁩ ‏(⁦R U R\' U R U2 R\'⁩). عُدّ وأعِد الإمساك؛ ثلاث مرات على الأكثر. بينها أدر الطبقة العليا فقط.';
 
   @override
   String get lessonTwoPbl => 'بدّل الزوايا الأخيرة';
@@ -1193,6 +1175,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'الدورات العريضة والداخلية';
+
+  @override
+  String get stepSlicesInner => 'دورات داخلية على وجهين';
 
   @override
   String get stepBigSlicesBody =>
@@ -2011,6 +1996,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'بدّل جناحي الحافة الأخيرة';
+
+  @override
+  String get stepFiveEdgeParityBack => 'الحافة المكسورة في الخلف';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3453,7 +3441,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get stepTwistMore => 'زاوية تحتاج أربعًا';
 
   @override
-  String get stepTwoSuneTwice => 'مرتان ⁦Sune⁩';
+  String get stepTwoSuneTwice => 'زاوية واحدة للأعلى، معكوسة';
 
   @override
   String get lessonChallengeTitle => 'تحدٍّ على مكعب حقيقي';

@@ -979,7 +979,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Xoay tầng trên đến khi góc trắng nằm ngay trên ô của nó, giữa hai tâm cùng màu với các màu bên. Ở đây chỉ cần một lượt xoay trên và R U\' R\': U đưa góc lên trên ô, R U\' R\' đưa nó vào với màu trắng hướng xuống.';
 
   @override
-  String get stepCornersRepeat => 'Lặp lại công thức';
+  String get stepCornersRepeat => 'Trắng hướng lên trên';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1014,14 +1014,14 @@ class AppLocalizationsVi extends AppLocalizations {
       'Xoay tầng trên đến khi hai cạnh khớp với tâm của chúng. Khi một cạnh ở sau và một ở bên phải, R U R\' U R U2 R\' U đổi chỗ cạnh trước và cạnh trái.';
 
   @override
-  String get stepPlaceCorners => 'Đặt đúng chỗ';
+  String get stepPlaceCorners => 'Xoay vòng một lần';
 
   @override
   String get stepPlaceCornersBody =>
       'Một góc đã đúng chỗ khi màu của nó khớp với ba tâm xung quanh, dù còn xoay lệch. Giữ góc như vậy ở trước bên phải: U R U\' L\' U R\' U\' L xoay vòng ba góc còn lại. Lặp đến khi cả bốn đều đúng chỗ.';
 
   @override
-  String get stepTwistCorners => 'Xoắn góc';
+  String get stepTwistCorners => 'Hai góc bị xoắn';
 
   @override
   String get stepTwistCornersBody =>
@@ -1041,7 +1041,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Người chơi speedcube giải dấu cộng, rồi ghép mỗi góc tầng một với cạnh tầng giữa của nó (F2L), định hướng tầng cuối (OLL) và cuối cùng hoán vị nó (PLL).';
 
   @override
-  String get stepCfopCross => 'Lên kế hoạch dấu cộng';
+  String get stepCfopCross => 'Lên kế hoạch dấu cộng trong ba bước';
+
+  @override
+  String get stepCfopCrossTwo => 'Lên kế hoạch dấu cộng trong hai bước';
 
   @override
   String get stepCfopCrossBody =>
@@ -1074,14 +1077,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get lessonOllDesc => 'Làm mặt trên thành màu vàng.';
 
   @override
-  String get stepOllCross => 'Cạnh trước';
-
-  @override
-  String get stepOllCrossBody =>
-      'OLL hai bước bắt đầu bằng công thức dấu cộng vàng mà bạn đã biết.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'Một góc vàng hướng lên';
 
   @override
   String get stepOllSuneBody =>
@@ -1121,25 +1117,11 @@ class AppLocalizationsVi extends AppLocalizations {
       '2×2 chỉ có tám góc: không cạnh, không tâm. Ghép tầng trắng ở dưới với màu bên của các góc kề khớp nhau, rồi hoàn thành theo một lộ trình: Sune để mặt trên vàng, sau đó T-perm hoặc Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Đưa góc vào';
-
-  @override
-  String get stepTwoCornerBody =>
-      'Giống các góc trắng của 3×3: đưa một góc lên trên ô trống ở trước bên phải rồi đưa vào, ở đây bằng U R U\' R\' hoặc lặp R U R\' U\' đến khi trắng hướng xuống. Kiểm tra màu bên với góc bên cạnh.';
-
-  @override
   String get lessonTwoOll => 'Làm mặt trên màu vàng';
 
   @override
   String get lessonTwoOllDesc =>
       'Lật khối lại, rồi một bước xoay vui đến khi mặt trên vàng hết.';
-
-  @override
-  String get stepTwoSune => 'Lại là Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Đếm số miếng dán vàng hướng lên. Giữ góc duy nhất có vàng hướng lên ở trước bên trái và làm Sune (R U R\' U R U2 R\'). Đếm lại và cầm lại; tối đa ba lần Sune. Ở giữa chỉ xoay tầng trên.';
 
   @override
   String get lessonTwoPbl => 'Đổi chỗ các góc cuối';
@@ -1176,6 +1158,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Xoay kép và xoay tầng trong';
+
+  @override
+  String get stepSlicesInner => 'Xoay tầng trong ở hai mặt';
 
   @override
   String get stepBigSlicesBody =>
@@ -1999,6 +1984,9 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Đổi chỗ hai cánh của cạnh cuối';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Cạnh lỗi ở phía sau';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3390,7 +3378,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get stepTwistMore => 'Góc cần bốn lần';
 
   @override
-  String get stepTwoSuneTwice => 'Hai lần Sune';
+  String get stepTwoSuneTwice => 'Một góc hướng lên, kiểu đối xứng';
 
   @override
   String get lessonChallengeTitle => 'Thử thách với khối thật';

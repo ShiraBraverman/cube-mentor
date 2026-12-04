@@ -37,7 +37,12 @@ free-entry counter (`lib/core/ads/free_entries.dart`); every entry counts.
 The stage bar joins Explanation, Examples, Practice and Next with
 reading-order arrows (no numbers). Examples count "Example X of Y" over the
 full case set; Practice is always three on-screen rounds
-(`Lesson.rounds`, fully colored, well scrambled). The coach under the cube
+(`Lesson.rounds`, fully colored, well scrambled). A row of dots under the
+case title jumps straight to any example or practice round, back or
+forward, even mid-demonstration (Previous / Next step through the moves).
+Every example of a lesson has its own short case title ("Case: L-shape",
+"White facing up"), simplest case first; `academy_test.dart` checks that no
+two examples of one lesson share a title in any language. The coach under the cube
 (`widgets/crisp_coach.dart`, `widgets/lesson_coach.dart`) is always open:
 the algorithm's catchy name, its moves as arrowed boxes with the current one
 lit green, and a green "why" box that becomes a ✓ checklist when one piece

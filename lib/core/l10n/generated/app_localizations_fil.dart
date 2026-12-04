@@ -1003,7 +1003,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ikutin ang itaas hanggang mismong nasa ibabaw ng puwesto nito ang puting kanto, sa pagitan ng dalawang center na katugma ng gilid na kulay. Dito, sapat ang isang ikot sa itaas at R U\' R\': dinadala ng U ang kanto sa ibabaw ng puwesto at ipinapasok ito ng R U\' R\' na puti pababa.';
 
   @override
-  String get stepCornersRepeat => 'Ulitin ang trigger';
+  String get stepCornersRepeat => 'Puti nakaharap pataas';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1038,14 +1038,14 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ikutin ang itaas hanggang tumugma ang dalawang edge sa kanilang center. Kapag isa sa likod at isa sa kanan, pinagpapalit ng R U R\' U R U2 R\' U ang edge sa harap at sa kaliwa.';
 
   @override
-  String get stepPlaceCorners => 'Ilagay ang mga ito';
+  String get stepPlaceCorners => 'Isang ikot';
 
   @override
   String get stepPlaceCornersBody =>
       'Nasa puwesto ang kanto kapag tugma ang kulay nito sa tatlong center sa paligid, kahit nakapilipit. Hawakan ang ganoong kanto sa harap-kanan: pinaiikot ng U R U\' L\' U R\' U\' L ang tatlo pa. Ulitin hanggang nasa puwesto ang apat.';
 
   @override
-  String get stepTwistCorners => 'Pihitin ang mga ito';
+  String get stepTwistCorners => 'Dalawang kantong nakapihit';
 
   @override
   String get stepTwistCornersBody =>
@@ -1065,7 +1065,10 @@ class AppLocalizationsFil extends AppLocalizations {
       'Nilulutas ng mga speedcuber ang cross, ipinapares ang bawat kanto ng unang layer sa gitnang edge nito (F2L), inaayos ang oryentasyon ng huling layer (OLL), at saka ang permutation nito (PLL).';
 
   @override
-  String get stepCfopCross => 'Planuhin ang cross';
+  String get stepCfopCross => 'Planuhin ang cross sa tatlong galaw';
+
+  @override
+  String get stepCfopCrossTwo => 'Planuhin ang cross sa dalawang galaw';
 
   @override
   String get stepCfopCrossBody =>
@@ -1098,14 +1101,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get lessonOllDesc => 'Gawing dilaw ang buong itaas.';
 
   @override
-  String get stepOllCross => 'Una ang mga edge';
-
-  @override
-  String get stepOllCrossBody =>
-      'Nagsisimula ang two-look OLL sa algorithm ng dilaw na cross na alam mo na.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'Isang dilaw na kanto sa itaas';
 
   @override
   String get stepOllSuneBody =>
@@ -1146,25 +1142,11 @@ class AppLocalizationsFil extends AppLocalizations {
       'Walong kanto lang ang 2×2: walang edge, walang center. Buuin ang puting layer sa ibaba nang tugma ang kulay ng magkakatabi, saka tapusin sa iisang ruta: Sune para sa dilaw na itaas, saka T-perm o Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Ipasok ang mga kanto';
-
-  @override
-  String get stepTwoCornerBody =>
-      'Gaya ng mga puting kanto sa 3×3: dalhin ang kanto sa ibabaw ng bakanteng puwesto sa harap-kanan at ipasok, dito gamit ang U R U\' R\' o pag-uulit ng R U R\' U\' hanggang pababa ang puti. Itugma ang gilid na kulay nito sa katabi.';
-
-  @override
   String get lessonTwoOll => 'Gawing dilaw ang itaas';
 
   @override
   String get lessonTwoOllDesc =>
       'Baligtarin ito, saka isang masayang galaw hanggang dilaw na lahat ang itaas.';
-
-  @override
-  String get stepTwoSune => 'Sune ulit';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Bilangin ang mga dilaw na sticker na nakataas. Hawakan sa harap-kaliwa ang nag-iisang kantong nakataas ang dilaw at gawin ang Sune (R U R\' U R U2 R\'). Bilangin at hawakan ulit; hanggang tatlong Sune. Sa pagitan, itaas lang ang ikutin.';
 
   @override
   String get lessonTwoPbl => 'Pagpalitin ang huling mga kanto';
@@ -1202,6 +1184,9 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Wide at inner turn';
+
+  @override
+  String get stepSlicesInner => 'Inner turn sa dalawang mukha';
 
   @override
   String get stepBigSlicesBody =>
@@ -2031,6 +2016,9 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Ipalit ang mga wing ng huling edge';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Sirang edge sa likod';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3421,7 +3409,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get stepTwistMore => 'Kantong kailangan ng apat';
 
   @override
-  String get stepTwoSuneTwice => 'Dalawang Sune';
+  String get stepTwoSuneTwice => 'Isang kanto sa itaas, baligtad';
 
   @override
   String get lessonChallengeTitle => 'Hamon sa totoong cube';

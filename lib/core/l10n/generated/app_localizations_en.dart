@@ -992,7 +992,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn the top until the white corner sits right above its slot, between the two centers that match its side colors. Here one top turn and R U\' R\' are enough: U brings the corner over its slot and R U\' R\' tucks it in, white facing down.';
 
   @override
-  String get stepCornersRepeat => 'Repeat the trigger';
+  String get stepCornersRepeat => 'White facing up';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1027,14 +1027,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn the top until two edges match their side centers. With one at the back and one on the right, R U R\' U R U2 R\' U swaps the front and left edges.';
 
   @override
-  String get stepPlaceCorners => 'Place them';
+  String get stepPlaceCorners => 'Cycle once';
 
   @override
   String get stepPlaceCornersBody =>
       'A corner is home when its colors match the three centers around it, even if it\'s twisted. Hold a home corner at the front right: U R U\' L\' U R\' U\' L moves the other three around. Repeat until all four are home.';
 
   @override
-  String get stepTwistCorners => 'Twist them';
+  String get stepTwistCorners => 'Two corners twisted';
 
   @override
   String get stepTwistCornersBody =>
@@ -1054,7 +1054,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Speedcubers solve the cross, then pair each first-layer corner with its middle edge (F2L), orient the last layer (OLL) and finally permute it (PLL).';
 
   @override
-  String get stepCfopCross => 'Plan the cross';
+  String get stepCfopCross => 'Plan a three-move cross';
+
+  @override
+  String get stepCfopCrossTwo => 'Plan a two-move cross';
 
   @override
   String get stepCfopCrossBody =>
@@ -1087,14 +1090,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lessonOllDesc => 'Make the top yellow.';
 
   @override
-  String get stepOllCross => 'Edges first';
-
-  @override
-  String get stepOllCrossBody =>
-      'Two-look OLL starts with the yellow-cross algorithm you already know.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'One yellow corner up';
 
   @override
   String get stepOllSuneBody =>
@@ -1134,25 +1130,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'A 2×2 is only eight corners: no edges, no centers. Build the white layer on the bottom so neighbouring side colors match, then finish on one route: Sune for a yellow top, then the T-perm or Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Insert corners';
-
-  @override
-  String get stepTwoCornerBody =>
-      'Like the 3×3 white corners: bring a corner above its empty slot at the front right and tuck it in, with U R U\' R\' here or by repeating R U R\' U\' until white faces down. Check its side colors against its neighbour.';
-
-  @override
   String get lessonTwoOll => 'Make the top yellow';
 
   @override
   String get lessonTwoOllDesc =>
       'Turn it over, then one fun move until the top is all yellow.';
-
-  @override
-  String get stepTwoSune => 'Sune again';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Count the yellow stickers facing up. Hold the one yellow-up corner at the front left and do Sune (R U R\' U R U2 R\'). Count again and re-hold; it takes three Sunes at most. Turn only the top between them.';
 
   @override
   String get lessonTwoPbl => 'Swap the last corners';
@@ -1189,6 +1171,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Wide and inner turns';
+
+  @override
+  String get stepSlicesInner => 'Inner turns on two faces';
 
   @override
   String get stepBigSlicesBody =>
@@ -2011,6 +1996,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Swap the last edge\'s wings';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Broken edge at the back';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3429,7 +3417,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stepTwistMore => 'A corner needing four';
 
   @override
-  String get stepTwoSuneTwice => 'Two Sunes';
+  String get stepTwoSuneTwice => 'One corner up, mirrored';
 
   @override
   String get lessonChallengeTitle => 'Real-cube challenge';

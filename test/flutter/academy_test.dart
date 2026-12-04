@@ -51,8 +51,11 @@ void main() {
           final drill = const {
             'basicsFaces',
             'bigSlices',
+            'bigSlicesInner',
             'fiveSlices',
+            'fiveSlicesInner',
             'sixSlices',
+            'sixSlicesInner',
           }.contains(step.id);
           if (step.demo.isNotEmpty && !drill) {
             expect(start.isSolved, isFalse, reason: step.id);
@@ -127,6 +130,49 @@ void main() {
           expect(trackTitle(l10n, track), isNotEmpty);
         }
       }
+    });
+
+    test('every example has its own one-line case title', () {
+      // Learners tell the cases of a lesson apart at a glance: no two
+      // examples of one lesson share a name, in any language, and each
+      // name is a short title, not a paragraph.
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l10n = lookupAppLocalizations(locale);
+        for (final lesson in kLessons) {
+          final titles = [
+            for (final step in lesson.examples) lessonStepTitle(l10n, step.id),
+          ];
+          expect(
+            titles.toSet(),
+            hasLength(titles.length),
+            reason: '${lesson.id} ($locale): $titles',
+          );
+          for (final title in titles) {
+            expect(title.length, lessThanOrEqualTo(48), reason: title);
+            expect(title, isNot(matches(RegExp(r'[.!?。]\s*\S'))));
+          }
+        }
+      }
+      // Every lesson shows its cases, at most seven of them.
+      for (final lesson in kLessons) {
+        expect(lesson.examples, isNotEmpty, reason: lesson.id);
+        expect(lesson.examples.length, lessThanOrEqualTo(7));
+      }
+      expect(
+        kLessons
+            .firstWhere((l) => l.id == 'oll')
+            .examples
+            .map((s) => lessonStepTitle(_en, s.id)),
+        [
+          'Case: line',
+          'Case: L-shape',
+          'Case: dot',
+          'One yellow corner up',
+          'One corner up, mirrored',
+          'No yellow corner up',
+          'Two yellow corners up',
+        ],
+      );
     });
 
     test('5x5 and 6x6 have full tracks, in solving order', () {
@@ -604,6 +650,60 @@ void main() {
     expect(find.text('Lesson complete!'), findsOneWidget);
     expect(prefs.getStringList('academy_completed'), ['corners']);
     expect(find.textContaining('Go straight on to 2.1'), findsOneWidget);
+  });
+
+  testWidgets('dots jump back and forth between examples in one tap', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    tester.view.physicalSize = const Size(1080, 2340);
+    tester.view.devicePixelRatio = 2.75;
+    addTearDown(tester.view.reset);
+    final lesson = kLessons.firstWhere((l) => l.id == 'oll');
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          cubeSolverProvider.overrideWithValue(FakeCubeSolver()),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LessonScreen(lesson: lesson),
+        ),
+      ),
+    );
+    await _advance(tester, 4);
+    await tester.tap(find.byKey(const ValueKey('lesson-stage-1')));
+    await _advance(tester, 4);
+    final count = lesson.examples.length;
+    expect(find.text('Example 1 of $count'), findsOneWidget);
+    expect(find.text('Case: line'), findsOneWidget);
+    for (var i = 0; i < count; i++) {
+      expect(find.byKey(ValueKey('lesson-dot-$i')), findsOneWidget);
+    }
+    // Mid-demonstration, a dot still jumps straight to another case...
+    await tester.tap(find.byKey(const ValueKey('lesson-next')));
+    await _advance(tester, 12);
+    await tester.tap(find.byKey(ValueKey('lesson-dot-${count - 1}')));
+    await _advance(tester, 4);
+    expect(find.text('Example $count of $count'), findsOneWidget);
+    expect(find.text('Two yellow corners up'), findsOneWidget);
+    // ...and back.
+    await tester.tap(find.byKey(const ValueKey('lesson-dot-1')));
+    await _advance(tester, 4);
+    expect(find.text('Example 2 of $count'), findsOneWidget);
+    expect(find.text('Case: L-shape'), findsOneWidget);
+    // Practice rounds get their own dots.
+    await tester.tap(find.byKey(const ValueKey('lesson-stage-2')));
+    await _advance(tester, 4);
+    expect(find.text('Practice 1 of 3'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('lesson-dot-2')));
+    await _advance(tester, 4);
+    expect(find.text('Practice 3 of 3'), findsOneWidget);
+    expect(find.byKey(const ValueKey('lesson-dot-3')), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   test('6x6 inner-wing parity starts with two flipped inner wings on UF', () {

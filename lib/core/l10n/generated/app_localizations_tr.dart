@@ -983,7 +983,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Üst katmanı, beyaz köşe yan renklerine uyan iki merkezin arasındaki yerinin tam üstüne gelene kadar çevir. Burada bir üst hamlesi ve R U\' R\' yeter: U köşeyi yerinin üstüne getirir, R U\' R\' onu beyaz aşağıda olacak şekilde sokar.';
 
   @override
-  String get stepCornersRepeat => 'Tetikleyiciyi tekrarla';
+  String get stepCornersRepeat => 'Beyaz yukarı bakıyor';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1018,14 +1018,14 @@ class AppLocalizationsTr extends AppLocalizations {
       'Üstü, iki kenar merkezleriyle eşleşene kadar çevir. Biri arkada, biri sağdayken R U R\' U R U2 R\' U ön ve sol kenarların yerini değiştirir.';
 
   @override
-  String get stepPlaceCorners => 'Yerleştir';
+  String get stepPlaceCorners => 'Bir kez döngü';
 
   @override
   String get stepPlaceCornersBody =>
       'Bir köşe, renkleri çevresindeki üç merkezle eşleşince yerindedir, dönük olsa bile. Böyle bir köşeyi ön sağda tut: U R U\' L\' U R\' U\' L diğer üçünü döndürür. Dördü de yerine gelene kadar tekrarla.';
 
   @override
-  String get stepTwistCorners => 'Döndür';
+  String get stepTwistCorners => 'İki köşe dönmüş';
 
   @override
   String get stepTwistCornersBody =>
@@ -1045,7 +1045,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Speedcuber\'lar artıyı çözer, sonra her birinci katman köşesini orta kenarıyla eşleştirir (F2L), son katmanı yönlendirir (OLL) ve en sonunda permüte eder (PLL).';
 
   @override
-  String get stepCfopCross => 'Artıyı planla';
+  String get stepCfopCross => 'Üç hamlelik artıyı planla';
+
+  @override
+  String get stepCfopCrossTwo => 'İki hamlelik artıyı planla';
 
   @override
   String get stepCfopCrossBody =>
@@ -1078,14 +1081,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get lessonOllDesc => 'Üstü sarı yap.';
 
   @override
-  String get stepOllCross => 'Önce kenarlar';
-
-  @override
-  String get stepOllCrossBody =>
-      'İki bakışta OLL, zaten bildiğin sarı artı algoritmasıyla başlar.';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'Üstte bir sarı köşe';
 
   @override
   String get stepOllSuneBody =>
@@ -1125,25 +1121,11 @@ class AppLocalizationsTr extends AppLocalizations {
       '2×2 yalnızca sekiz köşedir: kenar da merkez de yok. Komşu yan renkleri eşleşen beyaz katmanı altta kur, sonra tek bir yoldan bitir: sarı üst için Sune, ardından T-perm ya da Y-perm.';
 
   @override
-  String get stepTwoCorner => 'Köşeleri yerleştir';
-
-  @override
-  String get stepTwoCornerBody =>
-      '3×3\'teki beyaz köşeler gibi: bir köşeyi ön sağdaki boş yerinin üstüne getir ve sok; burada U R U\' R\' ile ya da beyaz aşağı bakana kadar R U R\' U\' tekrarlayarak. Yan renklerini komşusuyla karşılaştır.';
-
-  @override
   String get lessonTwoOll => 'Üstü sarı yap';
 
   @override
   String get lessonTwoOllDesc =>
       'Ters çevir, sonra üst tamamen sarı olana kadar eğlenceli bir hamle.';
-
-  @override
-  String get stepTwoSune => 'Yine Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      'Yukarı bakan sarı çıkartmaları say. Sarısı yukarı bakan tek köşeyi ön solda tut ve Sune yap (R U R\' U R U2 R\'). Yeniden say ve tut; en fazla üç Sune. Aralarda yalnızca üstü çevir.';
 
   @override
   String get lessonTwoPbl => 'Son köşeleri değiştir';
@@ -1180,6 +1162,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'Geniş ve iç çevirmeler';
+
+  @override
+  String get stepSlicesInner => 'İki yüzde iç çevirmeler';
 
   @override
   String get stepBigSlicesBody =>
@@ -2002,6 +1987,9 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'Son kenarın kanatlarını değiştir';
+
+  @override
+  String get stepFiveEdgeParityBack => 'Bozuk kenar arkada';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3399,7 +3387,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get stepTwistMore => 'Dört isteyen köşe';
 
   @override
-  String get stepTwoSuneTwice => 'İki Sune';
+  String get stepTwoSuneTwice => 'Üstte bir köşe, ayna görüntüsü';
 
   @override
   String get lessonChallengeTitle => 'Gerçek küp görevi';

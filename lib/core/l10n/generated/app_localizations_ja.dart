@@ -934,7 +934,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '上の段を回して、白いコーナーを横の色と同じ2つのセンターの間、入る場所の真上に合わせます。ここでは上を1回とR U\' R\'で十分です。Uでコーナーを真上に運び、R U\' R\'で白を下にして入れます。';
 
   @override
-  String get stepCornersRepeat => '手順をくり返す';
+  String get stepCornersRepeat => '白が上を向いている';
 
   @override
   String get stepCornersRepeatBody =>
@@ -969,14 +969,14 @@ class AppLocalizationsJa extends AppLocalizations {
       '上の段を回して、2つのエッジを横のセンターに合わせます。1つが奥、1つが右にあれば、R U R\' U R U2 R\' Uで手前と左のエッジが入れ替わります。';
 
   @override
-  String get stepPlaceCorners => '位置をそろえる';
+  String get stepPlaceCorners => '1回回す';
 
   @override
   String get stepPlaceCornersBody =>
       'コーナーの色がまわりの3つのセンターと合えば、ねじれていても正しい位置です。そのコーナーを右手前に持てば、U R U\' L\' U R\' U\' Lで残り3つが回ります。4つともそろうまでくり返します。';
 
   @override
-  String get stepTwistCorners => '向きをそろえる';
+  String get stepTwistCorners => '2つのコーナーがねじれている';
 
   @override
   String get stepTwistCornersBody =>
@@ -996,7 +996,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'スピードキューバーはクロスを作り、1段目のコーナーと中段のエッジをペアにして入れ（F2L）、最終段の向きをそろえ（OLL）、最後に位置をそろえます（PLL）。';
 
   @override
-  String get stepCfopCross => 'クロスを計画する';
+  String get stepCfopCross => '3手でクロスを計画する';
+
+  @override
+  String get stepCfopCrossTwo => '2手でクロスを計画する';
 
   @override
   String get stepCfopCrossBody => 'CFOPでは、インスペクション中にクロスの手順を考え、下面に約8手で作ります。';
@@ -1027,13 +1030,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get lessonOllDesc => '上面を黄色にそろえます。';
 
   @override
-  String get stepOllCross => 'まずエッジ';
-
-  @override
-  String get stepOllCrossBody => '2-Look OLLは、すでに知っている黄クロスの手順から始めます。';
-
-  @override
-  String get stepOllSune => 'スーン';
+  String get stepOllSune => '上が黄色のコーナー1つ';
 
   @override
   String get stepOllSuneBody =>
@@ -1072,24 +1069,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '2×2はコーナー8つだけで、エッジもセンターもありません。となりの横の色がそろうように白い段を下に作り、あとは1つのルートで仕上げます。Suneで上を黄色にして、T-permかY-permです。';
 
   @override
-  String get stepTwoCorner => 'コーナーを入れる';
-
-  @override
-  String get stepTwoCornerBody =>
-      '3×3の白いコーナーと同じです。コーナーを右手前の空いた場所の真上に運んで入れます。ここではU R U\' R\'、または白が下を向くまでR U R\' U\'をくり返します。横の色をとなりと見比べましょう。';
-
-  @override
   String get lessonTwoOll => '上の面を黄色に';
 
   @override
   String get lessonTwoOllDesc => 'ひっくり返して、上が全部黄色になるまで楽しい手順をくり返そう。';
-
-  @override
-  String get stepTwoSune => 'またスーン';
-
-  @override
-  String get stepTwoSuneBody =>
-      '上を向いた黄色のステッカーを数えます。黄色が上を向いた唯一のコーナーを左手前にしてSune（R U R\' U R U2 R\'）をします。数え直して持ち直し、Suneは最大3回。間は上の段だけを回します。';
 
   @override
   String get lessonTwoPbl => '最後のコーナーを入れかえよう';
@@ -1126,6 +1109,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'ワイド回転と内側の回転';
+
+  @override
+  String get stepSlicesInner => '2つの面で内側の回転';
 
   @override
   String get stepBigSlicesBody =>
@@ -1886,6 +1872,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => '最後のエッジのウイングを戻す';
+
+  @override
+  String get stepFiveEdgeParityBack => '崩れたエッジが奥にある';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3217,7 +3206,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get stepTwistMore => '4回必要なコーナー';
 
   @override
-  String get stepTwoSuneTwice => 'Sune 2回';
+  String get stepTwoSuneTwice => '上が黄色のコーナー1つ（鏡像）';
 
   @override
   String get lessonChallengeTitle => '本物のキューブでチャレンジ';

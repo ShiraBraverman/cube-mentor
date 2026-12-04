@@ -994,7 +994,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'ऊपरी परत घुमाएँ जब तक सफ़ेद कोना अपने साइड रंगों वाले दो केंद्रों के बीच अपनी जगह के ठीक ऊपर न आ जाए। यहाँ एक ऊपरी मूव और R U\' R\' काफ़ी है: U कोने को जगह के ऊपर लाता है, R U\' R\' उसे सफ़ेद नीचे करके डालता है।';
 
   @override
-  String get stepCornersRepeat => 'ट्रिगर दोहराएँ';
+  String get stepCornersRepeat => 'सफ़ेद ऊपर की ओर';
 
   @override
   String get stepCornersRepeatBody =>
@@ -1029,14 +1029,14 @@ class AppLocalizationsHi extends AppLocalizations {
       'ऊपरी परत घुमाएँ जब तक दो एज अपने केंद्रों से न मिल जाएँ। एक पीछे और एक दाएँ होने पर R U R\' U R U2 R\' U सामने और बाएँ एज को बदल देता है।';
 
   @override
-  String get stepPlaceCorners => 'जगह पर रखें';
+  String get stepPlaceCorners => 'एक बार चक्र';
 
   @override
   String get stepPlaceCornersBody =>
       'कोना अपनी जगह पर है जब उसके रंग आसपास के तीन केंद्रों से मिलें, भले वह मुड़ा हो। ऐसे कोने को आगे-दाएँ रखें: U R U\' L\' U R\' U\' L बाकी तीन को घुमाता है। चारों जगह पर आने तक दोहराएँ।';
 
   @override
-  String get stepTwistCorners => 'घुमाएँ';
+  String get stepTwistCorners => 'दो कोने मुड़े हुए';
 
   @override
   String get stepTwistCornersBody =>
@@ -1056,7 +1056,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'स्पीडक्यूबर पहले क्रॉस हल करते हैं, फिर पहली परत के हर कोने को उसके बीच वाले एज के साथ जोड़ते हैं (F2L), आख़िरी परत की दिशा ठीक करते हैं (OLL) और अंत में उसके टुकड़ों को सही जगह लगाते हैं (PLL)।';
 
   @override
-  String get stepCfopCross => 'क्रॉस की योजना बनाएँ';
+  String get stepCfopCross => 'तीन चालों में क्रॉस की योजना';
+
+  @override
+  String get stepCfopCrossTwo => 'दो चालों में क्रॉस की योजना';
 
   @override
   String get stepCfopCrossBody =>
@@ -1089,14 +1092,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get lessonOllDesc => 'ऊपर का हिस्सा पीला करें।';
 
   @override
-  String get stepOllCross => 'पहले एज';
-
-  @override
-  String get stepOllCrossBody =>
-      'टू-लुक OLL उसी पीले क्रॉस एल्गोरिदम से शुरू होता है जो आप पहले से जानते हैं।';
-
-  @override
-  String get stepOllSune => 'Sune';
+  String get stepOllSune => 'एक पीला कोना ऊपर';
 
   @override
   String get stepOllSuneBody =>
@@ -1136,25 +1132,11 @@ class AppLocalizationsHi extends AppLocalizations {
       '2×2 में सिर्फ़ आठ कोने हैं: न एज, न केंद्र। नीचे सफ़ेद परत ऐसे बनाएँ कि पड़ोसी साइड रंग मिलें, फिर एक ही रास्ते से पूरा करें: पीले ऊपर के लिए Sune, फिर T-perm या Y-perm।';
 
   @override
-  String get stepTwoCorner => 'कोने डालें';
-
-  @override
-  String get stepTwoCornerBody =>
-      '3×3 के सफ़ेद कोनों की तरह: कोने को आगे-दाएँ खाली जगह के ऊपर लाएँ और डालें, यहाँ U R U\' R\' से या R U R\' U\' दोहराकर जब तक सफ़ेद नीचे न आए। उसके साइड रंग पड़ोसी से मिलाएँ।';
-
-  @override
   String get lessonTwoOll => 'ऊपर को पीला करें';
 
   @override
   String get lessonTwoOllDesc =>
       'क्यूब पलटें, फिर एक मज़ेदार चाल जब तक ऊपर पूरा पीला न हो जाए।';
-
-  @override
-  String get stepTwoSune => 'फिर से Sune';
-
-  @override
-  String get stepTwoSuneBody =>
-      'ऊपर की ओर वाले पीले स्टिकर गिनें। पीले-ऊपर वाले अकेले कोने को आगे-बाएँ रखें और Sune करें (R U R\' U R U2 R\')। फिर गिनें और दोबारा पकड़ें; ज़्यादा से ज़्यादा तीन Sune। बीच में सिर्फ़ ऊपरी परत घुमाएँ।';
 
   @override
   String get lessonTwoPbl => 'आख़िरी कोने बदलें';
@@ -1191,6 +1173,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get stepBigSlices => 'वाइड और अंदरूनी घुमाव';
+
+  @override
+  String get stepSlicesInner => 'दो फलकों पर अंदरूनी घुमाव';
 
   @override
   String get stepBigSlicesBody =>
@@ -2012,6 +1997,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get stepFiveEdgeParity => 'आख़िरी एज के विंग बदलें';
+
+  @override
+  String get stepFiveEdgeParityBack => 'टूटा एज पीछे';
 
   @override
   String get stepFiveEdgeParityBody =>
@@ -3409,7 +3397,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get stepTwistMore => 'चार बार वाला कोना';
 
   @override
-  String get stepTwoSuneTwice => 'दो बार Sune';
+  String get stepTwoSuneTwice => 'एक कोना ऊपर, उल्टी दिशा में';
 
   @override
   String get lessonChallengeTitle => 'असली क्यूब चुनौती';
