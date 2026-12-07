@@ -215,7 +215,8 @@ class AppLocalizationsTt extends AppLocalizations {
       'Бөтен кубны ук күрсәткәнчә борыгыз: «Алга» төймәсенә басыгыз.';
 
   @override
-  String get guideWrongMove => 'Билгеләнгән ук буенча барыгыз';
+  String get guideWrongMove =>
+      'Бу борылыш түгел, бернәрсә дә бозылмады! Билгеләнгән ук буенча барыгыз.';
 
   @override
   String get guideExit => 'Ярдәмчедән чыгу';
@@ -2962,6 +2963,30 @@ class AppLocalizationsTt extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Чәчәк яфрагы = шул ак кырларның берсе, ак стикеры өскә карый.';
+
+  @override
+  String get glossarySune =>
+      'Sune = өске почмакларны бөтен өс сары булганчы борган 7 хәрәкәтле кыска алгоритмның исеме.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = өске кисәкләрнең урыннарын алыштыручы алгоритмнар; хәреф алыштыруның формасына ишарә итә.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Фаралар = өске катламның бер ягында янәшә торган бер төстәге ике стикер, машинаның ике фарасы кебек.';
+
+  @override
+  String get glossaryParity =>
+      'Паритет = 3×3 кубта беркайчан да булмый торган очрак, мәсәлән, бер генә әйләнгән кыр. Бу сезнең хата түгел: аны бер махсус алгоритм төзәтә.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = бөтен өске йөзне сары итү. PLL = аннары өске кисәкләрне үз урыннарына күчерү.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = беренче ике катлам: һәр ак почмак үзенең урта кыры белән бергә керә.';
 
   @override
   String lessonMoveOf(int current, int total) {

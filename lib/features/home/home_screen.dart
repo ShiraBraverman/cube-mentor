@@ -45,8 +45,13 @@ class HomeScreen extends ConsumerWidget {
                   SizedBox(height: AppSpace.xs),
                   HomeActionGrid(),
                 ];
-                // Very short screens (landscape, split screen) scroll.
-                if (constraints.maxHeight < _kMinFoldHeight) {
+                // Very short screens (landscape, split screen) scroll, and
+                // so does a phone with a large system font, whose taller
+                // cards would squeeze the cube.
+                final textScale =
+                    MediaQuery.textScalerOf(context).scale(16) / 16;
+                if (constraints.maxHeight <
+                    _kMinFoldHeight * textScale.clamp(1.0, 2.0)) {
                   return SingleChildScrollView(
                     padding: padding,
                     child: Column(
@@ -79,9 +84,19 @@ class HomeScreen extends ConsumerWidget {
                             children: [
                               Align(
                                 alignment: Alignment.bottomCenter,
-                                child: CubeCarousel(
-                                  height: (hero.maxHeight - _kCarouselChrome)
-                                      .clamp(100.0, 440.0),
+                                // Never overflows: a hero shorter than the
+                                // smallest carousel shrinks it a little.
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: Alignment.bottomCenter,
+                                  child: SizedBox(
+                                    width: hero.maxWidth,
+                                    child: CubeCarousel(
+                                      height:
+                                          (hero.maxHeight - _kCarouselChrome)
+                                              .clamp(100.0, 440.0),
+                                    ),
+                                  ),
                                 ),
                               ),
                               // The Cube Secrets album entry floats in the
@@ -114,8 +129,9 @@ const double _kMinFoldHeight = 600;
 /// Smallest comfortable hero (cube and stage) height.
 const double _kMinHeroHeight = 200;
 
-/// Height the carousel adds below its hero: the dots row.
-const double _kCarouselChrome = 24;
+/// Height the carousel adds below its hero: the dots row (48 dp touch
+/// targets).
+const double _kCarouselChrome = 48;
 
 /// App title with the language and settings buttons.
 class HomeHeader extends StatelessWidget {

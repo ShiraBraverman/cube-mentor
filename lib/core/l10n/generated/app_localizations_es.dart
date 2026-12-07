@@ -217,7 +217,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Gira el cubo entero como indica la flecha: toca Siguiente.';
 
   @override
-  String get guideWrongMove => 'Sigue la flecha resaltada';
+  String get guideWrongMove =>
+      'Ese giro no, ¡no pasa nada! Sigue la flecha resaltada.';
 
   @override
   String get guideExit => 'Salir de la guía';
@@ -3006,6 +3007,30 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Pétalo = una de esas aristas blancas, con su pegatina blanca hacia arriba.';
+
+  @override
+  String get glossarySune =>
+      'Sune = el nombre de un algoritmo corto de 7 movimientos que gira las esquinas de arriba hasta que la cara superior queda toda amarilla.';
+
+  @override
+  String get glossaryPerms =>
+      'Perm T, Perm Y, Perm U = algoritmos que intercambian el lugar de piezas de arriba; la letra recuerda la forma del intercambio.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Faros = dos pegatinas del mismo color juntas en un lado de la capa superior, como los dos faros de un coche.';
+
+  @override
+  String get glossaryParity =>
+      'Paridad = un caso que un 3×3 nunca tiene, como una sola arista volteada. No es tu error: un algoritmo especial lo arregla.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = deja toda la cara de arriba amarilla. PLL = después lleva las piezas de arriba a su sitio.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = las dos primeras capas: cada esquina blanca entra junto con su arista del medio.';
 
   @override
   String lessonMoveOf(int current, int total) {

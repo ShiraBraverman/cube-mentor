@@ -216,7 +216,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Turn the whole cube as the arrow shows: tap Next.';
 
   @override
-  String get guideWrongMove => 'Follow the highlighted arrow';
+  String get guideWrongMove =>
+      'Not that turn, no harm done! Follow the highlighted arrow.';
 
   @override
   String get guideExit => 'Exit guide';
@@ -2990,6 +2991,30 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Petal = one of those white edges, its white sticker facing up.';
+
+  @override
+  String get glossarySune =>
+      'Sune = the name of a short 7-move algorithm that twists the top corners until the top is all yellow.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = algorithms that swap the places of top pieces; the letter hints at the shape of the swap.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Headlights = two same-color stickers side by side on one side of the top layer, like a car\'s two lamps.';
+
+  @override
+  String get glossaryParity =>
+      'Parity = a case a 3×3 never has, like one flipped edge. It\'s not your mistake: one special algorithm fixes it.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = make the top face all yellow. PLL = then move the top pieces to their places.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = First Two Layers: each white corner goes in together with its middle edge.';
 
   @override
   String lessonMoveOf(int current, int total) {

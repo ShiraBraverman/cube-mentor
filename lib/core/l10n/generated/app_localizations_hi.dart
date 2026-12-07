@@ -213,7 +213,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get guideRotateHint => 'तीर के अनुसार पूरा क्यूब घुमाएँ: अगला दबाएँ।';
 
   @override
-  String get guideWrongMove => 'हाइलाइट किए गए तीर का पालन करें';
+  String get guideWrongMove =>
+      'यह मूव नहीं, कुछ नहीं बिगड़ा! हाइलाइट किए गए तीर का पालन करें।';
 
   @override
   String get guideExit => 'गाइड से बाहर निकलें';
@@ -2972,6 +2973,30 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'पंखुड़ी = उनमें से एक सफ़ेद एज, जिसका सफ़ेद स्टिकर ऊपर की ओर हो।';
+
+  @override
+  String get glossarySune =>
+      'Sune = 7 मूव वाले एक छोटे एल्गोरिदम का नाम, जो ऊपर के कोनों को तब तक घुमाता है जब तक ऊपर पूरा पीला न हो जाए।';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = ऐसे एल्गोरिदम जो ऊपर के टुकड़ों की जगहें बदलते हैं; अक्षर अदला-बदली के आकार का इशारा देता है।';
+
+  @override
+  String get glossaryHeadlights =>
+      'हेडलाइट = ऊपर की परत के एक तरफ़ पास-पास दो एक जैसे रंग के स्टिकर, जैसे कार की दो लाइटें।';
+
+  @override
+  String get glossaryParity =>
+      'पैरिटी = ऐसा केस जो 3×3 में कभी नहीं होता, जैसे सिर्फ़ एक उलटा एज। यह आपकी गलती नहीं है: एक खास एल्गोरिदम इसे ठीक करता है।';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = ऊपर का पूरा फ़ेस पीला करें। PLL = फिर ऊपर के टुकड़ों को उनकी जगह पर ले जाएँ।';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = पहली दो परतें: हर सफ़ेद कोना अपने बीच वाले एज के साथ एक साथ अंदर जाता है।';
 
   @override
   String lessonMoveOf(int current, int total) {

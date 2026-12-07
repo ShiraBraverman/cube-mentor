@@ -204,7 +204,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guideRotateHint => '矢印のとおりにキューブ全体を持ち替えて、「次へ」をタップしてください。';
 
   @override
-  String get guideWrongMove => 'ハイライトされた矢印に従ってください';
+  String get guideWrongMove => 'その回し方ではありません。大丈夫、何も崩れていません！ハイライトされた矢印に従ってください。';
 
   @override
   String get guideExit => 'ガイドを終了';
@@ -2812,6 +2812,26 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get glossaryPetal => '花びら＝その白いエッジのひとつ。白いシールが上を向いています。';
+
+  @override
+  String get glossarySune => 'Sune＝上の角をひねって、上の面を全部黄色にする7手の短い手順の名前。';
+
+  @override
+  String get glossaryPerms => 'Tパーム・Yパーム・Uパーム＝上のパーツの位置を入れ替える手順。文字は入れ替えの形を表します。';
+
+  @override
+  String get glossaryHeadlights =>
+      'ヘッドライト＝上の段の1つの側面に並んだ同じ色の2枚のシール。車の2つのライトのようです。';
+
+  @override
+  String get glossaryParity =>
+      'パリティ＝3×3では起きない状態（たとえばエッジが1つだけ反転）。あなたのミスではありません。専用の手順1つで直せます。';
+
+  @override
+  String get glossaryOllPll => 'OLL＝上の面を全部黄色にする。PLL＝そのあと上のパーツを正しい位置に動かす。';
+
+  @override
+  String get glossaryF2l => 'F2L＝最初の2段：白い角を、真ん中のエッジといっしょに入れます。';
 
   @override
   String lessonMoveOf(int current, int total) {

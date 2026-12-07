@@ -217,7 +217,8 @@ class AppLocalizationsFil extends AppLocalizations {
       'Paikutin ang buong cube gaya ng ipinapakita ng arrow: i-tap ang Susunod.';
 
   @override
-  String get guideWrongMove => 'Sundan ang naka-highlight na arrow';
+  String get guideWrongMove =>
+      'Hindi ang ikot na iyan, walang nasira! Sundan ang naka-highlight na arrow.';
 
   @override
   String get guideExit => 'Lumabas sa gabay';
@@ -2992,6 +2993,30 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Talulot = isa sa mga puting edge na iyon, nakataas ang puting sticker.';
+
+  @override
+  String get glossarySune =>
+      'Sune = pangalan ng maikling algorithm na may 7 galaw na pumipihit sa mga corner sa itaas hanggang maging dilaw lahat ang itaas.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = mga algorithm na nagpapalit ng puwesto ng mga piraso sa itaas; ang letra ay pahiwatig sa hugis ng palitan.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Headlights = dalawang magkakulay na sticker na magkatabi sa isang gilid ng itaas na layer, parang dalawang ilaw ng kotse.';
+
+  @override
+  String get glossaryParity =>
+      'Parity = kasong hindi kailanman nangyayari sa 3×3, gaya ng iisang baligtad na edge. Hindi mo ito pagkakamali: isang espesyal na algorithm ang aayos nito.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = gawing dilaw lahat ang itaas na face. PLL = pagkatapos, ilipat ang mga piraso sa itaas sa kanilang puwesto.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = unang dalawang layer: bawat puting corner ay pumapasok kasama ang edge nito sa gitna.';
 
   @override
   String lessonMoveOf(int current, int total) {

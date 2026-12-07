@@ -499,7 +499,7 @@ class _FadeItem extends StatelessWidget {
 }
 
 /// Height kept free under the cube for the "Play in 3D" button.
-const double _kPlayLane = 44;
+const double _kPlayLane = 48;
 
 /// The prominent "Play in 3D" button under the cube, gently breathing so
 /// it reads as the way in.
@@ -560,7 +560,8 @@ class _PlayButtonState extends State<_PlayButton>
           borderRadius: BorderRadius.circular(AppRadius.pill),
           onTap: widget.onTap,
           child: Ink(
-            height: 40,
+            // A full 48 dp touch target.
+            height: 48,
             padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 18, 0),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -808,26 +809,30 @@ class _Dots extends StatelessWidget {
               key: ValueKey('size-${carouselSize(item)}'),
               borderRadius: BorderRadius.circular(12),
               onTap: () => onSelect(item),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 8),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  curve: Curves.easeOutCubic,
-                  width: item == active ? 22 : 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(4),
-                    color: item == active
-                        ? AppColors.accent
-                        : AppColors.glassBorder,
-                    boxShadow: item == active
-                        ? [
-                            BoxShadow(
-                              color: AppColors.accent.withValues(alpha: 0.5),
-                              blurRadius: 8,
-                            ),
-                          ]
-                        : null,
+              // Small dots, each inside a 48 x 48 dp touch target.
+              child: SizedBox(
+                width: _kDotTarget,
+                height: _kDotTarget,
+                child: Center(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 220),
+                    curve: Curves.easeOutCubic,
+                    width: item == active ? 22 : 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      color: item == active
+                          ? AppColors.accent
+                          : AppColors.glassBorder,
+                      boxShadow: item == active
+                          ? [
+                              BoxShadow(
+                                color: AppColors.accent.withValues(alpha: 0.5),
+                                blurRadius: 8,
+                              ),
+                            ]
+                          : null,
+                    ),
                   ),
                 ),
               ),
@@ -837,6 +842,9 @@ class _Dots extends StatelessWidget {
     );
   }
 }
+
+/// Touch target of each size dot under the carousel.
+const double _kDotTarget = 48;
 
 /// Short name of a cube size's level ("Classic", "Master"...).
 String cubeLevelName(AppLocalizations l10n, int size) => switch (size) {

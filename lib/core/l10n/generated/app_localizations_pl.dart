@@ -219,7 +219,8 @@ class AppLocalizationsPl extends AppLocalizations {
       'Obróć całą kostkę tak, jak pokazuje strzałka: stuknij Dalej.';
 
   @override
-  String get guideWrongMove => 'Podążaj za podświetloną strzałką';
+  String get guideWrongMove =>
+      'Nie ten ruch, nic się nie stało! Podążaj za podświetloną strzałką.';
 
   @override
   String get guideExit => 'Zakończ przewodnik';
@@ -3019,6 +3020,30 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Płatek = jedna z tych białych krawędzi, białą naklejką do góry.';
+
+  @override
+  String get glossarySune =>
+      'Sune = nazwa krótkiego algorytmu z 7 ruchów, który obraca górne rogi, aż cała góra będzie żółta.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = algorytmy, które zamieniają miejscami górne elementy; litera podpowiada kształt zamiany.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Światła = dwie naklejki tego samego koloru obok siebie na jednym boku górnej warstwy, jak dwa reflektory samochodu.';
+
+  @override
+  String get glossaryParity =>
+      'Parzystość = przypadek, którego nigdy nie ma na 3×3, np. jedna odwrócona krawędź. To nie twój błąd: naprawia ją jeden specjalny algorytm.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = cała górna ściana na żółto. PLL = potem przestaw górne elementy na swoje miejsca.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = dwie pierwsze warstwy: każdy biały róg wchodzi razem ze swoją środkową krawędzią.';
 
   @override
   String lessonMoveOf(int current, int total) {

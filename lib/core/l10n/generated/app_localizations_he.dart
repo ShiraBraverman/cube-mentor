@@ -212,7 +212,8 @@ class AppLocalizationsHe extends AppLocalizations {
       'סובבו את כל הקובייה כפי שהחץ מראה: הקישו על הבא.';
 
   @override
-  String get guideWrongMove => 'עקבו אחרי החץ המודגש';
+  String get guideWrongMove =>
+      'לא הסיבוב הזה, שום דבר לא נהרס! עקבו אחרי החץ המודגש.';
 
   @override
   String get guideExit => 'יציאה מההדרכה';
@@ -940,7 +941,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get stepBasicsFacesBody =>
-      'R, L, U, D, F ו־B הן הפאות הימנית, השמאלית, העליונה, התחתונה, הקדמית והאחורית. אות לבדה היא רבע סיבוב עם כיוון השעון, כאילו מסתכלים ישר על הפאה.';
+      '⁦R⁩, ⁦L⁩, ⁦U⁩, ⁦D⁩, ⁦F⁩ ו־⁦B⁩ הן הפאות הימנית, השמאלית, העליונה, התחתונה, הקדמית והאחורית. אות לבדה היא רבע סיבוב עם כיוון השעון, כאילו מסתכלים ישר על הפאה.';
 
   @override
   String get stepBasicsPrime => 'מהלכים הפוכים וכפולים';
@@ -2969,6 +2970,30 @@ class AppLocalizationsHe extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'עלה כותרת = אחד מהקצוות הלבנים האלה, כשהמדבקה הלבנה פונה למעלה.';
+
+  @override
+  String get glossarySune =>
+      '⁦Sune⁩ = השם של אלגוריתם קצר בן 7 מהלכים שמסובב את הפינות העליונות עד שכל החלק העליון צהוב.';
+
+  @override
+  String get glossaryPerms =>
+      '⁦T-perm⁩, ⁦Y-perm⁩, ⁦U-perm⁩ = אלגוריתמים שמחליפים מקומות של חלקים עליונים; האות רומזת על צורת ההחלפה.';
+
+  @override
+  String get glossaryHeadlights =>
+      'פנסים = שתי מדבקות באותו צבע זו ליד זו בצד אחד של השכבה העליונה, כמו שני הפנסים של מכונית.';
+
+  @override
+  String get glossaryParity =>
+      'פריטי = מצב שאין אף פעם ב־3×3, כמו קצה אחד הפוך. זו לא טעות שלכם: אלגוריתם מיוחד אחד מתקן אותו.';
+
+  @override
+  String get glossaryOllPll =>
+      '⁦OLL⁩ = צובעים את כל הפאה העליונה בצהוב. ⁦PLL⁩ = אחר כך מזיזים את החלקים העליונים למקום שלהם.';
+
+  @override
+  String get glossaryF2l =>
+      '⁦F2L⁩ = שתי השכבות הראשונות: כל פינה לבנה נכנסת יחד עם הקצה האמצעי שלה.';
 
   @override
   String lessonMoveOf(int current, int total) {

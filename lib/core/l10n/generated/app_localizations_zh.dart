@@ -204,7 +204,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guideRotateHint => '按箭头所示转动整个魔方，然后点按“下一步”。';
 
   @override
-  String get guideWrongMove => '请按照高亮箭头操作';
+  String get guideWrongMove => '不是这一步，没关系！请按照高亮箭头操作。';
 
   @override
   String get guideExit => '退出引导';
@@ -2775,6 +2775,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get glossaryPetal => '花瓣 = 其中一个白色棱块，白色贴纸朝上。';
 
   @override
+  String get glossarySune => '小鱼（Sune）= 一个 7 步的短公式，转动顶层角块，直到顶面全部变黄。';
+
+  @override
+  String get glossaryPerms => 'T 置换、Y 置换、U 置换 = 交换顶层块位置的公式；字母提示交换的形状。';
+
+  @override
+  String get glossaryHeadlights => '车灯 = 顶层某一侧并排的两个同色贴纸，就像汽车的两个车灯。';
+
+  @override
+  String get glossaryParity =>
+      '奇偶（Parity）= 3×3 永远不会出现的情况，比如只有一个棱块翻转。这不是你的错：一个专门的公式就能修好。';
+
+  @override
+  String get glossaryOllPll => 'OLL = 把整个顶面变成黄色。PLL = 再把顶层的块移到正确位置。';
+
+  @override
+  String get glossaryF2l => 'F2L = 前两层：每个白色角块和它的中层棱块一起放进去。';
+
+  @override
   String lessonMoveOf(int current, int total) {
     return '第 $current 步，共 $total 步';
   }
@@ -4104,7 +4123,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get guideRotateHint => '依箭頭所示轉動整顆方塊：點一下「下一步」。';
 
   @override
-  String get guideWrongMove => '請依照醒目提示的箭頭操作';
+  String get guideWrongMove => '不是這一步，沒關係！請依照醒目提示的箭頭操作。';
 
   @override
   String get guideExit => '離開引導';
@@ -6687,6 +6706,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get glossaryPetal => '花瓣 = 其中一個白色邊塊，白色貼紙朝上。';
+
+  @override
+  String get glossarySune => '小魚（Sune）= 一個 7 步的短公式，轉動頂層角塊，直到頂面全部變黃。';
+
+  @override
+  String get glossaryPerms => 'T-perm、Y-perm、U-perm = 交換頂層方塊位置的公式；字母提示交換的形狀。';
+
+  @override
+  String get glossaryHeadlights => '車燈 = 頂層某一側並排的兩個同色貼紙，就像汽車的兩個車燈。';
+
+  @override
+  String get glossaryParity =>
+      'Parity = 3×3 永遠不會出現的情況，例如只有一個邊塊翻轉。這不是你的錯：一個專門的公式就能修好。';
+
+  @override
+  String get glossaryOllPll => 'OLL = 把整個頂面變成黃色。PLL = 再把頂層的方塊移到正確位置。';
+
+  @override
+  String get glossaryF2l => 'F2L = 前兩層：每個白色角塊和它的中層邊塊一起放進去。';
 
   @override
   String lessonMoveOf(int current, int total) {

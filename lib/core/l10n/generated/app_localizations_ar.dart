@@ -215,7 +215,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get guideRotateHint => 'أدر المكعب كله كما يوضح السهم: اضغط التالي.';
 
   @override
-  String get guideWrongMove => 'اتبع السهم المميّز';
+  String get guideWrongMove =>
+      'ليست هذه الحركة، ولم يتغيّر شيء! اتبع السهم المميّز.';
 
   @override
   String get guideExit => 'الخروج من الدليل';
@@ -3007,6 +3008,30 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'البتلة = واحدة من تلك الحواف البيضاء، وملصقها الأبيض للأعلى.';
+
+  @override
+  String get glossarySune =>
+      '⁦Sune⁩ = اسم خوارزمية قصيرة من 7 حركات تدوّر الزوايا العلوية حتى يصبح الوجه العلوي أصفر بالكامل.';
+
+  @override
+  String get glossaryPerms =>
+      '⁦T-perm⁩ و⁦Y-perm⁩ و⁦U-perm⁩ = خوارزميات تبدّل أماكن القطع العلوية؛ والحرف يلمّح إلى شكل التبديل.';
+
+  @override
+  String get glossaryHeadlights =>
+      'المصابيح = ملصقان بنفس اللون متجاوران على جانب واحد من الطبقة العليا، مثل مصباحي السيارة.';
+
+  @override
+  String get glossaryParity =>
+      'التكافؤ = حالة لا تحدث أبدًا في مكعب 3×3، مثل حافة واحدة مقلوبة. ليست خطأك: خوارزمية خاصة واحدة تصلحها.';
+
+  @override
+  String get glossaryOllPll =>
+      '⁦OLL⁩ = اجعل الوجه العلوي أصفر بالكامل. ⁦PLL⁩ = ثم انقل القطع العلوية إلى أماكنها.';
+
+  @override
+  String get glossaryF2l =>
+      '⁦F2L⁩ = أول طبقتين: تدخل كل زاوية بيضاء مع حافتها الوسطى معًا.';
 
   @override
   String lessonMoveOf(int current, int total) {

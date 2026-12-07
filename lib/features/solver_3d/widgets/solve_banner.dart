@@ -116,7 +116,7 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
         final hasActions = onSolveAgain != null || onHome != null;
         // Compact buttons: the dock sits under the cube on a small phone.
         final buttonStyle = ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+          minimumSize: const WidgetStatePropertyAll(Size(0, 48)),
           padding: const WidgetStatePropertyAll(
             EdgeInsets.symmetric(horizontal: AppSpace.xs),
           ),
@@ -411,7 +411,6 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
                 IconButton(
                   key: const ValueKey('solve-intro-open'),
                   tooltip: l10n.introShowGoal,
-                  visualDensity: VisualDensity.compact,
                   onPressed: () => showSubStepIntro(
                     context,
                     crown: step.crown,

@@ -20,7 +20,7 @@ class LanguageButton extends ConsumerWidget {
       child: GlassCard(
         key: const ValueKey('language-button'),
         borderRadius: AppRadius.sm,
-        padding: const EdgeInsetsDirectional.fromSTEB(12, 12, 14, 12),
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 13, 14, 13),
         onTap: () => showLanguageSheet(context),
         child: Row(
           mainAxisSize: MainAxisSize.min,

@@ -812,7 +812,6 @@ class _RescueButton extends StatelessWidget {
       style: TextButton.styleFrom(
         foregroundColor: AppColors.textPrimary,
         backgroundColor: AppColors.glassFill,
-        visualDensity: VisualDensity.compact,
         shape: StadiumBorder(side: BorderSide(color: AppColors.glassBorder)),
         padding: const EdgeInsets.symmetric(horizontal: 12),
       ),

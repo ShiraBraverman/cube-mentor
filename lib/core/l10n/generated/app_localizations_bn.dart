@@ -212,7 +212,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get guideRotateHint => 'তীরের মতো পুরো কিউবটি ঘোরান: পরবর্তী চাপুন।';
 
   @override
-  String get guideWrongMove => 'চিহ্নিত তীরটি অনুসরণ করুন';
+  String get guideWrongMove =>
+      'এই চালটি নয়, কোনো ক্ষতি হয়নি! চিহ্নিত তীরটি অনুসরণ করুন।';
 
   @override
   String get guideExit => 'গাইড বন্ধ করুন';
@@ -2964,6 +2965,30 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'পাপড়ি = ওই সাদা কিনারাগুলোর একটি, যার সাদা স্টিকার উপরের দিকে।';
+
+  @override
+  String get glossarySune =>
+      'Sune = ৭ চালের একটি ছোট অ্যালগরিদমের নাম, যা উপরের কোণগুলো ঘোরায় যতক্ষণ না উপরটা পুরো হলুদ হয়।';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = যেসব অ্যালগরিদম উপরের টুকরোগুলোর জায়গা বদলায়; অক্ষরটি বদলের আকারের ইঙ্গিত দেয়।';
+
+  @override
+  String get glossaryHeadlights =>
+      'হেডলাইট = উপরের স্তরের এক পাশে পাশাপাশি একই রঙের দুটি স্টিকার, গাড়ির দুটি বাতির মতো।';
+
+  @override
+  String get glossaryParity =>
+      'প্যারিটি = এমন একটি অবস্থা যা 3×3-এ কখনো হয় না, যেমন শুধু একটি উল্টানো কিনারা। এটা আপনার ভুল নয়: একটি বিশেষ অ্যালগরিদম এটা ঠিক করে।';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = উপরের পুরো মুখ হলুদ করুন। PLL = তারপর উপরের টুকরোগুলো নিজের জায়গায় নিন।';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = প্রথম দুই স্তর: প্রতিটি সাদা কোণ তার মাঝের কিনারার সাথে একসাথে ঢোকে।';
 
   @override
   String lessonMoveOf(int current, int total) {

@@ -217,7 +217,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Drehe den ganzen Würfel wie vom Pfeil gezeigt: Tippe auf Weiter.';
 
   @override
-  String get guideWrongMove => 'Folge dem markierten Pfeil';
+  String get guideWrongMove =>
+      'Nicht dieser Zug, nichts passiert! Folge dem markierten Pfeil.';
 
   @override
   String get guideExit => 'Anleitung beenden';
@@ -3014,6 +3015,30 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Blütenblatt = eine dieser weißen Kanten, ihr weißer Sticker zeigt nach oben.';
+
+  @override
+  String get glossarySune =>
+      'Sune = der Name eines kurzen Algorithmus mit 7 Zügen, der die oberen Ecken dreht, bis die Oberseite ganz gelb ist.';
+
+  @override
+  String get glossaryPerms =>
+      'T-Perm, Y-Perm, U-Perm = Algorithmen, die obere Steine die Plätze tauschen lassen; der Buchstabe erinnert an die Form des Tauschs.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Scheinwerfer = zwei gleichfarbige Sticker nebeneinander an einer Seite der oberen Ebene, wie die zwei Lampen eines Autos.';
+
+  @override
+  String get glossaryParity =>
+      'Parität = ein Fall, den ein 3×3 nie hat, z. B. eine einzelne gekippte Kante. Das ist nicht dein Fehler: Ein spezieller Algorithmus behebt ihn.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = die ganze Oberseite gelb machen. PLL = danach die oberen Steine an ihren Platz bringen.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = die ersten zwei Ebenen: Jede weiße Ecke kommt zusammen mit ihrer mittleren Kante hinein.';
 
   @override
   String lessonMoveOf(int current, int total) {

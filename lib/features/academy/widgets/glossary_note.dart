@@ -14,8 +14,36 @@ List<GlossaryEntry> lessonGlossary(AppLocalizations l10n, String id) =>
         (icon: Icons.local_florist_rounded, text: l10n.glossaryDaisy),
         (icon: Icons.spa_rounded, text: l10n.glossaryPetal),
       ],
+      'cfopIntro' => [_f2l(l10n), _ollPll(l10n)],
+      'f2l' => [_f2l(l10n)],
+      'oll' => [_ollPll(l10n), _sune(l10n)],
+      'pll' => [_ollPll(l10n), _perms(l10n), _headlights(l10n)],
+      'twoOll' => [_sune(l10n)],
+      'twoPbl' => [_perms(l10n), _headlights(l10n)],
+      'bigSolve' ||
+      'bigParity' ||
+      'fiveParity' ||
+      'sixParity' => [_parity(l10n)],
       _ => const [],
     };
+
+GlossaryEntry _sune(AppLocalizations l10n) =>
+    (icon: Icons.rotate_right_rounded, text: l10n.glossarySune);
+
+GlossaryEntry _perms(AppLocalizations l10n) =>
+    (icon: Icons.swap_horiz_rounded, text: l10n.glossaryPerms);
+
+GlossaryEntry _headlights(AppLocalizations l10n) =>
+    (icon: Icons.highlight_rounded, text: l10n.glossaryHeadlights);
+
+GlossaryEntry _parity(AppLocalizations l10n) =>
+    (icon: Icons.build_circle_rounded, text: l10n.glossaryParity);
+
+GlossaryEntry _ollPll(AppLocalizations l10n) =>
+    (icon: Icons.layers_rounded, text: l10n.glossaryOllPll);
+
+GlossaryEntry _f2l(AppLocalizations l10n) =>
+    (icon: Icons.view_agenda_rounded, text: l10n.glossaryF2l);
 
 /// The plain-language glossary of lesson [lessonId] as small icon rows;
 /// nothing when the lesson uses no jargon.

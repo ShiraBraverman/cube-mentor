@@ -67,7 +67,6 @@ class LightingTip extends StatelessWidget {
                   key: const ValueKey('scan-torch'),
                   tooltip: l10n.scanTorch,
                   onPressed: onTorch,
-                  visualDensity: VisualDensity.compact,
                   style: IconButton.styleFrom(
                     backgroundColor: AppColors.accentWarm.withValues(
                       alpha: 0.3,

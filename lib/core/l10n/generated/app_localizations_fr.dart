@@ -218,7 +218,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tournez le cube entier comme l\'indique la flèche : touchez Suivant.';
 
   @override
-  String get guideWrongMove => 'Suivez la flèche en surbrillance';
+  String get guideWrongMove =>
+      'Pas ce mouvement, rien n\'est cassé ! Suivez la flèche en surbrillance.';
 
   @override
   String get guideExit => 'Quitter le guide';
@@ -3015,6 +3016,30 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Pétale = une de ces arêtes blanches, son autocollant blanc vers le haut.';
+
+  @override
+  String get glossarySune =>
+      'Sune = le nom d\'un algorithme court de 7 mouvements qui tourne les coins du haut jusqu\'à ce que le dessus soit tout jaune.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = des algorithmes qui échangent la place de pièces du haut ; la lettre rappelle la forme de l\'échange.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Phares = deux autocollants de même couleur côte à côte sur un côté de la couche du haut, comme les deux phares d\'une voiture.';
+
+  @override
+  String get glossaryParity =>
+      'Parité = un cas qui n\'existe jamais sur un 3×3, comme une seule arête retournée. Ce n\'est pas votre faute : un algorithme spécial la corrige.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = rendre toute la face du haut jaune. PLL = puis placer les pièces du haut au bon endroit.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = les deux premières couches : chaque coin blanc entre en même temps que son arête du milieu.';
 
   @override
   String lessonMoveOf(int current, int total) {

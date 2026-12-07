@@ -214,7 +214,8 @@ class AppLocalizationsMy extends AppLocalizations {
       'မြှားပြသည့်အတိုင်း ကုဗတစ်ခုလုံးကို လှည့်ပါ- ရှေ့သို့ ကို နှိပ်ပါ။';
 
   @override
-  String get guideWrongMove => 'အရောင်တောက်ထားသော မြှားအတိုင်း လုပ်ပါ';
+  String get guideWrongMove =>
+      'ထိုလှည့်ကွက် မဟုတ်ပါ၊ ဘာမှ မပျက်ပါ! အရောင်တောက်ထားသော မြှားအတိုင်း လုပ်ပါ။';
 
   @override
   String get guideExit => 'လမ်းညွှန်မှ ထွက်ရန်';
@@ -2993,6 +2994,30 @@ class AppLocalizationsMy extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'ပွင့်ဖတ် = ထိုအဖြူအနားများထဲမှ တစ်ခု၊ အဖြူစတစ်ကာ အပေါ်မူသည်။';
+
+  @override
+  String get glossarySune =>
+      'Sune = အပေါ်ထောင့်များကို လှည့်ပြီး အပေါ်မျက်နှာ အဝါရောင်ဖြစ်သည်အထိ လုပ်သော အဆင့် 7 ဆင့်ပါ algorithm တိုတစ်ခု၏ အမည်။';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm၊ Y-perm၊ U-perm = အပေါ်အပိုင်းများ၏ နေရာချင်း လဲပေးသော algorithm များ။ စာလုံးက လဲပုံကို ညွှန်ပြသည်။';
+
+  @override
+  String get glossaryHeadlights =>
+      'headlights = အပေါ်အလွှာ၏ ဘေးတစ်ဖက်တွင် ဘေးချင်းကပ်နေသော အရောင်တူ စတစ်ကာ နှစ်ခု၊ ကား၏ မီးနှစ်လုံးကဲ့သို့။';
+
+  @override
+  String get glossaryParity =>
+      'Parity = 3×3 တွင် ဘယ်တော့မှ မဖြစ်သော အခြေအနေ၊ ဥပမာ အနားတစ်ခုတည်း ပြောင်းပြန်ဖြစ်နေခြင်း။ သင့်အမှား မဟုတ်ပါ- algorithm အထူးတစ်ခုက ပြင်ပေးသည်။';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = အပေါ်မျက်နှာတစ်ခုလုံး အဝါရောင်ဖြစ်အောင်လုပ်။ PLL = ထို့နောက် အပေါ်အပိုင်းများကို သူတို့နေရာသို့ ရွှေ့။';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = ပထမ အလွှာနှစ်ခု- ထောင့်အဖြူတိုင်းကို ၎င်း၏ အလယ်အနားနှင့်အတူ ထည့်သည်။';
 
   @override
   String lessonMoveOf(int current, int total) {

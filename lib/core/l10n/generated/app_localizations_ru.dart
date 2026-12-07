@@ -219,7 +219,8 @@ class AppLocalizationsRu extends AppLocalizations {
       'Поверните весь кубик, как показывает стрелка, и нажмите «Далее».';
 
   @override
-  String get guideWrongMove => 'Следуйте за подсвеченной стрелкой';
+  String get guideWrongMove =>
+      'Не этот поворот, ничего страшного! Следуйте за подсвеченной стрелкой.';
 
   @override
   String get guideExit => 'Выйти из подсказок';
@@ -3018,6 +3019,30 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Лепесток = одно из этих белых рёбер, белой наклейкой вверх.';
+
+  @override
+  String get glossarySune =>
+      'Рыбка (Sune) = короткий алгоритм из 7 ходов, который поворачивает верхние углы, пока весь верх не станет жёлтым.';
+
+  @override
+  String get glossaryPerms =>
+      'T-перм, Y-перм, U-перм = алгоритмы, которые меняют местами верхние детали; буква подсказывает форму обмена.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Фары = две наклейки одного цвета рядом на одной стороне верхнего слоя, как две фары машины.';
+
+  @override
+  String get glossaryParity =>
+      'Паритет = случай, которого не бывает на 3×3, например одно перевёрнутое ребро. Это не ваша ошибка: его исправляет один особый алгоритм.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = сделать всю верхнюю грань жёлтой. PLL = затем расставить верхние детали по местам.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = первые два слоя: каждый белый угол встаёт на место вместе со своим средним ребром.';
 
   @override
   String lessonMoveOf(int current, int total) {

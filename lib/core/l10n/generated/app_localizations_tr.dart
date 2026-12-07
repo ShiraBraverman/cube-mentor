@@ -213,7 +213,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Tüm küpü okun gösterdiği gibi çevir: İleri\'ye dokun.';
 
   @override
-  String get guideWrongMove => 'Vurgulanan oku takip et';
+  String get guideWrongMove =>
+      'O hamle değil, sorun yok! Vurgulanan oku takip et.';
 
   @override
   String get guideExit => 'Rehberden çık';
@@ -2974,6 +2975,30 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Yaprak = o beyaz kenarlardan biri, beyaz etiketi yukarı bakar.';
+
+  @override
+  String get glossarySune =>
+      'Sune = üst köşeleri, üst yüz tamamen sarı olana kadar döndüren 7 hamlelik kısa bir algoritmanın adı.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = üstteki parçaların yerlerini değiştiren algoritmalar; harf, değişimin şeklini ima eder.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Farlar = üst katmanın bir yanında yan yana duran iki aynı renk etiket, bir arabanın iki farı gibi.';
+
+  @override
+  String get glossaryParity =>
+      'Parity = 3×3\'te asla olmayan bir durum, örneğin tek bir ters kenar. Bu senin hatan değil: özel bir algoritma onu düzeltir.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = üst yüzün tamamını sarı yap. PLL = sonra üstteki parçaları yerlerine taşı.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = ilk iki katman: her beyaz köşe, ortadaki kenarıyla birlikte yerine girer.';
 
   @override
   String lessonMoveOf(int current, int total) {

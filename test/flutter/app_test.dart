@@ -637,7 +637,7 @@ void main() {
       expect(session.playbackIndex, 1);
       expect(session.isGuiding, isTrue);
       expect(haptic('lightImpact'), isTrue);
-      expect(find.text('Follow the highlighted arrow'), findsOneWidget);
+      expect(find.text('Not that turn, no harm done! Follow the highlighted arrow.'), findsOneWidget);
 
       // Next animates the remaining move and the solve completes.
       await tester.tap(find.byKey(const ValueKey('playback-next')));

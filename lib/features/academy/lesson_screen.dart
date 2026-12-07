@@ -613,36 +613,44 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           // petal is on top in the first white-cross example. The callout
           // closes with its x; a small button brings it back.
           if (page.step?.id == 'crossTop' && !_wordClosed)
-            PositionedDirectional(
+            // Bottom-anchored, never taller than the cube's box: with a
+            // large system font the words scroll and the x stays in reach.
+            Positioned.fill(
+              top: AppSpace.xxs,
               bottom: AppSpace.xxs,
-              start: 0,
-              end: 0,
-              child: Container(
-                key: const ValueKey('lesson-new-word'),
-                padding: const EdgeInsetsDirectional.fromSTEB(8, 2, 0, 4),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(AppRadius.sm),
-                  color: AppColors.surface.withValues(alpha: 0.85),
-                  border: Border.all(
-                    color: AppColors.gold.withValues(alpha: 0.6),
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Container(
+                  key: const ValueKey('lesson-new-word'),
+                  padding: const EdgeInsetsDirectional.fromSTEB(8, 2, 0, 4),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                    color: AppColors.surface.withValues(alpha: 0.85),
+                    border: Border.all(
+                      color: AppColors.gold.withValues(alpha: 0.6),
+                    ),
                   ),
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: GlossaryNote(lessonId: _lesson.id, compact: true),
-                    ),
-                    IconButton(
-                      key: const ValueKey('lesson-new-word-close'),
-                      tooltip: MaterialLocalizations.of(context)
-                          .closeButtonTooltip,
-                      visualDensity: VisualDensity.compact,
-                      iconSize: 18,
-                      onPressed: () => setState(() => _wordClosed = true),
-                      icon: const Icon(Icons.close_rounded),
-                    ),
-                  ],
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          child: GlossaryNote(
+                            lessonId: _lesson.id,
+                            compact: true,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        key: const ValueKey('lesson-new-word-close'),
+                        tooltip: MaterialLocalizations.of(context)
+                            .closeButtonTooltip,
+                        iconSize: 18,
+                        onPressed: () => setState(() => _wordClosed = true),
+                        icon: const Icon(Icons.close_rounded),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             )
@@ -824,7 +832,7 @@ class LessonStageBar extends StatelessWidget {
                       onTap: () => onSelect(stage),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
-                        constraints: const BoxConstraints(minHeight: 44),
+                        constraints: const BoxConstraints(minHeight: 48),
                         padding: const EdgeInsetsDirectional.fromSTEB(
                           4,
                           6,
@@ -892,8 +900,12 @@ class LessonStageBar extends StatelessWidget {
   }
 }
 
-/// Height of the example / practice-round dots under the case title.
-const double _kPageDotsHeight = 30;
+/// Height of the example / practice-round dots under the case title: a
+/// full 48 dp touch target around each small dot.
+const double _kPageDotsHeight = 48;
+
+/// Width of each dot's touch target, when the row has room for it.
+const double _kPageDotWidth = 48;
 
 /// One dot per example (or practice round) of the stage on screen: the
 /// current one is a lit pill, the ones already seen are tinted, and any
@@ -917,7 +929,15 @@ class _PageDots extends StatelessWidget {
   final ValueChanged<int>? onSelect;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => _row(
+      constraints.hasBoundedWidth
+          ? (constraints.maxWidth / count).clamp(24.0, _kPageDotWidth)
+          : _kPageDotWidth,
+    ),
+  );
+
+  Widget _row(double dotWidth) {
     return Row(
       key: const ValueKey('lesson-dots'),
       mainAxisAlignment: MainAxisAlignment.center,
@@ -933,7 +953,7 @@ class _PageDots extends StatelessWidget {
               customBorder: const StadiumBorder(),
               onTap: onSelect == null || i == index ? null : () => onSelect!(i),
               child: SizedBox(
-                width: 34,
+                width: dotWidth,
                 height: _kPageDotsHeight,
                 child: Center(
                   child: AnimatedContainer(

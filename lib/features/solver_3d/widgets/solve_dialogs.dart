@@ -490,84 +490,94 @@ class HoldCubeDialog extends StatelessWidget {
           AppSpace.gutter,
           AppSpace.md,
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                flipYellow ? l10n.holdFlipYellowTitle : l10n.holdTitle,
-                key: const ValueKey('hold-cube-title'),
-                textAlign: TextAlign.center,
-                style: textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              const SizedBox(height: AppSpace.md),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (flipYellow)
-                    FlipBackCue(
-                      key: const ValueKey('hold-cube-flip-yellow'),
-                      from: flipYellowFrom,
-                      to: StickerColor.yellow,
-                    )
-                  else if (flipBack)
-                    FlipBackCue(from: bottom, to: front),
-                  if ((flipBack || flipYellow) && named)
-                    const SizedBox(width: AppSpace.lg),
-                  if (named)
-                    SizedBox(
-                      width: 48,
-                      height: 56,
-                      child: FittedBox(
-                        child: HoldSwatch(top: top, front: front),
+        // The text scrolls on a short screen or with a large font; the
+        // Ready button stays pinned in view below it.
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      flipYellow ? l10n.holdFlipYellowTitle : l10n.holdTitle,
+                      key: const ValueKey('hold-cube-title'),
+                      textAlign: TextAlign.center,
+                      style: textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.w800,
                       ),
                     ),
-                ],
-              ),
-              const SizedBox(height: AppSpace.md),
-              if (flipYellow) ...[
-                Text(
-                  l10n.holdFlipYellowBody,
-                  key: const ValueKey('hold-cube-flip-yellow-body'),
-                  textAlign: TextAlign.center,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+                    const SizedBox(height: AppSpace.md),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        if (flipYellow)
+                          FlipBackCue(
+                            key: const ValueKey('hold-cube-flip-yellow'),
+                            from: flipYellowFrom,
+                            to: StickerColor.yellow,
+                          )
+                        else if (flipBack)
+                          FlipBackCue(from: bottom, to: front),
+                        if ((flipBack || flipYellow) && named)
+                          const SizedBox(width: AppSpace.lg),
+                        if (named)
+                          SizedBox(
+                            width: 48,
+                            height: 56,
+                            child: FittedBox(
+                              child: HoldSwatch(top: top, front: front),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpace.md),
+                    if (flipYellow) ...[
+                      Text(
+                        l10n.holdFlipYellowBody,
+                        key: const ValueKey('hold-cube-flip-yellow-body'),
+                        textAlign: TextAlign.center,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpace.xs),
+                    ] else if (flipBack) ...[
+                      Text(
+                        l10n.holdFlipBack,
+                        key: const ValueKey('hold-cube-flip'),
+                        textAlign: TextAlign.center,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                      const SizedBox(height: AppSpace.xs),
+                    ],
+                    Text(
+                      named
+                          ? holdPrompt(l10n, top, front, scheme: scheme)
+                          : l10n.holdPromptScanned,
+                      key: const ValueKey('hold-cube-prompt'),
+                      textAlign: TextAlign.center,
+                      style: textTheme.bodyLarge?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: AppSpace.xs),
-              ] else if (flipBack) ...[
-                Text(
-                  l10n.holdFlipBack,
-                  key: const ValueKey('hold-cube-flip'),
-                  textAlign: TextAlign.center,
-                  style: textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: AppSpace.xs),
-              ],
-              Text(
-                named
-                    ? holdPrompt(l10n, top, front, scheme: scheme)
-                    : l10n.holdPromptScanned,
-                key: const ValueKey('hold-cube-prompt'),
-                textAlign: TextAlign.center,
-                style: textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
               ),
-              const SizedBox(height: AppSpace.lg),
-              FilledButton.icon(
-                key: const ValueKey('hold-cube-ready'),
-                onPressed: () => Navigator.of(context).pop(),
-                icon: const Icon(Icons.check_rounded),
-                label: Text(l10n.holdReady, textAlign: TextAlign.center),
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(height: AppSpace.lg),
+            FilledButton.icon(
+              key: const ValueKey('hold-cube-ready'),
+              onPressed: () => Navigator.of(context).pop(),
+              icon: const Icon(Icons.check_rounded),
+              label: Text(l10n.holdReady, textAlign: TextAlign.center),
+            ),
+          ],
         ),
       ),
     );

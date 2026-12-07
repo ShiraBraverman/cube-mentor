@@ -53,7 +53,7 @@ class SettingsButton extends StatelessWidget {
         child: GlassCard(
           key: const ValueKey('settings-button'),
           borderRadius: AppRadius.sm,
-          padding: const EdgeInsetsDirectional.all(12),
+          padding: const EdgeInsetsDirectional.all(13),
           onTap: () => showSettingsSheet(context),
           child: const Icon(Icons.settings_rounded, size: 20),
         ),

@@ -216,7 +216,8 @@ class AppLocalizationsPt extends AppLocalizations {
       'Rode o cubo inteiro como a seta indica: toque em Seguinte.';
 
   @override
-  String get guideWrongMove => 'Siga a seta destacada';
+  String get guideWrongMove =>
+      'Não é esse movimento, não faz mal! Siga a seta destacada.';
 
   @override
   String get guideExit => 'Sair do guia';
@@ -3007,6 +3008,30 @@ class AppLocalizationsPt extends AppLocalizations {
       'Pétala = uma dessas arestas brancas, com o autocolante branco virado para cima.';
 
   @override
+  String get glossarySune =>
+      'Sune = o nome de um algoritmo curto de 7 movimentos que roda os cantos de cima até a face de cima ficar toda amarela.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = algoritmos que trocam o lugar de peças de cima; a letra lembra a forma da troca.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Faróis = dois autocolantes da mesma cor lado a lado num lado da camada de cima, como os dois faróis de um carro.';
+
+  @override
+  String get glossaryParity =>
+      'Paridade = um caso que um 3×3 nunca tem, como uma única aresta virada. Não é erro seu: um algoritmo especial resolve-o.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = deixar a face de cima toda amarela. PLL = depois levar as peças de cima para o seu lugar.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = as duas primeiras camadas: cada canto branco entra junto com a sua aresta do meio.';
+
+  @override
   String lessonMoveOf(int current, int total) {
     return 'Movimento $current de $total';
   }
@@ -4417,7 +4442,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'Gire o cubo inteiro como a seta mostra: toque em Próximo.';
 
   @override
-  String get guideWrongMove => 'Siga a seta destacada';
+  String get guideWrongMove =>
+      'Não é esse movimento, sem problema! Siga a seta destacada.';
 
   @override
   String get guideExit => 'Sair do guia';
@@ -7201,6 +7227,30 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get glossaryPetal =>
       'Pétala = um desses meios brancos, com o adesivo branco virado para cima.';
+
+  @override
+  String get glossarySune =>
+      'Sune = o nome de um algoritmo curto de 7 movimentos que gira os cantos de cima até a face de cima ficar toda amarela.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = algoritmos que trocam o lugar de peças de cima; a letra lembra o formato da troca.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Faróis = dois adesivos da mesma cor lado a lado em um lado da camada de cima, como os dois faróis de um carro.';
+
+  @override
+  String get glossaryParity =>
+      'Paridade = um caso que um 3×3 nunca tem, como um único meio virado. Não é erro seu: um algoritmo especial resolve.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = deixar a face de cima toda amarela. PLL = depois levar as peças de cima para o lugar delas.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = as duas primeiras camadas: cada canto branco entra junto com o seu meio.';
 
   @override
   String lessonMoveOf(int current, int total) {

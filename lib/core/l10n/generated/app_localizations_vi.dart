@@ -213,7 +213,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get guideRotateHint => 'Xoay cả khối như mũi tên chỉ: chạm Tiếp.';
 
   @override
-  String get guideWrongMove => 'Làm theo mũi tên được tô sáng';
+  String get guideWrongMove =>
+      'Không phải lượt xoay đó, không sao cả! Làm theo mũi tên được tô sáng.';
 
   @override
   String get guideExit => 'Thoát hướng dẫn';
@@ -2966,6 +2967,30 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Cánh hoa = một trong các cạnh trắng đó, nhãn trắng hướng lên.';
+
+  @override
+  String get glossarySune =>
+      'Sune = tên một thuật toán ngắn 7 bước, xoay các góc trên cho đến khi mặt trên vàng hết.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = các thuật toán đổi chỗ các mảnh ở tầng trên; chữ cái gợi ý hình dạng của lần đổi chỗ.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Headlights (đèn pha) = hai nhãn cùng màu nằm cạnh nhau ở một bên của tầng trên, như hai đèn pha ô tô.';
+
+  @override
+  String get glossaryParity =>
+      'Parity = trường hợp không bao giờ có trên 3×3, ví dụ chỉ một cạnh bị lật. Đó không phải lỗi của bạn: một thuật toán đặc biệt sẽ sửa nó.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = làm cả mặt trên thành màu vàng. PLL = sau đó đưa các mảnh tầng trên về đúng chỗ.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = hai tầng đầu: mỗi góc trắng vào chỗ cùng với cạnh giữa của nó.';
 
   @override
   String lessonMoveOf(int current, int total) {

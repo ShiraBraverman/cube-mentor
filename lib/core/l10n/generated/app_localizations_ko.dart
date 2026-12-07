@@ -204,7 +204,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guideRotateHint => '화살표대로 큐브 전체를 돌린 뒤 다음을 탭하세요.';
 
   @override
-  String get guideWrongMove => '강조된 화살표를 따라 하세요';
+  String get guideWrongMove => '그 회전이 아니에요. 괜찮아요, 망가진 건 없어요! 강조된 화살표를 따라 하세요.';
 
   @override
   String get guideExit => '가이드 종료';
@@ -2821,6 +2821,29 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get glossaryPetal => '꽃잎 = 그 흰색 엣지 중 하나, 흰색 스티커가 위를 봐요.';
+
+  @override
+  String get glossarySune =>
+      'Sune = 윗면 코너를 돌려서 윗면을 모두 노란색으로 만드는 7수짜리 짧은 공식의 이름이에요.';
+
+  @override
+  String get glossaryPerms =>
+      'T-퍼뮤테이션, Y-퍼뮤테이션, U-퍼뮤테이션 = 윗면 조각들의 자리를 바꾸는 공식이에요. 글자는 바꾸는 모양을 알려줘요.';
+
+  @override
+  String get glossaryHeadlights =>
+      '헤드라이트 = 윗층 한쪽 옆면에 나란히 있는 같은 색 스티커 두 개예요. 자동차의 두 전조등 같아요.';
+
+  @override
+  String get glossaryParity =>
+      '패리티 = 3×3에는 절대 없는 경우예요. 예를 들어 엣지 하나만 뒤집힌 경우죠. 실수가 아니에요: 특별한 공식 하나로 고쳐요.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = 윗면을 모두 노란색으로 만들어요. PLL = 그다음 윗면 조각들을 제자리로 옮겨요.';
+
+  @override
+  String get glossaryF2l => 'F2L = 처음 두 층: 흰색 코너마다 가운데 엣지와 함께 넣어요.';
 
   @override
   String lessonMoveOf(int current, int total) {

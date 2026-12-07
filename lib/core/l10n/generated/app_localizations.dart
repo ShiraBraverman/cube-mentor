@@ -487,7 +487,7 @@ abstract class AppLocalizations {
   /// No description provided for @guideWrongMove.
   ///
   /// In en, this message translates to:
-  /// **'Follow the highlighted arrow'**
+  /// **'Not that turn, no harm done! Follow the highlighted arrow.'**
   String get guideWrongMove;
 
   /// No description provided for @guideExit.
@@ -5007,6 +5007,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Petal = one of those white edges, its white sticker facing up.'**
   String get glossaryPetal;
+
+  /// Plain-language explanation of the algorithm name "Sune" (7 moves: R U R' U R U2 R'), shown on the lesson goal card. Keep the name the lessons use for Sune.
+  ///
+  /// In en, this message translates to:
+  /// **'Sune = the name of a short 7-move algorithm that twists the top corners until the top is all yellow.'**
+  String get glossarySune;
+
+  /// Plain-language explanation of the algorithm names T-perm, Y-perm and U-perm, shown on the lesson goal card. Keep the names the lessons use.
+  ///
+  /// In en, this message translates to:
+  /// **'T-perm, Y-perm, U-perm = algorithms that swap the places of top pieces; the letter hints at the shape of the swap.'**
+  String get glossaryPerms;
+
+  /// Plain-language explanation of "headlights" (two matching top-layer stickers on one side). Use the same word as the lesson texts.
+  ///
+  /// In en, this message translates to:
+  /// **'Headlights = two same-color stickers side by side on one side of the top layer, like a car\'s two lamps.'**
+  String get glossaryHeadlights;
+
+  /// Plain-language explanation of "parity" on big cubes, reassuring the learner it is not a mistake. Use the same word as the lesson texts.
+  ///
+  /// In en, this message translates to:
+  /// **'Parity = a case a 3×3 never has, like one flipped edge. It\'s not your mistake: one special algorithm fixes it.'**
+  String get glossaryParity;
+
+  /// Plain-language explanation of the CFOP step names OLL and PLL.
+  ///
+  /// In en, this message translates to:
+  /// **'OLL = make the top face all yellow. PLL = then move the top pieces to their places.'**
+  String get glossaryOllPll;
+
+  /// Plain-language explanation of the CFOP step name F2L (First Two Layers).
+  ///
+  /// In en, this message translates to:
+  /// **'F2L = First Two Layers: each white corner goes in together with its middle edge.'**
+  String get glossaryF2l;
 
   /// Progress through a multi-move algorithm in a lesson (e.g. a 4x4 parity fix): the move on screen and the number of moves.
   ///

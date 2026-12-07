@@ -16,6 +16,9 @@ import 'features/secrets/secret_reveal_sheet.dart';
 /// any ad, whichever screen is on top.
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 
+/// Largest system font scale the app follows (Android's "Largest" font).
+const double kMaxTextScale = 1.3;
+
 /// Root widget. Locale changes rebuild [MaterialApp], which flips text
 /// direction automatically (Hebrew and Arabic -> RTL).
 class CubeMentorApp extends ConsumerWidget {
@@ -42,9 +45,18 @@ class CubeMentorApp extends ConsumerWidget {
       localizationsDelegates: kAppLocalizationsDelegates,
       // Every route, sheet and dialog paints stickers in the user's scheme;
       // a new cube secret revealed by an ad pops up over any screen.
-      builder: (context, child) => StickerPalette(
-        scheme: colorScheme,
-        child: SecretRevealHost(navigatorKey: rootNavigatorKey, child: child!),
+      // The system font size is honored up to [kMaxTextScale], the size
+      // every screen is verified at in all languages; larger settings stop
+      // there instead of breaking the cube and lesson layouts.
+      builder: (context, child) => MediaQuery.withClampedTextScaling(
+        maxScaleFactor: kMaxTextScale,
+        child: StickerPalette(
+          scheme: colorScheme,
+          child: SecretRevealHost(
+            navigatorKey: rootNavigatorKey,
+            child: child!,
+          ),
+        ),
       ),
       home: onboarded ? const RootShell() : const OnboardingScreen(),
     );

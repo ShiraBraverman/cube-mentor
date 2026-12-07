@@ -217,7 +217,8 @@ class AppLocalizationsId extends AppLocalizations {
       'Putar seluruh kubus seperti yang ditunjukkan panah: ketuk Berikutnya.';
 
   @override
-  String get guideWrongMove => 'Ikuti panah yang disorot';
+  String get guideWrongMove =>
+      'Bukan putaran itu, tidak apa-apa! Ikuti panah yang disorot.';
 
   @override
   String get guideExit => 'Keluar dari panduan';
@@ -2976,6 +2977,30 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get glossaryPetal =>
       'Kelopak = salah satu rusuk putih itu, stiker putihnya menghadap atas.';
+
+  @override
+  String get glossarySune =>
+      'Sune = nama algoritma pendek 7 gerakan yang memutar sudut atas sampai sisi atas kuning semua.';
+
+  @override
+  String get glossaryPerms =>
+      'T-perm, Y-perm, U-perm = algoritma yang menukar tempat kepingan atas; hurufnya memberi petunjuk bentuk pertukarannya.';
+
+  @override
+  String get glossaryHeadlights =>
+      'Lampu depan = dua stiker sewarna berdampingan di satu sisi lapisan atas, seperti dua lampu mobil.';
+
+  @override
+  String get glossaryParity =>
+      'Parity = kasus yang tidak pernah ada di 3×3, misalnya satu rusuk terbalik. Itu bukan kesalahanmu: satu algoritma khusus memperbaikinya.';
+
+  @override
+  String get glossaryOllPll =>
+      'OLL = buat sisi atas kuning semua. PLL = lalu pindahkan kepingan atas ke tempatnya.';
+
+  @override
+  String get glossaryF2l =>
+      'F2L = dua lapisan pertama: setiap sudut putih masuk bersama rusuk tengahnya.';
 
   @override
   String lessonMoveOf(int current, int total) {

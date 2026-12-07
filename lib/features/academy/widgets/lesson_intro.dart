@@ -17,6 +17,7 @@ import '../model/lesson.dart';
 import '../model/lesson_algorithms.dart';
 import '../model/move_chunks.dart';
 import 'algorithm_practice.dart';
+import 'glossary_note.dart';
 import 'lesson_coach.dart';
 import '../model/lesson_catalog.dart';
 import '../model/lesson_goal.dart';
@@ -388,6 +389,10 @@ class _LessonIntroCardState extends State<LessonIntroCard> {
                         key: const ValueKey('intro-goal'),
                         style: textTheme.bodyLarge,
                       ),
+                      // Cubing names the lesson uses (Sune, T-perm,
+                      // parity...), each explained in plain words up front.
+                      if (id != 'cross')
+                        GlossaryNote(lessonId: id, compact: true),
                       AnimatedSize(
                         duration: const Duration(milliseconds: 200),
                         curve: Curves.easeOutCubic,
@@ -710,7 +715,7 @@ class AlgorithmCard extends StatelessWidget {
             child: FilledButton.tonalIcon(
               key: ValueKey('algorithm-practice-${algorithm.kind.name}'),
               style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(44),
+                minimumSize: const Size.fromHeight(48),
                 backgroundColor: AppColors.accentSecondary.withValues(
                   alpha: 0.18,
                 ),

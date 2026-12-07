@@ -460,7 +460,6 @@ class ScanCaptureFooter extends StatelessWidget {
                       onPressed: onManual,
                       style: TextButton.styleFrom(
                         foregroundColor: Colors.white,
-                        visualDensity: VisualDensity.compact,
                       ),
                       icon: const Icon(Icons.edit_rounded, size: 16),
                       label: Text(
@@ -836,7 +835,6 @@ class _ReviewBody extends ConsumerWidget {
                           onPressed: () => reportScan(context, ref, session),
                           style: TextButton.styleFrom(
                             foregroundColor: AppColors.textSecondary,
-                            visualDensity: VisualDensity.compact,
                           ),
                           icon: const Icon(Icons.bug_report_outlined, size: 16),
                           label: Text(
@@ -1475,7 +1473,6 @@ class _StatusCard extends StatelessWidget {
     final manual = onManual;
     final quiet = TextButton.styleFrom(
       foregroundColor: AppColors.textSecondary,
-      visualDensity: VisualDensity.compact,
       textStyle: textTheme.labelSmall,
     );
     return GlassCard(
