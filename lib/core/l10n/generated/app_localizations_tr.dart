@@ -4065,4 +4065,96 @@ class AppLocalizationsTr extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Alıştırma $index tamam — müthişsin!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Ön sağ köşeyi çıkarıp geri koyar: çoğu algoritmanın üzerine kurulduğu dört hamlelik kalıp.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Ön sağ yuvanın üstündeki köşeyi alt katmana indirir; yerine doğru oturana kadar tekrarla.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Ön sol yuvanın üstündeki köşeyi alt katmana indirir; yerine doğru oturana kadar tekrarla.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Üstteki ön sağ köşeyi yerinde döndürür; sarısı yukarı bakana kadar tekrarla.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Üst ön kenarı orta katmanın sağ yuvasına yerleştirir.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Üst ön kenarı orta katmanın sol yuvasına yerleştirir.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Üst kenarları çevirerek sarı noktayı, L şeklini ya da çizgiyi sarı artıya dönüştürür.';
+
+  @override
+  String get algoPurposeSune =>
+      'Üç üst köşeyi birden döndürerek alttaki katmanları bozmadan sarı yüzü tamamlar.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Öndeki ve soldaki üst kenarların yerini değiştirir; sarı artının geri kalanı yerinde kalır.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Üç üst köşeyi daire şeklinde gezdirir, ön sağ köşe yerinde kalır.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Yan yana iki üst köşenin (ve iki üst kenarın) yerini alttaki katmanları bozmadan değiştirir.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Yan yana iki üst köşenin yerini alt katmanı bozmadan değiştirir.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Çaprazdaki iki üst köşenin (ve iki üst kenarın) yerini alttaki katmanları bozmadan değiştirir.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Çaprazdaki iki üst köşenin yerini alt katmanı bozmadan değiştirir.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Üç üst kenarı daire şeklinde gezdirir, dört köşe de yerinde kalır.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Üstten bir merkez şeridini ön merkeze kaydırır, sonra dilimi yerine geri getirir.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Eksik parçayı yerleştirmek için üç merkez parçasını döndürür, bitmiş merkezleri bozmaz.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'İki eş kenar parçasını tek bir kenarda birleştirip kenara kaldırır, merkezler bozulmaz.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Son iki kenarı aynı anda eşler, merkezler çözülmüş kalır.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Ön sağ kenarı yerinde çevirir, böylece parçaları eşleşebilir.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Tek bir üst kenarı çevirir; bu durum 3×3\'te asla olmaz (OLL paritesi).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Eşleşmeyen son 5×5 kenarını, iki dış parçasının yerini değiştirerek düzeltir.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Öndeki ve arkadaki üst kenarların yerini değiştirir; bu 3×3\'te imkânsızdır (PLL paritesi).';
 }

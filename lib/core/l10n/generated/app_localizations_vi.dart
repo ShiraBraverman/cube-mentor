@@ -4055,4 +4055,96 @@ class AppLocalizationsVi extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Xong bài luyện tập $index — tuyệt vời!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Nhấc góc trước-phải ra rồi đặt lại: mẫu bốn bước mà hầu hết các công thức đều dựa vào.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Đưa góc nằm trên ô trước-phải xuống tầng dưới; lặp lại cho đến khi nó vào đúng chỗ.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Đưa góc nằm trên ô trước-trái xuống tầng dưới; lặp lại cho đến khi nó vào đúng chỗ.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Xoay tại chỗ góc trên trước-phải; lặp lại cho đến khi mặt vàng của nó hướng lên.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Đưa cạnh trên-trước vào ô bên phải của tầng giữa.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Đưa cạnh trên-trước vào ô bên trái của tầng giữa.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Lật các cạnh trên để biến chấm, hình L hoặc đường thẳng vàng thành dấu cộng vàng.';
+
+  @override
+  String get algoPurposeSune =>
+      'Xoay ba góc trên cùng lúc để hoàn thành mặt vàng mà không phá các tầng bên dưới.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Đổi chỗ cạnh trên phía trước và phía trái, phần còn lại của dấu cộng vàng giữ nguyên.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Đưa ba góc trên đi vòng tròn, còn góc trước-phải đứng yên.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Đổi chỗ hai góc trên cạnh nhau (và hai cạnh trên) mà không làm xáo trộn các tầng bên dưới.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Đổi chỗ hai góc trên cạnh nhau mà không làm xáo trộn tầng dưới.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Đổi chỗ hai góc trên đối nhau theo đường chéo (và hai cạnh trên) mà không làm xáo trộn các tầng bên dưới.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Đổi chỗ hai góc trên đối nhau theo đường chéo mà không làm xáo trộn tầng dưới.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Đưa ba cạnh trên đi vòng tròn, còn cả bốn góc giữ nguyên chỗ.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Trượt một dải viên tâm từ trên xuống tâm mặt trước, rồi đưa lớp cắt về chỗ cũ.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Xoay vòng ba viên tâm để đưa mảnh còn thiếu vào mà không phá các tâm đã xong.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Ghép hai viên cạnh giống nhau thành một cạnh rồi cất đi, các tâm vẫn nguyên vẹn.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Ghép đôi hai cạnh cuối cùng cùng lúc, các tâm vẫn được giữ nguyên.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Lật tại chỗ cạnh trước-phải để các mảnh của nó có thể ghép đôi.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Lật đúng một cạnh trên, trường hợp không bao giờ có trên 3×3 (parity OLL).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Sửa cạnh cuối cùng của 5×5 không ghép được bằng cách đổi chỗ hai mảnh ngoài của nó.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Đổi chỗ cạnh trên phía trước và phía sau, điều không thể làm trên 3×3 (parity PLL).';
 }

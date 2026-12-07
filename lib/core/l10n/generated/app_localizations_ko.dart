@@ -3888,4 +3888,87 @@ class AppLocalizationsKo extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return '연습 $index 완료 — 최고예요!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      '앞-오른쪽 코너를 꺼냈다가 다시 넣습니다. 대부분의 공식이 바탕으로 삼는 네 동작 패턴입니다.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      '앞-오른쪽 자리 위의 코너를 아래층으로 내립니다. 제자리에 맞을 때까지 반복하세요.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      '앞-왼쪽 자리 위의 코너를 아래층으로 내립니다. 제자리에 맞을 때까지 반복하세요.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      '윗면 앞-오른쪽 코너를 제자리에서 비틉니다. 노란색이 위를 볼 때까지 반복하세요.';
+
+  @override
+  String get algoPurposeEdgeRight => '윗면 앞쪽 엣지를 가운데층 오른쪽 자리에 넣습니다.';
+
+  @override
+  String get algoPurposeEdgeLeft => '윗면 앞쪽 엣지를 가운데층 왼쪽 자리에 넣습니다.';
+
+  @override
+  String get algoPurposeYellowCross => '윗면 엣지를 뒤집어 노란 점, L자, 일자를 노란 십자로 만듭니다.';
+
+  @override
+  String get algoPurposeSune =>
+      '윗면 코너 세 개를 한 번에 비틀어 아래층을 망가뜨리지 않고 노란 면을 완성합니다.';
+
+  @override
+  String get algoPurposeEdgeSwap => '윗면 앞쪽과 왼쪽 엣지를 맞바꿉니다. 노란 십자의 나머지는 그대로입니다.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      '윗면 코너 세 개를 원을 그리며 옮깁니다. 앞-오른쪽 코너는 그대로입니다.';
+
+  @override
+  String get algoPurposeTPerm =>
+      '나란히 있는 윗면 코너 두 개(와 윗면 엣지 두 개)를 아래층을 건드리지 않고 맞바꿉니다.';
+
+  @override
+  String get algoPurposeTPermTwo => '나란히 있는 윗면 코너 두 개를 아래층을 건드리지 않고 맞바꿉니다.';
+
+  @override
+  String get algoPurposeYPerm =>
+      '대각선으로 마주 보는 윗면 코너 두 개(와 윗면 엣지 두 개)를 아래층을 건드리지 않고 맞바꿉니다.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      '대각선으로 마주 보는 윗면 코너 두 개를 아래층을 건드리지 않고 맞바꿉니다.';
+
+  @override
+  String get algoPurposeUPerm => '윗면 엣지 세 개를 원을 그리며 옮깁니다. 코너 네 개는 그대로입니다.';
+
+  @override
+  String get algoPurposeCenterBar => '위에서 센터 조각 한 줄을 앞 센터로 밀어 넣고 슬라이스를 되돌립니다.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      '센터 조각 세 개를 돌려 빠진 조각을 넣습니다. 완성된 센터는 망가지지 않습니다.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      '같은 엣지 조각 두 개를 하나의 엣지로 이어 붙여 치워 둡니다. 센터는 그대로입니다.';
+
+  @override
+  String get algoPurposeEdgeLast => '마지막 엣지 두 개를 동시에 짝 맞춥니다. 센터는 맞춰진 상태로 남습니다.';
+
+  @override
+  String get algoPurposeEdgeFlip => '앞-오른쪽 엣지를 제자리에서 뒤집어 조각들이 짝을 이룰 수 있게 합니다.';
+
+  @override
+  String get algoPurposeOllParity =>
+      '윗면 엣지 하나만 뒤집습니다. 3×3에서는 절대 생기지 않는 상태입니다(OLL 패리티).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      '짝이 맞지 않는 5×5의 마지막 엣지를 바깥쪽 조각 두 개를 맞바꿔 고칩니다.';
+
+  @override
+  String get algoPurposePllParity =>
+      '윗면 앞쪽과 뒤쪽 엣지를 맞바꿉니다. 3×3에서는 불가능한 교환입니다(PLL 패리티).';
 }

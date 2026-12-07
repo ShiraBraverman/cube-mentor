@@ -4085,4 +4085,96 @@ class AppLocalizationsMy extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'လေ့ကျင့်ခန်း $index ပြီးပါပြီ — အရမ်းတော်တယ်။';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'ရှေ့-ညာထောင့်ကို ထုတ်ပြီး ပြန်ထည့်သည်- ဖော်မြူလာအများစု အခြေခံထားသည့် လှုပ်ရှားမှု လေးခု ပုံစံ။';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'ရှေ့-ညာနေရာအပေါ်ရှိ ထောင့်ကို အောက်အလွှာသို့ ချပေးသည်။ မှန်မှန်ကန်ကန် နေရာကျသည်အထိ ထပ်လုပ်ပါ။';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'ရှေ့-ဘယ်နေရာအပေါ်ရှိ ထောင့်ကို အောက်အလွှာသို့ ချပေးသည်။ မှန်မှန်ကန်ကန် နေရာကျသည်အထိ ထပ်လုပ်ပါ။';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'အပေါ် ရှေ့-ညာထောင့်ကို နေရာတွင်ပင် လှည့်သည်။ အဝါရောင် အပေါ်သို့ မျက်နှာမူသည်အထိ ထပ်လုပ်ပါ။';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'အပေါ်-ရှေ့ အနားကို အလယ်အလွှာ၏ ညာဘက်နေရာသို့ ထည့်သည်။';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'အပေါ်-ရှေ့ အနားကို အလယ်အလွှာ၏ ဘယ်ဘက်နေရာသို့ ထည့်သည်။';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'အပေါ်အနားများကို လှန်၍ အဝါအစက်၊ L ပုံ သို့မဟုတ် မျဉ်းကို အဝါကြက်ခြေခတ် ဖြစ်စေသည်။';
+
+  @override
+  String get algoPurposeSune =>
+      'အပေါ်ထောင့် သုံးခုကို တစ်ပြိုင်နက် လှည့်ပြီး အောက်အလွှာများ မပျက်စေဘဲ အဝါမျက်နှာကို ပြီးစေသည်။';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'အပေါ်ရှိ ရှေ့အနားနှင့် ဘယ်အနားကို လဲလှယ်သည်၊ ကျန်အဝါကြက်ခြေခတ်သည် နေရာတွင် ရှိနေသည်။';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'အပေါ်ထောင့် သုံးခုကို စက်ဝိုင်းပုံ ရွှေ့ပြီး ရှေ့-ညာထောင့်ကမူ နေရာတွင် ရှိနေသည်။';
+
+  @override
+  String get algoPurposeTPerm =>
+      'ဘေးချင်းကပ် အပေါ်ထောင့် နှစ်ခု (နှင့် အပေါ်အနား နှစ်ခု) ကို အောက်အလွှာများ မထိခိုက်စေဘဲ လဲလှယ်သည်။';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'ဘေးချင်းကပ် အပေါ်ထောင့် နှစ်ခုကို အောက်အလွှာ မထိခိုက်စေဘဲ လဲလှယ်သည်။';
+
+  @override
+  String get algoPurposeYPerm =>
+      'ထောင့်ဖြတ် မျက်နှာချင်းဆိုင် အပေါ်ထောင့် နှစ်ခု (နှင့် အပေါ်အနား နှစ်ခု) ကို အောက်အလွှာများ မထိခိုက်စေဘဲ လဲလှယ်သည်။';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'ထောင့်ဖြတ် မျက်နှာချင်းဆိုင် အပေါ်ထောင့် နှစ်ခုကို အောက်အလွှာ မထိခိုက်စေဘဲ လဲလှယ်သည်။';
+
+  @override
+  String get algoPurposeUPerm =>
+      'အပေါ်အနား သုံးခုကို စက်ဝိုင်းပုံ ရွှေ့ပြီး ထောင့်လေးခုစလုံး နေရာတွင် ရှိနေသည်။';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'အလယ်အပိုင်းတန်းတစ်ခုကို အပေါ်မှ ရှေ့အလယ်သို့ လျှောထည့်ပြီး အလွှာကို ပြန်ထားသည်။';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'ပြီးပြီးသား အလယ်များ မပျက်စေဘဲ ကျန်နေသည့်အပိုင်းကို ထည့်ရန် အလယ်အပိုင်း သုံးခုကို လှည့်ပတ်သည်။';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'ကိုက်ညီသည့် အနားအပိုင်း နှစ်ခုကို အနားတစ်ခုအဖြစ် ဆက်ပြီး သိမ်းထားသည်၊ အလယ်များ မပျက်ပါ။';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'နောက်ဆုံး အနားနှစ်ခုကို တစ်ပြိုင်နက် တွဲပေးပြီး အလယ်များ ပြီးဆုံးလျက် ရှိနေသည်။';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'ရှေ့-ညာ အနားကို နေရာတွင်ပင် လှန်ပြီး ၎င်း၏အပိုင်းများ တွဲနိုင်အောင် လုပ်သည်။';
+
+  @override
+  String get algoPurposeOllParity =>
+      'အပေါ်အနား တစ်ခုတည်းကို လှန်သည်၊ 3×3 တွင် ဘယ်တော့မှ မဖြစ်သည့် အခြေအနေ (OLL parity)။';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'မတွဲနိုင်သည့် 5×5 ၏ နောက်ဆုံးအနားကို အပြင်ဘက်အပိုင်း နှစ်ခု လဲလှယ်၍ ပြင်သည်။';
+
+  @override
+  String get algoPurposePllParity =>
+      'အပေါ်ရှိ ရှေ့အနားနှင့် နောက်အနားကို လဲလှယ်သည်၊ 3×3 တွင် မဖြစ်နိုင်သည့် လဲလှယ်မှု (PLL parity)။';
 }

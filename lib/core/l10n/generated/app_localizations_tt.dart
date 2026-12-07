@@ -4051,4 +4051,96 @@ class AppLocalizationsTt extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return '$index нче күнегү әзер — бик шәп!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Алгы уң почмакны чыгарып, кире урнаштыра: күпчелек алгоритмнар нигезендә яткан дүрт хәрәкәтле үрнәк.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Алгы уң урын өстендәге почмакны аскы катламга төшерә; дөрес утырганчы кабатлагыз.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Алгы сул урын өстендәге почмакны аскы катламга төшерә; дөрес утырганчы кабатлагыз.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Өске алгы уң почмакны үз урынында бора; сарысы өскә караганчы кабатлагыз.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Өске алгы кырны урта катламның уң урынына куя.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Өске алгы кырны урта катламның сул урынына куя.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Өске кырларны әйләндереп, сары нокта, L яки сызыкны сары тәрегә әйләндерә.';
+
+  @override
+  String get algoPurposeSune =>
+      'Өч өске почмакны бергә бороп, аскы катламнарны бозмыйча сары ягын тәмамлый.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Өске алгы һәм сул кырларны алмаштыра, сары тәренең калганы урынында кала.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Өч өске почмакны түгәрәк буенча күчерә, алгы уң почмак урынында кала.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Янәшә ике өске почмакны (һәм ике өске кырны) аскы катламнарны бозмыйча алмаштыра.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Янәшә ике өске почмакны аскы катламны бозмыйча алмаштыра.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Диагональ буенча каршы ике өске почмакны (һәм ике өске кырны) аскы катламнарны бозмыйча алмаштыра.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Диагональ буенча каршы ике өске почмакны аскы катламны бозмыйча алмаштыра.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Өч өске кырны түгәрәк буенча күчерә, дүрт почмак та урынында кала.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Үзәк кисәкләр рәтен өстән алгы үзәккә шуыштыра, аннары кисемне кире куя.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Җитмәгән кисәкне кертү өчен өч үзәк кисәкне әйләндерә, әзер үзәкләрне бозмыйча.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Ике туры килгән кыр кисәген бер кырга тоташтырып читкә куя, үзәкләр бозылмый.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Соңгы ике кырны бер үк вакытта парлый, үзәкләр җыелган килеш кала.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Алгы уң кырны үз урынында әйләндерә, кисәкләре парлаша алсын өчен.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Бер генә өске кырны әйләндерә, 3×3-та мондый хәл беркайчан да булмый (OLL паритеты).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Парлашмый торган соңгы 5×5 кырын тышкы ике кисәген алмаштырып төзәтә.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Өске алгы һәм арткы кырларны алмаштыра, 3×3-та мондый алмашу мөмкин түгел (PLL паритеты).';
 }

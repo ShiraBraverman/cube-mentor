@@ -4135,4 +4135,96 @@ class AppLocalizationsPl extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Ćwiczenie $index gotowe — brawo!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Wyjmuje przedni prawy róg i wkłada go z powrotem: czteroruchowy wzór, na którym opiera się większość algorytmów.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Sprowadza róg znad przedniego prawego miejsca do dolnej warstwy; powtarzaj, aż będzie ułożony.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Sprowadza róg znad przedniego lewego miejsca do dolnej warstwy; powtarzaj, aż będzie ułożony.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Obraca w miejscu górny przedni prawy róg; powtarzaj, aż jego żółty kolor będzie u góry.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Wstawia górną przednią krawędź w prawe miejsce środkowej warstwy.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Wstawia górną przednią krawędź w lewe miejsce środkowej warstwy.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Odwraca górne krawędzie, zmieniając żółtą kropkę, literę L lub linię w żółty krzyż.';
+
+  @override
+  String get algoPurposeSune =>
+      'Obraca naraz trzy górne rogi i kończy żółtą ścianę, nie psując niższych warstw.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Zamienia przednią i lewą górną krawędź, a reszta żółtego krzyża zostaje na miejscu.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Przesuwa trzy górne rogi po okręgu, a przedni prawy róg zostaje na miejscu.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Zamienia dwa sąsiednie górne rogi (i dwie górne krawędzie), nie ruszając niższych warstw.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Zamienia dwa sąsiednie górne rogi, nie ruszając dolnej warstwy.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Zamienia dwa górne rogi leżące po przekątnej (i dwie górne krawędzie), nie ruszając niższych warstw.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Zamienia dwa górne rogi leżące po przekątnej, nie ruszając dolnej warstwy.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Przesuwa trzy górne krawędzie po okręgu, a wszystkie cztery rogi zostają na miejscu.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Wsuwa pasek elementów środka z góry do przedniego środka, a potem cofa warstwę na miejsce.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Przestawia po okręgu trzy elementy środka, by wstawić brakujący bez psucia gotowych środków.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Łączy dwa pasujące kawałki krawędzi w jedną krawędź i odkłada ją, nie ruszając środków.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Paruje dwie ostatnie krawędzie naraz, a środki pozostają ułożone.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Odwraca w miejscu przednią prawą krawędź, by jej kawałki mogły się sparować.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Odwraca jedną jedyną górną krawędź, czego na 3×3 nigdy nie ma (parzystość OLL).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Naprawia ostatnią krawędź 5×5, która nie chce się sparować, zamieniając jej dwa zewnętrzne kawałki.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Zamienia przednią i tylną górną krawędź, czego na 3×3 nie da się zrobić (parzystość PLL).';
 }

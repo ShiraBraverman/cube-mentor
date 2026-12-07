@@ -4113,4 +4113,96 @@ class AppLocalizationsEs extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return '¡Práctica $index lista, lo bordaste!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Saca la esquina delantera derecha y la vuelve a meter: el patrón de cuatro movimientos en el que se basan casi todos los algoritmos.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Baja la esquina que está sobre el hueco delantero derecho a la capa inferior; repítelo hasta que quede resuelta.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Baja la esquina que está sobre el hueco delantero izquierdo a la capa inferior; repítelo hasta que quede resuelta.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Gira en su sitio la esquina superior delantera derecha; repítelo hasta que su amarillo mire hacia arriba.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Mete la arista superior delantera en el hueco derecho de la capa media.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Mete la arista superior delantera en el hueco izquierdo de la capa media.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Orienta las aristas de arriba para convertir el punto, la L o la línea amarilla en la cruz amarilla.';
+
+  @override
+  String get algoPurposeSune =>
+      'Gira tres esquinas de arriba a la vez para completar la cara amarilla sin romper las capas de abajo.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Intercambia las aristas superiores delantera e izquierda; el resto de la cruz amarilla se queda en su sitio.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Mueve tres esquinas de arriba en círculo mientras la esquina delantera derecha se queda quieta.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Intercambia dos esquinas superiores contiguas (y dos aristas superiores) sin deshacer las capas de abajo.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Intercambia dos esquinas superiores contiguas sin deshacer la capa inferior.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Intercambia dos esquinas superiores opuestas en diagonal (y dos aristas superiores) sin deshacer las capas de abajo.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Intercambia dos esquinas superiores opuestas en diagonal sin deshacer la capa inferior.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Hace girar tres aristas superiores en círculo mientras las cuatro esquinas se quedan en su sitio.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Desliza una barra de centros desde arriba hasta el centro frontal y luego devuelve la capa a su sitio.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Rota tres piezas de centro para meter la que falta sin romper los centros ya hechos.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Une dos piezas de arista iguales en una sola arista y la guarda, sin tocar los centros.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Empareja las dos últimas aristas a la vez mientras los centros siguen resueltos.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Voltea en su sitio la arista delantera derecha para que sus piezas puedan emparejarse.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Voltea una sola arista de arriba, un caso que en un 3×3 nunca ocurre (paridad OLL).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Arregla la última arista del 5×5 que no se empareja intercambiando sus dos piezas exteriores.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Intercambia las aristas superiores delantera y trasera, algo imposible en un 3×3 (paridad PLL).';
 }

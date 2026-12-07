@@ -5,6 +5,7 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/l10n/move_words.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../solver_3d/widgets/move_instruction.dart';
+import '../model/move_chunks.dart';
 
 /// Where a sub-step of an explanation stands.
 enum CoachItemState { done, current, upcoming }
@@ -42,10 +43,31 @@ String moveWord(AppLocalizations l10n, CubeMove move, int size) =>
 String sequenceArrow(BuildContext context) =>
     Directionality.of(context) == TextDirection.rtl ? '←' : '→';
 
-/// The moves of an algorithm as plain words joined by reading-order arrows
-/// ("Up → Left → Down → Right"); face-on turns say "Clockwise" or
-/// "Counter-clockwise", other moves without a direction word keep their
-/// notation.
+/// The beats of [moves] (see [rhythmBeats]): the index where each starts.
+List<int> moveBeats(List<CubeMove> moves) =>
+    rhythmBeats([for (final move in moves) move.notation]);
+
+/// The cue word of one move in a chant: its direction ("Up", "Left"),
+/// "Clockwise" / "Counter-clockwise" for face-on turns, the notation for
+/// moves without a direction word, and the double-turn mark on half turns
+/// ("Up ×2").
+String moveCue(AppLocalizations l10n, CubeMove move, int size) {
+  final instruction = moveInstruction(l10n, move, size);
+  final word = switch (moveWord(l10n, move, size)) {
+    '' => switch (instruction.arrow) {
+      MoveArrow.clockwise => l10n.dirClockwise,
+      MoveArrow.counterClockwise => l10n.dirCounter,
+      _ => move.notation,
+    },
+    final word => word,
+  };
+  final wholeCube = move.fromLayer == 0 && move.toLayer == size - 1;
+  return instruction.half && !wholeCube ? '$word $kDoubleTurnMark' : word;
+}
+
+/// The moves of an algorithm as a rhythmic chant: plain words joined by
+/// reading-order arrows inside a beat, beats joined by a dot ("Up → Left →
+/// Down → Right · Up → Left ×2 → Down"); see [moveCue].
 String sequenceWords(
   BuildContext context,
   AppLocalizations l10n,
@@ -53,17 +75,160 @@ String sequenceWords(
   int size,
 ) {
   final arrow = sequenceArrow(context);
-  return [
-    for (final move in moves)
-      switch (moveWord(l10n, move, size)) {
-        '' => switch (moveInstruction(l10n, move, size).arrow) {
-          MoveArrow.clockwise => l10n.dirClockwise,
-          MoveArrow.counterClockwise => l10n.dirCounter,
-          _ => move.notation,
-        },
-        final word => word,
-      },
-  ].join(' $arrow ');
+  final beats = moveBeats(moves).toSet();
+  final out = StringBuffer();
+  for (final (i, move) in moves.indexed) {
+    if (i > 0) out.write(beats.contains(i) ? '  ·  ' : ' $arrow ');
+    out.write(moveCue(l10n, move, size));
+  }
+  return out.toString();
+}
+
+/// An algorithm as a rhythmic chant that wraps line by line: each beat
+/// ([moveBeats]) a run of cues joined by reading-order arrows, each cue a
+/// direction arrow and word ("Up", "Left ×2") over its notation, beats
+/// apart with a dot. Lines break between beats where they can, so each
+/// line reads as one breath of the chant.
+class RhythmFlow extends StatelessWidget {
+  const RhythmFlow({
+    super.key,
+    required this.moves,
+    required this.size,
+    this.accent = AppColors.accentSecondary,
+    this.alignment = WrapAlignment.start,
+  });
+
+  final List<CubeMove> moves;
+  final int size;
+  final Color accent;
+
+  /// How each line sits in the width (start, or centered).
+  final WrapAlignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final starts = moveBeats(moves);
+    final beats = [
+      for (final (b, start) in starts.indexed)
+        moves.sublist(
+          start,
+          b + 1 < starts.length ? starts[b + 1] : moves.length,
+        ),
+    ];
+    Widget arrow() => Icon(
+      // Reading order: the arrow points to the next move.
+      rtl ? Icons.west_rounded : Icons.east_rounded,
+      size: 12,
+      color: accent.withValues(alpha: 0.8),
+    );
+    final dot = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: Container(
+        width: 5,
+        height: 5,
+        decoration: BoxDecoration(shape: BoxShape.circle, color: accent),
+      ),
+    );
+    return Semantics(
+      label: sequenceWords(context, l10n, moves, size),
+      excludeSemantics: true,
+      child: Wrap(
+        key: const ValueKey('rhythm-flow'),
+        alignment: alignment,
+        spacing: 2,
+        runSpacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final (b, beat) in beats.indexed)
+            Wrap(
+              alignment: alignment,
+              spacing: 3,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                // Each arrow travels with the cue it leads to, so a line
+                // never ends on an arrow.
+                for (final (k, move) in beat.indexed)
+                  k == 0
+                      ? _cue(l10n, textTheme, move)
+                      : Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            arrow(),
+                            const SizedBox(width: 3),
+                            _cue(l10n, textTheme, move),
+                          ],
+                        ),
+                if (b < beats.length - 1) dot,
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _cue(AppLocalizations l10n, TextTheme textTheme, CubeMove move) {
+    final instruction = moveInstruction(l10n, move, size);
+    final wholeCube = move.fromLayer == 0 && move.toLayer == size - 1;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 120),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(7),
+          color: accent.withValues(alpha: 0.1),
+          border: Border.all(color: accent.withValues(alpha: 0.3)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // A physical direction: the glyph never mirrors in RTL.
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Icon(
+                      wholeCube
+                          ? Icons.threesixty_rounded
+                          : MoveArrowBadge.iconOf(instruction.arrow),
+                      size: 13,
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                  const SizedBox(width: 2),
+                  Text(
+                    moveCue(l10n, move, size),
+                    maxLines: 1,
+                    style: textTheme.labelMedium?.copyWith(
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.w800,
+                      height: 1.1,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Text(
+              move.notation,
+              maxLines: 1,
+              textDirection: TextDirection.ltr,
+              style: textTheme.labelSmall?.copyWith(
+                color: AppColors.textTertiary,
+                fontSize: 10,
+                height: 1.1,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 /// The moves of an algorithm as boxes joined by arrows in reading order:
@@ -94,6 +259,7 @@ class RhythmChips extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    final beats = moveBeats(moves).toSet();
     return LayoutBuilder(
       builder: (context, constraints) {
         final fits =
@@ -112,15 +278,30 @@ class RhythmChips extends StatelessWidget {
               if (k > 0)
                 SizedBox(
                   width: _arrowWidth,
-                  child: Icon(
-                    // Reading order: the arrow points to the next move.
-                    rtl ? Icons.west_rounded : Icons.east_rounded,
-                    key: const ValueKey('lesson-rhythm-arrow'),
-                    size: 13,
-                    color: first + k <= active
-                        ? accent
-                        : AppColors.textTertiary,
-                  ),
+                  child: beats.contains(first + k)
+                      // A new beat of the chant: a dot instead of an arrow.
+                      ? Center(
+                          key: const ValueKey('lesson-rhythm-beat'),
+                          child: Container(
+                            width: 5,
+                            height: 5,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: first + k <= active
+                                  ? accent
+                                  : AppColors.textTertiary,
+                            ),
+                          ),
+                        )
+                      : Icon(
+                          // Reading order: the arrow points to the next move.
+                          rtl ? Icons.west_rounded : Icons.east_rounded,
+                          key: const ValueKey('lesson-rhythm-arrow'),
+                          size: 13,
+                          color: first + k <= active
+                              ? accent
+                              : AppColors.textTertiary,
+                        ),
                 ),
               _chip(l10n, textTheme, move, first + k),
             ],
@@ -184,7 +365,7 @@ class RhythmChips extends StatelessWidget {
                   if (word.isNotEmpty && !wholeCube) ...[
                     const SizedBox(width: 2),
                     Text(
-                      word,
+                      instruction.half ? '$word $kDoubleTurnMark' : word,
                       maxLines: 1,
                       style: textTheme.labelSmall?.copyWith(
                         color: ink,

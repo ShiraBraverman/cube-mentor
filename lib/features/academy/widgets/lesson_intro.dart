@@ -624,9 +624,9 @@ class _AutoShowSwitch extends ConsumerWidget {
 
 /// One named algorithm of a lesson: a small cube looping it (held the way
 /// the lesson plays it, from the case it fixes to that stage solved), its
-/// catchy name, its moves as plain words joined by reading-order arrows
-/// ("Up → Left → Down → Right"), the notation and a "Practice algorithm"
-/// button opening a hands-on mini practice on a live 3D cube.
+/// catchy name, one sentence on what it does on the cube, its moves as a
+/// rhythmic chant (direction words over their notation, see [RhythmFlow])
+/// and a "Practice algorithm" button opening a hands-on mini practice on a live 3D cube.
 class AlgorithmCard extends StatelessWidget {
   const AlgorithmCard({
     super.key,
@@ -682,26 +682,27 @@ class AlgorithmCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      sequenceWords(context, l10n, moves, size),
-                      key: const ValueKey('algorithm-words'),
+                      algorithmPurpose(l10n, lessonId, size, algorithm.kind),
+                      key: const ValueKey('algorithm-purpose'),
                       style: textTheme.bodyMedium?.copyWith(
-                        color: AppColors.textPrimary,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      algorithm.moves,
-                      key: const ValueKey('algorithm-notation'),
-                      textDirection: TextDirection.ltr,
-                      style: textTheme.labelSmall?.copyWith(
-                        color: AppColors.textTertiary,
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                   ],
                 ),
               ),
             ],
+          ),
+          const SizedBox(height: 8),
+          // The moves as a chant: direction words over their notation.
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 6),
+            child: RhythmFlow(
+              key: const ValueKey('algorithm-rhythm'),
+              moves: moves,
+              size: size,
+            ),
           ),
           const SizedBox(height: 8),
           Padding(

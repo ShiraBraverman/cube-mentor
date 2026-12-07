@@ -4132,4 +4132,96 @@ class AppLocalizationsRu extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Практика $index пройдена — так держать!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Вынимает передний правый угол и возвращает его на место: схема из четырёх ходов, на которой построено большинство алгоритмов.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Опускает угол над передним правым слотом в нижний слой; повторяйте, пока он не встанет правильно.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Опускает угол над передним левым слотом в нижний слой; повторяйте, пока он не встанет правильно.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Поворачивает на месте верхний передний правый угол; повторяйте, пока жёлтый цвет не окажется сверху.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Ставит верхнее переднее ребро в правый слот среднего слоя.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Ставит верхнее переднее ребро в левый слот среднего слоя.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Переворачивает верхние рёбра и превращает жёлтую точку, букву L или линию в жёлтый крест.';
+
+  @override
+  String get algoPurposeSune =>
+      'Поворачивает сразу три верхних угла и завершает жёлтую грань, не ломая нижние слои.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Меняет местами переднее и левое верхние рёбра, остальной жёлтый крест остаётся на месте.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Перемещает три верхних угла по кругу, а передний правый угол остаётся на месте.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Меняет местами два соседних верхних угла (и два верхних ребра), не трогая нижние слои.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Меняет местами два соседних верхних угла, не трогая нижний слой.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Меняет местами два противоположных по диагонали верхних угла (и два верхних ребра), не трогая нижние слои.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Меняет местами два противоположных по диагонали верхних угла, не трогая нижний слой.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Перемещает три верхних ребра по кругу, а все четыре угла остаются на месте.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Сдвигает полоску центров сверху в передний центр и возвращает срез на место.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Переставляет по кругу три центральные детали, чтобы вставить недостающую, не ломая готовые центры.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Соединяет две одинаковые части ребра в одно ребро и убирает его, не трогая центры.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Собирает два последних ребра одновременно, а центры остаются собранными.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Переворачивает на месте переднее правое ребро, чтобы его части могли соединиться.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Переворачивает одно-единственное верхнее ребро, чего на 3×3 никогда не бывает (OLL-паритет).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Исправляет последнее ребро 5×5, которое не собирается, меняя местами две его внешние части.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Меняет местами переднее и заднее верхние рёбра — на 3×3 такой обмен невозможен (PLL-паритет).';
 }

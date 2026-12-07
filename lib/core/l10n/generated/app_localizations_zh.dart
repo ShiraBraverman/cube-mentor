@@ -3834,6 +3834,75 @@ class AppLocalizationsZh extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return '练习 $index 完成，太厉害了！';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro => '把右前角块拿出来再放回去：大多数公式都建立在这个四步套路之上。';
+
+  @override
+  String get algoPurposeRightTrigger => '把右前槽位上方的角块放进底层；重复做，直到它归位。';
+
+  @override
+  String get algoPurposeLeftTrigger => '把左前槽位上方的角块放进底层；重复做，直到它归位。';
+
+  @override
+  String get algoPurposeDownTrigger => '原地扭转顶层右前角块；重复做，直到它的黄色朝上。';
+
+  @override
+  String get algoPurposeEdgeRight => '把顶层前方的棱块放进中层右边的槽位。';
+
+  @override
+  String get algoPurposeEdgeLeft => '把顶层前方的棱块放进中层左边的槽位。';
+
+  @override
+  String get algoPurposeYellowCross => '翻转顶层棱块，把黄色的点、L 形或一字变成黄色十字。';
+
+  @override
+  String get algoPurposeSune => '一次扭转三个顶层角块，在不破坏下面各层的情况下完成黄色顶面。';
+
+  @override
+  String get algoPurposeEdgeSwap => '交换顶层前方和左方的棱块，黄色十字的其余部分保持不动。';
+
+  @override
+  String get algoPurposeCornerCycle => '让三个顶层角块绕圈换位，右前角块保持不动。';
+
+  @override
+  String get algoPurposeTPerm => '交换两个相邻的顶层角块（以及两个顶层棱块），不打乱下面各层。';
+
+  @override
+  String get algoPurposeTPermTwo => '交换两个相邻的顶层角块，不打乱底层。';
+
+  @override
+  String get algoPurposeYPerm => '交换两个对角的顶层角块（以及两个顶层棱块），不打乱下面各层。';
+
+  @override
+  String get algoPurposeYPermTwo => '交换两个对角的顶层角块，不打乱底层。';
+
+  @override
+  String get algoPurposeUPerm => '让三个顶层棱块绕圈换位，四个角块都保持不动。';
+
+  @override
+  String get algoPurposeCenterBar => '把一条中心块从顶面滑进前面的中心，再把这一层转回原位。';
+
+  @override
+  String get algoPurposeCenterCycle => '让三个中心块轮换，把缺的那一块换进来，不破坏已完成的中心。';
+
+  @override
+  String get algoPurposeEdgePair => '把两块相同的棱块拼成一条棱并收起来，中心保持完好。';
+
+  @override
+  String get algoPurposeEdgeLast => '同时配对最后两条棱，中心保持还原。';
+
+  @override
+  String get algoPurposeEdgeFlip => '原地翻转右前棱，让它的各块能够配对。';
+
+  @override
+  String get algoPurposeOllParity => '只翻转一个顶层棱块，这在 3×3 上永远不会出现（OLL 奇偶）。';
+
+  @override
+  String get algoPurposeFiveParity => '交换最后一条配不上的 5×5 棱的两块外侧棱块，把它修好。';
+
+  @override
+  String get algoPurposePllParity => '交换顶层前后两个棱块，这在 3×3 上不可能做到（PLL 奇偶）。';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7679,4 +7748,73 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String lessonPracticeDone(int index) {
     return '練習 $index 完成，太厲害了！';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro => '把右前角塊拿出來再放回去：大多數公式都建立在這個四步套路之上。';
+
+  @override
+  String get algoPurposeRightTrigger => '把右前槽位上方的角塊放進底層；重複做，直到它歸位。';
+
+  @override
+  String get algoPurposeLeftTrigger => '把左前槽位上方的角塊放進底層；重複做，直到它歸位。';
+
+  @override
+  String get algoPurposeDownTrigger => '原地扭轉頂層右前角塊；重複做，直到它的黃色朝上。';
+
+  @override
+  String get algoPurposeEdgeRight => '把頂層前方的邊塊放進中層右邊的槽位。';
+
+  @override
+  String get algoPurposeEdgeLeft => '把頂層前方的邊塊放進中層左邊的槽位。';
+
+  @override
+  String get algoPurposeYellowCross => '翻轉頂層邊塊，把黃色的點、L 形或一字變成黃色十字。';
+
+  @override
+  String get algoPurposeSune => '一次扭轉三個頂層角塊，在不破壞下面各層的情況下完成黃色頂面。';
+
+  @override
+  String get algoPurposeEdgeSwap => '交換頂層前方和左方的邊塊，黃色十字的其餘部分保持不動。';
+
+  @override
+  String get algoPurposeCornerCycle => '讓三個頂層角塊繞圈換位，右前角塊保持不動。';
+
+  @override
+  String get algoPurposeTPerm => '交換兩個相鄰的頂層角塊（以及兩個頂層邊塊），不打亂下面各層。';
+
+  @override
+  String get algoPurposeTPermTwo => '交換兩個相鄰的頂層角塊，不打亂底層。';
+
+  @override
+  String get algoPurposeYPerm => '交換兩個對角的頂層角塊（以及兩個頂層邊塊），不打亂下面各層。';
+
+  @override
+  String get algoPurposeYPermTwo => '交換兩個對角的頂層角塊，不打亂底層。';
+
+  @override
+  String get algoPurposeUPerm => '讓三個頂層邊塊繞圈換位，四個角塊都保持不動。';
+
+  @override
+  String get algoPurposeCenterBar => '把一條中心塊從頂面滑進前面的中心，再把這一層轉回原位。';
+
+  @override
+  String get algoPurposeCenterCycle => '讓三個中心塊輪換，把缺的那一塊換進來，不破壞已完成的中心。';
+
+  @override
+  String get algoPurposeEdgePair => '把兩塊相同的邊塊拼成一條邊並收起來，中心保持完好。';
+
+  @override
+  String get algoPurposeEdgeLast => '同時配對最後兩條邊，中心保持還原。';
+
+  @override
+  String get algoPurposeEdgeFlip => '原地翻轉右前邊，讓它的各塊能夠配對。';
+
+  @override
+  String get algoPurposeOllParity => '只翻轉一個頂層邊塊，這在 3×3 上永遠不會出現（OLL 奇偶）。';
+
+  @override
+  String get algoPurposeFiveParity => '交換最後一條配不上的 5×5 邊的兩塊外側邊塊，把它修好。';
+
+  @override
+  String get algoPurposePllParity => '交換頂層前後兩個邊塊，這在 3×3 上不可能做到（PLL 奇偶）。';
 }

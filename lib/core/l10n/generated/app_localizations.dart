@@ -6693,6 +6693,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Practice round {index} done — you nailed it!'**
   String lessonPracticeDone(int index);
+
+  /// Purpose line of the Right Hook card in the "Meet the cube" lesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifts the front-right corner out and drops it back: the four-move pattern most algorithms are built on.'**
+  String get algoPurposeRightTriggerIntro;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings the corner above the front-right slot down into the bottom layer; repeat until it sits solved.'**
+  String get algoPurposeRightTrigger;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Brings the corner above the front-left slot down into the bottom layer; repeat until it sits solved.'**
+  String get algoPurposeLeftTrigger;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Twists the front-right top corner in place; repeat until its yellow faces up.'**
+  String get algoPurposeDownTrigger;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Inserts the top-front edge into the right middle-layer slot.'**
+  String get algoPurposeEdgeRight;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Inserts the top-front edge into the left middle-layer slot.'**
+  String get algoPurposeEdgeLeft;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Flips the top edges to turn a yellow dot, L or line into the yellow cross.'**
+  String get algoPurposeYellowCross;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Twists three top corners at once to finish the yellow top without breaking the layers below.'**
+  String get algoPurposeSune;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps the front and left top edges while the rest of the yellow cross stays in place.'**
+  String get algoPurposeEdgeSwap;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves three top corners around in a circle while the front-right corner stays put.'**
+  String get algoPurposeCornerCycle;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps two side-by-side top corners (and two top edges) without disturbing the layers below.'**
+  String get algoPurposeTPerm;
+
+  /// Purpose line of the T-Switch card on a 2x2 (corners only).
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps two side-by-side top corners without disturbing the bottom layer.'**
+  String get algoPurposeTPermTwo;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps two diagonally opposite top corners (and two top edges) without disturbing the layers below.'**
+  String get algoPurposeYPerm;
+
+  /// Purpose line of the Diagonal Jump card on a 2x2 (corners only).
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps two diagonally opposite top corners without disturbing the bottom layer.'**
+  String get algoPurposeYPermTwo;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles three top edges around while all four corners stay in place.'**
+  String get algoPurposeUPerm;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Slides a bar of center pieces from the top into the front center, then puts the slice back.'**
+  String get algoPurposeCenterBar;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycles three center pieces to bring a missing one in without breaking finished centers.'**
+  String get algoPurposeCenterCycle;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Zips two matching edge pieces into one edge and stores it away, keeping the centers intact.'**
+  String get algoPurposeEdgePair;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs the last two edges at the same time while the centers stay solved.'**
+  String get algoPurposeEdgeLast;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Flips the front-right edge in place so its pieces can pair up.'**
+  String get algoPurposeEdgeFlip;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Flips one single top edge, a case a 3×3 can never have (OLL parity).'**
+  String get algoPurposeOllParity;
+
+  /// Purpose line of the 5x5 edge parity card.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixes the last 5×5 edge that will not pair by swapping its two outer pieces.'**
+  String get algoPurposeFiveParity;
+
+  /// One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube.
+  ///
+  /// In en, this message translates to:
+  /// **'Swaps the front and back top edges, a swap a 3×3 can never make (PLL parity).'**
+  String get algoPurposePllParity;
 }
 
 class _AppLocalizationsDelegate

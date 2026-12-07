@@ -241,3 +241,44 @@ String chunkCaption(
   }
   return cue.isEmpty ? l10n.capTopTurn : cue;
 }
+
+/// One sentence on what a named algorithm of lesson [lessonId] does on the
+/// cube ("Inserts the top-front edge into the right middle-layer slot"),
+/// shown under its name on the lesson's algorithm cards; empty for groups
+/// that are not named algorithms.
+String algorithmPurpose(
+  AppLocalizations l10n,
+  String lessonId,
+  int size,
+  ChunkKind kind,
+) => switch (kind) {
+  ChunkKind.rightTrigger when lessonId == 'basics' =>
+    l10n.algoPurposeRightTriggerIntro,
+  ChunkKind.rightTrigger => l10n.algoPurposeRightTrigger,
+  ChunkKind.leftTrigger => l10n.algoPurposeLeftTrigger,
+  ChunkKind.downTrigger => l10n.algoPurposeDownTrigger,
+  ChunkKind.edgeRight => l10n.algoPurposeEdgeRight,
+  ChunkKind.edgeLeft => l10n.algoPurposeEdgeLeft,
+  ChunkKind.yellowCross => l10n.algoPurposeYellowCross,
+  ChunkKind.sune => l10n.algoPurposeSune,
+  ChunkKind.edgeSwap => l10n.algoPurposeEdgeSwap,
+  ChunkKind.cornerCycle => l10n.algoPurposeCornerCycle,
+  ChunkKind.tPerm when size == 2 => l10n.algoPurposeTPermTwo,
+  ChunkKind.tPerm => l10n.algoPurposeTPerm,
+  ChunkKind.yPerm when size == 2 => l10n.algoPurposeYPermTwo,
+  ChunkKind.yPerm => l10n.algoPurposeYPerm,
+  ChunkKind.uPerm => l10n.algoPurposeUPerm,
+  ChunkKind.centerBar => l10n.algoPurposeCenterBar,
+  ChunkKind.centerCycle => l10n.algoPurposeCenterCycle,
+  ChunkKind.edgePair => l10n.algoPurposeEdgePair,
+  ChunkKind.edgeLast => l10n.algoPurposeEdgeLast,
+  ChunkKind.edgeFlip => l10n.algoPurposeEdgeFlip,
+  ChunkKind.ollParity when size == 5 => l10n.algoPurposeFiveParity,
+  ChunkKind.ollParity => l10n.algoPurposeOllParity,
+  ChunkKind.pllParity => l10n.algoPurposePllParity,
+  ChunkKind.topTurn ||
+  ChunkKind.cubeTurn ||
+  ChunkKind.tuckIn ||
+  ChunkKind.halfTurn ||
+  ChunkKind.move => '',
+};

@@ -26,6 +26,8 @@ import 'package:cube_mentor/features/home/onboarding_screen.dart';
 import 'package:cube_mentor/features/home/privacy_policy_screen.dart';
 import 'package:cube_mentor/features/home/root_shell.dart';
 import 'package:cube_mentor/features/home/settings_sheet.dart';
+import 'package:cube_mentor/features/patterns/pattern_preview_screen.dart';
+import 'package:cube_mentor/features/patterns/patterns.dart';
 import 'package:cube_mentor/features/patterns/patterns_screen.dart';
 import 'package:cube_mentor/features/scanner/camera/camera_scan_view.dart';
 import 'package:cube_mentor/features/scanner/camera/frame_sampler.dart';
@@ -782,6 +784,27 @@ void main() {
       );
       expect(tester.takeException(), isNull, reason: 'scrambled card');
       await show(const PatternsScreen());
+      // The longest pattern chant (6x6 cube in a cube) in its short
+      // scrolling box under the preview.
+      await show(
+        PatternPreviewScreen(
+          pattern: kPatterns.firstWhere((p) => p.id == 'cubeInCube'),
+          size: 6,
+          index: 1,
+        ),
+      );
+      expect(
+        find.byKey(const ValueKey('pattern-preview-rhythm')),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull, reason: 'pattern chant');
+      // A lesson explanation with three algorithm cards (purpose line and
+      // chant each), the longest being the Y-perm.
+      await show(
+        LessonScreen(lesson: kLessons.firstWhere((l) => l.id == 'pll')),
+      );
+      expect(find.byKey(const ValueKey('algorithm-purpose')), findsWidgets);
+      expect(tester.takeException(), isNull, reason: 'algorithm cards');
       // A 4x4 page: size chips with counts, then the large 3D preview of a
       // pattern past the free ones with its "watch a video" offer and tip.
       await show(const PatternsScreen(initialSize: 4), scroll: false);

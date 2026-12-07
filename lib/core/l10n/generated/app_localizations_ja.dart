@@ -3877,4 +3877,80 @@ class AppLocalizationsJa extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return '練習 $index クリア！お見事！';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      '右前のコーナーを取り出してまた戻す、ほとんどの手順の土台になる4手のパターンです。';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      '右前スロットの上にあるコーナーを下の段に入れます。正しくそろうまでくり返します。';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      '左前スロットの上にあるコーナーを下の段に入れます。正しくそろうまでくり返します。';
+
+  @override
+  String get algoPurposeDownTrigger => '上の右前コーナーをその場でひねります。黄色が上を向くまでくり返します。';
+
+  @override
+  String get algoPurposeEdgeRight => '上の前にあるエッジを中段の右スロットに入れます。';
+
+  @override
+  String get algoPurposeEdgeLeft => '上の前にあるエッジを中段の左スロットに入れます。';
+
+  @override
+  String get algoPurposeYellowCross => '上のエッジを反転させて、黄色の点・L字・線を黄色の十字にします。';
+
+  @override
+  String get algoPurposeSune => '上の3つのコーナーを一度にひねり、下の段をくずさずに黄色の面を完成させます。';
+
+  @override
+  String get algoPurposeEdgeSwap => '上の前と左のエッジを入れ替えます。黄色の十字の残りはそのままです。';
+
+  @override
+  String get algoPurposeCornerCycle => '上の3つのコーナーを円をえがくように回します。右前のコーナーは動きません。';
+
+  @override
+  String get algoPurposeTPerm => 'となり合う上の2つのコーナー（と上の2つのエッジ）を、下の段をくずさずに入れ替えます。';
+
+  @override
+  String get algoPurposeTPermTwo => 'となり合う上の2つのコーナーを、下の段をくずさずに入れ替えます。';
+
+  @override
+  String get algoPurposeYPerm => '対角にある上の2つのコーナー（と上の2つのエッジ）を、下の段をくずさずに入れ替えます。';
+
+  @override
+  String get algoPurposeYPermTwo => '対角にある上の2つのコーナーを、下の段をくずさずに入れ替えます。';
+
+  @override
+  String get algoPurposeUPerm => '上の3つのエッジを円をえがくように回します。4つのコーナーは動きません。';
+
+  @override
+  String get algoPurposeCenterBar => '上からセンターの列を前のセンターにすべりこませ、スライスを元に戻します。';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      '3つのセンターピースを回して足りないピースを入れます。完成したセンターはくずれません。';
+
+  @override
+  String get algoPurposeEdgePair =>
+      '同じ色のエッジのかけら2つを1本のエッジにまとめてしまっておきます。センターはそのままです。';
+
+  @override
+  String get algoPurposeEdgeLast => '最後の2本のエッジを同時にペアにします。センターはそろったままです。';
+
+  @override
+  String get algoPurposeEdgeFlip => '右前のエッジをその場で反転させて、かけら同士がペアになれるようにします。';
+
+  @override
+  String get algoPurposeOllParity =>
+      '上のエッジを1つだけ反転させます。3×3では決して起きない状態です（OLLパリティ）。';
+
+  @override
+  String get algoPurposeFiveParity => 'ペアにならない5×5の最後のエッジを、外側の2つのかけらを入れ替えて直します。';
+
+  @override
+  String get algoPurposePllParity =>
+      '上の前と後ろのエッジを入れ替えます。3×3ではできない入れ替えです（PLLパリティ）。';
 }

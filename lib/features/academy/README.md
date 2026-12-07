@@ -47,8 +47,17 @@ two examples of one lesson share a title in any language. The coach under the cu
 the algorithm's catchy name, its moves as arrowed boxes with the current one
 lit green, and a green "why" box that becomes a ✓ checklist when one piece
 takes several sub-steps. The Explanation lists each named algorithm
-(`model/lesson_algorithms.dart`) with a looping 3D preview and its moves in
-plain words. A corner twist shows a "bottom looks messy" reassurance and a
+(`model/lesson_algorithms.dart`) with a looping 3D preview, a one-sentence
+purpose under its name (`algorithmPurpose` in `model/cue_text.dart`, one
+`algoPurpose*` string per algorithm, lesson- and size-specific where the
+same moves do a different job) and its moves as a rhythmic chant
+(`RhythmFlow`): direction words over their notation, joined by
+reading-order arrows (`→`, `←` in RTL) inside a beat and by a dot between
+beats (`rhythmBeats` in `model/move_chunks.dart`: a hand trigger is one
+beat, other moves go by up to four), with `×2` on double turns. The same
+beats split the move boxes (`RhythmChips`) of the coach, the algorithm
+practice sheet and the 3D Solver, and the chant also sits under each Pattern
+Library preview. A corner twist shows a "bottom looks messy" reassurance and a
 finished yellow top gets a sticker burst. The finish page has five
 tap-to-tick real-cube challenge stars per lesson, with buttons to scan a
 real cube or practice on a scrambled 3D cube. A `×2` pill

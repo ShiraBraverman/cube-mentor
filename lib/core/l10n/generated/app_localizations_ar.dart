@@ -4122,4 +4122,96 @@ class AppLocalizationsAr extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'اكتمل التمرين $index — أحسنت!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'يُخرج الزاوية الأمامية اليمنى ثم يعيدها: نمط الحركات الأربع الذي تُبنى عليه معظم الخوارزميات.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'يُنزل الزاوية الموجودة فوق الخانة الأمامية اليمنى إلى الطبقة السفلية؛ كرّره حتى تستقر في مكانها الصحيح.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'يُنزل الزاوية الموجودة فوق الخانة الأمامية اليسرى إلى الطبقة السفلية؛ كرّره حتى تستقر في مكانها الصحيح.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'يدير الزاوية العلوية الأمامية اليمنى في مكانها؛ كرّره حتى يتجه لونها الأصفر إلى الأعلى.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'يُدخل الحافة العلوية الأمامية في الخانة اليمنى من الطبقة الوسطى.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'يُدخل الحافة العلوية الأمامية في الخانة اليسرى من الطبقة الوسطى.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'يقلب الحواف العلوية ليحوّل النقطة أو شكل L أو الخط الأصفر إلى الصليب الأصفر.';
+
+  @override
+  String get algoPurposeSune =>
+      'يدير ثلاث زوايا علوية دفعة واحدة ليُكمل الوجه الأصفر دون إفساد الطبقات السفلية.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'يبدّل الحافتين العلويتين الأمامية واليسرى بينما يبقى باقي الصليب الأصفر في مكانه.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'ينقل ثلاث زوايا علوية في دائرة بينما تبقى الزاوية الأمامية اليمنى في مكانها.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'يبدّل زاويتين علويتين متجاورتين (وحافتين علويتين) دون إفساد الطبقات السفلية.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'يبدّل زاويتين علويتين متجاورتين دون إفساد الطبقة السفلية.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'يبدّل زاويتين علويتين متقابلتين قطريًا (وحافتين علويتين) دون إفساد الطبقات السفلية.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'يبدّل زاويتين علويتين متقابلتين قطريًا دون إفساد الطبقة السفلية.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'يدوّر ثلاث حواف علوية في دائرة بينما تبقى الزوايا الأربع في أماكنها.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'يزلق شريطًا من قطع المركز من الأعلى إلى المركز الأمامي، ثم يعيد الشريحة إلى مكانها.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'يدوّر ثلاث قطع مركزية لإدخال القطعة الناقصة دون إفساد المراكز المكتملة.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'يضم قطعتي حافة متطابقتين في حافة واحدة ويضعها جانبًا مع بقاء المراكز سليمة.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'يزاوج آخر حافتين في الوقت نفسه بينما تبقى المراكز محلولة.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'يقلب الحافة الأمامية اليمنى في مكانها كي تتمكن قطعها من الاقتران.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'يقلب حافة علوية واحدة فقط، وهي حالة لا تحدث أبدًا في مكعب 3×3 (تكافؤ OLL).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'يصلح آخر حافة في مكعب 5×5 لا تقترن، بتبديل قطعتيها الخارجيتين.';
+
+  @override
+  String get algoPurposePllParity =>
+      'يبدّل الحافتين العلويتين الأمامية والخلفية، وهو تبديل مستحيل في مكعب 3×3 (تكافؤ PLL).';
 }

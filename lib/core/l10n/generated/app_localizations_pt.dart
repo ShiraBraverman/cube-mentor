@@ -4112,6 +4112,98 @@ class AppLocalizationsPt extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Prática $index concluída — arrasaste!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Tira o canto da frente à direita e volta a pô-lo: o padrão de quatro movimentos em que assenta a maioria dos algoritmos.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Desce o canto que está por cima do espaço da frente à direita para a camada de baixo; repita até ficar resolvido.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Desce o canto que está por cima do espaço da frente à esquerda para a camada de baixo; repita até ficar resolvido.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Roda no lugar o canto de cima da frente à direita; repita até o amarelo ficar virado para cima.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Insere a aresta de cima da frente no espaço direito da camada do meio.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Insere a aresta de cima da frente no espaço esquerdo da camada do meio.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Vira as arestas de cima para transformar o ponto, o L ou a linha amarela na cruz amarela.';
+
+  @override
+  String get algoPurposeSune =>
+      'Roda três cantos de cima de uma só vez para completar a face amarela sem estragar as camadas de baixo.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Troca as arestas de cima da frente e da esquerda; o resto da cruz amarela fica no lugar.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Move três cantos de cima em círculo enquanto o canto da frente à direita fica parado.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Troca dois cantos de cima lado a lado (e duas arestas de cima) sem desfazer as camadas de baixo.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Troca dois cantos de cima lado a lado sem desfazer a camada de baixo.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Troca dois cantos de cima opostos na diagonal (e duas arestas de cima) sem desfazer as camadas de baixo.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Troca dois cantos de cima opostos na diagonal sem desfazer a camada de baixo.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Roda três arestas de cima em círculo enquanto os quatro cantos ficam no lugar.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Desliza uma barra de centros de cima para o centro da frente e depois volta a pôr a camada no lugar.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Roda três peças de centro para encaixar a que falta sem estragar os centros já feitos.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Junta duas peças de aresta iguais numa só aresta e guarda-a, mantendo os centros intactos.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Emparelha as duas últimas arestas ao mesmo tempo enquanto os centros continuam resolvidos.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Vira no lugar a aresta da frente à direita para que as suas peças possam emparelhar.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Vira uma única aresta de cima, um caso que nunca acontece num 3×3 (paridade OLL).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Corrige a última aresta do 5×5 que não emparelha trocando as suas duas peças exteriores.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Troca as arestas de cima da frente e de trás, uma troca impossível num 3×3 (paridade PLL).';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
@@ -8216,4 +8308,96 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String lessonPracticeDone(int index) {
     return 'Prática $index concluída — arrasou!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Tira a quina da frente à direita e coloca de volta: o padrão de quatro movimentos em que a maioria dos algoritmos se baseia.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Desce a quina que está acima do espaço da frente à direita para a camada de baixo; repita até ela ficar resolvida.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Desce a quina que está acima do espaço da frente à esquerda para a camada de baixo; repita até ela ficar resolvida.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Gira no lugar a quina de cima da frente à direita; repita até o amarelo dela ficar para cima.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Coloca o meio de cima da frente no espaço direito da camada do meio.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Coloca o meio de cima da frente no espaço esquerdo da camada do meio.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Vira os meios de cima para transformar o ponto, o L ou a linha amarela na cruz amarela.';
+
+  @override
+  String get algoPurposeSune =>
+      'Gira três quinas de cima de uma vez para completar a face amarela sem desmontar as camadas de baixo.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Troca os meios de cima da frente e da esquerda; o resto da cruz amarela fica no lugar.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Move três quinas de cima em círculo enquanto a quina da frente à direita fica parada.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Troca duas quinas de cima vizinhas (e dois meios de cima) sem desmontar as camadas de baixo.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Troca duas quinas de cima vizinhas sem desmontar a camada de baixo.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Troca duas quinas de cima opostas na diagonal (e dois meios de cima) sem desmontar as camadas de baixo.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Troca duas quinas de cima opostas na diagonal sem desmontar a camada de baixo.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Gira três meios de cima em círculo enquanto as quatro quinas ficam no lugar.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Desliza uma barra de centros de cima para o centro da frente e depois devolve a camada ao lugar.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Gira três peças de centro para encaixar a que falta sem desmontar os centros prontos.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Junta duas peças de meio iguais em um único meio e guarda, mantendo os centros intactos.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Emparelha os dois últimos meios ao mesmo tempo enquanto os centros continuam resolvidos.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Vira no lugar o meio da frente à direita para que suas peças possam formar par.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Vira um único meio de cima, um caso que nunca acontece no 3×3 (paridade OLL).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Corrige o último meio do 5×5 que não emparelha trocando suas duas peças externas.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Troca os meios de cima da frente e de trás, uma troca impossível no 3×3 (paridade PLL).';
 }

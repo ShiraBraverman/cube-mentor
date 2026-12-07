@@ -4067,4 +4067,96 @@ class AppLocalizationsHe extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'תרגול $index הושלם — אלופים!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'מוציא את הפינה הימנית־קדמית ומחזיר אותה: דפוס ארבעת המהלכים שרוב האלגוריתמים בנויים עליו.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'מוריד את הפינה שמעל המשבצת הימנית־קדמית אל השכבה התחתונה; חוזרים עד שהיא במקומה ובכיוון הנכון.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'מוריד את הפינה שמעל המשבצת השמאלית־קדמית אל השכבה התחתונה; חוזרים עד שהיא במקומה ובכיוון הנכון.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'מסובב במקום את הפינה העליונה הימנית־קדמית; חוזרים עד שהצהוב שלה פונה למעלה.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'מכניס את הקצה העליון־קדמי למקום הימני בשכבה האמצעית.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'מכניס את הקצה העליון־קדמי למקום השמאלי בשכבה האמצעית.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'הופך את הקצוות העליונים כדי להפוך נקודה, צורת L או קו צהובים לצלב הצהוב.';
+
+  @override
+  String get algoPurposeSune =>
+      'מסובב שלוש פינות עליונות בבת אחת ומשלים את הפאה הצהובה בלי להרוס את השכבות התחתונות.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'מחליף בין הקצה הקדמי לקצה השמאלי למעלה, ושאר הצלב הצהוב נשאר במקומו.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'מעביר שלוש פינות עליונות במעגל, והפינה הימנית־קדמית נשארת במקומה.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'מחליף בין שתי פינות עליונות סמוכות (ובין שני קצוות עליונים) בלי להרוס את השכבות התחתונות.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'מחליף בין שתי פינות עליונות סמוכות בלי להרוס את השכבה התחתונה.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'מחליף בין שתי פינות עליונות שבאלכסון (ובין שני קצוות עליונים) בלי להרוס את השכבות התחתונות.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'מחליף בין שתי פינות עליונות שבאלכסון בלי להרוס את השכבה התחתונה.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'מעביר שלושה קצוות עליונים במעגל, וכל ארבע הפינות נשארות במקומן.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'מחליק פס של חלקי מרכז מלמעלה אל המרכז הקדמי ומחזיר את הפרוסה למקומה.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'מסובב שלושה חלקי מרכז במעגל כדי להכניס חלק חסר בלי להרוס מרכזים גמורים.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'רוכס שני חלקי קצה תואמים לקצה אחד ומאחסן אותו, והמרכזים נשארים שלמים.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'מצמיד את שני הקצוות האחרונים בבת אחת, והמרכזים נשארים פתורים.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'הופך במקום את הקצה הימני־קדמי כדי שחלקיו יוכלו להתחבר לזוג.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'הופך קצה עליון אחד בודד – מצב שלא קורה אף פעם ב־3×3 (פריטי OLL).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'מתקן את הקצה האחרון של ה־5×5 שלא מתחבר, בהחלפת שני החלקים החיצוניים שלו.';
+
+  @override
+  String get algoPurposePllParity =>
+      'מחליף בין הקצה הקדמי לקצה האחורי למעלה – החלפה שלא אפשרית ב־3×3 (פריטי PLL).';
 }

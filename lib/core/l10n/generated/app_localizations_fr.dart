@@ -4121,4 +4121,96 @@ class AppLocalizationsFr extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Pratique $index terminée — génial !';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Sort le coin avant droit puis le remet : le motif de quatre mouvements sur lequel reposent la plupart des algorithmes.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Descend le coin situé au-dessus de l\'emplacement avant droit dans la couche du bas ; répétez jusqu\'à ce qu\'il soit résolu.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Descend le coin situé au-dessus de l\'emplacement avant gauche dans la couche du bas ; répétez jusqu\'à ce qu\'il soit résolu.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Tourne sur place le coin du haut avant droit ; répétez jusqu\'à ce que son jaune soit vers le haut.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Insère l\'arête du haut à l\'avant dans l\'emplacement droit de la couche du milieu.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Insère l\'arête du haut à l\'avant dans l\'emplacement gauche de la couche du milieu.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Retourne les arêtes du haut pour transformer le point, le L ou la ligne jaune en croix jaune.';
+
+  @override
+  String get algoPurposeSune =>
+      'Tourne trois coins du haut d\'un coup pour finir la face jaune sans casser les couches du dessous.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Échange les arêtes du haut avant et gauche ; le reste de la croix jaune ne bouge pas.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Fait tourner trois coins du haut en cercle pendant que le coin avant droit reste en place.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Échange deux coins du haut voisins (et deux arêtes du haut) sans défaire les couches du dessous.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Échange deux coins du haut voisins sans défaire la couche du bas.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Échange deux coins du haut opposés en diagonale (et deux arêtes du haut) sans défaire les couches du dessous.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Échange deux coins du haut opposés en diagonale sans défaire la couche du bas.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Fait tourner trois arêtes du haut en cercle pendant que les quatre coins restent en place.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Fait glisser une barre de centres du haut vers le centre avant, puis remet la tranche en place.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Fait tourner trois pièces de centre pour placer celle qui manque sans casser les centres terminés.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Assemble deux morceaux d\'arête identiques en une seule arête et la range, sans toucher aux centres.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Apparie les deux dernières arêtes en même temps pendant que les centres restent résolus.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Retourne sur place l\'arête avant droite pour que ses morceaux puissent s\'apparier.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Retourne une seule arête du haut, un cas impossible sur un 3×3 (parité OLL).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Répare la dernière arête du 5×5 qui ne s\'apparie pas en échangeant ses deux morceaux extérieurs.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Échange les arêtes du haut avant et arrière, un échange impossible sur un 3×3 (parité PLL).';
 }

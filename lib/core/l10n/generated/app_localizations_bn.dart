@@ -4054,4 +4054,96 @@ class AppLocalizationsBn extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'অনুশীলন $index শেষ — চমৎকার!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'সামনের-ডান কোণটি বের করে আবার বসিয়ে দেয়: চার চালের সেই ছাঁচ, যার ওপর বেশির ভাগ অ্যালগরিদম দাঁড়িয়ে।';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'সামনের-ডান খাঁজের ওপরের কোণটি নিচের স্তরে নামায়; ঠিকঠাক না বসা পর্যন্ত আবার করুন।';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'সামনের-বাঁ খাঁজের ওপরের কোণটি নিচের স্তরে নামায়; ঠিকঠাক না বসা পর্যন্ত আবার করুন।';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'ওপরের সামনের-ডান কোণটি জায়গায় রেখেই ঘোরায়; তার হলুদ ওপরে না আসা পর্যন্ত আবার করুন।';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'ওপর-সামনের কিনারাটি মাঝের স্তরের ডান খাঁজে বসায়।';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'ওপর-সামনের কিনারাটি মাঝের স্তরের বাঁ খাঁজে বসায়।';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'ওপরের কিনারাগুলো উল্টে হলুদ বিন্দু, L বা রেখাকে হলুদ ক্রসে বদলায়।';
+
+  @override
+  String get algoPurposeSune =>
+      'ওপরের তিনটি কোণ একসঙ্গে ঘুরিয়ে নিচের স্তরগুলো না ভেঙে হলুদ দিক শেষ করে।';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'সামনের আর বাঁয়ের ওপরের কিনারা দুটির জায়গা বদলায়, হলুদ ক্রসের বাকিটা জায়গায় থাকে।';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'ওপরের তিনটি কোণ বৃত্তাকারে ঘোরায়, সামনের-ডান কোণটি জায়গায় থাকে।';
+
+  @override
+  String get algoPurposeTPerm =>
+      'পাশাপাশি দুটি ওপরের কোণ (আর দুটি ওপরের কিনারা) নিচের স্তরগুলো না নাড়িয়ে অদলবদল করে।';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'পাশাপাশি দুটি ওপরের কোণ নিচের স্তর না নাড়িয়ে অদলবদল করে।';
+
+  @override
+  String get algoPurposeYPerm =>
+      'কোনাকুনি বিপরীত দুটি ওপরের কোণ (আর দুটি ওপরের কিনারা) নিচের স্তরগুলো না নাড়িয়ে অদলবদল করে।';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'কোনাকুনি বিপরীত দুটি ওপরের কোণ নিচের স্তর না নাড়িয়ে অদলবদল করে।';
+
+  @override
+  String get algoPurposeUPerm =>
+      'ওপরের তিনটি কিনারা বৃত্তাকারে ঘোরায়, চারটি কোণই জায়গায় থাকে।';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'ওপর থেকে কেন্দ্র টুকরোর একটি সারি সামনের কেন্দ্রে সরিয়ে আনে, তারপর স্লাইসটি ফিরিয়ে দেয়।';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'তিনটি কেন্দ্র টুকরো ঘুরিয়ে বাদ পড়া টুকরোটি আনে, তৈরি কেন্দ্রগুলো না ভেঙে।';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'দুটি মিলে যাওয়া কিনারার টুকরো জুড়ে একটি কিনারা বানিয়ে সরিয়ে রাখে, কেন্দ্রগুলো অক্ষত থাকে।';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'শেষ দুটি কিনারা একসঙ্গে জোড়া লাগায়, কেন্দ্রগুলো মেলানোই থাকে।';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'সামনের-ডান কিনারাটি জায়গায় রেখেই উল্টে দেয়, যাতে তার টুকরোগুলো জোড়া লাগতে পারে।';
+
+  @override
+  String get algoPurposeOllParity =>
+      'শুধু একটি ওপরের কিনারা উল্টায়, যা 3×3-এ কখনো ঘটে না (OLL প্যারিটি)।';
+
+  @override
+  String get algoPurposeFiveParity =>
+      '5×5-এর শেষ যে কিনারাটি জোড়া লাগে না, তার বাইরের দুটি টুকরো অদলবদল করে ঠিক করে।';
+
+  @override
+  String get algoPurposePllParity =>
+      'সামনের আর পেছনের ওপরের কিনারা অদলবদল করে, যা 3×3-এ অসম্ভব (PLL প্যারিটি)।';
 }

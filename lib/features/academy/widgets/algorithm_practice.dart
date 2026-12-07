@@ -183,6 +183,27 @@ class _AlgorithmPracticeSheetState
                 ],
               ),
               Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  end: AppSpace.xs,
+                  bottom: AppSpace.xxs,
+                ),
+                child: Text(
+                  algorithmPurpose(
+                    l10n,
+                    widget.lessonId,
+                    size,
+                    widget.algorithm.kind,
+                  ),
+                  key: const ValueKey('algorithm-practice-purpose'),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: textTheme.bodySmall?.copyWith(
+                    color: AppColors.textSecondary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              Padding(
                 padding: const EdgeInsetsDirectional.only(end: AppSpace.xs),
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,

@@ -4087,4 +4087,96 @@ class AppLocalizationsFil extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Tapos na ang pagsasanay $index — napakahusay!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Inaalis ang kanto sa harap-kanan at ibinabalik ito: ang apat na galaw na pinagbabatayan ng karamihan sa mga algorithm.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Ibinababa sa ilalim na layer ang kanto na nasa itaas ng slot sa harap-kanan; ulitin hanggang maayos na ito.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Ibinababa sa ilalim na layer ang kanto na nasa itaas ng slot sa harap-kaliwa; ulitin hanggang maayos na ito.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Pinipihit sa puwesto ang itaas na kanto sa harap-kanan; ulitin hanggang nakaharap pataas ang dilaw nito.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Ipinapasok ang edge sa itaas-harap sa kanang slot ng gitnang layer.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Ipinapasok ang edge sa itaas-harap sa kaliwang slot ng gitnang layer.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Binabaligtad ang mga edge sa itaas para gawing dilaw na krus ang tuldok, hugis-L o linya.';
+
+  @override
+  String get algoPurposeSune =>
+      'Sabay na pinipihit ang tatlong kanto sa itaas para tapusin ang dilaw na mukha nang hindi sinisira ang mga layer sa ibaba.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Pinagpapalit ang edge sa harap at sa kaliwa sa itaas; nananatili ang iba pang bahagi ng dilaw na krus.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Pinapaikot nang pabilog ang tatlong kanto sa itaas habang nananatili ang kanto sa harap-kanan.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Pinagpapalit ang dalawang magkatabing kanto sa itaas (at dalawang edge sa itaas) nang hindi ginugulo ang mga layer sa ibaba.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Pinagpapalit ang dalawang magkatabing kanto sa itaas nang hindi ginugulo ang ilalim na layer.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Pinagpapalit ang dalawang magkapahilis na kanto sa itaas (at dalawang edge sa itaas) nang hindi ginugulo ang mga layer sa ibaba.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Pinagpapalit ang dalawang magkapahilis na kanto sa itaas nang hindi ginugulo ang ilalim na layer.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Pinapaikot nang pabilog ang tatlong edge sa itaas habang nananatili ang apat na kanto.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Idinudulas ang isang hanay ng center piece mula sa itaas papunta sa center sa harap, saka ibinabalik ang slice.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Pinapaikot ang tatlong center piece para maipasok ang kulang nang hindi sinisira ang tapos nang mga center.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Pinagdudugtong ang dalawang magkatugmang piraso ng edge sa iisang edge at itinatabi ito, buo pa rin ang mga center.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Sabay na ipinapares ang huling dalawang edge habang nananatiling buo ang mga center.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Binabaligtad sa puwesto ang edge sa harap-kanan para maipares ang mga piraso nito.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Binabaligtad ang iisang edge sa itaas, kasong hindi kailanman nangyayari sa 3×3 (OLL parity).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Inaayos ang huling edge ng 5×5 na ayaw magpares sa pagpapalit ng dalawang panlabas na piraso nito.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Pinagpapalit ang edge sa harap at sa likod sa itaas, palitang imposible sa 3×3 (PLL parity).';
 }

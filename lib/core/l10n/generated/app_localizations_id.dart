@@ -4069,4 +4069,96 @@ class AppLocalizationsId extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Latihan $index selesai — keren sekali!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Mengangkat sudut depan kanan lalu memasukkannya kembali: pola empat langkah yang menjadi dasar sebagian besar algoritma.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Menurunkan sudut di atas slot depan kanan ke lapisan bawah; ulangi sampai posisinya benar.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Menurunkan sudut di atas slot depan kiri ke lapisan bawah; ulangi sampai posisinya benar.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Memutar sudut atas depan kanan di tempat; ulangi sampai warna kuningnya menghadap ke atas.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Memasukkan rusuk atas depan ke slot kanan lapisan tengah.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Memasukkan rusuk atas depan ke slot kiri lapisan tengah.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Membalik rusuk atas untuk mengubah titik, bentuk L, atau garis kuning menjadi silang kuning.';
+
+  @override
+  String get algoPurposeSune =>
+      'Memutar tiga sudut atas sekaligus untuk menyelesaikan sisi kuning tanpa merusak lapisan di bawahnya.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Menukar rusuk atas depan dan kiri, sementara sisa silang kuning tetap di tempatnya.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Memindahkan tiga sudut atas secara melingkar, sementara sudut depan kanan tetap diam.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Menukar dua sudut atas yang bersebelahan (dan dua rusuk atas) tanpa merusak lapisan di bawahnya.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Menukar dua sudut atas yang bersebelahan tanpa merusak lapisan bawah.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Menukar dua sudut atas yang berseberangan diagonal (dan dua rusuk atas) tanpa merusak lapisan di bawahnya.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Menukar dua sudut atas yang berseberangan diagonal tanpa merusak lapisan bawah.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Memutar tiga rusuk atas secara melingkar, sementara keempat sudut tetap di tempatnya.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Menggeser satu baris keping pusat dari atas ke pusat depan, lalu mengembalikan irisannya.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Memutar tiga keping pusat untuk memasukkan yang belum ada tanpa merusak pusat yang sudah jadi.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Menyatukan dua keping rusuk yang cocok menjadi satu rusuk lalu menyimpannya, pusat tetap utuh.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Memasangkan dua rusuk terakhir sekaligus, sementara bagian pusat tetap terselesaikan.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Membalik rusuk depan kanan di tempat agar kepingnya bisa dipasangkan.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Membalik satu rusuk atas saja, kasus yang tidak pernah terjadi di 3×3 (paritas OLL).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Memperbaiki rusuk 5×5 terakhir yang tidak mau berpasangan dengan menukar dua keping luarnya.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Menukar rusuk atas depan dan belakang, pertukaran yang mustahil di 3×3 (paritas PLL).';
 }

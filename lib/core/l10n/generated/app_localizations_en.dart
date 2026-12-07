@@ -4095,4 +4095,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Practice round $index done — you nailed it!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Lifts the front-right corner out and drops it back: the four-move pattern most algorithms are built on.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Brings the corner above the front-right slot down into the bottom layer; repeat until it sits solved.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Brings the corner above the front-left slot down into the bottom layer; repeat until it sits solved.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Twists the front-right top corner in place; repeat until its yellow faces up.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Inserts the top-front edge into the right middle-layer slot.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Inserts the top-front edge into the left middle-layer slot.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Flips the top edges to turn a yellow dot, L or line into the yellow cross.';
+
+  @override
+  String get algoPurposeSune =>
+      'Twists three top corners at once to finish the yellow top without breaking the layers below.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Swaps the front and left top edges while the rest of the yellow cross stays in place.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Moves three top corners around in a circle while the front-right corner stays put.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Swaps two side-by-side top corners (and two top edges) without disturbing the layers below.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Swaps two side-by-side top corners without disturbing the bottom layer.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Swaps two diagonally opposite top corners (and two top edges) without disturbing the layers below.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Swaps two diagonally opposite top corners without disturbing the bottom layer.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Cycles three top edges around while all four corners stay in place.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Slides a bar of center pieces from the top into the front center, then puts the slice back.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Cycles three center pieces to bring a missing one in without breaking finished centers.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Zips two matching edge pieces into one edge and stores it away, keeping the centers intact.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Pairs the last two edges at the same time while the centers stay solved.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Flips the front-right edge in place so its pieces can pair up.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Flips one single top edge, a case a 3×3 can never have (OLL parity).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Fixes the last 5×5 edge that will not pair by swapping its two outer pieces.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Swaps the front and back top edges, a swap a 3×3 can never make (PLL parity).';
 }

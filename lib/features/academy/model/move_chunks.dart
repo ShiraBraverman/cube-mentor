@@ -268,3 +268,57 @@ MoveChunk? chunkAt(List<MoveChunk> chunks, int index) {
   }
   return index < 0 ? chunks.first : chunks.last;
 }
+
+/// The hand triggers a chant keeps whole as one beat.
+final List<List<String>> _beatTriggers = [
+  _tokens(kRightTrigger),
+  _tokens(kLeftTrigger),
+  _tokens(kDownTrigger),
+];
+
+/// Splits an algorithm into the short beats a learner chants while
+/// turning ("Up → Left → Down → Right · ..."): a hand trigger is one beat,
+/// a whole-cube turn stands alone, other moves are grouped by up to four,
+/// and a lone move is joined to the beat before it (unless that beat is a
+/// trigger or a cube turn). Returns the index where each beat starts.
+List<int> rhythmBeats(List<String> tokens) {
+  const maxBeat = 4;
+  final starts = <int>[];
+  // Moves in the open beat; 0 = none open, a trigger or cube turn closed it.
+  var open = 0;
+  // Whether the last closed beat may take a lone move.
+  var mergeable = false;
+  var i = 0;
+  while (i < tokens.length) {
+    final trigger = _beatTriggers.firstWhere(
+      (t) => _at(tokens, i, t),
+      orElse: () => const [],
+    );
+    if (trigger.isNotEmpty || _isRotation(tokens[i])) {
+      starts.add(i);
+      i += trigger.isNotEmpty ? trigger.length : 1;
+      open = 0;
+      mergeable = false;
+      continue;
+    }
+    if (open == 0 || open == maxBeat) {
+      mergeable = open == maxBeat;
+      starts.add(i);
+      open = 0;
+    }
+    open++;
+    i++;
+    // A lone move closed by a trigger, a cube turn or the end joins the
+    // beat before it.
+    final closes =
+        i == tokens.length ||
+        _isRotation(tokens[i]) ||
+        _beatTriggers.any((t) => _at(tokens, i, t));
+    if (open == 1 && closes && mergeable && starts.length > 1) {
+      starts.removeLast();
+      open = 0;
+      mergeable = false;
+    }
+  }
+  return starts;
+}

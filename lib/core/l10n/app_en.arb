@@ -3453,5 +3453,97 @@
         "type": "int"
       }
     }
+  },
+  "algoPurposeRightTriggerIntro": "Lifts the front-right corner out and drops it back: the four-move pattern most algorithms are built on.",
+  "@algoPurposeRightTriggerIntro": {
+    "description": "Purpose line of the Right Hook card in the \"Meet the cube\" lesson."
+  },
+  "algoPurposeRightTrigger": "Brings the corner above the front-right slot down into the bottom layer; repeat until it sits solved.",
+  "@algoPurposeRightTrigger": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeLeftTrigger": "Brings the corner above the front-left slot down into the bottom layer; repeat until it sits solved.",
+  "@algoPurposeLeftTrigger": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeDownTrigger": "Twists the front-right top corner in place; repeat until its yellow faces up.",
+  "@algoPurposeDownTrigger": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeEdgeRight": "Inserts the top-front edge into the right middle-layer slot.",
+  "@algoPurposeEdgeRight": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeEdgeLeft": "Inserts the top-front edge into the left middle-layer slot.",
+  "@algoPurposeEdgeLeft": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeYellowCross": "Flips the top edges to turn a yellow dot, L or line into the yellow cross.",
+  "@algoPurposeYellowCross": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeSune": "Twists three top corners at once to finish the yellow top without breaking the layers below.",
+  "@algoPurposeSune": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeEdgeSwap": "Swaps the front and left top edges while the rest of the yellow cross stays in place.",
+  "@algoPurposeEdgeSwap": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeCornerCycle": "Moves three top corners around in a circle while the front-right corner stays put.",
+  "@algoPurposeCornerCycle": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeTPerm": "Swaps two side-by-side top corners (and two top edges) without disturbing the layers below.",
+  "@algoPurposeTPerm": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeTPermTwo": "Swaps two side-by-side top corners without disturbing the bottom layer.",
+  "@algoPurposeTPermTwo": {
+    "description": "Purpose line of the T-Switch card on a 2x2 (corners only)."
+  },
+  "algoPurposeYPerm": "Swaps two diagonally opposite top corners (and two top edges) without disturbing the layers below.",
+  "@algoPurposeYPerm": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeYPermTwo": "Swaps two diagonally opposite top corners without disturbing the bottom layer.",
+  "@algoPurposeYPermTwo": {
+    "description": "Purpose line of the Diagonal Jump card on a 2x2 (corners only)."
+  },
+  "algoPurposeUPerm": "Cycles three top edges around while all four corners stay in place.",
+  "@algoPurposeUPerm": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeCenterBar": "Slides a bar of center pieces from the top into the front center, then puts the slice back.",
+  "@algoPurposeCenterBar": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeCenterCycle": "Cycles three center pieces to bring a missing one in without breaking finished centers.",
+  "@algoPurposeCenterCycle": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeEdgePair": "Zips two matching edge pieces into one edge and stores it away, keeping the centers intact.",
+  "@algoPurposeEdgePair": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeEdgeLast": "Pairs the last two edges at the same time while the centers stay solved.",
+  "@algoPurposeEdgeLast": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeEdgeFlip": "Flips the front-right edge in place so its pieces can pair up.",
+  "@algoPurposeEdgeFlip": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeOllParity": "Flips one single top edge, a case a 3×3 can never have (OLL parity).",
+  "@algoPurposeOllParity": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
+  },
+  "algoPurposeFiveParity": "Fixes the last 5×5 edge that will not pair by swapping its two outer pieces.",
+  "@algoPurposeFiveParity": {
+    "description": "Purpose line of the 5x5 edge parity card."
+  },
+  "algoPurposePllParity": "Swaps the front and back top edges, a swap a 3×3 can never make (PLL parity).",
+  "@algoPurposePllParity": {
+    "description": "One sentence under an algorithm card's name in a lesson's Explanation: what the algorithm does on the cube."
   }
 }

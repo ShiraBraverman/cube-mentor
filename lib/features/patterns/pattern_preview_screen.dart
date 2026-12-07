@@ -6,6 +6,7 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
+import '../academy/widgets/lesson_coach.dart';
 import '../solver_3d/model/guide_script.dart';
 import '../solver_3d/render/cube_geometry.dart';
 import '../solver_3d/solver_3d_screen.dart';
@@ -144,6 +145,21 @@ class _PatternPreviewScreenState extends ConsumerState<PatternPreviewScreen> {
                       textAlign: TextAlign.center,
                       style: textTheme.bodyMedium?.copyWith(
                         color: AppColors.textSecondary,
+                      ),
+                    ),
+                    const SizedBox(height: AppSpace.xs),
+                    // The moves as a chant (direction words over their
+                    // notation); long patterns scroll inside a short box.
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxHeight: 96),
+                      child: SingleChildScrollView(
+                        key: const ValueKey('pattern-preview-rhythm'),
+                        child: RhythmFlow(
+                          moves: pattern.movesFor(widget.size),
+                          size: widget.size,
+                          accent: AppColors.gold,
+                          alignment: WrapAlignment.center,
+                        ),
                       ),
                     ),
                     const SizedBox(height: AppSpace.sm),

@@ -4123,4 +4123,96 @@ class AppLocalizationsDe extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'Übung $index geschafft – klasse gemacht!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'Hebt die vordere rechte Ecke heraus und setzt sie wieder ein: das Vier-Züge-Muster, auf dem die meisten Algorithmen aufbauen.';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'Bringt die Ecke über dem vorderen rechten Platz in die untere Ebene; wiederhole, bis sie richtig sitzt.';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'Bringt die Ecke über dem vorderen linken Platz in die untere Ebene; wiederhole, bis sie richtig sitzt.';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'Dreht die obere vordere rechte Ecke an Ort und Stelle; wiederhole, bis ihr Gelb nach oben zeigt.';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'Setzt die obere vordere Kante in den rechten Platz der mittleren Ebene ein.';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'Setzt die obere vordere Kante in den linken Platz der mittleren Ebene ein.';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'Kippt die oberen Kanten, damit aus Punkt, L oder Linie das gelbe Kreuz wird.';
+
+  @override
+  String get algoPurposeSune =>
+      'Dreht drei obere Ecken auf einmal und vollendet die gelbe Seite, ohne die unteren Ebenen zu zerstören.';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'Tauscht die vordere und die linke obere Kante; der Rest des gelben Kreuzes bleibt an seinem Platz.';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'Bewegt drei obere Ecken im Kreis, während die vordere rechte Ecke stehen bleibt.';
+
+  @override
+  String get algoPurposeTPerm =>
+      'Tauscht zwei benachbarte obere Ecken (und zwei obere Kanten), ohne die unteren Ebenen zu stören.';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'Tauscht zwei benachbarte obere Ecken, ohne die untere Ebene zu stören.';
+
+  @override
+  String get algoPurposeYPerm =>
+      'Tauscht zwei diagonal gegenüberliegende obere Ecken (und zwei obere Kanten), ohne die unteren Ebenen zu stören.';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'Tauscht zwei diagonal gegenüberliegende obere Ecken, ohne die untere Ebene zu stören.';
+
+  @override
+  String get algoPurposeUPerm =>
+      'Bewegt drei obere Kanten im Kreis, während alle vier Ecken an ihrem Platz bleiben.';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'Schiebt einen Balken aus Mittelsteinen von oben in die vordere Mitte und dreht die Scheibe dann zurück.';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'Tauscht drei Mittelsteine im Kreis, um einen fehlenden einzusetzen, ohne fertige Mitten zu zerstören.';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'Verbindet zwei passende Kantenteile zu einer Kante und legt sie ab, ohne die Mitten zu stören.';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'Paart die letzten beiden Kanten gleichzeitig, während die Mitten gelöst bleiben.';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'Kippt die vordere rechte Kante an Ort und Stelle, damit sich ihre Teile paaren lassen.';
+
+  @override
+  String get algoPurposeOllParity =>
+      'Kippt eine einzelne obere Kante, ein Fall, den es auf einem 3×3 nie gibt (OLL-Parität).';
+
+  @override
+  String get algoPurposeFiveParity =>
+      'Repariert die letzte 5×5-Kante, die sich nicht paaren lässt, indem ihre zwei äußeren Teile getauscht werden.';
+
+  @override
+  String get algoPurposePllParity =>
+      'Tauscht die vordere und die hintere obere Kante, ein Tausch, der auf einem 3×3 unmöglich ist (PLL-Parität).';
 }

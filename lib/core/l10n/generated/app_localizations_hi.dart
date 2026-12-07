@@ -4076,4 +4076,96 @@ class AppLocalizationsHi extends AppLocalizations {
   String lessonPracticeDone(int index) {
     return 'अभ्यास $index पूरा — कमाल कर दिया!';
   }
+
+  @override
+  String get algoPurposeRightTriggerIntro =>
+      'सामने-दाएँ कोने को बाहर निकालकर वापस रखता है: चार चालों का वह पैटर्न जिस पर ज़्यादातर एल्गोरिदम बने हैं।';
+
+  @override
+  String get algoPurposeRightTrigger =>
+      'सामने-दाएँ खाँचे के ऊपर वाले कोने को निचली परत में लाता है; तब तक दोहराएँ जब तक वह सही न बैठ जाए।';
+
+  @override
+  String get algoPurposeLeftTrigger =>
+      'सामने-बाएँ खाँचे के ऊपर वाले कोने को निचली परत में लाता है; तब तक दोहराएँ जब तक वह सही न बैठ जाए।';
+
+  @override
+  String get algoPurposeDownTrigger =>
+      'ऊपर के सामने-दाएँ कोने को उसी जगह घुमाता है; तब तक दोहराएँ जब तक उसका पीला ऊपर न आ जाए।';
+
+  @override
+  String get algoPurposeEdgeRight =>
+      'ऊपर-सामने वाले एज को बीच की परत के दाएँ खाँचे में डालता है।';
+
+  @override
+  String get algoPurposeEdgeLeft =>
+      'ऊपर-सामने वाले एज को बीच की परत के बाएँ खाँचे में डालता है।';
+
+  @override
+  String get algoPurposeYellowCross =>
+      'ऊपर के एज पलटकर पीले बिंदु, L या रेखा को पीले क्रॉस में बदलता है।';
+
+  @override
+  String get algoPurposeSune =>
+      'ऊपर के तीन कोनों को एक साथ घुमाकर नीचे की परतें बिगाड़े बिना पीली सतह पूरी करता है।';
+
+  @override
+  String get algoPurposeEdgeSwap =>
+      'सामने और बाएँ वाले ऊपरी एज की जगह बदलता है, बाकी पीला क्रॉस अपनी जगह रहता है।';
+
+  @override
+  String get algoPurposeCornerCycle =>
+      'ऊपर के तीन कोनों को घेरे में घुमाता है, जबकि सामने-दायाँ कोना अपनी जगह रहता है।';
+
+  @override
+  String get algoPurposeTPerm =>
+      'ऊपर के दो साथ-साथ वाले कोनों (और दो ऊपरी एज) की जगह नीचे की परतें बिगाड़े बिना बदलता है।';
+
+  @override
+  String get algoPurposeTPermTwo =>
+      'ऊपर के दो साथ-साथ वाले कोनों की जगह निचली परत बिगाड़े बिना बदलता है।';
+
+  @override
+  String get algoPurposeYPerm =>
+      'ऊपर के दो आमने-सामने तिरछे कोनों (और दो ऊपरी एज) की जगह नीचे की परतें बिगाड़े बिना बदलता है।';
+
+  @override
+  String get algoPurposeYPermTwo =>
+      'ऊपर के दो आमने-सामने तिरछे कोनों की जगह निचली परत बिगाड़े बिना बदलता है।';
+
+  @override
+  String get algoPurposeUPerm =>
+      'ऊपर के तीन एज को घेरे में घुमाता है, जबकि चारों कोने अपनी जगह रहते हैं।';
+
+  @override
+  String get algoPurposeCenterBar =>
+      'ऊपर से केंद्र टुकड़ों की एक पट्टी को सामने के केंद्र में सरकाता है, फिर स्लाइस को वापस रखता है।';
+
+  @override
+  String get algoPurposeCenterCycle =>
+      'तीन केंद्र टुकड़ों को घेरे में घुमाकर छूटा हुआ टुकड़ा लाता है, बने हुए केंद्र बिगाड़े बिना।';
+
+  @override
+  String get algoPurposeEdgePair =>
+      'दो मिलते-जुलते एज टुकड़ों को जोड़कर एक एज बनाता है और उसे अलग रख देता है, केंद्र सुरक्षित रहते हैं।';
+
+  @override
+  String get algoPurposeEdgeLast =>
+      'आखिरी दो एज एक साथ जोड़ता है, जबकि केंद्र हल ही रहते हैं।';
+
+  @override
+  String get algoPurposeEdgeFlip =>
+      'सामने-दाएँ एज को उसी जगह पलटता है ताकि उसके टुकड़े जुड़ सकें।';
+
+  @override
+  String get algoPurposeOllParity =>
+      'सिर्फ़ एक ऊपरी एज पलटता है, ऐसी स्थिति जो 3×3 पर कभी नहीं होती (OLL पैरिटी)।';
+
+  @override
+  String get algoPurposeFiveParity =>
+      '5×5 का आखिरी एज जो जुड़ता नहीं, उसके दो बाहरी टुकड़ों की जगह बदलकर ठीक करता है।';
+
+  @override
+  String get algoPurposePllParity =>
+      'सामने और पीछे वाले ऊपरी एज की जगह बदलता है, जो 3×3 पर असंभव है (PLL पैरिटी)।';
 }
