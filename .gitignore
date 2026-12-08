@@ -61,3 +61,6 @@ key.properties
 .env
 .env.*
 !android/key.properties.example
+
+# Promo video workspace (raw clips, music, renders) — never tracked
+promo_studio/
