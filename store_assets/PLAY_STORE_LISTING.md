@@ -261,10 +261,10 @@ Descarga CubeMentor ahora, toma tu cubo y resuélvelo hoy mismo: ¡tu primer cub
 
 ## Portuguese (Portugal) — app `pt`, Play `pt-PT`
 
-**App name** (27/30)
+**App name** (30/30)
 
 ```text
-CubeMentor: Resolver o cubo
+Resolver Cubo 3x3 – CubeMentor
 ```
 
 **Short description** (75/80)
@@ -509,10 +509,10 @@ Unduh CubeMentor sekarang, ambil kubusmu dan selesaikan hari ini juga: kubus per
 
 ## Filipino — app `fil`, Play `fil`
 
-**App name** (23/30)
+**App name** (28/30)
 
 ```text
-CubeMentor: Cube Solver
+Cube Solver 3x3 – CubeMentor
 ```
 
 **Short description** (78/80)
@@ -625,10 +625,10 @@ I-download na ang CubeMentor, kunin ang iyong cube at lutasin ito ngayon din: il
 
 ## French — app `fr`, Play `fr-FR`
 
-**App name** (28/30)
+**App name** (29/30)
 
 ```text
-CubeMentor : Solveur de cube
+Solveur Cube 3x3 – CubeMentor
 ```
 
 **Short description** (76/80)
@@ -675,10 +675,10 @@ Téléchargez CubeMentor maintenant, prenez votre cube et résolvez-le dès aujo
 
 ## German — app `de`, Play `de-DE`
 
-**App name** (24/30)
+**App name** (30/30)
 
 ```text
-CubeMentor: Würfel-Löser
+Zauberwürfel Löser: CubeMentor
 ```
 
 **Short description** (75/80)
@@ -791,10 +791,10 @@ Lade CubeMentor jetzt herunter, schnapp dir deinen Würfel und löse ihn noch he
 
 ## Polish — app `pl`, Play `pl-PL`
 
-**App name** (28/30)
+**App name** (29/30)
 
 ```text
-CubeMentor: Układanie kostki
+Układanie kostki – CubeMentor
 ```
 
 **Short description** (74/80)
@@ -841,10 +841,10 @@ Pobierz CubeMentor już teraz, chwyć kostkę i ułóż ją jeszcze dziś: Twoja
 
 ## Turkish — app `tr`, Play `tr-TR`
 
-**App name** (22/30)
+**App name** (29/30)
 
 ```text
-CubeMentor: Küp Çözücü
+Zeka Küpü Çözücü – CubeMentor
 ```
 
 **Short description** (79/80)
@@ -891,10 +891,10 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
 
 ## Japanese — app `ja`, Play `ja-JP`
 
-**App name** (21/30)
+**App name** (25/30)
 
 ```text
-CubeMentor: キューブ解法アプリ
+キューブ解き方・ソルバー – CubeMentor
 ```
 
 **Short description** (44/80)
@@ -941,10 +941,10 @@ CubeMentor: キューブ解法アプリ
 
 ## Korean — app `ko`, Play `ko-KR`
 
-**App name** (17/30)
+**App name** (23/30)
 
 ```text
-CubeMentor: 큐브 풀이
+큐브 맞추기 3x3 – CubeMentor
 ```
 
 **Short description** (39/80)
@@ -991,10 +991,10 @@ CubeMentor: 큐브 풀이
 
 ## Chinese (Simplified) — app `zh`, Play `zh-CN`
 
-**App name** (17/30)
+**App name** (19/30)
 
 ```text
-CubeMentor：魔方还原助手
+魔方还原助手 – CubeMentor
 ```
 
 **Short description** (30/80)
@@ -1041,10 +1041,10 @@ CubeMentor：魔方还原助手
 
 ## Chinese (Traditional) — app `zh_TW`, Play `zh-TW`
 
-**App name** (17/30)
+**App name** (19/30)
 
 ```text
-CubeMentor：魔術方塊解法
+魔術方塊解法 – CubeMentor
 ```
 
 **Short description** (32/80)
@@ -1091,10 +1091,10 @@ CubeMentor：魔術方塊解法
 
 ## Vietnamese — app `vi`, Play `vi`
 
-**App name** (24/30)
+**App name** (26/30)
 
 ```text
-CubeMentor: Giải Khối 3D
+Giải Khối 3x3 – CubeMentor
 ```
 
 **Short description** (77/80)
@@ -1141,10 +1141,10 @@ Tải CubeMentor ngay, cầm khối lập phương lên và giải nó ngay hôm
 
 ## Burmese — app `my`, Play `my-MM`
 
-**App name** (26/30)
+**App name** (27/30)
 
 ```text
-CubeMentor: ကုဗ ဖြေရှင်းသူ
+ကုဗ ဖြေရှင်းသူ – CubeMentor
 ```
 
 **Short description** (74/80)
@@ -1191,10 +1191,10 @@ CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်�
 
 ## Bengali — app `bn`, Play `bn-BD`
 
-**App name** (22/30)
+**App name** (27/30)
 
 ```text
-CubeMentor: কিউব সলভার
+কিউব সলভার 3x3 – CubeMentor
 ```
 
 **Short description** (77/80)
@@ -1241,10 +1241,10 @@ CubeMentor: কিউব সলভার
 
 ## Tatar — app `tt`, Play `(not offered by Play)`
 
-**App name** (21/30)
+**App name** (22/30)
 
 ```text
-CubeMentor: кубик җыю
+Кубик җыю – CubeMentor
 ```
 
 **Short description** (69/80)

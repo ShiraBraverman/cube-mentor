@@ -190,7 +190,7 @@ CAPTIONS = {
     'vi': [
         'Theo mũi tên 3D từng bước xoay',
         'Đã giải! Xem số bước của bạn',
-        'Quét khối Rubik bằng camera',
+        'Quét khối của bạn bằng camera',
         'Học từ cơ bản đến nâng cao',
         'Thử thách hằng ngày & chuỗi ngày · Đồng hồ bấm giờ ao5 / ao12',
     ],

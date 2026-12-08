@@ -23,7 +23,10 @@ APP_LOCALES = {'en', 'he', 'es', 'pt', 'pt_BR', 'id', 'hi', 'fil', 'ar', 'fr',
 # Play listings with the full ASO copy (app locale codes).
 PRIORITY = {'en', 'he', 'es', 'pt_BR', 'id', 'hi', 'ru', 'ar'}
 EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u23E9-\u23FA\uFE0F]')
-TRADEMARKS = re.compile(r"rubik|רוביק|روبيك|рубик", re.I)
+TRADEMARKS = re.compile(r"rubik|רוביק|روبيك|рубик|ルービック|루빅|魯比克|鲁比克", re.I)
+# Scripts whose source holds the screenshot captions: they are store
+# metadata too, so they get the same trademark check.
+CAPTION_SOURCES = ('frame_screenshots.py', 'generate_play_assets.py')
 # Every full description opens with the outcome (scan -> 3D -> solved).
 OUTCOME_START = {'en': 'Scan your cube → see every turn in 3D → solved in seconds.'}
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -57,6 +60,15 @@ def main():
         if l['app'] in PRIORITY and not 2600 <= len(l['full']) <= 3600:
             errors.append(f"{l['app']} full: {len(l['full'])} characters, "
                           'expected about 2,800-3,500 for a priority listing')
+    here = os.path.dirname(os.path.abspath(__file__))
+    for name in CAPTION_SOURCES:
+        with open(os.path.join(here, name), encoding='utf-8') as f:
+            for number, line in enumerate(f, 1):
+                # Comments may name the rule itself; only strings count.
+                code = line.split('#', 1)[0]
+                if ("'" in code or '"' in code) and TRADEMARKS.search(code):
+                    errors.append(f'{name}:{number}: third-party trademark '
+                                  'in a screenshot caption')
     if errors:
         sys.exit('\n'.join(errors))
 

@@ -184,7 +184,7 @@ Descarga CubeMentor ahora, toma tu cubo y resuélvelo hoy mismo: ¡tu primer cub
     },
     {
         'play': 'pt-PT', 'app': 'pt', 'name': 'Portuguese (Portugal)',
-        'title': 'CubeMentor: Resolver o cubo',
+        'title': 'Resolver Cubo 3x3 – CubeMentor',
         'short': 'Cubo mágico e cubo puzzle: digitaliza, resolve em 3D e aprende. Speed cube!',
         'full': """Digitaliza o teu cubo → vê cada rotação em 3D → resolvido em segundos.
 
@@ -368,7 +368,7 @@ Unduh CubeMentor sekarang, ambil kubusmu dan selesaikan hari ini juga: kubus per
     },
     {
         'play': 'fil', 'app': 'fil', 'name': 'Filipino',
-        'title': 'CubeMentor: Cube Solver',
+        'title': 'Cube Solver 3x3 – CubeMentor',
         'short': 'Magic cube at puzzle cube solver: i-scan, lutasin sa 3D. May speed cube timer!',
         'full': """I-scan ang iyong cube → makita ang bawat ikot sa 3D → lutas sa ilang segundo.
 
@@ -452,7 +452,7 @@ I-download na ang CubeMentor, kunin ang iyong cube at lutasin ito ngayon din: il
     },
     {
         'play': 'fr-FR', 'app': 'fr', 'name': 'French',
-        'title': 'CubeMentor : Solveur de cube',
+        'title': 'Solveur Cube 3x3 – CubeMentor',
         'short': 'Cube magique, cube casse-tête : scannez, résolvez en 3D. Chrono speed cube !',
         'full': """Scannez votre cube → voyez chaque mouvement en 3D → résolu en quelques secondes.
 
@@ -486,7 +486,7 @@ Téléchargez CubeMentor maintenant, prenez votre cube et résolvez-le dès aujo
     },
     {
         'play': 'de-DE', 'app': 'de', 'name': 'German',
-        'title': 'CubeMentor: Würfel-Löser',
+        'title': 'Zauberwürfel Löser: CubeMentor',
         'short': 'Zauberwürfel & Puzzle-Würfel lösen: scannen, in 3D lösen. Speed-Cube-Timer!',
         'full': """Würfel scannen → jede Drehung in 3D sehen → in Sekunden gelöst.
 
@@ -570,7 +570,7 @@ Lade CubeMentor jetzt herunter, schnapp dir deinen Würfel und löse ihn noch he
     },
     {
         'play': 'pl-PL', 'app': 'pl', 'name': 'Polish',
-        'title': 'CubeMentor: Układanie kostki',
+        'title': 'Układanie kostki – CubeMentor',
         'short': 'Magiczna kostka i kostka logiczna: skanuj, układaj w 3D. Timer speed cube!',
         'full': """Zeskanuj kostkę → zobacz każdy ruch w 3D → ułożona w kilka sekund.
 
@@ -604,7 +604,7 @@ Pobierz CubeMentor już teraz, chwyć kostkę i ułóż ją jeszcze dziś: Twoja
     },
     {
         'play': 'tr-TR', 'app': 'tr', 'name': 'Turkish',
-        'title': 'CubeMentor: Küp Çözücü',
+        'title': 'Zeka Küpü Çözücü – CubeMentor',
         'short': 'Sihirli küp ve zeka küpü çözücü: tara, 3D’de çöz. Hız küpü (speed cube) sayacı!',
         'full': """Küpünü tara → her hamleyi 3D’de gör → saniyeler içinde çözüldü.
 
@@ -638,7 +638,7 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
     },
     {
         'play': 'ja-JP', 'app': 'ja', 'name': 'Japanese',
-        'title': 'CubeMentor: キューブ解法アプリ',
+        'title': 'キューブ解き方・ソルバー – CubeMentor',
         'short': 'マジックキューブ・パズルキューブをスキャンして3Dで解く。スピードキューブ用タイマーも！',
         'full': """キューブをスキャン → すべての回転を3Dで確認 → 数秒で完成。
 
@@ -672,7 +672,7 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
     },
     {
         'play': 'ko-KR', 'app': 'ko', 'name': 'Korean',
-        'title': 'CubeMentor: 큐브 풀이',
+        'title': '큐브 맞추기 3x3 – CubeMentor',
         'short': '매직큐브·퍼즐 큐브를 스캔하고 3D로 풀어요. 스피드 큐브 타이머까지!',
         'full': """큐브를 스캔 → 모든 회전을 3D로 확인 → 몇 초 만에 완성.
 
@@ -706,7 +706,7 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
     },
     {
         'play': 'zh-CN', 'app': 'zh', 'name': 'Chinese (Simplified)',
-        'title': 'CubeMentor：魔方还原助手',
+        'title': '魔方还原助手 – CubeMentor',
         'short': '魔方、益智方块一扫即解，3D 逐步教学，还有速拧魔方计时器！',
         'full': """扫描魔方 → 3D 查看每一步转动 → 几秒内还原。
 
@@ -740,7 +740,7 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
     },
     {
         'play': 'zh-TW', 'app': 'zh_TW', 'name': 'Chinese (Traditional)',
-        'title': 'CubeMentor：魔術方塊解法',
+        'title': '魔術方塊解法 – CubeMentor',
         'short': '魔術方塊、益智方塊一掃即解，3D 逐步教學，還有競速方塊計時器！',
         'full': """掃描方塊 → 以 3D 查看每一步轉動 → 幾秒內完成還原。
 
@@ -774,7 +774,7 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
     },
     {
         'play': 'vi', 'app': 'vi', 'name': 'Vietnamese',
-        'title': 'CubeMentor: Giải Khối 3D',
+        'title': 'Giải Khối 3x3 – CubeMentor',
         'short': 'Giải khối ma thuật, khối xếp hình: quét, giải bằng 3D. Có đồng hồ speed cube!',
         'full': """Quét khối của bạn → xem từng bước xoay bằng 3D → giải xong trong vài giây.
 
@@ -808,7 +808,7 @@ Tải CubeMentor ngay, cầm khối lập phương lên và giải nó ngay hôm
     },
     {
         'play': 'my-MM', 'app': 'my', 'name': 'Burmese',
-        'title': 'CubeMentor: ကုဗ ဖြေရှင်းသူ',
+        'title': 'ကုဗ ဖြေရှင်းသူ – CubeMentor',
         'short': 'မှော်ကုဗ၊ ပဟေဠိကုဗကို စကင်ဖတ်ပြီး 3D ဖြင့်ဖြေပါ။ speed cube အချိန်မှတ်စက်!',
         'full': """သင့်ကုဗကို စကင်ဖတ်ပါ → လှည့်ကွက်တိုင်းကို 3D ဖြင့်ကြည့်ပါ → စက္ကန့်ပိုင်းအတွင်း ပြီးပါပြီ။
 
@@ -842,7 +842,7 @@ CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်�
     },
     {
         'play': 'bn-BD', 'app': 'bn', 'name': 'Bengali',
-        'title': 'CubeMentor: কিউব সলভার',
+        'title': 'কিউব সলভার 3x3 – CubeMentor',
         'short': 'ম্যাজিক কিউব ও পাজল কিউব: স্ক্যান করুন, 3D-তে সমাধান করুন। স্পিড কিউব টাইমার!',
         'full': """আপনার কিউব স্ক্যান করুন → প্রতিটি চাল 3D-তে দেখুন → কয়েক সেকেন্ডে সমাধান।
 
@@ -876,7 +876,7 @@ CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်�
     },
     {
         'play': '(not offered by Play)', 'app': 'tt', 'name': 'Tatar',
-        'title': 'CubeMentor: кубик җыю',
+        'title': 'Кубик җыю – CubeMentor',
         'short': 'Тылсымлы куб һәм башваткыч куб: сканерла, 3D-да җый. Спидкуб таймеры!',
         'full': """Кубыгызны сканерлагыз → һәр борылышны 3D-да карагыз → берничә секундта җыелган.
 
