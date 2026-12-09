@@ -150,10 +150,10 @@ void main() {
       return c;
     }
 
-    test('defaults to the kDisableAdsForTesting flag', () {
+    test('defaults to the kDisableAdsForPromo flag', () {
       final c = ProviderContainer();
       addTearDown(c.dispose);
-      expect(c.read(adsTestingBypassProvider), kDisableAdsForTesting);
+      expect(c.read(adsTestingBypassProvider), kDisableAdsForPromo);
     });
 
     test('opens every rewarded lock without a video', () async {

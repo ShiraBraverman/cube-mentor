@@ -2,7 +2,7 @@
 
 Google AdMob (banner + rewarded video + frequency-capped interstitial) and Google UMP consent.
 
-**Ad-free testing switch:** `kDisableAdsForTesting` in `ad_config.dart` (read
+**Ad-free testing switch:** `kDisableAdsForPromo` in `ad_config.dart` (read
 through `adsTestingBypassProvider`). While it is `true` there are no banners,
 no interstitials and no consent form, and every rewarded lock (daily
 hints) opens on tap. It is `false` (ads on)

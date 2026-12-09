@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#0C1120</color>
+    <!-- AppColors.backgroundBottom: the window shown while Flutter starts
+         matches the app's dark theme instead of flashing white. -->
+    <color name="app_background">#FF05070D</color>
 </resources>

@@ -21,14 +21,17 @@ Future<void> main() async {
   // Uncaught framework and async errors are logged instead of silently
   // killing the app (native crashes go to Android Vitals).
   installErrorHandlers();
-  final prefs = await SharedPreferences.getInstance();
+  // Nothing before runApp() may throw or hang: an error here would leave
+  // the native launch window on screen forever (a stuck blank screen).
+  final prefs = await _sharedPreferences();
   final android = !kIsWeb && Platform.isAndroid;
   final container = ProviderContainer(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       appVersionProvider.overrideWithValue(await _appVersion()),
-      // Google Mobile Ads on Android and iOS; no ads on desktop.
-      if (AdConfig.isSupported)
+      // Google Mobile Ads on Android and iOS; no ads on desktop, and the
+      // SDK is never touched while promo mode (kDisableAdsForPromo) is on.
+      if (AdConfig.isSupported && !kDisableAdsForPromo)
         adServiceProvider.overrideWithValue(AdMobService()),
       // Google Play In-App Review and local reminders on Android only.
       if (android) ...[
@@ -50,10 +53,23 @@ Future<void> main() async {
   unawaited(container.read(dailyReminderProvider.notifier).sync());
 }
 
+/// The app's preferences; a failed first load (the platform channel not
+/// ready yet) is retried once instead of aborting startup.
+Future<SharedPreferences> _sharedPreferences() async {
+  try {
+    return await SharedPreferences.getInstance();
+  } catch (error, stack) {
+    reportError(error, stack, context: 'shared preferences');
+    return SharedPreferences.getInstance();
+  }
+}
+
 /// "1.0.0+1"; review requests are capped per version.
 Future<String> _appVersion() async {
   try {
-    final info = await PackageInfo.fromPlatform();
+    final info = await PackageInfo.fromPlatform().timeout(
+      const Duration(seconds: 3),
+    );
     return '${info.version}+${info.buildNumber}';
   } catch (error, stack) {
     reportError(error, stack, context: 'package info');

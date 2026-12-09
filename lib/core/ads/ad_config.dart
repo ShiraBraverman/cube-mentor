@@ -1,18 +1,18 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Ad-free testing switch (`false` for release builds).
+/// PROMO MODE: ad-free switch. Set back to `false` before any Play release.
 ///
-/// While `true` no banner is shown, no interstitial plays, the consent
-/// form is skipped and every rewarded lock (Academy lessons, Pattern
-/// Library patterns, 4x4-6x6 solving, daily hints) opens on tap without a
-/// video. The lock bookkeeping and UI stay in place, so flipping it only
-/// switches the ad flows on or off.
-const bool kDisableAdsForTesting = false;
+/// While `true` the AdMob SDK is never started (no consent form, no ad
+/// requests), no banner takes any space, no interstitial plays, and every
+/// rewarded lock (daily hints, the Cube Secrets video) opens on tap without
+/// a video or dialog. The pacing bookkeeping and UI stay in place, so
+/// flipping it only switches the ad flows on or off.
+const bool kDisableAdsForPromo = true;
 
-/// Whether ads are bypassed ([kDisableAdsForTesting]); tests override it
-/// to exercise the real ad flows.
-final adsTestingBypassProvider = Provider<bool>((ref) => kDisableAdsForTesting);
+/// Whether ads are bypassed ([kDisableAdsForPromo]); tests override it to
+/// exercise the real ad flows.
+final adsTestingBypassProvider = Provider<bool>((ref) => kDisableAdsForPromo);
 
 /// AdMob identifiers in one place.
 ///
