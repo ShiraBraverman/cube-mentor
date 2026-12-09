@@ -81,8 +81,13 @@ jobs:
         run: |
           APK=build/app/outputs/flutter-apk/app-release.apk
           APKSIGNER="$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)"
-          SIGNER="$("$APKSIGNER" verify --print-certs "$APK")"
-          echo "$SIGNER" | grep -E "Signer #1 certificate (DN|SHA-256)"
+          echo "Using $APKSIGNER"
+          if ! SIGNER="$("$APKSIGNER" verify --print-certs "$APK" 2>&1)"; then
+            echo "$SIGNER"
+            echo "::error::apksigner could not verify the APK signature."
+            exit 1
+          fi
+          echo "$SIGNER" | grep -i "certificate" || echo "$SIGNER"
           if echo "$SIGNER" | grep -q "CN=Android Debug"; then
             echo "::error::The APK is signed with the debug key."
             exit 1
