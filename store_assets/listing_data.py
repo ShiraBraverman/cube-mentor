@@ -50,13 +50,14 @@ SCAN ANY CUBE WITH YOUR CAMERA
 • See the solution move by move on a 3D cube, with arrows showing exactly which layer to turn and a live move counter
 • Play, pause, step back, change the speed and spin the cube with your finger
 • Guided mode solves a 3x3 with the beginner method, layer by layer, in 7 clear steps
-• Fast mode finds a short 3x3 solution in a split second, and the shortest possible solution for a 2x2
+• Fast mode finds a 3x3 solution of 20 moves or fewer in seconds, and the shortest possible solution for a 2x2
 • 4x4 solver, 5x5 solver and 6x6 solver using the reduction method: centers, edge pairing, then the 3x3 stage, with parity fixes
 • Standard notation (R, U', Rw, 2R...) for every turn
 
 STEP-BY-STEP CUBE ACADEMY: 30 LESSONS
 • Beginner 3x3 course, one lesson per step: white cross, white corners, middle layer, yellow cross, yellow edges, yellow corners and the final twist
 • Each lesson shows the goal on a 3D cube, how to hold your cube and why every algorithm works, then lets you practice it
+• Every algorithm, from the beginner moves to OLL and PLL, is explained in plain words, with a rhythmic move chant (up, left, down, right) that helps it stick
 • Extra courses for the 2x2, the CFOP speed method (F2L, OLL, PLL) and the 4x4, 5x5 and 6x6: centers, edge pairing and parity
 • Track your progress for every cube size
 
@@ -100,13 +101,14 @@ Download CubeMentor now, grab your cube and solve it today: your first solved cu
 • רואים את הפתרון מהלך אחר מהלך על קובייה תלת־ממדית, עם חצים שמראים בדיוק איזו שכבה לסובב ומונה מהלכים חי
 • הפעלה, השהיה, צעד אחורה, שינוי מהירות וסיבוב הקובייה באצבע
 • מצב מודרך פותר 3x3 בשיטת המתחילים, שכבה אחר שכבה, ב־7 שלבים ברורים
-• מצב מהיר מוצא פתרון קצר ל־3x3 בשבריר שנייה, ואת הפתרון הקצר ביותר האפשרי ל־2x2
+• מצב מהיר מוצא ל־3x3 פתרון של 20 מהלכים או פחות תוך שניות, ואת הפתרון הקצר ביותר האפשרי ל־2x2
 • פותר 4x4, פותר 5x5 ופותר 6x6 בשיטת הרדוקציה: מרכזים, חיבור צלעות ואז שלב ה־3x3, כולל תיקוני פריטי
 • כתיב סטנדרטי (R, U', Rw, 2R...) לכל סיבוב
 
 אקדמיית קובייה צעד אחר צעד: 30 שיעורים
 • קורס מתחילים ל־3x3, שיעור לכל שלב: צלב לבן, פינות לבנות, שכבה אמצעית, צלב צהוב, צלעות צהובות, פינות צהובות והסיבוב האחרון
 • כל שיעור מציג את המטרה על קובייה תלת־ממדית, איך להחזיק את הקובייה ולמה כל אלגוריתם עובד, ואז נותן לתרגל
+• כל אלגוריתם, ממהלכי המתחילים ועד OLL ו־PLL, מוסבר במילים פשוטות, עם מקצב תנועות (למעלה, שמאלה, למטה, ימינה) שעוזר לזכור אותו
 • קורסים נוספים ל־2x2, לשיטת המהירות CFOP (F2L,‏ OLL,‏ PLL) ול־4x4, 5x5 ו־6x6: מרכזים, חיבור צלעות ופריטי
 • מעקב התקדמות לכל גודל קובייה
 
@@ -150,13 +152,14 @@ SOLUCIONADOR DE CUBO 3D PASO A PASO
 • Mira la solución movimiento a movimiento en un cubo 3D, con flechas que indican exactamente qué capa girar y un contador de movimientos en directo
 • Reproduce, pausa, retrocede, cambia la velocidad y gira el cubo con el dedo
 • El modo guiado resuelve el 3x3 con el método principiante, capa por capa, en 7 pasos claros
-• El modo rápido encuentra una solución corta para el 3x3 en una fracción de segundo, y la solución más corta posible para el 2x2
+• El modo rápido encuentra una solución de 20 movimientos o menos para el 3x3 en segundos, y la solución más corta posible para el 2x2
 • Solucionador de 4x4, 5x5 y 6x6 con el método de reducción: centros, emparejar aristas y la etapa 3x3, con corrección de paridad
 • Notación estándar (R, U', Rw, 2R...) en cada giro
 
 ACADEMIA DEL CUBO PASO A PASO: 30 LECCIONES
 • Curso principiante de 3x3, una lección por paso: cruz blanca, esquinas blancas, capa media, cruz amarilla, aristas amarillas, esquinas amarillas y el giro final
 • Cada lección muestra el objetivo en un cubo 3D, cómo sujetar el cubo y por qué funciona cada algoritmo, y luego te deja practicarlo
+• Cada algoritmo, de los movimientos básicos a OLL y PLL, se explica con palabras sencillas y con un ritmo de giros (arriba, izquierda, abajo, derecha) que ayuda a memorizarlo
 • Cursos extra para el 2x2, el método de speedcubing CFOP (F2L, OLL, PLL) y el 4x4, 5x5 y 6x6: centros, aristas y paridad
 • Sigue tu progreso en cada tamaño de cubo
 
@@ -194,13 +197,13 @@ DIGITALIZAÇÃO INSTANTÂNEA
 Mostra cada face à grelha de leitura. A deteção inteligente de cores funciona com luz real e podes tocar em qualquer autocolante para o corrigir.
 
 RESOLVE DO 2x2 AO 6x6
-Soluções em frações de segundo para 2x2 e 3x3, e o método de redução para os cubos grandes 4x4, 5x5 e 6x6.
+A solução mais curta possível para o 2x2, uma solução de 20 movimentos ou menos para o 3x3 em segundos, e o método de redução para os cubos grandes 4x4, 5x5 e 6x6.
 
 GUIA 3D PASSO A PASSO
 Segue cada movimento num cubo 3D fluido com setas, reproduzir/pausa, controlo de velocidade e peças destacadas. Escolhe o método para principiantes camada a camada ou a solução mais rápida.
 
 ACADEMIA DO CUBO
-Aprende a resolver sozinho: lições interativas curtas da cruz branca à última camada, seguidas de truques avançados e paridade dos cubos grandes.
+Aprende a resolver sozinho: lições interativas curtas da cruz branca à última camada, seguidas de truques avançados e paridade dos cubos grandes. Cada algoritmo, até ao OLL e ao PLL, é explicado em palavras simples, com um ritmo de movimentos (cima, esquerda, baixo, direita) que ajuda a memorizá-lo.
 
 DESAFIO DIÁRIO
 Uma nova mistura todos os dias, igual para todos, uma sequência para manter e o teu melhor tempo do dia guardado no dispositivo.
@@ -234,13 +237,14 @@ RESOLVEDOR DE CUBO 3D PASSO A PASSO
 • Veja a solução movimento por movimento num cubo 3D, com setas mostrando exatamente qual camada girar e um contador de movimentos ao vivo
 • Reproduza, pause, volte, mude a velocidade e gire o cubo com o dedo
 • O modo guiado resolve o 3x3 pelo método iniciante, camada por camada, em 7 etapas claras
-• O modo rápido encontra uma solução curta para o 3x3 numa fração de segundo, e a solução mais curta possível para o 2x2
+• O modo rápido encontra uma solução de 20 movimentos ou menos para o 3x3 em segundos, e a solução mais curta possível para o 2x2
 • Resolvedor de 4x4, 5x5 e 6x6 pelo método de redução: centros, pareamento de arestas e a etapa 3x3, com correção de paridade
 • Notação padrão (R, U', Rw, 2R...) em cada giro
 
 ACADEMIA DO CUBO PASSO A PASSO: 30 AULAS
 • Curso iniciante de 3x3, uma aula por etapa: cruz branca, cantos brancos, camada do meio, cruz amarela, arestas amarelas, cantos amarelos e o giro final
 • Cada aula mostra o objetivo num cubo 3D, como segurar o cubo e por que cada algoritmo funciona, e depois deixa você praticar
+• Cada algoritmo, dos movimentos básicos ao OLL e PLL, é explicado em palavras simples, com um ritmo de giros (cima, esquerda, baixo, direita) que ajuda a memorizar
 • Cursos extras para o 2x2, o método de speedcubing CFOP (F2L, OLL, PLL) e o 4x4, 5x5 e 6x6: centros, arestas e paridade
 • Acompanhe seu progresso em cada tamanho de cubo
 
@@ -284,13 +288,14 @@ PEMECAH KUBUS 3D LANGKAH DEMI LANGKAH
 • Lihat solusinya gerakan demi gerakan di kubus 3D, dengan panah yang menunjukkan lapisan mana yang harus diputar dan penghitung gerakan langsung
 • Putar, jeda, mundur, ubah kecepatan, dan putar kubus dengan jarimu
 • Mode terpandu menyelesaikan 3x3 dengan metode pemula, lapis demi lapis, dalam 7 langkah yang jelas
-• Mode cepat menemukan solusi singkat untuk 3x3 dalam sekejap, dan solusi terpendek yang mungkin untuk 2x2
+• Mode cepat menemukan solusi 3x3 dengan 20 gerakan atau kurang dalam hitungan detik, dan solusi terpendek yang mungkin untuk 2x2
 • Pemecah 4x4, 5x5, dan 6x6 dengan metode reduksi: pusat, memasangkan tepi, lalu tahap 3x3, termasuk perbaikan paritas
 • Notasi standar (R, U', Rw, 2R...) untuk setiap putaran
 
 AKADEMI KUBUS LANGKAH DEMI LANGKAH: 30 PELAJARAN
 • Kursus pemula 3x3, satu pelajaran per langkah: silang putih, sudut putih, lapisan tengah, silang kuning, tepi kuning, sudut kuning, dan putaran terakhir
 • Setiap pelajaran menampilkan tujuannya di kubus 3D, cara memegang kubus, dan alasan setiap algoritma bekerja, lalu kamu bisa berlatih
+• Setiap algoritma, dari gerakan pemula sampai OLL dan PLL, dijelaskan dengan kata-kata sederhana, lengkap dengan irama gerakan (atas, kiri, bawah, kanan) agar mudah diingat
 • Kursus tambahan untuk 2x2, metode speedcubing CFOP (F2L, OLL, PLL), serta 4x4, 5x5, dan 6x6: pusat, pasangan tepi, dan paritas
 • Pantau kemajuanmu untuk setiap ukuran kubus
 
@@ -334,13 +339,14 @@ Unduh CubeMentor sekarang, ambil kubusmu dan selesaikan hari ini juga: kubus per
 • 3D क्यूब पर हल चाल-दर-चाल देखें, तीर ठीक बताते हैं कि कौन-सी परत घुमानी है, साथ में लाइव मूव काउंटर
 • प्ले, पॉज़, पीछे जाएँ, गति बदलें और उंगली से क्यूब घुमाएँ
 • गाइडेड मोड 3x3 को शुरुआती विधि से, परत-दर-परत, 7 साफ़ चरणों में हल करता है
-• फ़ास्ट मोड पल भर में 3x3 का छोटा हल ढूँढता है, और 2x2 का सबसे छोटा संभव हल
+• फ़ास्ट मोड कुछ ही सेकंड में 3x3 का 20 या उससे कम चालों वाला हल ढूँढता है, और 2x2 का सबसे छोटा संभव हल
 • 4x4, 5x5 और 6x6 सॉल्वर रिडक्शन विधि से: सेंटर, एज पेयरिंग, फिर 3x3 चरण, पैरिटी सुधार सहित
 • हर घुमाव के लिए मानक नोटेशन (R, U', Rw, 2R...)
 
 कदम-दर-कदम क्यूब अकादमी: 30 पाठ
 • 3x3 शुरुआती कोर्स, हर चरण का एक पाठ: सफ़ेद क्रॉस, सफ़ेद कोने, बीच की परत, पीला क्रॉस, पीले किनारे, पीले कोने और आख़िरी घुमाव
 • हर पाठ 3D क्यूब पर लक्ष्य, क्यूब पकड़ने का तरीका और हर एल्गोरिदम क्यों काम करता है, यह दिखाता है, फिर अभ्यास कराता है
+• शुरुआती चालों से OLL और PLL तक, हर एल्गोरिदम आसान शब्दों में समझाया गया है, साथ में चालों की लय (ऊपर, बाएँ, नीचे, दाएँ) जो उसे याद रखने में मदद करती है
 • 2x2, CFOP स्पीड विधि (F2L, OLL, PLL) और 4x4, 5x5 व 6x6 के अतिरिक्त कोर्स: सेंटर, एज पेयरिंग और पैरिटी
 • हर क्यूब साइज़ के लिए अपनी प्रगति देखें
 
@@ -378,13 +384,13 @@ MABILIS NA CAMERA SCAN
 Itapat ang bawat mukha sa scan grid. Gumagana ang matalinong color detection kahit sa totoong ilaw, at puwede mong i-tap ang kahit anong sticker para itama.
 
 LUTASIN ANG 2x2 HANGGANG 6x6
-Mabilis na solusyon para sa 2x2 at 3x3 sa isang iglap, at reduction method para sa malalaking 4x4, 5x5 at 6x6.
+Pinakamaikling posibleng solusyon para sa 2x2, solusyon para sa 3x3 na 20 galaw o mas kaunti sa loob ng ilang segundo, at reduction method para sa malalaking 4x4, 5x5 at 6x6.
 
 3D NA GABAY, HAKBANG-HAKBANG
 Sundan ang bawat galaw sa makinis na 3D cube na may mga arrow, play/pause, kontrol ng bilis at naka-highlight na piraso. Piliin ang beginner layer-by-layer o ang pinakamabilis na solusyon.
 
 CUBE ACADEMY
-Matutong lumutas nang mag-isa: maiikling interactive na aralin mula white cross hanggang huling layer, pagkatapos ay advanced na teknik at big-cube parity.
+Matutong lumutas nang mag-isa: maiikling interactive na aralin mula white cross hanggang huling layer, pagkatapos ay advanced na teknik at big-cube parity. Bawat algorithm, hanggang OLL at PLL, ay ipinapaliwanag sa simpleng salita, may ritmo ng galaw (taas, kaliwa, baba, kanan) para madaling tandaan.
 
 DAILY CHALLENGE
 Bagong scramble araw-araw, pareho para sa lahat, streak na dapat panatilihin at ang pinakamabilis mong oras sa araw na naka-save sa device mo.
@@ -418,13 +424,14 @@ I-download na ang CubeMentor, kunin ang iyong cube at lutasin ito ngayon din: il
 • شاهد الحل حركة بحركة على مكعب ثلاثي الأبعاد، مع أسهم تبيّن الطبقة التي تديرها وعدّاد حركات مباشر
 • تشغيل وإيقاف مؤقت ورجوع خطوة وتغيير السرعة وتدوير المكعب بإصبعك
 • الوضع الموجَّه يحل 3x3 بطريقة المبتدئين، طبقة بطبقة، في 7 خطوات واضحة
-• الوضع السريع يجد حلًا قصيرًا لمكعب 3x3 في جزء من الثانية، وأقصر حل ممكن لمكعب 2x2
+• الوضع السريع يجد لمكعب 3x3 حلًا من 20 حركة أو أقل خلال ثوانٍ، وأقصر حل ممكن لمكعب 2x2
 • حلّال 4x4 و5x5 و6x6 بطريقة الاختزال: المراكز ثم تزويج الحواف ثم مرحلة 3x3، مع تصحيح التكافؤ (الباريتي)
 • ترميز قياسي (R وU' وRw و2R...) لكل دورة
 
 أكاديمية المكعب خطوة بخطوة: 30 درسًا
 • دورة المبتدئين لمكعب 3x3، درس لكل خطوة: الصليب الأبيض، الزوايا البيضاء، الطبقة الوسطى، الصليب الأصفر، الحواف الصفراء، الزوايا الصفراء والدورة الأخيرة
 • يعرض كل درس الهدف على مكعب ثلاثي الأبعاد، وكيف تمسك المكعب، ولماذا تعمل كل خوارزمية، ثم يتيح لك التدرّب
+• كل خوارزمية، من حركات المبتدئين حتى OLL وPLL، مشروحة بكلمات بسيطة، مع إيقاع للحركات (أعلى، يسار، أسفل، يمين) يساعدك على حفظها
 • دورات إضافية لمكعب 2x2 وطريقة السرعة CFOP ‏(F2L وOLL وPLL) ولمكعبات 4x4 و5x5 و6x6: المراكز والحواف والتكافؤ
 • تابع تقدّمك في كل مقاس
 
@@ -462,13 +469,13 @@ SCAN INSTANTANÉ À LA CAMÉRA
 Présentez chaque face à la grille. La détection intelligente des couleurs fonctionne sous un vrai éclairage et vous pouvez toucher n'importe quel autocollant pour le corriger.
 
 RÉSOUT DU 2x2 AU 6x6
-Des solutions en une fraction de seconde pour le 2x2 et le 3x3, et la méthode de réduction pour les grands cubes 4x4, 5x5 et 6x6.
+La solution la plus courte possible pour le 2x2, une solution de 20 mouvements ou moins pour le 3x3 en quelques secondes, et la méthode de réduction pour les grands cubes 4x4, 5x5 et 6x6.
 
 GUIDE 3D PAS À PAS
 Suivez chaque mouvement sur un cube 3D fluide avec flèches, lecture/pause, réglage de la vitesse et pièces mises en évidence. Choisissez la méthode débutant couche par couche ou la solution la plus rapide.
 
 ACADÉMIE DU CUBE
-Apprenez à résoudre seul : de courtes leçons interactives de la croix blanche à la dernière couche, puis des techniques avancées et la parité des grands cubes.
+Apprenez à résoudre seul : de courtes leçons interactives de la croix blanche à la dernière couche, puis des techniques avancées et la parité des grands cubes. Chaque algorithme, jusqu'à l'OLL et la PLL, est expliqué avec des mots simples et un rythme de mouvements (haut, gauche, bas, droite) qui aide à le retenir.
 
 DÉFI DU JOUR
 Un nouveau mélange chaque jour, le même pour tous, une série à entretenir et votre meilleur temps du jour enregistré sur votre appareil.
@@ -496,13 +503,13 @@ SOFORT-SCAN MIT DER KAMERA
 Halte jede Seite vor das Scan-Raster. Die smarte Farberkennung funktioniert bei echtem Licht, und du kannst jeden Sticker antippen, um ihn zu korrigieren.
 
 LÖST 2x2 BIS 6x6
-Blitzschnelle Lösungen für 2x2 und 3x3 sowie die Reduktionsmethode für die großen Würfel 4x4, 5x5 und 6x6.
+Die kürzestmögliche Lösung für den 2x2, eine 3x3-Lösung mit höchstens 20 Zügen in Sekunden und die Reduktionsmethode für die großen Würfel 4x4, 5x5 und 6x6.
 
 3D-ANLEITUNG SCHRITT FÜR SCHRITT
 Verfolge jeden Zug auf einem flüssigen 3D-Würfel mit Pfeilen, Play/Pause, Tempo-Regler und hervorgehobenen Steinen. Wähle die Anfängermethode Schicht für Schicht oder die schnellste Lösung.
 
 WÜRFEL-AKADEMIE
-Lerne, selbst zu lösen: kurze interaktive Lektionen vom weißen Kreuz bis zur letzten Ebene, danach Profi-Tricks und Parität großer Würfel.
+Lerne, selbst zu lösen: kurze interaktive Lektionen vom weißen Kreuz bis zur letzten Ebene, danach Profi-Tricks und Parität großer Würfel. Jeder Algorithmus bis hin zu OLL und PLL wird in einfachen Worten erklärt, mit einem Zug-Rhythmus (hoch, links, runter, rechts), der beim Merken hilft.
 
 TAGES-CHALLENGE
 Jeden Tag ein neuer Scramble, für alle derselbe, eine Serie zum Halten und deine Tagesbestzeit auf deinem Gerät gespeichert.
@@ -536,13 +543,14 @@ Lade CubeMentor jetzt herunter, schnapp dir deinen Würfel und löse ihn noch he
 • Смотрите решение ход за ходом на 3D-кубике: стрелки показывают, какой слой повернуть, а счётчик ходов работает в реальном времени
 • Воспроизведение, пауза, шаг назад, смена скорости и вращение кубика пальцем
 • Режим с подсказками собирает 3x3 методом для начинающих, слой за слоем, в 7 понятных этапов
-• Быстрый режим за долю секунды находит короткое решение для 3x3 и самое короткое возможное решение для 2x2
+• Быстрый режим за считаные секунды находит решение 3x3 не длиннее 20 ходов и самое короткое возможное решение для 2x2
 • Решатель 4x4, 5x5 и 6x6 методом редукции: центры, сборка рёбер, затем этап 3x3 с исправлением паритета
 • Стандартная нотация (R, U', Rw, 2R...) для каждого поворота
 
 ПОШАГОВАЯ АКАДЕМИЯ КУБИКА: 30 УРОКОВ
 • Курс 3x3 для начинающих, по уроку на этап: белый крест, белые углы, средний слой, жёлтый крест, жёлтые рёбра, жёлтые углы и финальный поворот
 • Каждый урок показывает цель на 3D-кубике, как держать кубик и почему работает каждый алгоритм, а затем даёт потренироваться
+• Каждый алгоритм, от ходов для новичков до OLL и PLL, объяснён простыми словами, а ритм ходов (вверх, влево, вниз, вправо) помогает его запомнить
 • Дополнительные курсы для 2x2, скоростного метода CFOP (F2L, OLL, PLL) и для 4x4, 5x5 и 6x6: центры, рёбра и паритет
 • Отслеживайте прогресс для каждого размера
 
@@ -580,13 +588,13 @@ BŁYSKAWICZNE SKANOWANIE
 Pokaż każdą ściankę siatce skanera. Inteligentne rozpoznawanie kolorów działa przy zwykłym świetle, a każdą naklejkę możesz poprawić dotknięciem.
 
 UKŁADA OD 2x2 DO 6x6
-Błyskawiczne rozwiązania dla 2x2 i 3x3 oraz metoda redukcji dla dużych kostek 4x4, 5x5 i 6x6.
+Najkrótsze możliwe rozwiązanie dla 2x2, rozwiązanie 3x3 w maksymalnie 20 ruchach w kilka sekund oraz metoda redukcji dla dużych kostek 4x4, 5x5 i 6x6.
 
 PRZEWODNIK 3D KROK PO KROKU
 Śledź każdy ruch na płynnej kostce 3D ze strzałkami, odtwarzaniem/pauzą, regulacją tempa i podświetlonymi elementami. Wybierz metodę warstwową dla początkujących albo najszybsze rozwiązanie.
 
 AKADEMIA KOSTKI
-Naucz się układać samodzielnie: krótkie interaktywne lekcje od białego krzyża do ostatniej warstwy, potem zaawansowane triki i parzystość dużych kostek.
+Naucz się układać samodzielnie: krótkie interaktywne lekcje od białego krzyża do ostatniej warstwy, potem zaawansowane triki i parzystość dużych kostek. Każdy algorytm, aż do OLL i PLL, jest wyjaśniony prostymi słowami, z rytmem ruchów (góra, lewo, dół, prawo), który pomaga go zapamiętać.
 
 WYZWANIE DNIA
 Nowy scramble każdego dnia, taki sam dla wszystkich, seria do utrzymania i Twój najlepszy czas dnia zapisany na urządzeniu.
@@ -614,13 +622,13 @@ ANINDA KAMERA TARAMA
 Her yüzü tarama ızgarasına göster. Akıllı renk algılama gerçek ışıkta çalışır, istediğin çıkartmaya dokunup düzeltebilirsin.
 
 2x2'DEN 6x6'YA ÇÖZÜM
-2x2 ve 3x3 için anında çözümler, 4x4, 5x5 ve 6x6 büyük küpler için indirgeme yöntemi.
+2x2 için mümkün olan en kısa çözüm, 3x3 için saniyeler içinde 20 hamle veya daha kısa bir çözüm, 4x4, 5x5 ve 6x6 büyük küpler için indirgeme yöntemi.
 
 ADIM ADIM 3D REHBER
 Oklar, oynat/duraklat, hız ayarı ve vurgulanan parçalarla akıcı bir 3D küpte her hamleyi takip et. Katman katman başlangıç yöntemini ya da en hızlı çözümü seç.
 
 KÜP AKADEMİSİ
-Kendin çözmeyi öğren: beyaz artıdan son katmana kısa etkileşimli dersler, ardından ileri teknikler ve büyük küp paritesi.
+Kendin çözmeyi öğren: beyaz artıdan son katmana kısa etkileşimli dersler, ardından ileri teknikler ve büyük küp paritesi. OLL ve PLL dahil her algoritma sade bir dille anlatılır; hamle ritmi (yukarı, sola, aşağı, sağa) ezberlemeyi kolaylaştırır.
 
 GÜNLÜK GÖREV
 Her gün herkes için aynı yeni bir karıştırma, korunacak bir seri ve cihazına kaydedilen günün en iyi süren.
@@ -642,31 +650,48 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
         'short': 'マジックキューブ・パズルキューブをスキャンして3Dで解く。スピードキューブ用タイマーも！',
         'full': """キューブをスキャン → すべての回転を3Dで確認 → 数秒で完成。
 
-崩れたキューブが戻せない？カメラを向けるだけで、CubeMentor が一手ずつ解き方を教えます。
+3×3キューブの解き方を覚えたい人も、崩れたキューブをすぐに戻したい人も。CubeMentor はカメラでキューブをスキャンして解法を見つけ、なめらかな3Dキューブと分かりやすい矢印で一手ずつ案内します。2×2、3×3、4×4、5×5、6×6 に対応。
 
-カメラで一瞬スキャン
-各面をスキャン枠に合わせるだけ。賢い色認識が実際の照明でも働き、ステッカーをタップすれば修正もできます。
+カメラでキューブをスキャン
+• 各面を画面の枠に合わせるだけ。賢い色認識がスマホの中ですべてのステッカーを読み取り、照明が難しい場所でも使えます
+• ステッカーをタップして修正、または展開図で色を手入力
+• ありえない色の組み合わせは、解く前に自動でチェック
+• 西洋配色と日本配色に対応
 
-2×2〜6×6 に対応
-2×2 と 3×3 は一瞬で解を表示、4×4・5×5・6×6 の大型キューブはリダクション法で解きます。
+3Dステップガイド付きキューブソルバー
+• 3Dキューブで解法を一手ずつ表示。回す層を矢印で示し、手数カウンターも表示
+• 再生、一時停止、一手戻る、速度変更、指でキューブを回して確認
+• ガイドモードは初心者向けの層ごとの解法（LBL）で、3×3を7つのステップで解きます
+• 高速モードは3×3なら数秒で20手以内の解を、2×2なら最短手順を表示
+• 4×4・5×5・6×6ソルバーはリダクション法：センター、エッジペアリング、3×3の段階、パリティ修正まで
+• すべての回転を標準記法（R、U'、Rw、2R…）で表示
 
-3D ステップガイド
-矢印、再生/一時停止、速度調整、パーツのハイライト付きのなめらかな 3D キューブで一手ずつ確認。初心者向けの層ごとの解法か最速の解法を選べます。
+30レッスンのキューブアカデミー
+• 3×3初心者コース：白い十字、白い角、中段、黄色い十字、黄色いエッジ、黄色い角、最後のひねりまで、ステップごとに1レッスン
+• 各レッスンで3Dキューブにゴールを表示し、キューブの持ち方と手順が効く理由を説明してから練習
+• 初心者向けの手順からOLL・PLLまで、すべての手順をやさしい言葉で解説。「上・左・下・右」のリズムで覚えやすくなっています
+• 2×2、スピード解法CFOP（F2L、OLL、PLL）、4×4・5×5・6×6（センター、エッジペアリング、パリティ）の追加コース
+• キューブのサイズごとに進み具合を記録
 
-キューブアカデミー
-自力で解けるように：白い十字から最終層までの短いインタラクティブレッスン、さらに上級テクニックや大型キューブのパリティまで。
+3Dパターン集
+チェッカーボード、キューブインキューブ、スーパーフリップなど。3Dで模様ができていく様子を見てから、自分のキューブで再現できます。自由に回せる3Dキューブでも遊べます。
 
-デイリーチャレンジ
-毎日みんな同じ新しいスクランブル、続けたい連続記録、そしてその日のベストタイムを端末に保存。
+スピードキューブタイマーとデイリーチャレンジ
+• 15秒インスペクション、+2とDNF、ベストタイム、ao5 / ao12 / ao100 平均を各サイズで記録
+• デイリーチャレンジ：毎日新しいスクランブル、続けたい連続記録、その日のベストタイム
 
-スピードタイマー
-インスペクション、+2/DNF、ベストタイム、各サイズの ao5 / ao12 / ao100 平均。
+キューブの秘密
+世界記録、キューブロボット、パズルの裏にある数学など、驚きの豆知識を集めよう。
 
-パターン集
-チェッカーボード、キューブインキューブなどを 3D キューブで再現。
+オフライン・プライバシー重視・アカウント不要
+• 登録、ログイン、サブスクリプションは一切なし
+• スキャン、解法、レッスン、タイマー、デイリーチャレンジはインターネットなしで使えます
+• カメラ画像はスマホの中で解析され、アップロードされません。進み具合も端末に保存されます
 
-21 言語・オフラインで解ける
-アカウント登録不要、スキャンと解法にインターネットは不要。西洋配色と日本配色に対応。
+21言語に対応
+日本語、英語、ヘブライ語、アラビア語、スペイン語、ポルトガル語（ブラジル・ポルトガル）、フランス語、ドイツ語、ロシア語、ポーランド語、トルコ語、インドネシア語、フィリピン語、ヒンディー語、ベンガル語、韓国語、中国語（簡体字・繁体字）、ベトナム語、ビルマ語、タタール語。
+
+はじめての3×3キューブを完成させたい人も、5×5をもっと速く解きたい人も。CubeMentor はポケットの中のキューブコーチです。
 
 今すぐ CubeMentor をダウンロードして、キューブを手に取り、今日さっそく揃えましょう。はじめての完成まで、あと数分です！""",
     },
@@ -676,31 +701,48 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
         'short': '매직큐브·퍼즐 큐브를 스캔하고 3D로 풀어요. 스피드 큐브 타이머까지!',
         'full': """큐브를 스캔 → 모든 회전을 3D로 확인 → 몇 초 만에 완성.
 
-섞인 큐브가 막막한가요? 카메라를 비추면 CubeMentor가 한 수씩 정확한 풀이를 보여 줍니다.
+3×3 큐브 맞추는 법을 배우고 싶을 때도, 섞인 큐브를 바로 풀고 싶을 때도. CubeMentor는 카메라로 큐브를 스캔해 풀이를 찾고, 부드러운 3D 큐브와 알기 쉬운 화살표로 한 수씩 안내합니다. 2×2, 3×3, 4×4, 5×5, 6×6을 지원해요.
 
-카메라 즉시 스캔
-각 면을 스캔 격자에 맞추세요. 똑똑한 색상 인식이 실제 조명에서도 작동하고, 스티커를 탭해 바로 고칠 수 있어요.
+카메라로 큐브 스캔
+• 각 면을 화면의 격자에 맞추기만 하면 똑똑한 색 인식이 휴대폰 안에서 모든 스티커를 읽어요. 조명이 까다로운 곳에서도 OK
+• 스티커를 탭해서 고치거나, 펼친 큐브 지도에 색을 직접 입력
+• 불가능한 색 조합은 풀기 전에 자동으로 확인
+• 서양식·일본식 색 배치 지원
 
-2×2부터 6×6까지
-2×2와 3×3은 순식간에 풀이를 찾고, 4×4·5×5·6×6 대형 큐브는 리덕션 방식으로 풉니다.
+3D 단계별 큐브 솔버
+• 3D 큐브에서 풀이를 한 수씩 확인. 돌릴 층을 화살표로 정확히 보여 주고, 실시간 수 카운터도 표시
+• 재생, 일시정지, 한 수 뒤로, 속도 조절, 손가락으로 큐브 돌려 보기
+• 가이드 모드는 초보자용 층별 공식(LBL)으로 3×3을 7단계에 걸쳐 풀어요
+• 빠른 모드는 3×3은 몇 초 만에 20수 이하의 풀이를, 2×2는 가능한 가장 짧은 풀이를 찾아요
+• 4×4·5×5·6×6 솔버는 리덕션 방식: 센터, 엣지 페어링, 3×3 단계, 패리티 해결까지
+• 모든 회전을 표준 기호(R, U', Rw, 2R...)로 표시
 
-3D 단계별 가이드
-화살표, 재생/일시정지, 속도 조절, 조각 하이라이트가 있는 부드러운 3D 큐브로 모든 수를 따라가세요. 초보자용 층별 공식이나 가장 빠른 풀이를 고를 수 있어요.
+30개 레슨의 큐브 아카데미
+• 3×3 초보자 코스, 단계마다 한 레슨: 흰색 십자, 흰색 코너, 가운데 층, 노란색 십자, 노란색 엣지, 노란색 코너, 마지막 비틀기까지
+• 레슨마다 3D 큐브로 목표를 보여 주고, 큐브 잡는 법과 공식이 통하는 이유를 설명한 뒤 직접 연습
+• 초보자 공식부터 OLL과 PLL까지 모든 공식을 쉬운 말로 설명하고, '위, 왼쪽, 아래, 오른쪽' 리듬으로 쉽게 외울 수 있어요
+• 2×2, 스피드큐빙 공식 CFOP(F2L, OLL, PLL), 4×4·5×5·6×6(센터, 엣지 페어링, 패리티) 추가 코스
+• 큐브 크기별 진도 기록
 
-큐브 아카데미
-스스로 푸는 법을 배우세요: 흰색 십자부터 마지막 층까지 짧은 인터랙티브 레슨, 이어서 고급 기술과 대형 큐브 패리티까지.
+3D 패턴 라이브러리
+체커보드, 큐브 인 큐브, 슈퍼플립 등. 3D로 패턴이 만들어지는 과정을 보고 내 큐브로 따라 해 보세요. 자유롭게 돌리는 3D 큐브로 놀 수도 있어요.
 
-데일리 챌린지
-매일 모두에게 같은 새로운 스크램블, 이어 가는 연속 기록, 그리고 기기에 저장되는 오늘의 최고 기록.
+스피드큐브 타이머와 데일리 챌린지
+• 15초 인스펙션, +2와 DNF, 최고 기록, 큐브 크기별 ao5 / ao12 / ao100 평균
+• 데일리 챌린지: 매일 새로운 스크램블, 이어 가고 싶은 연속 기록, 그날의 최고 기록
 
-스피드 타이머
-인스펙션, +2/DNF, 최고 기록, 크기별 ao5 / ao12 / ao100 평균.
+큐브의 비밀
+세계 기록, 큐브 로봇, 퍼즐 속 수학까지, 놀라운 큐브 상식을 모아 보세요.
 
-패턴 라이브러리
-체커보드, 큐브 속 큐브 등 다양한 패턴을 3D 큐브로.
+오프라인, 개인정보 보호, 계정 없음
+• 가입, 로그인, 구독 없음
+• 스캔, 풀이, 레슨, 타이머, 데일리 챌린지 모두 인터넷 없이 사용
+• 카메라 이미지는 휴대폰 안에서 분석되고 업로드되지 않으며, 진도도 기기에만 저장돼요
 
-21개 언어, 오프라인 풀이
-계정도 가입도 필요 없고, 스캔과 풀이에 인터넷이 필요 없어요. 서양식·일본식 색 배치를 지원합니다.
+21개 언어
+한국어, 영어, 히브리어, 아랍어, 스페인어, 포르투갈어(브라질·포르투갈), 프랑스어, 독일어, 러시아어, 폴란드어, 튀르키예어, 인도네시아어, 필리핀어, 힌디어, 벵골어, 일본어, 중국어(간체·번체), 베트남어, 버마어, 타타르어.
+
+처음으로 3×3 큐브를 맞추고 싶을 때도, 5×5를 더 빨리 풀고 싶을 때도. CubeMentor는 주머니 속 큐브 코치입니다.
 
 지금 CubeMentor를 다운로드하고 큐브를 손에 들어 오늘 바로 맞춰 보세요. 첫 완성까지 단 몇 분이면 충분합니다!""",
     },
@@ -710,31 +752,48 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
         'short': '魔方、益智方块一扫即解，3D 逐步教学，还有速拧魔方计时器！',
         'full': """扫描魔方 → 3D 查看每一步转动 → 几秒内还原。
 
-魔方打乱了还不回去？用相机对准它，CubeMentor 会一步一步告诉你怎么还原。
+想学会三阶魔方（3×3）怎么还原，或者想把打乱的魔方马上复原？CubeMentor 用相机扫描你的魔方，算出解法，再用流畅的 3D 魔方和清晰的箭头一步步带你转。支持二阶到六阶：2×2、3×3、4×4、5×5、6×6。
 
-相机即时扫描
-把每个面对准扫描网格即可。智能颜色识别适应真实光线，点一下任意色块就能修正。
+相机扫描魔方
+• 把每个面对准屏幕上的网格，智能颜色识别直接在手机上读出每一块贴纸，光线不好也能用
+• 点一下贴纸即可修改，也可以在魔方展开图上手动填色
+• 开始之前自动检查不可能出现的颜色组合
+• 支持西方配色和日本配色
 
-支持 2×2 到 6×6
-2×2 和 3×3 瞬间求解，4×4、5×5、6×6 高阶魔方采用降阶法。
+3D 分步魔方解法器
+• 在 3D 魔方上一步步查看解法，箭头准确标出要转哪一层，并实时显示步数
+• 播放、暂停、后退一步、调节速度，还能用手指旋转魔方
+• 引导模式用新手层先法（LBL），分 7 个清晰步骤还原三阶魔方
+• 快速模式几秒内给出 20 步以内的三阶解法，二阶给出最短解
+• 四阶、五阶、六阶解法器采用降阶法：中心、棱块配对、再按三阶还原，并处理奇偶校验（parity）
+• 每一步都用标准公式记号（R、U'、Rw、2R…）
 
-3D 分步指导
-在流畅的 3D 魔方上跟着每一步转动，带箭头、播放/暂停、速度调节和高亮块。可选新手层先法或最快解法。
+30 节课的魔方学院
+• 三阶新手课程，每个步骤一节课：白色十字、白色角块、中层、黄色十字、黄色棱块、黄色角块和最后一转
+• 每节课先在 3D 魔方上展示目标，讲清楚怎么拿魔方、公式为什么有效，然后让你动手练习
+• 从入门公式到 OLL、PLL，每个公式都用大白话讲解，再配上“上、左、下、右”的转动节奏，轻松记住
+• 更多课程：二阶、速拧方法 CFOP（F2L、OLL、PLL），以及四阶、五阶、六阶的中心、棱块配对和奇偶校验
+• 按魔方阶数记录学习进度
 
-魔方学院
-学会自己还原：从白色十字到最后一层的简短互动课程，再到进阶技巧和高阶魔方的奇偶校验。
+3D 图案库
+棋盘格、魔方中的魔方、超级翻转等等：先看图案在 3D 中一步步拼出来，再在自己的魔方上照着转。也可以随意玩 3D 魔方。
 
-每日挑战
-每天一个所有人相同的新打乱、需要保持的连续打卡，以及保存在设备上的当日最佳成绩。
+速拧计时器和每日挑战
+• 15 秒观察、+2 和 DNF、最佳成绩，以及每种阶数的 ao5 / ao12 / ao100 平均
+• 每日挑战：每天一个新打乱、要保持的连续天数，以及你当天的最佳成绩
 
-计时器
-观察时间、+2/DNF、最好成绩，以及各阶的 ao5 / ao12 / ao100 平均。
+魔方秘密
+收集关于世界纪录、魔方机器人和魔方背后数学的惊人小知识。
 
-花式图案库
-棋盘格、魔方中的魔方等，在 3D 魔方上演示。
+离线、私密、无需账号
+• 无需注册、无需登录、没有订阅
+• 扫描、还原、课程、计时器和每日挑战都不需要网络
+• 相机画面只在手机上分析，绝不上传，学习进度也只保存在你的设备上
 
-21 种语言，离线扫描与还原
-无需账号、无需注册，扫描和还原都不需要网络。支持西方配色和日本配色。
+支持 21 种语言
+简体中文、繁体中文、英语、希伯来语、阿拉伯语、西班牙语、葡萄牙语（巴西和葡萄牙）、法语、德语、俄语、波兰语、土耳其语、印尼语、菲律宾语、印地语、孟加拉语、日语、韩语、越南语、缅甸语和鞑靼语。
+
+无论你是想还原人生第一个三阶魔方，还是想把五阶拧得更快，CubeMentor 都是你口袋里的魔方教练。
 
 立即下载 CubeMentor，拿起你的魔方，今天就把它还原：你的第一次还原只需几分钟！""",
     },
@@ -744,31 +803,48 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
         'short': '魔術方塊、益智方塊一掃即解，3D 逐步教學，還有競速方塊計時器！',
         'full': """掃描方塊 → 以 3D 查看每一步轉動 → 幾秒內完成還原。
 
-魔術方塊轉亂了回不去？用相機對準它，CubeMentor 會一步一步告訴你怎麼還原。
+想學會三階魔術方塊（3×3）怎麼還原，或是想把打亂的方塊馬上復原？CubeMentor 用相機掃描你的方塊，算出解法，再用流暢的 3D 方塊和清楚的箭頭一步步帶你轉。支援二階到六階：2×2、3×3、4×4、5×5、6×6。
 
-相機即時掃描
-把每一面對準掃描格線即可。智慧顏色辨識適應真實光線，點一下任何色塊就能修正。
+相機掃描方塊
+• 把每一面對準螢幕上的格線，智慧顏色辨識直接在手機上讀出每一塊貼紙，光線不佳也能用
+• 點一下貼紙即可修正，也可以在方塊展開圖上手動填色
+• 開始之前自動檢查不可能出現的顏色組合
+• 支援西方配色與日本配色
 
-支援 2×2 到 6×6
-2×2 和 3×3 瞬間求解，4×4、5×5、6×6 高階方塊採用降階法。
+3D 分步方塊解法器
+• 在 3D 方塊上一步步查看解法，箭頭準確標出要轉哪一層，並即時顯示步數
+• 播放、暫停、倒退一步、調整速度，還能用手指旋轉方塊
+• 引導模式用新手層先法（LBL），分 7 個清楚步驟還原三階方塊
+• 快速模式幾秒內給出 20 步以內的三階解法，二階給出最短解
+• 四階、五階、六階解法器採用降階法：中心、邊塊配對、再按三階還原，並處理奇偶校驗（parity）
+• 每一步都用標準公式記號（R、U'、Rw、2R…）
 
-3D 分步指導
-在流暢的 3D 方塊上跟著每一步轉動，附箭頭、播放/暫停、速度調整與重點標示。可選新手層先法或最快解法。
+30 堂課的魔術方塊學院
+• 三階新手課程，每個步驟一堂課：白色十字、白色角塊、中層、黃色十字、黃色邊塊、黃色角塊和最後一轉
+• 每堂課先在 3D 方塊上展示目標，講清楚怎麼拿方塊、公式為什麼有效，然後讓你動手練習
+• 從入門公式到 OLL、PLL，每個公式都用淺白的話講解，再搭配「上、左、下、右」的轉動節奏，輕鬆記住
+• 更多課程：二階、競速方法 CFOP（F2L、OLL、PLL），以及四階、五階、六階的中心、邊塊配對與奇偶校驗
+• 依方塊階數記錄學習進度
 
-魔術方塊學院
-學會自己還原：從白色十字到最後一層的簡短互動課程，再到進階技巧與高階方塊的奇偶校驗。
+3D 圖案庫
+棋盤格、方塊中的方塊、超級翻轉等等：先看圖案在 3D 中一步步拼出來，再在自己的方塊上照著轉。也可以隨意玩 3D 方塊。
 
-每日挑戰
-每天一個所有人相同的新打亂、需要保持的連續紀錄，以及儲存在裝置上的當日最佳成績。
+競速計時器與每日挑戰
+• 15 秒觀察、+2 與 DNF、最佳成績，以及每種階數的 ao5 / ao12 / ao100 平均
+• 每日挑戰：每天一個新打亂、要保持的連續天數，以及你當天的最佳成績
 
-計時器
-觀察時間、+2/DNF、最佳成績，以及各階的 ao5 / ao12 / ao100 平均。
+方塊秘密
+收集關於世界紀錄、方塊機器人與方塊背後數學的驚人小知識。
 
-花式圖案庫
-棋盤格、方塊中的方塊等，在 3D 方塊上示範。
+離線、私密、不需帳號
+• 不需註冊、不需登入、沒有訂閱
+• 掃描、還原、課程、計時器和每日挑戰都不需要網路
+• 相機畫面只在手機上分析，絕不上傳，學習進度也只儲存在你的裝置上
 
-21 種語言，離線掃描與還原
-不需帳號、不需註冊，掃描和還原都不需要網路。支援西方配色與日本配色。
+支援 21 種語言
+繁體中文、簡體中文、英文、希伯來文、阿拉伯文、西班牙文、葡萄牙文（巴西與葡萄牙）、法文、德文、俄文、波蘭文、土耳其文、印尼文、菲律賓文、印地文、孟加拉文、日文、韓文、越南文、緬甸文與韃靼文。
+
+無論你是想還原人生第一顆三階方塊，還是想把五階轉得更快，CubeMentor 都是你口袋裡的方塊教練。
 
 立即下載 CubeMentor，拿起你的魔術方塊，今天就把它還原：你的第一次還原只需幾分鐘！""",
     },
@@ -784,13 +860,13 @@ QUÉT NGAY BẰNG CAMERA
 Đưa từng mặt vào lưới quét. Nhận diện màu thông minh hoạt động dưới ánh sáng thực, chạm vào ô bất kỳ để sửa.
 
 GIẢI TỪ 2x2 ĐẾN 6x6
-Lời giải trong nháy mắt cho 2x2 và 3x3, phương pháp rút gọn cho các khối lớn 4x4, 5x5 và 6x6.
+Lời giải ngắn nhất có thể cho 2x2, lời giải 3x3 không quá 20 bước chỉ trong vài giây, và phương pháp rút gọn cho các khối lớn 4x4, 5x5 và 6x6.
 
 HƯỚNG DẪN 3D TỪNG BƯỚC
 Theo dõi mọi bước xoay trên khối 3D mượt mà với mũi tên, phát/tạm dừng, chỉnh tốc độ và tô sáng các mảnh. Chọn cách giải từng tầng cho người mới hoặc lời giải nhanh nhất.
 
 HỌC VIỆN KHỐI LẬP PHƯƠNG
-Tự giải được: bài học tương tác ngắn từ dấu cộng trắng đến tầng cuối, rồi kỹ thuật nâng cao và lỗi chẵn lẻ của khối lớn.
+Tự giải được: bài học tương tác ngắn từ dấu cộng trắng đến tầng cuối, rồi kỹ thuật nâng cao và lỗi chẵn lẻ của khối lớn. Mọi công thức, đến cả OLL và PLL, đều được giải thích bằng lời dễ hiểu, kèm nhịp xoay (lên, trái, xuống, phải) giúp bạn dễ nhớ.
 
 THỬ THÁCH HẰNG NGÀY
 Mỗi ngày một bài xáo mới, giống nhau cho mọi người, chuỗi ngày cần giữ và thời gian tốt nhất trong ngày được lưu trên thiết bị.
@@ -818,13 +894,13 @@ Tải CubeMentor ngay, cầm khối lập phương lên và giải nó ngay hôm
 မျက်နှာပြင်တစ်ခုချင်းကို စကင်ကွက်ရှေ့တွင် ပြပါ။ စမတ်ကျသော အရောင်ခွဲခြားမှုသည် တကယ့်အလင်းရောင်တွင် အလုပ်လုပ်ပြီး စတစ်ကာမည်သည့်တစ်ခုကိုမဆို နှိပ်၍ ပြင်နိုင်သည်။
 
 2x2 မှ 6x6 အထိ ဖြေရှင်း
-2x2 နှင့် 3x3 အတွက် ချက်ချင်း အဖြေများ၊ ကုဗကြီး 4x4၊ 5x5၊ 6x6 အတွက် ရီဒက်ရှင်း နည်းလမ်း။
+2x2 အတွက် အတိုဆုံးဖြစ်နိုင်သော အဖြေ၊ 3x3 အတွက် စက္ကန့်ပိုင်းအတွင်း လှည့်ကွက် 20 သို့မဟုတ် ယင်းထက်နည်းသော အဖြေ၊ ကုဗကြီး 4x4၊ 5x5၊ 6x6 အတွက် ရီဒက်ရှင်း နည်းလမ်း။
 
 3D အဆင့်လိုက် လမ်းညွှန်
 မြားများ၊ ဖွင့်/ခေတ္တရပ်၊ အမြန်နှုန်း ထိန်းချုပ်မှုနှင့် အလင်းပြထားသော အစိတ်အပိုင်းများပါသည့် 3D ကုဗပေါ်တွင် လှည့်ကွက်တိုင်းကို လိုက်ကြည့်ပါ။ အစပြုသူ အလွှာလိုက်နည်း သို့မဟုတ် အမြန်ဆုံးအဖြေကို ရွေးပါ။
 
 ကုဗ အကယ်ဒမီ
-ကိုယ်တိုင် ဖြေတတ်အောင် သင်ယူပါ- အဖြူကြက်ခြေခတ်မှ နောက်ဆုံးအလွှာအထိ တိုတောင်းသော အပြန်အလှန် သင်ခန်းစာများ၊ ထို့နောက် အဆင့်မြင့် နည်းလမ်းများ။
+ကိုယ်တိုင် ဖြေတတ်အောင် သင်ယူပါ- အဖြူကြက်ခြေခတ်မှ နောက်ဆုံးအလွှာအထိ တိုတောင်းသော အပြန်အလှန် သင်ခန်းစာများ၊ ထို့နောက် အဆင့်မြင့် နည်းလမ်းများ။ OLL နှင့် PLL အထိ အယ်လဂိုရီသမ်တိုင်းကို ရိုးရှင်းသော စကားလုံးများဖြင့် ရှင်းပြထားပြီး (အပေါ်၊ ဘယ်၊ အောက်၊ ညာ) လှည့်ကွက် စည်းချက်က မှတ်မိလွယ်စေသည်။
 
 နေ့စဉ် စိန်ခေါ်မှု
 နေ့တိုင်း လူတိုင်းအတွက် တူညီသော စကရမ်ဘယ်အသစ်၊ ဆက်တိုက်ရက်မှတ်တမ်းနှင့် ယနေ့ သင့်အကောင်းဆုံးအချိန်ကို စက်ထဲတွင် သိမ်းဆည်းထားသည်။
@@ -852,13 +928,13 @@ CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်�
 প্রতিটি দিক স্ক্যান গ্রিডের সামনে ধরুন। স্মার্ট রং শনাক্তকরণ বাস্তব আলোতেও কাজ করে, আর যেকোনো স্টিকার ট্যাপ করে ঠিক করা যায়।
 
 2x2 থেকে 6x6 সমাধান
-2x2 ও 3x3-এর জন্য চোখের পলকে সমাধান, আর বড় 4x4, 5x5 ও 6x6 কিউবের জন্য রিডাকশন পদ্ধতি।
+2x2-এর জন্য সবচেয়ে ছোট সম্ভাব্য সমাধান, কয়েক সেকেন্ডে 3x3-এর 20 বা তার কম চালের সমাধান, আর বড় 4x4, 5x5 ও 6x6 কিউবের জন্য রিডাকশন পদ্ধতি।
 
 3D ধাপে ধাপে গাইড
 তীর, প্লে/পজ, গতি নিয়ন্ত্রণ ও হাইলাইট করা অংশসহ মসৃণ 3D কিউবে প্রতিটি চাল অনুসরণ করুন। নতুনদের স্তরভিত্তিক পদ্ধতি বা দ্রুততম সমাধান বেছে নিন।
 
 কিউব একাডেমি
-নিজে সমাধান করতে শিখুন: সাদা ক্রস থেকে শেষ স্তর পর্যন্ত ছোট ইন্টারঅ্যাক্টিভ পাঠ, তারপর উন্নত কৌশল ও বড় কিউবের প্যারিটি।
+নিজে সমাধান করতে শিখুন: সাদা ক্রস থেকে শেষ স্তর পর্যন্ত ছোট ইন্টারঅ্যাক্টিভ পাঠ, তারপর উন্নত কৌশল ও বড় কিউবের প্যারিটি। OLL ও PLL পর্যন্ত প্রতিটি অ্যালগরিদম সহজ ভাষায় বোঝানো হয়েছে, সঙ্গে চালের ছন্দ (উপরে, বাঁয়ে, নিচে, ডানে) যা মনে রাখতে সাহায্য করে।
 
 দৈনিক চ্যালেঞ্জ
 প্রতিদিন সবার জন্য একই নতুন স্ক্র্যাম্বল, ধরে রাখার মতো স্ট্রিক এবং আজকের আপনার সেরা সময় ডিভাইসে সংরক্ষিত।
@@ -886,13 +962,13 @@ CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်�
 Һәр якны сканер челтәре алдына куегыз. Акыллы төс тану чын яктыртуда да эшли, теләсә кайсы стикерга басып төзәтә аласыз.
 
 2×2 ДӘН 6×6 ГА КАДӘР
-2×2 һәм 3×3 өчен бер мизгелдә чишелешләр, зур 4×4, 5×5 һәм 6×6 кубиклар өчен редукция ысулы.
+2×2 өчен мөмкин булган иң кыска чишелеш, 3×3 өчен берничә секундта 20 яки азрак хәрәкәтле чишелеш, зур 4×4, 5×5 һәм 6×6 кубиклар өчен редукция ысулы.
 
 АДЫМЛАП 3D-КҮРСӘТМӘ
 Укларлы, туктатып-уйната торган, тизлекне көйли торган һәм өлешләрне яктырта торган шома 3D-кубикта һәр хәрәкәтне күзәтегез. Башлап җибәрүчеләр өчен катлам-катлам ысулын яки иң тиз чишелешне сайлагыз.
 
 КУБИК АКАДЕМИЯСЕ
-Үзегез җыярга өйрәнегез: ак хачтан соңгы катламга кадәр кыска интерактив дәресләр, аннары катлаулы алымнар һәм зур кубикларның паритеты.
+Үзегез җыярга өйрәнегез: ак хачтан соңгы катламга кадәр кыска интерактив дәресләр, аннары катлаулы алымнар һәм зур кубикларның паритеты. OLL һәм PLL га кадәр һәр алгоритм гади сүзләр белән аңлатыла, ә хәрәкәтләр ритмы (өскә, сулга, аска, уңга) аны истә калдырырга ярдәм итә.
 
 КӨНЛЕК СЫНАУ
 Көн саен барысы өчен дә бер үк яңа буталыш, саклыйсы серия һәм көннең иң яхшы вакытыгыз җайланмада саклана.
