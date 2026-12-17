@@ -62,5 +62,9 @@ key.properties
 .env.*
 !android/key.properties.example
 
-# Promo video workspace (raw clips, music, renders) — never tracked
-promo_studio/
+# Promo video workspace (music, renders, generated assets) is ignored;
+# only the raw screen recordings are tracked (via Git LFS, see .gitattributes).
+promo_studio/*
+!promo_studio/raw_clips/
+promo_studio/raw_clips/*
+!promo_studio/raw_clips/*.mp4
