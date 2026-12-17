@@ -288,7 +288,7 @@ class _SizeFilterChip extends StatelessWidget {
   }
 }
 
-/// One slim line on top: "3 of 29 lessons completed" and a thin bar, so
+/// A slim line on top: "3 of 30 lessons completed" and a thin bar, so
 /// the lessons start right below it.
 class _ProgressPill extends StatelessWidget {
   const _ProgressPill({required this.progress});
@@ -317,7 +317,9 @@ class _ProgressPill extends StatelessWidget {
           Expanded(
             child: Text(
               l10n.academyProgress(done, total),
-              maxLines: 1,
+              // One line in most languages; German, Spanish, Turkish and
+              // Burmese need a second one on a 360 dp phone.
+              maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelLarge,
             ),

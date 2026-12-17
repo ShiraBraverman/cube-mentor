@@ -317,7 +317,9 @@ class _PatternCard extends ConsumerWidget {
             name,
             style: textTheme.titleSmall,
             textAlign: TextAlign.center,
-            maxLines: subtitle == null ? 2 : 1,
+            // Long names ("Cubo dentro de cubo dentro de cubo") need a
+            // third line on a 360 dp phone in some languages.
+            maxLines: subtitle == null ? 3 : 1,
             overflow: TextOverflow.ellipsis,
           ),
           // Jargon names get a plain-language line (e.g. Superflip).

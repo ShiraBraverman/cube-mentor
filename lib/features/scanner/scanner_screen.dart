@@ -464,7 +464,9 @@ class ScanCaptureFooter extends StatelessWidget {
                       icon: const Icon(Icons.edit_rounded, size: 16),
                       label: Text(
                         l10n.scanManualInput,
-                        maxLines: 2,
+                        // Three lines: "Ilagay ang mga kulay nang
+                        // mano-mano" and others need them on a 360 dp phone.
+                        maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: small,
                       ),

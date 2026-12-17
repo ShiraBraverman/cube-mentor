@@ -15,25 +15,14 @@
 // with fakes for the native solver, ads, scrambler and clock so every shot
 // is deterministic. The camera preview has no plugin in tests, so the
 // scanner's capture shot draws a simulated cube under the real grid overlay.
-import 'dart:io';
-import 'dart:math' as math;
-import 'dart:ui' as ui;
-
 import 'package:cube_mentor/core/secrets/cube_secrets.dart';
 import 'package:cube_mentor/features/secrets/cube_secrets_screen.dart';
 import 'package:cube_mentor/features/secrets/secret_reveal_sheet.dart';
-import 'package:cube_mentor/core/ads/ad_service.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
 import 'package:cube_mentor/core/l10n/generated/app_localizations.dart';
-import 'package:cube_mentor/core/notifications/daily_reminder.dart';
-import 'package:cube_mentor/core/scramble/scrambler.dart';
-import 'package:cube_mentor/core/settings/clock.dart';
-import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/core/solver/cube_solver.dart';
 import 'package:cube_mentor/core/solver/solve_step.dart';
-import 'package:cube_mentor/core/vision/color_science.dart';
-import 'package:cube_mentor/core/vision/scan_analyzer.dart';
 import 'package:cube_mentor/features/academy/academy_screen.dart';
 import 'package:cube_mentor/features/academy/lesson_screen.dart';
 import 'package:cube_mentor/features/academy/model/lesson_catalog.dart';
@@ -53,22 +42,13 @@ import 'package:cube_mentor/features/solver_3d/model/guide_script.dart';
 import 'package:cube_mentor/features/solver_3d/solver_3d_screen.dart';
 import 'package:cube_mentor/features/timer/timer_screen.dart';
 import 'package:cube_mentor/features/train/train_screen.dart';
-import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../flutter/fake_ad_service.dart';
-import '../flutter/fake_cube_solver.dart';
-import '../flutter/fake_reminder_scheduler.dart';
-import '../flutter/fake_scan_analyzer.dart';
-import '../flutter/fake_scrambler.dart';
 import '../flutter/scanner_test.dart' show faceSamples, scrambledFacelets;
-import '../flutter/test_app.dart' show testApp;
-
-const _shotKey = ValueKey('ux-shot');
+import 'shot_harness.dart';
 
 /// Output folder, relative to the package root (the test's working
 /// directory).
@@ -76,200 +56,6 @@ const _out = String.fromEnvironment('SHOT_OUT', defaultValue: 'docs/screens');
 
 /// App language of the shots (a language code, or e.g. pt_BR / zh_TW).
 const _localeTag = String.fromEnvironment('SHOT_LOCALE', defaultValue: 'en');
-
-Locale get _locale {
-  final parts = _localeTag.split('_');
-  return Locale(parts.first, parts.length > 1 ? parts[1] : null);
-}
-
-Future<void> _loadFonts() async {
-  final root =
-      Platform.environment['FLUTTER_ROOT'] ??
-      File(Platform.resolvedExecutable).parent.parent.parent.parent.parent.path;
-  final fonts = '$root/bin/cache/artifacts/material_fonts';
-  Future<void> load(String family, List<String> files) async {
-    final loader = FontLoader(family);
-    for (final f in files) {
-      // Newer SDKs ship capitalized names (Roboto-Thin.ttf); match the file
-      // case-insensitively so case-sensitive file systems find it too.
-      var file = File('$fonts/$f');
-      if (!file.existsSync()) {
-        file = Directory(fonts).listSync().whereType<File>().firstWhere(
-          (e) => e.uri.pathSegments.last.toLowerCase() == f.toLowerCase(),
-          orElse: () => file,
-        );
-      }
-      final bytes = file.readAsBytesSync();
-      loader.addFont(Future.value(ByteData.sublistView(bytes)));
-    }
-    await loader.load();
-  }
-
-  await load('Roboto', [
-    'roboto-thin.ttf',
-    'roboto-light.ttf',
-    'roboto-regular.ttf',
-    'roboto-medium.ttf',
-    'roboto-bold.ttf',
-    'roboto-black.ttf',
-  ]);
-  await load('MaterialIcons', ['materialicons-regular.otf']);
-  // Hebrew in all weights (localized shots): Segoe UI, when present.
-  final hebrew = FontLoader('FallbackHebrew');
-  for (final file in [
-    'segoeuil.ttf',
-    'segoeui.ttf',
-    'seguisb.ttf',
-    'segoeuib.ttf',
-    'seguibl.ttf',
-  ]) {
-    final font = File(
-      '${Platform.environment['WINDIR'] ?? r'C:\Windows'}/Fonts/$file',
-    );
-    if (font.existsSync()) {
-      hebrew.addFont(
-        Future.value(ByteData.sublistView(font.readAsBytesSync())),
-      );
-    }
-  }
-  await hebrew.load();
-  // Native language names (Hebrew, Arabic, Hindi, CJK, Burmese...) on the
-  // language sheet: Windows script fonts, when present, as fallbacks.
-  for (final (family, file) in [
-    ('FallbackUnicode', 'ARIALUNI.TTF'),
-    ('FallbackMyanmar', 'mmrtext.ttf'),
-  ]) {
-    final font = File(
-      '${Platform.environment['WINDIR'] ?? r'C:\Windows'}/Fonts/$file',
-    );
-    if (font.existsSync()) {
-      final loader = FontLoader(family)
-        ..addFont(Future.value(ByteData.sublistView(font.readAsBytesSync())));
-      await loader.load();
-    }
-  }
-}
-
-/// A banner placeholder that reads as an ad slot in the screenshots.
-class _ShotAdService extends FakeAdService {
-  @override
-  Future<BannerSlot?> loadBanner(int width) async => _ShotBanner();
-}
-
-class _ShotBanner implements BannerSlot {
-  @override
-  double get height => 50;
-
-  @override
-  Widget build() => Container(
-    color: const Color(0xFF151A26),
-    alignment: Alignment.center,
-    child: const Text(
-      'AdMob adaptive banner',
-      style: TextStyle(color: Color(0xFF6B7489), fontSize: 12),
-    ),
-  );
-
-  @override
-  void dispose() {}
-}
-
-/// A guided (3 crowns) plan: a daisy petal (a double turn), lining it up
-/// and dropping it onto the white center.
-final _guidedSolver = FakeCubeSolver(
-  plan: const SolvePlan(
-    method: 'lbl',
-    steps: [
-      SolveStep(
-        cubeState: '',
-        phaseName: 'lblCross',
-        moveNotation: 'R2',
-        explanationKey: 'lblDaisyPetal',
-        pieceColors: 'WR',
-        crown: 1,
-        subStep: 1,
-      ),
-      SolveStep(
-        cubeState: '',
-        phaseName: 'lblCross',
-        moveNotation: "U'",
-        explanationKey: 'lblDaisyAlign',
-        pieceColors: 'WB',
-        crown: 1,
-        subStep: 1,
-      ),
-      SolveStep(
-        cubeState: '',
-        phaseName: 'lblCross',
-        moveNotation: 'F2',
-        explanationKey: 'lblDaisyDrop',
-        pieceColors: 'WB',
-        crown: 1,
-        subStep: 1,
-      ),
-      SolveStep(
-        cubeState: '',
-        phaseName: 'lblCorners',
-        moveNotation: 'R',
-        explanationKey: 'lblCornerInsert',
-        pieceColors: 'WRB',
-        crown: 1,
-        subStep: 2,
-      ),
-    ],
-  ),
-);
-
-/// A Fast (Kociemba) 3x3 solution of 17 moves that opens on a half turn,
-/// so the shot shows the live "Move 1 / 17" counter and the ×2 label on
-/// the 3D arrow. Guided requests still get the 3 crowns plan.
-class _FastOrGuidedSolver extends FakeCubeSolver {
-  _FastOrGuidedSolver() : super(plan: _guidedSolver.plan);
-
-  static const _moves = [
-    'R2',
-    "U'",
-    'F',
-    'L2',
-    'D',
-    "B'",
-    'R',
-    'U2',
-    "F'",
-    'D2',
-    'L',
-    "U'",
-    'R2',
-    'F2',
-    'U',
-    'B2',
-    "D'",
-  ];
-
-  @override
-  Future<SolvePlan> solve(CubeState cube, SolveMethod method) async {
-    if (method != SolveMethod.fast) return super.solve(cube, method);
-    calls.add(method);
-    return SolvePlan(
-      method: 'kociemba',
-      steps: [
-        for (final move in _moves)
-          SolveStep(
-            cubeState: '',
-            phaseName: 'kociembaPhase2',
-            moveNotation: move,
-            explanationKey: 'kociembaPhase2Explain',
-          ),
-      ],
-    );
-  }
-}
-
-Future<void> _advance(WidgetTester tester, [int frames = 12]) async {
-  for (var i = 0; i < frames; i++) {
-    await tester.pump(const Duration(milliseconds: 50));
-  }
-}
 
 late SharedPreferences _prefs;
 
@@ -279,142 +65,23 @@ Future<void> _show(
   Widget screen, {
   CubeSolver? solver,
   bool root = false,
-}) async {
-  tester.view.physicalSize = const Size(720, 1560);
-  tester.view.devicePixelRatio = 2;
-  addTearDown(tester.view.reset);
-  await tester.pumpWidget(
-    RepaintBoundary(
-      key: _shotKey,
-      child: ProviderScope(
-        key: UniqueKey(),
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(_prefs),
-          scramblerProvider.overrideWithValue(FakeScrambler()),
-          cubeSolverProvider.overrideWithValue(solver ?? _guidedSolver),
-          clockProvider.overrideWithValue(() => DateTime.utc(2026, 11, 24, 9)),
-          scanAnalyzerProvider.overrideWithValue(FakeScanAnalyzer()),
-          // Android: the opt-in daily reminder row is in Settings.
-          reminderSchedulerProvider.overrideWithValue(FakeReminderScheduler()),
-          ...adsOnOverrides(_ShotAdService()),
-        ],
-        child: _app(screen, root: root),
-      ),
-    ),
-  );
-  await _advance(tester, 16);
-}
-
-/// [testApp] with script fallbacks for the native language names. Unless
-/// [root], [home] is pushed over a blank first route, as every screen but
-/// the home screen is in the app, so its back arrow shows.
-Widget _app(Widget home, {bool root = false}) {
-  final app = testApp(home, locale: _locale) as MaterialApp;
-  final theme = app.theme!;
-  return MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: _withFallbackFonts(theme),
-    locale: app.locale,
-    supportedLocales: app.supportedLocales,
-    localizationsDelegates: app.localizationsDelegates,
-    initialRoute: '/screen',
-    onGenerateRoute: (_) => MaterialPageRoute<void>(builder: (_) => home),
-    onGenerateInitialRoutes: (_) => [
-      if (!root) MaterialPageRoute<void>(builder: (_) => const Scaffold()),
-      MaterialPageRoute<void>(builder: (_) => home),
-    ],
-  );
-}
-
-/// [theme] with the script fallback fonts on every text style, including
-/// the ones the app theme copied from its text theme into sub-themes (app
-/// bar, chips, buttons, dialogs...), so non-Latin text never shows tofu.
-ThemeData _withFallbackFonts(ThemeData theme) {
-  const fallback = ['FallbackHebrew', 'FallbackUnicode', 'FallbackMyanmar'];
-  TextStyle? f(TextStyle? s) => s?.apply(fontFamilyFallback: fallback);
-  ButtonStyle? b(ButtonStyle? style) {
-    final text = style?.textStyle;
-    if (style == null || text == null) return style;
-    return style.copyWith(
-      textStyle: WidgetStateProperty.resolveWith((s) => f(text.resolve(s))),
-    );
-  }
-
-  return theme.copyWith(
-    textTheme: theme.textTheme.apply(fontFamilyFallback: fallback),
-    primaryTextTheme: theme.primaryTextTheme.apply(
-      fontFamilyFallback: fallback,
-    ),
-    appBarTheme: theme.appBarTheme.copyWith(
-      titleTextStyle: f(theme.appBarTheme.titleTextStyle),
-      toolbarTextStyle: f(theme.appBarTheme.toolbarTextStyle),
-    ),
-    chipTheme: theme.chipTheme.copyWith(
-      labelStyle: f(theme.chipTheme.labelStyle),
-      secondaryLabelStyle: f(theme.chipTheme.secondaryLabelStyle),
-    ),
-    filledButtonTheme: FilledButtonThemeData(
-      style: b(theme.filledButtonTheme.style),
-    ),
-    elevatedButtonTheme: ElevatedButtonThemeData(
-      style: b(theme.elevatedButtonTheme.style),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: b(theme.outlinedButtonTheme.style),
-    ),
-    textButtonTheme: TextButtonThemeData(style: b(theme.textButtonTheme.style)),
-    dialogTheme: theme.dialogTheme.copyWith(
-      titleTextStyle: f(theme.dialogTheme.titleTextStyle),
-      contentTextStyle: f(theme.dialogTheme.contentTextStyle),
-    ),
-    snackBarTheme: theme.snackBarTheme.copyWith(
-      contentTextStyle: f(theme.snackBarTheme.contentTextStyle),
-    ),
-    tooltipTheme: theme.tooltipTheme.copyWith(
-      textStyle: f(theme.tooltipTheme.textStyle),
-    ),
-    inputDecorationTheme: theme.inputDecorationTheme.copyWith(
-      hintStyle: f(theme.inputDecorationTheme.hintStyle),
-      labelStyle: f(theme.inputDecorationTheme.labelStyle),
-    ),
-  );
-}
+}) => showScreen(
+  tester,
+  screen,
+  prefs: _prefs,
+  locale: shotLocale(_localeTag),
+  solver: solver,
+  root: root,
+);
 
 /// Writes the app at 2x (720 x 1560 px) so text stays crisp when the
 /// board shows a screen full size.
-Future<void> _snap(WidgetTester tester, String name) async {
-  final boundary = tester.renderObject<RenderRepaintBoundary>(
-    find.byKey(_shotKey),
-  );
-  await tester.runAsync(() async {
-    final image = await boundary.toImage(pixelRatio: 2);
-    final png = await image.toByteData(format: ui.ImageByteFormat.png);
-    image.dispose();
-    File('$_out/$name.png')
-      ..createSync(recursive: true)
-      ..writeAsBytesSync(png!.buffer.asUint8List());
-  });
-}
+Future<void> _snap(WidgetTester tester, String name) =>
+    snap(tester, '$_out/$name.png', 2);
 
-Future<void> _tap(WidgetTester tester, String key, [int frames = 12]) async {
-  final finder = find.byKey(ValueKey(key));
-  await tester.ensureVisible(finder.first);
-  await tester.pump();
-  await tester.tap(finder.first);
-  await _advance(tester, frames);
-}
-
-Future<void> _longPress(
-  WidgetTester tester,
-  String key, [
-  int frames = 12,
-]) async {
-  final finder = find.byKey(ValueKey(key));
-  await tester.ensureVisible(finder.first);
-  await tester.pump();
-  await tester.longPress(finder.first);
-  await _advance(tester, frames);
-}
+const _advance = advance;
+const _tap = tapKey;
+const _longPress = longPressKey;
 
 /// Leaves a lesson's intro (every lesson is open).
 Future<void> _startLesson(WidgetTester tester, [int frames = 12]) =>
@@ -425,7 +92,7 @@ void main() {
   final skip = !autoUpdateGoldenFiles;
 
   setUpAll(() async {
-    if (!skip) await _loadFonts();
+    if (!skip) await loadShotFonts();
   });
 
   setUp(() async {
@@ -463,7 +130,7 @@ void main() {
   });
 
   // Scan & Solve.
-  shot('05_scanner_camera', (t) => _show(t, const _SimulatedCameraScan()));
+  shot('05_scanner_camera', (t) => _show(t, const SimulatedCameraScan()));
   // Without a camera the scanner opens straight on manual entry.
   shot(
     '06_scanner_manual',
@@ -565,7 +232,7 @@ void main() {
         autoSolve: SolveMethod.fast,
         scanSource: ScanSource.camera,
       ),
-      solver: _FastOrGuidedSolver(),
+      solver: FastOrGuidedSolver(),
     );
     await _advance(t, 40);
   });
@@ -580,7 +247,7 @@ void main() {
         autoSolve: SolveMethod.layerByLayer,
         scanSource: ScanSource.camera,
       ),
-      solver: _FastOrGuidedSolver(),
+      solver: FastOrGuidedSolver(),
     );
     await _advance(t, 40);
   });
@@ -593,7 +260,7 @@ void main() {
         initialCube: scrambled,
         autoSolve: SolveMethod.fast,
       ),
-      solver: _FastOrGuidedSolver(),
+      solver: FastOrGuidedSolver(),
     );
     await _advance(t, 20);
   });
@@ -606,7 +273,7 @@ void main() {
         initialCube: scrambled,
         autoSolve: SolveMethod.fast,
       ),
-      solver: _FastOrGuidedSolver(),
+      solver: FastOrGuidedSolver(),
     );
     await _advance(t, 20);
     // The first turn waits for the "3, 2, 1" beat.
@@ -623,7 +290,7 @@ void main() {
         initialCube: scrambled,
         autoSolve: SolveMethod.fast,
       ),
-      solver: _FastOrGuidedSolver(),
+      solver: FastOrGuidedSolver(),
     );
     await _advance(t, 20);
     await _tap(t, 'playback-next', 5);
@@ -637,7 +304,7 @@ void main() {
         initialCube: scrambled,
         autoSolve: SolveMethod.fast,
       ),
-      solver: _FastOrGuidedSolver(),
+      solver: FastOrGuidedSolver(),
     );
     await _advance(t, 20);
     final scope = ProviderScope.containerOf(
@@ -916,80 +583,6 @@ void main() {
   shot('30_camera_problem', (t) => _show(t, const _SimulatedCameraProblem()));
 }
 
-/// The full-screen capture layout (the real [ScanLayout] and
-/// [ScanGridOverlay]) over a drawn cube, standing in for the camera.
-class _SimulatedCameraScan extends ConsumerStatefulWidget {
-  const _SimulatedCameraScan();
-
-  @override
-  ConsumerState<_SimulatedCameraScan> createState() =>
-      _SimulatedCameraScanState();
-}
-
-class _SimulatedCameraScanState extends ConsumerState<_SimulatedCameraScan> {
-  Rect? _grid;
-
-  static const _face = 'GRWBGYOWG';
-
-  List<Rgb> get _colors => [
-    for (final c in _face.split(''))
-      switch (c) {
-        'W' => (r: 236, g: 238, b: 240),
-        'Y' => (r: 250, g: 214, b: 40),
-        'R' => (r: 205, g: 30, b: 45),
-        'O' => (r: 255, g: 120, b: 20),
-        'B' => (r: 20, g: 80, b: 200),
-        _ => (r: 30, g: 170, b: 80),
-      },
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final session = ref.watch(scanSessionProvider(3));
-    return Scaffold(
-      backgroundColor: Colors.black,
-      body: ScanLayout(
-        background: CustomPaint(painter: _CameraPainter(_grid, _colors)),
-        header: ScanCaptureHeader(
-          session: session,
-          showBack: true,
-          torch: IconButton(
-            onPressed: () {},
-            tooltip: l10n.scanTorch,
-            style: IconButton.styleFrom(
-              backgroundColor: Colors.white.withValues(alpha: 0.12),
-            ),
-            icon: const Icon(Icons.flashlight_on_rounded, size: 20),
-          ),
-          onFaceTap: (_) {},
-        ),
-        footer: ScanCaptureFooter(
-          session: session,
-          shutter: FloatingActionButton(
-            onPressed: () {},
-            shape: const CircleBorder(
-              side: BorderSide(color: Colors.white, width: 3),
-            ),
-            child: const Icon(Icons.camera_rounded, size: 30),
-          ),
-          onPillTap: (_) {},
-          onManual: () {},
-        ),
-        grid: ScanGridOverlay(n: 3, colors: _colors),
-        tip: const ScanPreviewBadge(),
-        onGridRect: (grid, _) {
-          if (grid != _grid) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) setState(() => _grid = grid);
-            });
-          }
-        },
-      ),
-    );
-  }
-}
-
 /// The scanner's recovery state when camera access was denied, inside the
 /// real capture overlays.
 class _SimulatedCameraProblem extends ConsumerWidget {
@@ -1023,80 +616,4 @@ class _SimulatedCameraProblem extends ConsumerWidget {
       ),
     );
   }
-}
-
-class _CameraPainter extends CustomPainter {
-  _CameraPainter(this.grid, this.colors);
-
-  final Rect? grid;
-  final List<Rgb> colors;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    // A dim desk under warm room light.
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = const RadialGradient(
-          center: Alignment(0, -0.1),
-          radius: 0.9,
-          colors: [Color(0xFF4A4038), Color(0xFF1C1814), Color(0xFF0B0A09)],
-        ).createShader(Offset.zero & size),
-    );
-    final g = grid;
-    if (g == null) return;
-    // The cube body, slightly larger than the grid and a touch rotated.
-    canvas.save();
-    canvas.translate(g.center.dx, g.center.dy);
-    canvas.rotate(-0.025);
-    canvas.translate(-g.center.dx, -g.center.dy);
-    final body = g.inflate(10);
-    canvas.drawShadow(
-      Path()
-        ..addRRect(RRect.fromRectAndRadius(body, const Radius.circular(18))),
-      Colors.black,
-      18,
-      false,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(body, const Radius.circular(18)),
-      Paint()..color = const Color(0xFF111111),
-    );
-    final cell = g.width / 3;
-    for (var i = 0; i < 9; i++) {
-      final c = colors[i];
-      final r = Rect.fromLTWH(
-        g.left + (i % 3) * cell,
-        g.top + (i ~/ 3) * cell,
-        cell,
-        cell,
-      ).deflate(5);
-      final base = Color.fromARGB(255, c.r, c.g, c.b);
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(r, const Radius.circular(8)),
-        Paint()
-          ..shader = LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Color.lerp(base, Colors.white, 0.18)!,
-              Color.lerp(base, Colors.black, 0.22)!,
-            ],
-          ).createShader(r),
-      );
-    }
-    canvas.restore();
-    // Soft vignette.
-    canvas.drawRect(
-      Offset.zero & size,
-      Paint()
-        ..shader = RadialGradient(
-          radius: math.sqrt2 * 0.75,
-          colors: [Colors.transparent, Colors.black.withValues(alpha: 0.55)],
-        ).createShader(Offset.zero & size),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_CameraPainter old) => old.grid != grid;
 }
