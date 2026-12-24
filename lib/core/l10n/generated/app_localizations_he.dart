@@ -3650,7 +3650,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get cubeSecret37 =>
-      'לקובייה 4×4 יש בערך 7.4 × 10^45 מצבים: מספר עם 46 ספרות!';
+      'לקובייה 4×4 יש בערך ⁦7.4 × 10^45⁩ מצבים: מספר עם 46 ספרות!';
 
   @override
   String get cubeSecret38 =>
@@ -3694,7 +3694,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get cubeSecret48 =>
-      'למגהמינקס יש 12 פאות ובערך 10^68 מצבים: מספר עם 69 ספרות.';
+      'למגהמינקס יש 12 פאות ובערך ⁦10^68⁩ מצבים: מספר עם 69 ספרות.';
 
   @override
   String get cubeSecret49 =>

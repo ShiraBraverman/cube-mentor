@@ -3494,403 +3494,402 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      'Khối 3×3 có thể bị xáo trộn theo 43.252.003.274.489.856.000 cách khác nhau. Nếu mỗi giây xem một cách thì mất khoảng 1,4 nghìn tỷ năm: gấp khoảng 100 lần tuổi của vũ trụ!';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      'Mọi khối 3×3 bị xáo trộn đều giải được trong 20 bước trở xuống. Để chứng minh điều đó vào năm 2010, người ta cần máy tính do Google tài trợ và khoảng 35 năm thời gian tính toán!';
 
   @override
   String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+      'Năm 2024, một robot do các kỹ sư Mitsubishi Electric chế tạo đã giải khối lập phương trong 0,305 giây: chỉ bằng một cái chớp mắt của bạn!';
 
   @override
   String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+      'Ernő Rubik, người phát minh ra khối lập phương này, mất hơn một tháng mới giải được câu đố của chính mình lần đầu tiên.';
 
   @override
   String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+      'Cứ lặp đi lặp lại một chuỗi bước bất kỳ, khối lập phương luôn trở về trạng thái đã giải. Chuỗi dài nhất cũng chỉ cần nhiều nhất 1.260 lần lặp!';
 
   @override
   String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+      'Những người giải bịt mắt giỏi nhất ghi nhớ hơn 60 khối bị xáo trộn, đeo bịt mắt rồi giải hết trong chưa đầy một giờ.';
 
   @override
   String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+      'Tháo rời khối lập phương rồi lắp lại các mảnh một cách ngẫu nhiên: chỉ 1 trong 12 lần là nó còn giải được.';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      'Chỉ khoảng 490 triệu trạng thái cần đủ 20 bước. Trong số 43 tỷ tỷ trạng thái, đó là khoảng 1 trên 90 tỷ!';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      'Năm 2019, một bàn tay robot do OpenAI huấn luyện đã học cách giải khối lập phương bằng một tay, kể cả khi đeo găng cao su hay bị một chú hươu cao cổ đồ chơi chọc vào!';
 
   @override
   String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+      'Năm 1981, cậu bé 12 tuổi Patrick Bossert viết một cuốn sách về cách giải khối lập phương, và sách bán được hơn một triệu bản!';
 
   @override
   String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+      'Làm R U R\' U\' sáu lần liên tiếp, khối của bạn sẽ về đúng trạng thái ban đầu. Thử ngay nhé!';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      'Năm 2019, một AI tên là DeepCubeA đã tự học cách giải khối lập phương mà không cần gợi ý nào của con người, và thường tìm ra lời giải ngắn nhất có thể.';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      'Năm 2023, Max Park giải khối 3×3 trong 3,13 giây tại một giải đấu chính thức. Những người giỏi nhất giờ chỉ cần khoảng 3 giây!';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      'Ở trạng thái \"superflip\", mọi cạnh đều bị lật còn mọi thứ khác trông như đã giải. Năm 1995, đây là trạng thái đầu tiên được chứng minh là cần đủ 20 bước.';
 
   @override
   String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+      'Năm 2015, Lucas Etter, 14 tuổi, trở thành người đầu tiên giải khối lập phương dưới 5 giây trong thi đấu: 4,90!';
 
   @override
   String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+      'Masterpiece Cube, làm năm 1995 bằng vàng thật và 185 carat đá quý, được định giá 1,5 triệu đô la.';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      'Năm 1981, các nhà toán học chỉ chứng minh được rằng mọi khối đều giải được trong 52 bước. Phải gần 30 năm nữa con số đó mới giảm xuống 20.';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      'Năm 2014, CubeStormer 3, một robot ghép từ gạch LEGO và một chiếc điện thoại, đã giải khối lập phương trong 3,253 giây.';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      'Năm 2017, nhà chế tạo câu đố người Pháp Grégoire Pfennig dựng một khối 33×33×33 hoạt động được với hơn 6.000 mảnh!';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      'Ernő Rubik làm khối lập phương đầu tiên năm 1974 bằng gỗ, để giúp sinh viên thiết kế của mình hiểu cách vật thể chuyển động trong không gian 3D.';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      'Giải vô địch thế giới đầu tiên, ở Budapest năm 1982, được thắng với thời gian 22,95 giây. Ngày nay hàng nghìn em nhỏ còn nhanh hơn thế.';
 
   @override
   String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+      'Có người đã giải khối lập phương dưới nước chỉ với một hơi thở, và Kỷ lục Guinness Thế giới ghi lại ai giải được nhiều nhất.';
 
   @override
   String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+      'Cuber Trung Quốc Que Jianyu lập Kỷ lục Guinness Thế giới khi giải ba khối lập phương trong lúc đang tung hứng chúng!';
 
   @override
   String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+      'Tony Fisher dựng một khối 3×3 khổng lồ có mỗi cạnh dài hơn 1,5 mét, và nó thật sự xoay được!';
 
   @override
   String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+      'Giải bằng chân từng là nội dung thi đấu chính thức đến năm 2019, và những người giỏi nhất hoàn thành trong chưa đầy 20 giây!';
 
   @override
   String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+      'Nếu ai đó chỉ xoắn một góc tại chỗ, khối lập phương sẽ không bao giờ giải được, dù bạn thử bao nhiêu bước.';
 
   @override
   String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+      'Trên khối 3×3, bạn không bao giờ có thể đổi chỗ chỉ hai mảnh mà giữ nguyên mọi thứ khác: việc đổi chỗ luôn đi theo cặp.';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      'Trong phim \"Mưu cầu hạnh phúc\" (2006), nhân vật của Will Smith gây ấn tượng với người sếp tương lai khi giải khối lập phương trên một chuyến taxi.';
 
   @override
   String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+      'Trong phim WALL-E (2008) của Pixar, chú robot nhỏ đưa cho EVE xem một khối lập phương, và cô giải xong trong nháy mắt.';
 
   @override
   String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+      'Năm 2014, Google mừng sinh nhật lần thứ 40 của khối lập phương bằng một Doodle mà bạn có thể xoay và chơi thật.';
 
   @override
   String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+      'Jessica Fridrich, người làm cho phương pháp giải nhanh phổ biến nhất trở nên nổi tiếng, là giáo sư đại học nghiên cứu các thông điệp ẩn trong ảnh kỹ thuật số.';
 
   @override
   String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+      'Năm 1976, Terutoshi Ishige nhận bằng sáng chế ở Nhật Bản cho một khối gần như y hệt, do ông tự mình nghĩ ra.';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      'Từ năm 1972, khi khối 3×3 còn chưa ra đời, Larry Nichols đã đăng ký sáng chế một câu đố 2×2 có các mảnh gắn với nhau bằng nam châm.';
 
   @override
   String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+      'Ở nội dung ít bước nhất, người chơi có một giờ cùng giấy bút để tìm lời giải ngắn nhất có thể. Kỷ lục chỉ là 16 bước!';
 
   @override
   String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+      'Hầu hết các khối bị xáo trộn ngẫu nhiên có lời giải ngắn nhất đúng 18 bước.';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      'Nếu chỉ tính các lần xoay một phần tư vòng, tức nửa vòng là hai bước, thì mọi khối đều giải được trong 26 bước. Điều này được chứng minh năm 2014.';
 
   @override
   String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+      'Khối 4×4 có khoảng 7,4 × 10^45 trạng thái: một số có 46 chữ số!';
 
   @override
   String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+      'Khối 7×7, khối lớn nhất trong các giải đấu chính thức, có nhiều trạng thái đến mức con số đó dài 161 chữ số.';
 
   @override
   String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+      'Năm 2013, Mats Valk trở thành người đầu tiên phá mốc 6 giây trong thi đấu, với 5,55.';
 
   @override
   String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+      'Năm 2018, Yusheng Du giải khối lập phương trong 3,47 giây, và kỷ lục thế giới đó đứng vững gần năm năm.';
 
   @override
   String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+      'Kỷ lục thế giới của khối 2×2 đã xuống dưới nửa giây. Chớp mắt một cái là bỏ lỡ!';
 
   @override
   String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+      'Những người giải bịt mắt giỏi nhất ghi nhớ và giải khối 3×3 trong tổng cộng chưa đến 15 giây, tính cả lúc ghi nhớ!';
 
   @override
   String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+      'Người giải bịt mắt biến các mảnh thành chữ cái, rồi biến chữ cái thành những từ và câu chuyện ngộ nghĩnh để nhớ toàn bộ khối.';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      'Năm 2016, robot Sub1 Reloaded trở thành cỗ máy đầu tiên giải khối lập phương trong chưa đầy một giây: 0,637!';
 
   @override
   String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+      'Năm 2018, hai sinh viên MIT chế tạo một robot giải khối lập phương trong 0,38 giây.';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      'Năm 2011, Oskar van Deventer thiết kế một khối 17×17×17 hoạt động được, in từng mảnh bằng máy in 3D.';
 
   @override
   String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+      'Khi hình trên các tâm cũng phải đúng, khối 3×3 có số trạng thái gấp 2.048 lần khối thường.';
 
   @override
   String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+      'Megaminx có 12 mặt và khoảng 10^68 trạng thái: một số có 69 chữ số.';
 
   @override
   String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+      'Khối 2×2 có 3.674.160 trạng thái, và trạng thái nào cũng giải được trong 11 bước trở xuống.';
 
   @override
   String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+      'Các nhà toán học dùng khối lập phương để dạy \"lý thuyết nhóm\", một nhánh toán học về những thao tác có thể kết hợp và đảo ngược.';
 
   @override
   String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+      'Từ khối đã giải có 18 bước xoay khác nhau, và chỉ sau hai bước đã có 243 trạng thái khác nhau.';
 
   @override
   String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+      'Chỉ cần lật một cạnh tại chỗ cũng khiến khối 3×3 không thể giải được, cho đến khi bạn lật nó lại.';
 
   @override
   String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+      'Khối 4×4 không có tâm cố định. Vì vậy các khối lớn có \"parity\": những trường hợp kỳ lạ không bao giờ xảy ra trên khối 3×3.';
 
   @override
   String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+      'Trên khối 3×3, các tâm không bao giờ đổi chỗ cho nhau. Vì vậy màu trắng luôn đối diện màu vàng trên khối tiêu chuẩn.';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      'Phim tài liệu \"The Speed Cubers\" (2020) của Netflix kể về tình bạn giữa hai nhà vô địch Feliks Zemdegs và Max Park.';
 
   @override
   String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+      'Cuber người Úc Feliks Zemdegs liên tục phá kỷ lục thế giới 3×3 trong suốt thập niên 2010.';
 
   @override
   String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+      'Khối lập phương lần đầu được bán ở Hungary năm 1977, với tên gọi \"Khối lập phương ma thuật\".';
 
   @override
   String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+      'Khối lập phương được bán trên toàn thế giới từ năm 1980, và hàng trăm triệu khối đã được bán ra: một trong những món đồ chơi bán chạy nhất mọi thời đại.';
 
   @override
   String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+      'Năm 1983, khối lập phương còn đóng vai chính trong phim hoạt hình sáng thứ Bảy của riêng mình, là một khối ma thuật có khuôn mặt.';
 
   @override
   String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+      'Khối lập phương nằm trong bộ sưu tập thiết kế của Bảo tàng Nghệ thuật Hiện đại ở New York.';
 
   @override
   String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+      'World Cube Association, tổ chức điều hành các giải đấu chính thức, được thành lập năm 2004. Từ đó đến nay hàng trăm nghìn người đã tham gia thi đấu.';
 
   @override
   String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+      'Các giải đấu khối lập phương chính thức được tổ chức ở hơn 100 quốc gia.';
 
   @override
   String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+      'Những cuber nhanh nhất xoay hơn 10 lần mỗi giây trong lúc giải.';
 
   @override
   String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+      'Các cuber hàng đầu có thể giải khối 3×3 chỉ bằng một tay trong chưa đầy 7 giây.';
 
   @override
   String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+      'Các phương pháp giải nhanh nổi tiếng được đặt theo tên người phát minh: Roux theo Gilles Roux, và ZZ theo Zbigniew Zborowski.';
 
   @override
   String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+      'Phương pháp giải nhanh CFOP có 78 công thức chỉ riêng cho tầng cuối: 57 cho OLL và 21 cho PLL.';
 
   @override
   String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+      'Phương pháp cho người mới cần khoảng 100 bước. Các speedcuber dùng CFOP trung bình chỉ mất khoảng 55 đến 60 bước.';
 
   @override
   String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+      'Jessica Fridrich chia sẻ phương pháp giải nhanh của mình trên internet từ năm 1997, và đến nay nó vẫn phổ biến nhất.';
 
   @override
   String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+      'Thuật toán hai giai đoạn của Herbert Kociemba, ra đời năm 1992, tìm được lời giải khoảng 20 bước cho bất kỳ khối nào trong tích tắc.';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      'Các chữ cái chỉ bước xoay như R, U và F bắt nguồn từ nhà toán học David Singmaster vào khoảng năm 1980.';
 
   @override
-  String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+  String get cubeSecret71 => 'Mẫu bàn cờ chỉ cần ba bước: M2 E2 S2.';
 
   @override
   String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+      'Các cuber đặt tên vui cho những công thức yêu thích, như Sune, Niklas và T-perm.';
 
   @override
   String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+      'Khi thi đấu, bạn có 15 giây để quan sát khối trước khi đồng hồ chạy, nhưng không được xoay các tầng.';
 
   @override
   String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+      'Đồng hồ thi đấu bắt đầu chạy khi bạn nhấc tay khỏi tấm cảm ứng và dừng khi bạn đặt cả hai tay trở lại.';
 
   @override
   String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+      'Trong \"trung bình của 5\", lần nhanh nhất và chậm nhất bị loại, rồi lấy trung bình ba lần còn lại.';
 
   @override
   String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+      'Từ khoảng năm 2016, hầu hết khối tốc độ có nam châm bên trong. Chúng giúp các tầng khớp gọn vào vị trí.';
 
   @override
   String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+      'Dưới nắp mỗi tâm của khối tốc độ có giấu một con ốc và một lò xo, để bạn chỉnh cho chặt hơn hoặc lỏng hơn.';
 
   @override
   String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+      'Các speedcuber bôi dầu silicon chuyên dụng vào khối của mình để xoay nhanh và mượt hơn.';
 
   @override
   String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+      'Khối thông minh có Bluetooth gửi từng lần xoay của bạn đến một ứng dụng trên điện thoại.';
 
   @override
   String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+      'Các cuber nhanh hiếm khi xoay cả khối. Thay vào đó, họ gảy các tầng bằng những \"finger trick\" nhanh nhẹn.';
 
   @override
   String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+      'Square-1 đổi hình dạng khi bạn xoay, nên muốn giải thì trước hết phải đưa nó về lại hình lập phương.';
 
   @override
   String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+      'Clock là nội dung thi đấu chính thức không có mặt nào xoay cả: bạn vặn các mặt đồng hồ và ấn các chốt.';
 
   @override
   String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+      'Pyraminx là câu đố hình kim tự tháp có 933.120 trạng thái, chưa kể các đỉnh rất dễ.';
 
   @override
   String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+      'Mirror Blocks là khối 3×3 có mọi mặt cùng một màu. Bạn giải nó dựa vào hình dạng và kích thước của các mảnh.';
 
   @override
   String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+      'Void Cube là khối 3×3 hoàn toàn không có tâm: bạn có thể nhìn xuyên qua lỗ ở mỗi mặt.';
 
   @override
   String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+      'Trên Gear Cube, xoay một mặt sẽ làm các bánh răng nhỏ quanh cả khối quay theo.';
 
   @override
   String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+      'Floppy Cube là khối 3×3 được ép dẹt còn một tầng, nên rất hợp làm câu đố xoay đầu tiên.';
 
   @override
   String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+      'Ở Nhật Bản, nhiều khối dùng cách phối màu khác: màu trắng đối diện màu xanh dương thay vì màu vàng.';
 
   @override
   String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+      'Các nghệ sĩ ghép những bức chân dung khổng lồ từ hàng trăm khối, xoay từng khối để mặt của nó thành vài điểm ảnh của bức tranh.';
 
   @override
   String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+      'Nhiều kỷ lục thế giới về khối lập phương do các bạn tuổi teen lập nên.';
 
   @override
   String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+      'Khối 2×2 hoàn toàn không có tâm, nên bạn có thể coi góc nào cũng là góc đứng yên.';
 
   @override
   String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+      'Khối 3×3 có 26 mảnh nhìn thấy được: 8 góc, 12 cạnh và 6 tâm.';
 
   @override
   String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+      'Mỗi góc có 3 nhãn dán, mỗi cạnh có 2 và mỗi tâm chỉ có 1: tổng cộng 54 nhãn dán trên khối 3×3.';
 
   @override
   String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+      'Khối lập phương nguyên bản ở Hungary có tên \"Bűvös kocka\", tiếng Hungary nghĩa là \"Khối lập phương ma thuật\".';
 
   @override
   String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+      'Năm 2020, Ernő Rubik viết cuốn sách \"Cubed\" kể câu chuyện về phát minh của mình.';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      'Pyraminx, Megaminx, Square-1 và Clock đều là nội dung thi đấu chính thức, bên cạnh các khối từ 2×2 đến 7×7.';
 
   @override
   String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+      'Ở các giải đấu chính thức, máy tính tạo ra mọi lượt xáo trộn, nên không ai có thể luyện trước đúng khối đó.';
 
   @override
   String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+      'Khối 3×3 có 6 màu, và mỗi màu có mặt đối diện riêng không bao giờ thay đổi.';
 
   @override
   String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+      'Các cuber gọi thời gian tốt nhất của mình là \"PB\", viết tắt của \"personal best\", tức kỷ lục cá nhân.';
 
   @override
   String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+      'Bạn có thể giải khối lập phương bắt đầu từ mặt nào cũng được: màu của các tâm luôn cho biết mỗi mảnh thuộc về đâu.';
 
   @override
   String coachRepeatOf(int count, int total) {

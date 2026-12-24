@@ -1,0 +1,100 @@
+1. Un cube 3×3 peut être mélangé de 43 252 003 274 489 856 000 façons différentes. En voir une par seconde prendrait environ 1 400 milliards d’années : à peu près 100 fois l’âge de l’univers !
+2. N’importe quel 3×3 mélangé peut être résolu en 20 mouvements ou moins. Pour le prouver, en 2010, il a fallu des ordinateurs prêtés par Google et environ 35 ans de temps de calcul !
+3. En 2024, un robot construit par des ingénieurs de Mitsubishi Electric a résolu un cube en 0,305 seconde : à peu près le temps d’un clin d’œil !
+4. Ernő Rubik, l’inventeur du cube, a mis plus d’un mois à résoudre son propre casse-tête pour la toute première fois.
+5. Répétez n’importe quelle suite de mouvements encore et encore : le cube finit toujours par redevenir résolu. Il faut au maximum 1 260 répétitions !
+6. Les meilleurs cubeurs à l’aveugle mémorisent plus de 60 cubes mélangés, mettent un bandeau et les résolvent tous en moins d’une heure.
+7. Démontez un cube et remettez les pièces au hasard : il ne sera encore résoluble qu’une fois sur 12.
+8. Seules 490 millions de positions environ ont vraiment besoin de 20 mouvements. Sur 43 trillions, cela fait à peu près 1 sur 90 milliards !
+9. En 2019, une main robotisée entraînée par OpenAI a appris à résoudre un cube d’une seule main, même avec un gant en caoutchouc ou bousculée par une girafe en peluche !
+10. En 1981, Patrick Bossert, 12 ans, a écrit un livre expliquant comment résoudre le cube, vendu à plus d’un million d’exemplaires !
+11. Faites R U R' U' six fois de suite et votre cube revient exactement à son point de départ. Essayez tout de suite !
+12. En 2019, une IA nommée DeepCubeA a appris toute seule à résoudre le cube, sans aucun conseil humain, et elle trouvait souvent la solution la plus courte possible.
+13. En 2023, Max Park a résolu un 3×3 en 3,13 secondes en compétition officielle. Les tout meilleurs n’ont plus besoin que d’environ 3 secondes !
+14. Dans le « superflip », toutes les arêtes sont retournées alors que tout le reste semble résolu. En 1995, c’est la première position dont on a prouvé qu’elle exige 20 mouvements.
+15. En 2015, Lucas Etter, 14 ans, est devenu la première personne à résoudre un cube en moins de 5 secondes en compétition : 4,90 !
+16. Le Masterpiece Cube, fabriqué en 1995 avec du véritable or et 185 carats de pierres précieuses, a été estimé à 1,5 million de dollars.
+17. En 1981, les mathématiciens savaient seulement prouver que tout cube se résout en 52 mouvements. Il a fallu presque 30 ans de plus pour descendre à 20.
+18. En 2014, CubeStormer 3, un robot fait de briques LEGO et d’un smartphone, a résolu un cube en 3,253 secondes.
+19. En 2017, le créateur de casse-têtes français Grégoire Pfennig a construit un cube 33×33×33 qui fonctionne, avec plus de 6 000 pièces !
+20. Ernő Rubik a construit le premier cube en 1974, en bois, pour aider ses étudiants en design à comprendre comment les objets bougent en 3D.
+21. Le premier championnat du monde, à Budapest en 1982, a été gagné en 22,95 secondes. Aujourd’hui, des milliers d’enfants font mieux.
+22. Des cubeurs ont résolu des cubes sous l’eau sans reprendre leur souffle, et le Guinness World Records note qui en résout le plus.
+23. Le cubeur chinois Que Jianyu a établi un record Guinness en résolvant trois cubes tout en jonglant avec !
+24. Tony Fisher a construit un 3×3 géant de plus de 1,5 mètre de côté, et il tourne vraiment !
+25. Résoudre le cube avec les pieds était une épreuve officielle jusqu’en 2019, et les meilleurs finissaient en moins de 20 secondes !
+26. Si quelqu’un tourne un seul coin sur place, le cube ne peut plus jamais être résolu, quel que soit le nombre de mouvements essayés.
+27. Sur un 3×3, on ne peut jamais échanger seulement deux pièces sans toucher au reste : les échanges vont toujours par paires.
+28. Dans le film « À la recherche du bonheur » (2006), le personnage de Will Smith impressionne un futur patron en résolvant un cube pendant un trajet en taxi.
+29. Dans le film Pixar WALL-E (2008), le petit robot montre un cube à EVE, qui le résout en un éclair.
+30. En 2014, Google a fêté les 40 ans du cube avec un Doodle que l’on pouvait vraiment tourner et jouer.
+31. Jessica Fridrich, qui a rendu célèbre la méthode de vitesse la plus populaire, est professeure d’université et étudie les messages cachés dans les images numériques.
+32. En 1976, Terutoshi Ishige a breveté au Japon un cube presque identique, inventé de façon totalement indépendante.
+33. Dès 1972, avant l’existence du 3×3, Larry Nichols a breveté un casse-tête 2×2 dont les pièces tenaient ensemble grâce à des aimants.
+34. Dans l’épreuve du moins de mouvements, les cubeurs ont une heure, un stylo et du papier pour trouver la solution la plus courte possible. Le record n’est que de 16 mouvements !
+35. Pour la plupart des cubes mélangés au hasard, la solution la plus courte fait exactement 18 mouvements.
+36. Si l’on ne compte que les quarts de tour, un demi-tour valant deux mouvements, tout cube se résout en 26 mouvements. Cela a été prouvé en 2014.
+37. Un cube 4×4 a environ 7,4 × 10^45 positions : un nombre à 46 chiffres !
+38. Le 7×7, le plus grand cube des compétitions officielles, a tellement de positions que leur nombre s’écrit avec 161 chiffres.
+39. En 2013, Mats Valk est devenu la première personne à passer sous les 6 secondes en compétition, avec 5,55.
+40. En 2018, Yusheng Du a résolu un cube en 3,47 secondes, un record du monde qui a tenu presque cinq ans.
+41. Le record du monde du 2×2 est passé sous la demi-seconde. Un clin d’œil et vous l’avez raté !
+42. Les meilleurs à l’aveugle mémorisent et résolvent un 3×3 en moins de 15 secondes au total, mémorisation comprise !
+43. Les cubeurs à l’aveugle changent les pièces en lettres, puis les lettres en mots et en histoires rigolotes, pour retenir tout un mélange.
+44. En 2016, le robot Sub1 Reloaded est devenu la première machine à résoudre un cube en moins d’une seconde : 0,637 !
+45. En 2018, deux étudiants du MIT ont construit un robot qui a résolu un cube en 0,38 seconde.
+46. En 2011, Oskar van Deventer a conçu un cube 17×17×17 qui fonctionne, imprimé pièce par pièce avec une imprimante 3D.
+47. Quand l’image des centres compte aussi, un 3×3 a 2 048 fois plus de positions qu’un cube normal.
+48. Le Megaminx a 12 faces et environ 10^68 positions : un nombre à 69 chiffres.
+49. Un cube 2×2 a 3 674 160 positions, et chacune peut être résolue en 11 mouvements ou moins.
+50. Les mathématiciens utilisent le cube pour enseigner la « théorie des groupes », une partie des maths sur les mouvements que l’on peut combiner et annuler.
+51. À partir d’un cube résolu, il y a 18 mouvements possibles, et après seulement deux mouvements, déjà 243 positions différentes.
+52. Retourner une seule arête sur place rend aussi un 3×3 impossible à résoudre, jusqu’à ce que vous la retourniez à nouveau.
+53. Un 4×4 n’a pas de centres fixes. C’est pour cela que les grands cubes ont des « parités » : des cas étranges qui n’arrivent jamais sur un 3×3.
+54. Sur un 3×3, les centres n’échangent jamais leurs places. C’est pour cela que le blanc est toujours opposé au jaune sur un cube standard.
+55. Le documentaire Netflix « The Speed Cubers » (2020) raconte l’amitié entre les champions Feliks Zemdegs et Max Park.
+56. Le cubeur australien Feliks Zemdegs a battu encore et encore les records du monde du 3×3 dans les années 2010.
+57. Le cube a été mis en vente pour la première fois en Hongrie en 1977, sous le nom de « Cube magique ».
+58. Le cube est vendu dans le monde entier depuis 1980, à des centaines de millions d’exemplaires : c’est l’un des jouets les plus vendus de tous les temps.
+59. En 1983, le cube a même été la vedette de son propre dessin animé du samedi matin, en cube magique avec un visage.
+60. Le cube fait partie de la collection de design du Museum of Modern Art de New York.
+61. La World Cube Association, qui encadre les compétitions officielles, a été fondée en 2004. Des centaines de milliers de personnes ont concouru depuis.
+62. Des compétitions officielles de cube ont lieu dans plus de 100 pays.
+63. Les cubeurs les plus rapides font plus de 10 rotations par seconde pendant une résolution.
+64. Les meilleurs cubeurs résolvent un 3×3 d’une seule main en moins de 7 secondes.
+65. Les méthodes de vitesse connues portent le nom de leurs inventeurs : Roux pour Gilles Roux, et ZZ pour Zbigniew Zborowski.
+66. La méthode de vitesse CFOP compte 78 algorithmes rien que pour la dernière couronne : 57 pour OLL et 21 pour PLL.
+67. Une méthode débutant demande environ 100 mouvements. Les speedcubeurs qui utilisent CFOP n’en font en moyenne que 55 à 60.
+68. Jessica Fridrich a partagé sa méthode de vitesse sur Internet dès 1997, et c’est toujours la plus populaire aujourd’hui.
+69. L’algorithme en deux phases de Herbert Kociemba, créé en 1992, trouve une solution d’environ 20 mouvements pour n’importe quel cube en une fraction de seconde.
+70. Les lettres que les cubeurs utilisent pour les mouvements, comme R, U et F, viennent du mathématicien David Singmaster, vers 1980.
+71. Le motif en damier ne demande que trois mouvements : M2 E2 S2.
+72. Les cubeurs donnent de drôles de noms à leurs algorithmes préférés, comme Sune, Niklas ou la T-perm.
+73. En compétition, vous avez 15 secondes pour inspecter le cube avant le départ du chrono, mais sans le tourner.
+74. Le chrono de compétition démarre quand vous levez les mains de ses capteurs et s’arrête quand vous reposez les deux mains.
+75. Dans une « moyenne de 5 », on retire le meilleur et le pire temps, puis on fait la moyenne des trois autres.
+76. Depuis 2016 environ, la plupart des cubes de vitesse contiennent des aimants. Ils aident les couronnes à bien se mettre en place.
+77. Sous le cache de chaque centre d’un cube de vitesse se trouvent une vis et un ressort, pour le serrer ou le desserrer.
+78. Les speedcubeurs mettent un lubrifiant spécial au silicone dans leurs cubes pour qu’ils tournent plus vite et plus en douceur.
+79. Les cubes connectés en Bluetooth envoient chacune de vos rotations à une appli sur votre téléphone.
+80. Les cubeurs rapides ne tournent presque jamais le cube entier. Ils poussent les couronnes du bout des doigts, avec des « finger tricks ».
+81. Le Square-1 change de forme quand on le tourne : pour le résoudre, il faut donc d’abord lui redonner la forme d’un cube.
+82. Le Clock est une épreuve officielle sans aucune face à tourner : on tourne des molettes et on appuie sur des boutons.
+83. Le Pyraminx est un casse-tête en forme de pyramide avec 933 120 positions, sans compter ses pointes, très faciles.
+84. Le Mirror Blocks est un 3×3 dont toutes les faces ont la même couleur. On le résout grâce à la forme et à la taille des pièces.
+85. Le Void Cube est un 3×3 sans aucun centre : on peut regarder à travers le trou de chaque face.
+86. Sur un Gear Cube, tourner une face fait tourner de petits engrenages tout autour du casse-tête.
+87. Le Floppy Cube est un 3×3 aplati en une seule couronne : c’est un super premier casse-tête à tourner.
+88. Au Japon, beaucoup de cubes ont d’autres couleurs opposées : le blanc est en face du bleu au lieu du jaune.
+89. Des artistes créent des portraits géants avec des centaines de cubes, en tournant chacun pour que sa face forme quelques pixels de l’image.
+90. Beaucoup de records du monde de cube ont été établis par des adolescents.
+91. Le 2×2 n’a aucun centre : n’importe quel coin peut donc servir de coin qui ne bouge pas.
+92. Un 3×3 a 26 pièces visibles : 8 coins, 12 arêtes et 6 centres.
+93. Les coins ont 3 autocollants, les arêtes 2 et les centres un seul : 54 autocollants en tout sur un 3×3.
+94. Le cube d’origine, en Hongrie, s’appelait « Bűvös kocka », ce qui veut dire « Cube magique » en hongrois.
+95. En 2020, Ernő Rubik a écrit un livre intitulé « Cubed » sur l’histoire de son invention.
+96. Le Pyraminx, le Megaminx, le Square-1 et le Clock sont tous des épreuves officielles, aux côtés des cubes du 2×2 au 7×7.
+97. En compétition officielle, chaque mélange est créé par ordinateur : personne ne peut donc s’entraîner à l’avance sur le même cube.
+98. Un 3×3 a 6 couleurs, et chaque couleur a sa propre face opposée, qui ne change jamais.
+99. Les cubeurs appellent leur meilleur temps leur « PB », de l’anglais « personal best » (record personnel).
+100. Vous pouvez résoudre un cube en partant de la face de votre choix : les couleurs des centres indiquent toujours où va chaque pièce.

@@ -1,0 +1,100 @@
+1. Khối 3×3 có thể bị xáo trộn theo 43.252.003.274.489.856.000 cách khác nhau. Nếu mỗi giây xem một cách thì mất khoảng 1,4 nghìn tỷ năm: gấp khoảng 100 lần tuổi của vũ trụ!
+2. Mọi khối 3×3 bị xáo trộn đều giải được trong 20 bước trở xuống. Để chứng minh điều đó vào năm 2010, người ta cần máy tính do Google tài trợ và khoảng 35 năm thời gian tính toán!
+3. Năm 2024, một robot do các kỹ sư Mitsubishi Electric chế tạo đã giải khối lập phương trong 0,305 giây: chỉ bằng một cái chớp mắt của bạn!
+4. Ernő Rubik, người phát minh ra khối lập phương này, mất hơn một tháng mới giải được câu đố của chính mình lần đầu tiên.
+5. Cứ lặp đi lặp lại một chuỗi bước bất kỳ, khối lập phương luôn trở về trạng thái đã giải. Chuỗi dài nhất cũng chỉ cần nhiều nhất 1.260 lần lặp!
+6. Những người giải bịt mắt giỏi nhất ghi nhớ hơn 60 khối bị xáo trộn, đeo bịt mắt rồi giải hết trong chưa đầy một giờ.
+7. Tháo rời khối lập phương rồi lắp lại các mảnh một cách ngẫu nhiên: chỉ 1 trong 12 lần là nó còn giải được.
+8. Chỉ khoảng 490 triệu trạng thái cần đủ 20 bước. Trong số 43 tỷ tỷ trạng thái, đó là khoảng 1 trên 90 tỷ!
+9. Năm 2019, một bàn tay robot do OpenAI huấn luyện đã học cách giải khối lập phương bằng một tay, kể cả khi đeo găng cao su hay bị một chú hươu cao cổ đồ chơi chọc vào!
+10. Năm 1981, cậu bé 12 tuổi Patrick Bossert viết một cuốn sách về cách giải khối lập phương, và sách bán được hơn một triệu bản!
+11. Làm R U R' U' sáu lần liên tiếp, khối của bạn sẽ về đúng trạng thái ban đầu. Thử ngay nhé!
+12. Năm 2019, một AI tên là DeepCubeA đã tự học cách giải khối lập phương mà không cần gợi ý nào của con người, và thường tìm ra lời giải ngắn nhất có thể.
+13. Năm 2023, Max Park giải khối 3×3 trong 3,13 giây tại một giải đấu chính thức. Những người giỏi nhất giờ chỉ cần khoảng 3 giây!
+14. Ở trạng thái "superflip", mọi cạnh đều bị lật còn mọi thứ khác trông như đã giải. Năm 1995, đây là trạng thái đầu tiên được chứng minh là cần đủ 20 bước.
+15. Năm 2015, Lucas Etter, 14 tuổi, trở thành người đầu tiên giải khối lập phương dưới 5 giây trong thi đấu: 4,90!
+16. Masterpiece Cube, làm năm 1995 bằng vàng thật và 185 carat đá quý, được định giá 1,5 triệu đô la.
+17. Năm 1981, các nhà toán học chỉ chứng minh được rằng mọi khối đều giải được trong 52 bước. Phải gần 30 năm nữa con số đó mới giảm xuống 20.
+18. Năm 2014, CubeStormer 3, một robot ghép từ gạch LEGO và một chiếc điện thoại, đã giải khối lập phương trong 3,253 giây.
+19. Năm 2017, nhà chế tạo câu đố người Pháp Grégoire Pfennig dựng một khối 33×33×33 hoạt động được với hơn 6.000 mảnh!
+20. Ernő Rubik làm khối lập phương đầu tiên năm 1974 bằng gỗ, để giúp sinh viên thiết kế của mình hiểu cách vật thể chuyển động trong không gian 3D.
+21. Giải vô địch thế giới đầu tiên, ở Budapest năm 1982, được thắng với thời gian 22,95 giây. Ngày nay hàng nghìn em nhỏ còn nhanh hơn thế.
+22. Có người đã giải khối lập phương dưới nước chỉ với một hơi thở, và Kỷ lục Guinness Thế giới ghi lại ai giải được nhiều nhất.
+23. Cuber Trung Quốc Que Jianyu lập Kỷ lục Guinness Thế giới khi giải ba khối lập phương trong lúc đang tung hứng chúng!
+24. Tony Fisher dựng một khối 3×3 khổng lồ có mỗi cạnh dài hơn 1,5 mét, và nó thật sự xoay được!
+25. Giải bằng chân từng là nội dung thi đấu chính thức đến năm 2019, và những người giỏi nhất hoàn thành trong chưa đầy 20 giây!
+26. Nếu ai đó chỉ xoắn một góc tại chỗ, khối lập phương sẽ không bao giờ giải được, dù bạn thử bao nhiêu bước.
+27. Trên khối 3×3, bạn không bao giờ có thể đổi chỗ chỉ hai mảnh mà giữ nguyên mọi thứ khác: việc đổi chỗ luôn đi theo cặp.
+28. Trong phim "Mưu cầu hạnh phúc" (2006), nhân vật của Will Smith gây ấn tượng với người sếp tương lai khi giải khối lập phương trên một chuyến taxi.
+29. Trong phim WALL-E (2008) của Pixar, chú robot nhỏ đưa cho EVE xem một khối lập phương, và cô giải xong trong nháy mắt.
+30. Năm 2014, Google mừng sinh nhật lần thứ 40 của khối lập phương bằng một Doodle mà bạn có thể xoay và chơi thật.
+31. Jessica Fridrich, người làm cho phương pháp giải nhanh phổ biến nhất trở nên nổi tiếng, là giáo sư đại học nghiên cứu các thông điệp ẩn trong ảnh kỹ thuật số.
+32. Năm 1976, Terutoshi Ishige nhận bằng sáng chế ở Nhật Bản cho một khối gần như y hệt, do ông tự mình nghĩ ra.
+33. Từ năm 1972, khi khối 3×3 còn chưa ra đời, Larry Nichols đã đăng ký sáng chế một câu đố 2×2 có các mảnh gắn với nhau bằng nam châm.
+34. Ở nội dung ít bước nhất, người chơi có một giờ cùng giấy bút để tìm lời giải ngắn nhất có thể. Kỷ lục chỉ là 16 bước!
+35. Hầu hết các khối bị xáo trộn ngẫu nhiên có lời giải ngắn nhất đúng 18 bước.
+36. Nếu chỉ tính các lần xoay một phần tư vòng, tức nửa vòng là hai bước, thì mọi khối đều giải được trong 26 bước. Điều này được chứng minh năm 2014.
+37. Khối 4×4 có khoảng 7,4 × 10^45 trạng thái: một số có 46 chữ số!
+38. Khối 7×7, khối lớn nhất trong các giải đấu chính thức, có nhiều trạng thái đến mức con số đó dài 161 chữ số.
+39. Năm 2013, Mats Valk trở thành người đầu tiên phá mốc 6 giây trong thi đấu, với 5,55.
+40. Năm 2018, Yusheng Du giải khối lập phương trong 3,47 giây, và kỷ lục thế giới đó đứng vững gần năm năm.
+41. Kỷ lục thế giới của khối 2×2 đã xuống dưới nửa giây. Chớp mắt một cái là bỏ lỡ!
+42. Những người giải bịt mắt giỏi nhất ghi nhớ và giải khối 3×3 trong tổng cộng chưa đến 15 giây, tính cả lúc ghi nhớ!
+43. Người giải bịt mắt biến các mảnh thành chữ cái, rồi biến chữ cái thành những từ và câu chuyện ngộ nghĩnh để nhớ toàn bộ khối.
+44. Năm 2016, robot Sub1 Reloaded trở thành cỗ máy đầu tiên giải khối lập phương trong chưa đầy một giây: 0,637!
+45. Năm 2018, hai sinh viên MIT chế tạo một robot giải khối lập phương trong 0,38 giây.
+46. Năm 2011, Oskar van Deventer thiết kế một khối 17×17×17 hoạt động được, in từng mảnh bằng máy in 3D.
+47. Khi hình trên các tâm cũng phải đúng, khối 3×3 có số trạng thái gấp 2.048 lần khối thường.
+48. Megaminx có 12 mặt và khoảng 10^68 trạng thái: một số có 69 chữ số.
+49. Khối 2×2 có 3.674.160 trạng thái, và trạng thái nào cũng giải được trong 11 bước trở xuống.
+50. Các nhà toán học dùng khối lập phương để dạy "lý thuyết nhóm", một nhánh toán học về những thao tác có thể kết hợp và đảo ngược.
+51. Từ khối đã giải có 18 bước xoay khác nhau, và chỉ sau hai bước đã có 243 trạng thái khác nhau.
+52. Chỉ cần lật một cạnh tại chỗ cũng khiến khối 3×3 không thể giải được, cho đến khi bạn lật nó lại.
+53. Khối 4×4 không có tâm cố định. Vì vậy các khối lớn có "parity": những trường hợp kỳ lạ không bao giờ xảy ra trên khối 3×3.
+54. Trên khối 3×3, các tâm không bao giờ đổi chỗ cho nhau. Vì vậy màu trắng luôn đối diện màu vàng trên khối tiêu chuẩn.
+55. Phim tài liệu "The Speed Cubers" (2020) của Netflix kể về tình bạn giữa hai nhà vô địch Feliks Zemdegs và Max Park.
+56. Cuber người Úc Feliks Zemdegs liên tục phá kỷ lục thế giới 3×3 trong suốt thập niên 2010.
+57. Khối lập phương lần đầu được bán ở Hungary năm 1977, với tên gọi "Khối lập phương ma thuật".
+58. Khối lập phương được bán trên toàn thế giới từ năm 1980, và hàng trăm triệu khối đã được bán ra: một trong những món đồ chơi bán chạy nhất mọi thời đại.
+59. Năm 1983, khối lập phương còn đóng vai chính trong phim hoạt hình sáng thứ Bảy của riêng mình, là một khối ma thuật có khuôn mặt.
+60. Khối lập phương nằm trong bộ sưu tập thiết kế của Bảo tàng Nghệ thuật Hiện đại ở New York.
+61. World Cube Association, tổ chức điều hành các giải đấu chính thức, được thành lập năm 2004. Từ đó đến nay hàng trăm nghìn người đã tham gia thi đấu.
+62. Các giải đấu khối lập phương chính thức được tổ chức ở hơn 100 quốc gia.
+63. Những cuber nhanh nhất xoay hơn 10 lần mỗi giây trong lúc giải.
+64. Các cuber hàng đầu có thể giải khối 3×3 chỉ bằng một tay trong chưa đầy 7 giây.
+65. Các phương pháp giải nhanh nổi tiếng được đặt theo tên người phát minh: Roux theo Gilles Roux, và ZZ theo Zbigniew Zborowski.
+66. Phương pháp giải nhanh CFOP có 78 công thức chỉ riêng cho tầng cuối: 57 cho OLL và 21 cho PLL.
+67. Phương pháp cho người mới cần khoảng 100 bước. Các speedcuber dùng CFOP trung bình chỉ mất khoảng 55 đến 60 bước.
+68. Jessica Fridrich chia sẻ phương pháp giải nhanh của mình trên internet từ năm 1997, và đến nay nó vẫn phổ biến nhất.
+69. Thuật toán hai giai đoạn của Herbert Kociemba, ra đời năm 1992, tìm được lời giải khoảng 20 bước cho bất kỳ khối nào trong tích tắc.
+70. Các chữ cái chỉ bước xoay như R, U và F bắt nguồn từ nhà toán học David Singmaster vào khoảng năm 1980.
+71. Mẫu bàn cờ chỉ cần ba bước: M2 E2 S2.
+72. Các cuber đặt tên vui cho những công thức yêu thích, như Sune, Niklas và T-perm.
+73. Khi thi đấu, bạn có 15 giây để quan sát khối trước khi đồng hồ chạy, nhưng không được xoay các tầng.
+74. Đồng hồ thi đấu bắt đầu chạy khi bạn nhấc tay khỏi tấm cảm ứng và dừng khi bạn đặt cả hai tay trở lại.
+75. Trong "trung bình của 5", lần nhanh nhất và chậm nhất bị loại, rồi lấy trung bình ba lần còn lại.
+76. Từ khoảng năm 2016, hầu hết khối tốc độ có nam châm bên trong. Chúng giúp các tầng khớp gọn vào vị trí.
+77. Dưới nắp mỗi tâm của khối tốc độ có giấu một con ốc và một lò xo, để bạn chỉnh cho chặt hơn hoặc lỏng hơn.
+78. Các speedcuber bôi dầu silicon chuyên dụng vào khối của mình để xoay nhanh và mượt hơn.
+79. Khối thông minh có Bluetooth gửi từng lần xoay của bạn đến một ứng dụng trên điện thoại.
+80. Các cuber nhanh hiếm khi xoay cả khối. Thay vào đó, họ gảy các tầng bằng những "finger trick" nhanh nhẹn.
+81. Square-1 đổi hình dạng khi bạn xoay, nên muốn giải thì trước hết phải đưa nó về lại hình lập phương.
+82. Clock là nội dung thi đấu chính thức không có mặt nào xoay cả: bạn vặn các mặt đồng hồ và ấn các chốt.
+83. Pyraminx là câu đố hình kim tự tháp có 933.120 trạng thái, chưa kể các đỉnh rất dễ.
+84. Mirror Blocks là khối 3×3 có mọi mặt cùng một màu. Bạn giải nó dựa vào hình dạng và kích thước của các mảnh.
+85. Void Cube là khối 3×3 hoàn toàn không có tâm: bạn có thể nhìn xuyên qua lỗ ở mỗi mặt.
+86. Trên Gear Cube, xoay một mặt sẽ làm các bánh răng nhỏ quanh cả khối quay theo.
+87. Floppy Cube là khối 3×3 được ép dẹt còn một tầng, nên rất hợp làm câu đố xoay đầu tiên.
+88. Ở Nhật Bản, nhiều khối dùng cách phối màu khác: màu trắng đối diện màu xanh dương thay vì màu vàng.
+89. Các nghệ sĩ ghép những bức chân dung khổng lồ từ hàng trăm khối, xoay từng khối để mặt của nó thành vài điểm ảnh của bức tranh.
+90. Nhiều kỷ lục thế giới về khối lập phương do các bạn tuổi teen lập nên.
+91. Khối 2×2 hoàn toàn không có tâm, nên bạn có thể coi góc nào cũng là góc đứng yên.
+92. Khối 3×3 có 26 mảnh nhìn thấy được: 8 góc, 12 cạnh và 6 tâm.
+93. Mỗi góc có 3 nhãn dán, mỗi cạnh có 2 và mỗi tâm chỉ có 1: tổng cộng 54 nhãn dán trên khối 3×3.
+94. Khối lập phương nguyên bản ở Hungary có tên "Bűvös kocka", tiếng Hungary nghĩa là "Khối lập phương ma thuật".
+95. Năm 2020, Ernő Rubik viết cuốn sách "Cubed" kể câu chuyện về phát minh của mình.
+96. Pyraminx, Megaminx, Square-1 và Clock đều là nội dung thi đấu chính thức, bên cạnh các khối từ 2×2 đến 7×7.
+97. Ở các giải đấu chính thức, máy tính tạo ra mọi lượt xáo trộn, nên không ai có thể luyện trước đúng khối đó.
+98. Khối 3×3 có 6 màu, và mỗi màu có mặt đối diện riêng không bao giờ thay đổi.
+99. Các cuber gọi thời gian tốt nhất của mình là "PB", viết tắt của "personal best", tức kỷ lục cá nhân.
+100. Bạn có thể giải khối lập phương bắt đầu từ mặt nào cũng được: màu của các tâm luôn cho biết mỗi mảnh thuộc về đâu.

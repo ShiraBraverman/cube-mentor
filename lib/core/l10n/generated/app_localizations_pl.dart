@@ -3557,7 +3557,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get cubeSecretsThanks =>
-      'Super! Dzięki obejrzeniu właśnie odblokowałeś nowy sekret kostki!';
+      'Super! Dzięki obejrzeniu filmu właśnie odkrywasz zupełnie nowy sekret kostki!';
 
   @override
   String get cubeSecretsAwesome => 'Super!';
@@ -3572,403 +3572,402 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      'Kostkę 3×3 można pomieszać na 43 252 003 274 489 856 000 różnych sposobów. Oglądanie jednego na sekundę zajęłoby około 1,4 biliona lat: mniej więcej 100 razy dłużej, niż istnieje wszechświat!';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      'Każdą pomieszaną kostkę 3×3 można ułożyć w najwyżej 20 ruchach. Żeby to udowodnić w 2010 roku, potrzeba było komputerów udostępnionych przez Google i około 35 lat obliczeń!';
 
   @override
   String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+      'W 2024 roku robot zbudowany przez inżynierów Mitsubishi Electric ułożył kostkę w 0,305 sekundy: mniej więcej tyle trwa mrugnięcie okiem!';
 
   @override
   String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+      'Ernő Rubik, wynalazca kostki, potrzebował ponad miesiąca, żeby po raz pierwszy ułożyć własną łamigłówkę.';
 
   @override
   String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+      'Powtarzaj w kółko dowolną sekwencję ruchów, a kostka zawsze wróci do ułożonego stanu. Najdłuższa potrzebuje najwyżej 1260 powtórzeń!';
 
   @override
   String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+      'Najlepsi w układaniu bez patrzenia zapamiętują ponad 60 pomieszanych kostek, zakładają opaskę i układają je wszystkie w mniej niż godzinę.';
 
   @override
   String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+      'Rozbierz kostkę i złóż ją z powrotem na chybił trafił: tylko w 1 przypadku na 12 da się ją jeszcze ułożyć.';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      'Tylko około 490 milionów pozycji wymaga wszystkich 20 ruchów. Na 43 tryliony to mniej więcej 1 na 90 miliardów!';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      'W 2019 roku robotyczna dłoń wytrenowana przez OpenAI nauczyła się układać kostkę jedną ręką, nawet w gumowej rękawiczce i szturchana zabawkową żyrafą!';
 
   @override
   String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+      'W 1981 roku 12-letni Patrick Bossert napisał książkę o układaniu kostki, która sprzedała się w ponad milionie egzemplarzy!';
 
   @override
   String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+      'Wykonaj R U R\' U\' sześć razy z rzędu, a kostka wróci dokładnie do punktu wyjścia. Wypróbuj to teraz!';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      'W 2019 roku sztuczna inteligencja DeepCubeA sama nauczyła się układać kostkę bez żadnych ludzkich podpowiedzi i często znajdowała najkrótsze możliwe rozwiązanie.';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      'W 2023 roku Max Park ułożył 3×3 w 3,13 sekundy na oficjalnych zawodach. Najlepsi potrzebują dziś tylko około 3 sekund!';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      'W „superflipie” wszystkie krawędzie są odwrócone, a cała reszta wygląda na ułożoną. W 1995 roku jako pierwsza pozycja doczekał się dowodu, że wymaga aż 20 ruchów.';
 
   @override
   String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+      'W 2015 roku 14-letni Lucas Etter jako pierwszy na świecie ułożył kostkę na zawodach w mniej niż 5 sekund: 4,90!';
 
   @override
   String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+      'Masterpiece Cube, wykonany w 1995 roku z prawdziwego złota i 185 karatów kamieni szlachetnych, wyceniono na 1,5 miliona dolarów.';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      'W 1981 roku matematycy potrafili udowodnić tylko tyle, że każdą kostkę da się ułożyć w 52 ruchach. Zejście do 20 zajęło jeszcze prawie 30 lat.';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      'W 2014 roku CubeStormer 3, robot z klocków LEGO i smartfona, ułożył kostkę w 3,253 sekundy.';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      'W 2017 roku francuski twórca łamigłówek Grégoire Pfennig zbudował działającą kostkę 33×33×33 z ponad 6000 części!';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      'Ernő Rubik zbudował pierwszą kostkę w 1974 roku z drewna, żeby pomóc swoim studentom projektowania zrozumieć, jak przedmioty poruszają się w 3D.';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      'Pierwsze mistrzostwa świata, w Budapeszcie w 1982 roku, wygrano z czasem 22,95 sekundy. Dziś tysiące dzieci są szybsze.';
 
   @override
   String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+      'Kostki układano już nawet pod wodą na jednym oddechu, a Księga rekordów Guinnessa zapisuje, kto ułoży ich najwięcej.';
 
   @override
   String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+      'Chiński speedcuber Que Jianyu ustanowił rekord Guinnessa, układając trzy kostki podczas żonglowania nimi!';
 
   @override
   String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+      'Tony Fisher zbudował ogromną kostkę 3×3 o boku ponad 1,5 metra, która naprawdę się obraca!';
 
   @override
   String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+      'Układanie stopami było oficjalną konkurencją do 2019 roku, a najlepsi kończyli w mniej niż 20 sekund!';
 
   @override
   String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+      'Jeśli ktoś przekręci w miejscu choć jeden róg, kostki nie da się już ułożyć, niezależnie od liczby ruchów.';
 
   @override
   String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+      'W 3×3 nigdy nie zamienisz miejscami tylko dwóch elementów, nie ruszając reszty: zamiany zawsze chodzą parami.';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      'W filmie „W pogoni za szczęściem” (2006) bohater grany przez Willa Smitha robi wrażenie na przyszłym szefie, układając kostkę podczas jazdy taksówką.';
 
   @override
   String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+      'W filmie Pixara „WALL·E” (2008) mały robot pokazuje kostkę Ewie, a ona układa ją w mgnieniu oka.';
 
   @override
   String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+      'W 2014 roku Google uczcił 40. urodziny kostki Doodlem, który naprawdę można było obracać i układać.';
 
   @override
   String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+      'Jessica Fridrich, która rozsławiła najpopularniejszą metodę szybkiego układania, jest profesorką i bada wiadomości ukryte w obrazach cyfrowych.';
 
   @override
   String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+      'W 1976 roku Terutoshi Ishige opatentował w Japonii niemal identyczną kostkę, którą wymyślił zupełnie niezależnie.';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      'Już w 1972 roku, zanim powstała kostka 3×3, Larry Nichols opatentował łamigłówkę 2×2, której części trzymały się razem dzięki magnesom.';
 
   @override
   String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+      'W konkurencji na najmniejszą liczbę ruchów ma się godzinę, kartkę i długopis, by znaleźć jak najkrótsze rozwiązanie. Rekord to zaledwie 16 ruchów!';
 
   @override
   String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+      'Dla większości losowo pomieszanych kostek najkrótsze rozwiązanie ma dokładnie 18 ruchów.';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      'Jeśli liczyć tylko ćwierćobroty, czyli pół obrotu jako dwa ruchy, każdą kostkę da się ułożyć w 26 ruchach. Udowodniono to w 2014 roku.';
 
   @override
   String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+      'Kostka 4×4 ma około 7,4 × 10^45 pozycji: to liczba mająca 46 cyfr!';
 
   @override
   String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+      '7×7, największa kostka na oficjalnych zawodach, ma tyle pozycji, że ich liczba ma 161 cyfr.';
 
   @override
   String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+      'W 2013 roku Mats Valk jako pierwszy zszedł na zawodach poniżej 6 sekund, z czasem 5,55.';
 
   @override
   String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+      'W 2018 roku Yusheng Du ułożył kostkę w 3,47 sekundy, a ten rekord świata przetrwał prawie pięć lat.';
 
   @override
   String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+      'Rekord świata na 2×2 spadł poniżej pół sekundy. Mrugniesz i przegapisz!';
 
   @override
   String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+      'Najlepsi w układaniu bez patrzenia zapamiętują i układają 3×3 łącznie w mniej niż 15 sekund, razem z zapamiętywaniem!';
 
   @override
   String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+      'Przy układaniu bez patrzenia zamienia się elementy na litery, a litery na zabawne słowa i historyjki, żeby zapamiętać cały scramble.';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      'W 2016 roku robot Sub1 Reloaded jako pierwsza maszyna ułożył kostkę w mniej niż sekundę: 0,637!';
 
   @override
   String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+      'W 2018 roku dwóch studentów MIT zbudowało robota, który ułożył kostkę w 0,38 sekundy.';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      'W 2011 roku Oskar van Deventer zaprojektował działającą kostkę 17×17×17, wydrukowaną część po części na drukarce 3D.';
 
   @override
   String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+      'Gdy liczy się też obrazek na środkach, kostka 3×3 ma 2048 razy więcej pozycji niż zwykła.';
 
   @override
   String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+      'Megaminx ma 12 ścian i około 10^68 pozycji: to liczba mająca 69 cyfr.';
 
   @override
   String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+      'Kostka 2×2 ma 3 674 160 pozycji i każdą z nich można ułożyć w najwyżej 11 ruchach.';
 
   @override
   String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+      'Matematycy uczą na kostce „teorii grup”, czyli działu matematyki o ruchach, które można łączyć i cofać.';
 
   @override
   String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+      'Z ułożonej kostki można wykonać 18 różnych ruchów, a już po dwóch ruchach są 243 różne pozycje.';
 
   @override
   String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+      'Odwrócenie w miejscu jednej krawędzi też sprawia, że 3×3 nie da się ułożyć, dopóki nie odwrócisz jej z powrotem.';
 
   @override
   String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+      'Kostka 4×4 nie ma stałych środków. Dlatego w dużych kostkach pojawia się „parity”: dziwne przypadki, które nie mogą się zdarzyć w 3×3.';
 
   @override
   String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+      'W 3×3 środki nigdy nie zamieniają się miejscami. Dlatego w standardowej kostce biały jest zawsze naprzeciwko żółtego.';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      'Dokument Netflixa „The Speed Cubers” (2020) opowiada o przyjaźni mistrzów Feliksa Zemdegsa i Maxa Parka.';
 
   @override
   String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+      'Australijski speedcuber Feliks Zemdegs przez całe lata 2010. raz po raz bił rekordy świata w 3×3.';
 
   @override
   String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+      'Kostka po raz pierwszy trafiła do sprzedaży na Węgrzech w 1977 roku pod nazwą „Magiczna kostka”.';
 
   @override
   String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+      'Od 1980 roku kostkę sprzedaje się na całym świecie. Kupiono już setki milionów sztuk: to jedna z najlepiej sprzedających się zabawek w historii.';
 
   @override
   String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+      'W 1983 roku kostka zagrała nawet główną rolę we własnej kreskówce na sobotnie poranki, jako magiczna kostka z twarzą.';
 
   @override
   String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+      'Kostka należy do kolekcji designu Museum of Modern Art w Nowym Jorku.';
 
   @override
   String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+      'World Cube Association, która czuwa nad oficjalnymi zawodami, powstała w 2004 roku. Od tego czasu wystartowały w nich setki tysięcy osób.';
 
   @override
   String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+      'Oficjalne zawody w układaniu kostek odbywają się w ponad 100 krajach.';
 
   @override
   String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+      'Najszybsi speedcuberzy wykonują podczas układania ponad 10 obrotów na sekundę.';
 
   @override
   String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+      'Najlepsi speedcuberzy układają 3×3 jedną ręką w mniej niż 7 sekund.';
 
   @override
   String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+      'Popularne metody szybkiego układania noszą nazwy od swoich twórców: Roux od Gilles’a Roux, a ZZ od Zbigniewa Zborowskiego.';
 
   @override
   String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+      'Metoda szybkiego układania CFOP ma 78 algorytmów na samą ostatnią warstwę: 57 na OLL i 21 na PLL.';
 
   @override
   String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+      'Metoda dla początkujących wymaga około 100 ruchów. Speedcuberom używającym CFOP wystarcza średnio 55–60.';
 
   @override
   String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+      'Jessica Fridrich udostępniła swoją metodę w internecie już w 1997 roku i do dziś jest ona najpopularniejsza.';
 
   @override
   String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+      'Dwufazowy algorytm Herberta Kociemby z 1992 roku w ułamku sekundy znajduje dla każdej kostki rozwiązanie w około 20 ruchach.';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      'Litery oznaczające ruchy, takie jak R, U i F, zawdzięczamy matematykowi Davidowi Singmasterowi, który wprowadził je około 1980 roku.';
 
   @override
-  String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+  String get cubeSecret71 => 'Wzór szachownicy to tylko trzy ruchy: M2 E2 S2.';
 
   @override
   String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+      'Speedcuberzy nadają ulubionym algorytmom zabawne nazwy, na przykład Sune, Niklas czy T-perm.';
 
   @override
   String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+      'Na zawodach masz 15 sekund na obejrzenie kostki przed startem czasu, ale nie wolno nią kręcić.';
 
   @override
   String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+      'Timer na zawodach rusza, gdy podnosisz dłonie z czujników, i zatrzymuje się, gdy położysz z powrotem obie.';
 
   @override
   String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+      'W „średniej z 5” odrzuca się najlepszy i najgorszy czas, a z trzech środkowych liczy się średnią.';
 
   @override
   String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+      'Mniej więcej od 2016 roku większość kostek do speedcubingu ma w środku magnesy. Pomagają warstwom wskoczyć na miejsce.';
 
   @override
   String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+      'Pod zaślepką każdego środka szybkiej kostki kryją się śrubka i sprężyna, którymi można ją dokręcić lub poluzować.';
 
   @override
   String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+      'Speedcuberzy smarują kostki specjalnym smarem silikonowym, żeby obracały się szybciej i płynniej.';
 
   @override
   String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+      'Inteligentne kostki z Bluetooth wysyłają każdy twój ruch do aplikacji w telefonie.';
 
   @override
   String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+      'Szybcy speedcuberzy prawie nie obracają całej kostki. Zamiast tego pstrykają warstwami, używając szybkich „finger tricków”.';
 
   @override
   String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+      'Square-1 zmienia kształt podczas obracania, więc układanie zaczyna się od przywrócenia mu formy sześcianu.';
 
   @override
   String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+      'Clock to oficjalna konkurencja bez żadnych obracanych ścian: kręci się tarczami i wciska kołki.';
 
   @override
   String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+      'Pyraminx to łamigłówka w kształcie piramidy, która ma 933 120 pozycji, nie licząc łatwych czubków.';
 
   @override
   String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+      'Mirror Blocks to 3×3, w której wszystkie ściany mają ten sam kolor. Układa się ją według kształtu i wielkości części.';
 
   @override
   String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+      'Void Cube to 3×3 zupełnie bez środków: przez dziurę w każdej ścianie można patrzeć na wylot.';
 
   @override
   String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+      'W Gear Cube obrót jednej ściany wprawia w ruch małe zębatki na całej łamigłówce.';
 
   @override
   String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+      'Floppy Cube to 3×3 spłaszczona do jednej warstwy, więc świetnie nadaje się na pierwszą łamigłówkę.';
 
   @override
   String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+      'W Japonii wiele kostek ma inny układ kolorów: biały jest naprzeciwko niebieskiego zamiast żółtego.';
 
   @override
   String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+      'Artyści tworzą ogromne portrety z setek kostek, obracając każdą tak, by jej ściana stała się kilkoma pikselami obrazu.';
 
   @override
   String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+      'Wiele rekordów świata w układaniu kostek ustanowili nastolatkowie.';
 
   @override
   String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+      'Kostka 2×2 w ogóle nie ma środków, więc dowolny róg można uznać za ten nieruchomy.';
 
   @override
   String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+      'Kostka 3×3 ma 26 widocznych części: 8 rogów, 12 krawędzi i 6 środków.';
 
   @override
   String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+      'Rogi mają po 3 naklejki, krawędzie po 2, a środki tylko po 1: razem 54 naklejki na kostce 3×3.';
 
   @override
   String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+      'Pierwotna kostka na Węgrzech nazywała się „Bűvös kocka”, co po węgiersku znaczy „Magiczna kostka”.';
 
   @override
   String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+      'W 2020 roku Ernő Rubik napisał książkę „Cubed” o historii swojego wynalazku.';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      'Pyraminx, Megaminx, Square-1 i Clock to oficjalne konkurencje, obok kostek od 2×2 do 7×7.';
 
   @override
   String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+      'Na oficjalnych zawodach każdy scramble tworzy komputer, więc nikt nie może wcześniej poćwiczyć na takiej samej kostce.';
 
   @override
   String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+      'Kostka 3×3 ma 6 kolorów, a każdy kolor ma swoją przeciwną stronę, która nigdy się nie zmienia.';
 
   @override
   String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+      'Swój najlepszy czas speedcuberzy nazywają „PB”, od angielskiego „personal best”, czyli rekord życiowy.';
 
   @override
   String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+      'Kostkę można układać od dowolnej strony: kolory środków zawsze podpowiedzą, gdzie jest miejsce każdej części.';
 
   @override
   String coachRepeatOf(int count, int total) {

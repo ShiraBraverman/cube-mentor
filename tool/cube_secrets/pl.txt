@@ -1,0 +1,100 @@
+1. Kostkę 3×3 można pomieszać na 43 252 003 274 489 856 000 różnych sposobów. Oglądanie jednego na sekundę zajęłoby około 1,4 biliona lat: mniej więcej 100 razy dłużej, niż istnieje wszechświat!
+2. Każdą pomieszaną kostkę 3×3 można ułożyć w najwyżej 20 ruchach. Żeby to udowodnić w 2010 roku, potrzeba było komputerów udostępnionych przez Google i około 35 lat obliczeń!
+3. W 2024 roku robot zbudowany przez inżynierów Mitsubishi Electric ułożył kostkę w 0,305 sekundy: mniej więcej tyle trwa mrugnięcie okiem!
+4. Ernő Rubik, wynalazca kostki, potrzebował ponad miesiąca, żeby po raz pierwszy ułożyć własną łamigłówkę.
+5. Powtarzaj w kółko dowolną sekwencję ruchów, a kostka zawsze wróci do ułożonego stanu. Najdłuższa potrzebuje najwyżej 1260 powtórzeń!
+6. Najlepsi w układaniu bez patrzenia zapamiętują ponad 60 pomieszanych kostek, zakładają opaskę i układają je wszystkie w mniej niż godzinę.
+7. Rozbierz kostkę i złóż ją z powrotem na chybił trafił: tylko w 1 przypadku na 12 da się ją jeszcze ułożyć.
+8. Tylko około 490 milionów pozycji wymaga wszystkich 20 ruchów. Na 43 tryliony to mniej więcej 1 na 90 miliardów!
+9. W 2019 roku robotyczna dłoń wytrenowana przez OpenAI nauczyła się układać kostkę jedną ręką, nawet w gumowej rękawiczce i szturchana zabawkową żyrafą!
+10. W 1981 roku 12-letni Patrick Bossert napisał książkę o układaniu kostki, która sprzedała się w ponad milionie egzemplarzy!
+11. Wykonaj R U R' U' sześć razy z rzędu, a kostka wróci dokładnie do punktu wyjścia. Wypróbuj to teraz!
+12. W 2019 roku sztuczna inteligencja DeepCubeA sama nauczyła się układać kostkę bez żadnych ludzkich podpowiedzi i często znajdowała najkrótsze możliwe rozwiązanie.
+13. W 2023 roku Max Park ułożył 3×3 w 3,13 sekundy na oficjalnych zawodach. Najlepsi potrzebują dziś tylko około 3 sekund!
+14. W „superflipie” wszystkie krawędzie są odwrócone, a cała reszta wygląda na ułożoną. W 1995 roku jako pierwsza pozycja doczekał się dowodu, że wymaga aż 20 ruchów.
+15. W 2015 roku 14-letni Lucas Etter jako pierwszy na świecie ułożył kostkę na zawodach w mniej niż 5 sekund: 4,90!
+16. Masterpiece Cube, wykonany w 1995 roku z prawdziwego złota i 185 karatów kamieni szlachetnych, wyceniono na 1,5 miliona dolarów.
+17. W 1981 roku matematycy potrafili udowodnić tylko tyle, że każdą kostkę da się ułożyć w 52 ruchach. Zejście do 20 zajęło jeszcze prawie 30 lat.
+18. W 2014 roku CubeStormer 3, robot z klocków LEGO i smartfona, ułożył kostkę w 3,253 sekundy.
+19. W 2017 roku francuski twórca łamigłówek Grégoire Pfennig zbudował działającą kostkę 33×33×33 z ponad 6000 części!
+20. Ernő Rubik zbudował pierwszą kostkę w 1974 roku z drewna, żeby pomóc swoim studentom projektowania zrozumieć, jak przedmioty poruszają się w 3D.
+21. Pierwsze mistrzostwa świata, w Budapeszcie w 1982 roku, wygrano z czasem 22,95 sekundy. Dziś tysiące dzieci są szybsze.
+22. Kostki układano już nawet pod wodą na jednym oddechu, a Księga rekordów Guinnessa zapisuje, kto ułoży ich najwięcej.
+23. Chiński speedcuber Que Jianyu ustanowił rekord Guinnessa, układając trzy kostki podczas żonglowania nimi!
+24. Tony Fisher zbudował ogromną kostkę 3×3 o boku ponad 1,5 metra, która naprawdę się obraca!
+25. Układanie stopami było oficjalną konkurencją do 2019 roku, a najlepsi kończyli w mniej niż 20 sekund!
+26. Jeśli ktoś przekręci w miejscu choć jeden róg, kostki nie da się już ułożyć, niezależnie od liczby ruchów.
+27. W 3×3 nigdy nie zamienisz miejscami tylko dwóch elementów, nie ruszając reszty: zamiany zawsze chodzą parami.
+28. W filmie „W pogoni za szczęściem” (2006) bohater grany przez Willa Smitha robi wrażenie na przyszłym szefie, układając kostkę podczas jazdy taksówką.
+29. W filmie Pixara „WALL·E” (2008) mały robot pokazuje kostkę Ewie, a ona układa ją w mgnieniu oka.
+30. W 2014 roku Google uczcił 40. urodziny kostki Doodlem, który naprawdę można było obracać i układać.
+31. Jessica Fridrich, która rozsławiła najpopularniejszą metodę szybkiego układania, jest profesorką i bada wiadomości ukryte w obrazach cyfrowych.
+32. W 1976 roku Terutoshi Ishige opatentował w Japonii niemal identyczną kostkę, którą wymyślił zupełnie niezależnie.
+33. Już w 1972 roku, zanim powstała kostka 3×3, Larry Nichols opatentował łamigłówkę 2×2, której części trzymały się razem dzięki magnesom.
+34. W konkurencji na najmniejszą liczbę ruchów ma się godzinę, kartkę i długopis, by znaleźć jak najkrótsze rozwiązanie. Rekord to zaledwie 16 ruchów!
+35. Dla większości losowo pomieszanych kostek najkrótsze rozwiązanie ma dokładnie 18 ruchów.
+36. Jeśli liczyć tylko ćwierćobroty, czyli pół obrotu jako dwa ruchy, każdą kostkę da się ułożyć w 26 ruchach. Udowodniono to w 2014 roku.
+37. Kostka 4×4 ma około 7,4 × 10^45 pozycji: to liczba mająca 46 cyfr!
+38. 7×7, największa kostka na oficjalnych zawodach, ma tyle pozycji, że ich liczba ma 161 cyfr.
+39. W 2013 roku Mats Valk jako pierwszy zszedł na zawodach poniżej 6 sekund, z czasem 5,55.
+40. W 2018 roku Yusheng Du ułożył kostkę w 3,47 sekundy, a ten rekord świata przetrwał prawie pięć lat.
+41. Rekord świata na 2×2 spadł poniżej pół sekundy. Mrugniesz i przegapisz!
+42. Najlepsi w układaniu bez patrzenia zapamiętują i układają 3×3 łącznie w mniej niż 15 sekund, razem z zapamiętywaniem!
+43. Przy układaniu bez patrzenia zamienia się elementy na litery, a litery na zabawne słowa i historyjki, żeby zapamiętać cały scramble.
+44. W 2016 roku robot Sub1 Reloaded jako pierwsza maszyna ułożył kostkę w mniej niż sekundę: 0,637!
+45. W 2018 roku dwóch studentów MIT zbudowało robota, który ułożył kostkę w 0,38 sekundy.
+46. W 2011 roku Oskar van Deventer zaprojektował działającą kostkę 17×17×17, wydrukowaną część po części na drukarce 3D.
+47. Gdy liczy się też obrazek na środkach, kostka 3×3 ma 2048 razy więcej pozycji niż zwykła.
+48. Megaminx ma 12 ścian i około 10^68 pozycji: to liczba mająca 69 cyfr.
+49. Kostka 2×2 ma 3 674 160 pozycji i każdą z nich można ułożyć w najwyżej 11 ruchach.
+50. Matematycy uczą na kostce „teorii grup”, czyli działu matematyki o ruchach, które można łączyć i cofać.
+51. Z ułożonej kostki można wykonać 18 różnych ruchów, a już po dwóch ruchach są 243 różne pozycje.
+52. Odwrócenie w miejscu jednej krawędzi też sprawia, że 3×3 nie da się ułożyć, dopóki nie odwrócisz jej z powrotem.
+53. Kostka 4×4 nie ma stałych środków. Dlatego w dużych kostkach pojawia się „parity”: dziwne przypadki, które nie mogą się zdarzyć w 3×3.
+54. W 3×3 środki nigdy nie zamieniają się miejscami. Dlatego w standardowej kostce biały jest zawsze naprzeciwko żółtego.
+55. Dokument Netflixa „The Speed Cubers” (2020) opowiada o przyjaźni mistrzów Feliksa Zemdegsa i Maxa Parka.
+56. Australijski speedcuber Feliks Zemdegs przez całe lata 2010. raz po raz bił rekordy świata w 3×3.
+57. Kostka po raz pierwszy trafiła do sprzedaży na Węgrzech w 1977 roku pod nazwą „Magiczna kostka”.
+58. Od 1980 roku kostkę sprzedaje się na całym świecie. Kupiono już setki milionów sztuk: to jedna z najlepiej sprzedających się zabawek w historii.
+59. W 1983 roku kostka zagrała nawet główną rolę we własnej kreskówce na sobotnie poranki, jako magiczna kostka z twarzą.
+60. Kostka należy do kolekcji designu Museum of Modern Art w Nowym Jorku.
+61. World Cube Association, która czuwa nad oficjalnymi zawodami, powstała w 2004 roku. Od tego czasu wystartowały w nich setki tysięcy osób.
+62. Oficjalne zawody w układaniu kostek odbywają się w ponad 100 krajach.
+63. Najszybsi speedcuberzy wykonują podczas układania ponad 10 obrotów na sekundę.
+64. Najlepsi speedcuberzy układają 3×3 jedną ręką w mniej niż 7 sekund.
+65. Popularne metody szybkiego układania noszą nazwy od swoich twórców: Roux od Gilles’a Roux, a ZZ od Zbigniewa Zborowskiego.
+66. Metoda szybkiego układania CFOP ma 78 algorytmów na samą ostatnią warstwę: 57 na OLL i 21 na PLL.
+67. Metoda dla początkujących wymaga około 100 ruchów. Speedcuberom używającym CFOP wystarcza średnio 55–60.
+68. Jessica Fridrich udostępniła swoją metodę w internecie już w 1997 roku i do dziś jest ona najpopularniejsza.
+69. Dwufazowy algorytm Herberta Kociemby z 1992 roku w ułamku sekundy znajduje dla każdej kostki rozwiązanie w około 20 ruchach.
+70. Litery oznaczające ruchy, takie jak R, U i F, zawdzięczamy matematykowi Davidowi Singmasterowi, który wprowadził je około 1980 roku.
+71. Wzór szachownicy to tylko trzy ruchy: M2 E2 S2.
+72. Speedcuberzy nadają ulubionym algorytmom zabawne nazwy, na przykład Sune, Niklas czy T-perm.
+73. Na zawodach masz 15 sekund na obejrzenie kostki przed startem czasu, ale nie wolno nią kręcić.
+74. Timer na zawodach rusza, gdy podnosisz dłonie z czujników, i zatrzymuje się, gdy położysz z powrotem obie.
+75. W „średniej z 5” odrzuca się najlepszy i najgorszy czas, a z trzech środkowych liczy się średnią.
+76. Mniej więcej od 2016 roku większość kostek do speedcubingu ma w środku magnesy. Pomagają warstwom wskoczyć na miejsce.
+77. Pod zaślepką każdego środka szybkiej kostki kryją się śrubka i sprężyna, którymi można ją dokręcić lub poluzować.
+78. Speedcuberzy smarują kostki specjalnym smarem silikonowym, żeby obracały się szybciej i płynniej.
+79. Inteligentne kostki z Bluetooth wysyłają każdy twój ruch do aplikacji w telefonie.
+80. Szybcy speedcuberzy prawie nie obracają całej kostki. Zamiast tego pstrykają warstwami, używając szybkich „finger tricków”.
+81. Square-1 zmienia kształt podczas obracania, więc układanie zaczyna się od przywrócenia mu formy sześcianu.
+82. Clock to oficjalna konkurencja bez żadnych obracanych ścian: kręci się tarczami i wciska kołki.
+83. Pyraminx to łamigłówka w kształcie piramidy, która ma 933 120 pozycji, nie licząc łatwych czubków.
+84. Mirror Blocks to 3×3, w której wszystkie ściany mają ten sam kolor. Układa się ją według kształtu i wielkości części.
+85. Void Cube to 3×3 zupełnie bez środków: przez dziurę w każdej ścianie można patrzeć na wylot.
+86. W Gear Cube obrót jednej ściany wprawia w ruch małe zębatki na całej łamigłówce.
+87. Floppy Cube to 3×3 spłaszczona do jednej warstwy, więc świetnie nadaje się na pierwszą łamigłówkę.
+88. W Japonii wiele kostek ma inny układ kolorów: biały jest naprzeciwko niebieskiego zamiast żółtego.
+89. Artyści tworzą ogromne portrety z setek kostek, obracając każdą tak, by jej ściana stała się kilkoma pikselami obrazu.
+90. Wiele rekordów świata w układaniu kostek ustanowili nastolatkowie.
+91. Kostka 2×2 w ogóle nie ma środków, więc dowolny róg można uznać za ten nieruchomy.
+92. Kostka 3×3 ma 26 widocznych części: 8 rogów, 12 krawędzi i 6 środków.
+93. Rogi mają po 3 naklejki, krawędzie po 2, a środki tylko po 1: razem 54 naklejki na kostce 3×3.
+94. Pierwotna kostka na Węgrzech nazywała się „Bűvös kocka”, co po węgiersku znaczy „Magiczna kostka”.
+95. W 2020 roku Ernő Rubik napisał książkę „Cubed” o historii swojego wynalazku.
+96. Pyraminx, Megaminx, Square-1 i Clock to oficjalne konkurencje, obok kostek od 2×2 do 7×7.
+97. Na oficjalnych zawodach każdy scramble tworzy komputer, więc nikt nie może wcześniej poćwiczyć na takiej samej kostce.
+98. Kostka 3×3 ma 6 kolorów, a każdy kolor ma swoją przeciwną stronę, która nigdy się nie zmienia.
+99. Swój najlepszy czas speedcuberzy nazywają „PB”, od angielskiego „personal best”, czyli rekord życiowy.
+100. Kostkę można układać od dowolnej strony: kolory środków zawsze podpowiedzą, gdzie jest miejsce każdej części.

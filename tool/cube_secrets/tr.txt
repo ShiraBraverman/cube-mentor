@@ -1,0 +1,100 @@
+1. 3×3 bir küp 43.252.003.274.489.856.000 farklı şekilde karıştırılabilir. Saniyede birine baksan yaklaşık 1,4 trilyon yıl sürerdi: evrenin yaşının aşağı yukarı 100 katı!
+2. Karışık her 3×3 en fazla 20 hamlede çözülebilir. Bunu 2010'da kanıtlamak için Google'ın sağladığı bilgisayarlar ve yaklaşık 35 yıllık işlem süresi gerekti!
+3. 2024'te Mitsubishi Electric mühendislerinin yaptığı bir robot, küpü 0,305 saniyede çözdü: neredeyse göz kırpman kadar kısa!
+4. Küpün mucidi Ernő Rubik'in kendi bulmacasını ilk kez çözmesi bir aydan uzun sürdü.
+5. Herhangi bir hamle dizisini tekrar tekrar yap, küp eninde sonunda çözülmüş hâline döner. En uzunu bile en fazla 1.260 tekrar ister!
+6. Gözü kapalı çözen en iyi küpçüler 60'tan fazla karışık küpü ezberler, göz bandını takar ve hepsini bir saatten kısa sürede çözer.
+7. Bir küpü söküp parçalarını rastgele geri tak: hâlâ çözülebilir olma ihtimali yalnızca 12'de 1.
+8. Yalnızca yaklaşık 490 milyon konum 20 hamlenin tamamını gerektirir. 43 kentilyon içinde bu, aşağı yukarı 90 milyarda 1!
+9. 2019'da OpenAI'ın eğittiği bir robot el, küpü tek elle çözmeyi öğrendi; üstelik lastik eldiven takarken ya da oyuncak bir zürafayla dürtülürken bile!
+10. 1981'de 12 yaşındaki Patrick Bossert küpün nasıl çözüleceğini anlatan bir kitap yazdı ve kitap bir milyondan fazla sattı!
+11. R U R' U' hamlelerini art arda altı kez yap, küpün tam başladığı yere döner. Hemen dene!
+12. 2019'da DeepCubeA adlı bir yapay zekâ, insanlardan hiç ipucu almadan küpü çözmeyi kendi kendine öğrendi ve çoğu zaman mümkün olan en kısa çözümü buldu.
+13. 2023'te Max Park resmî bir yarışmada 3×3'ü 3,13 saniyede çözdü. En iyiler artık yalnızca 3 saniye kadar bir süreye ihtiyaç duyuyor!
+14. "Superflip"te tüm kenarlar ters dönmüştür, geri kalan her şey çözülmüş görünür. 1995'te, 20 hamlenin tamamını gerektirdiği kanıtlanan ilk konum oldu.
+15. 2015'te 14 yaşındaki Lucas Etter, yarışmada bir küpü 5 saniyenin altında çözen ilk kişi oldu: 4,90!
+16. 1995'te gerçek altın ve 185 karat değerli taşla yapılan Masterpiece Cube'a 1,5 milyon dolar değer biçildi.
+17. 1981'de matematikçiler yalnızca her küpün 52 hamlede çözülebildiğini kanıtlayabiliyordu. Bu sayıyı 20'ye indirmek neredeyse 30 yıl daha sürdü.
+18. 2014'te LEGO parçaları ve bir akıllı telefondan yapılan CubeStormer 3 adlı robot, küpü 3,253 saniyede çözdü.
+19. 2017'de Fransız bulmaca tasarımcısı Grégoire Pfennig, 6.000'den fazla parçalı, çalışan bir 33×33×33 küp yaptı!
+20. Ernő Rubik ilk küpü 1974'te, tasarım öğrencilerinin nesnelerin 3 boyutta nasıl hareket ettiğini anlamasına yardımcı olmak için tahtadan yaptı.
+21. 1982'de Budapeşte'deki ilk Dünya Şampiyonası 22,95 saniyelik bir çözümle kazanıldı. Bugün binlerce çocuk bundan daha hızlı.
+22. Küpçüler su altında tek nefeste küp çözdü; Guinness Dünya Rekorları da en çok kimin çözdüğünü kaydediyor.
+23. Çinli küpçü Que Jianyu, üç küpü havada çevirirken çözerek Guinness Dünya Rekoru kırdı!
+24. Tony Fisher, bir kenarı 1,5 metreden uzun dev bir 3×3 yaptı ve küp gerçekten dönüyor!
+25. Ayakla çözmek 2019'a kadar resmî bir yarışma dalıydı ve en iyiler 20 saniyenin altında bitiriyordu!
+26. Biri tek bir köşeyi bile yerinde çevirirse, kaç hamle denersen dene küp artık çözülemez.
+27. 3×3'te diğer her şeye dokunmadan yalnızca iki parçanın yerini değiştiremezsin: yer değişimleri hep çift çift olur.
+28. 2006 yapımı "Umudunu Kaybetme" filminde Will Smith'in karakteri, taksi yolculuğunda bir küp çözerek gelecekteki patronunu etkiler.
+29. Pixar filmi WALL-E'de (2008) küçük robot EVE'e bir küp gösterir, EVE de onu göz açıp kapayana kadar çözer.
+30. 2014'te Google, küpün 40. yaşını gerçekten çevirip oynayabildiğin bir Doodle ile kutladı.
+31. En popüler hız yöntemini ünlü yapan Jessica Fridrich, dijital görüntülerdeki gizli mesajları araştıran bir üniversite profesörüdür.
+32. 1976'da Terutoshi Ishige, tamamen kendi başına icat ettiği neredeyse aynı bir küpün patentini Japonya'da aldı.
+33. Daha 1972'de, 3×3 ortada yokken, Larry Nichols parçaları mıknatısla bir arada duran bir 2×2 bulmacanın patentini aldı.
+34. En az hamle dalında küpçülere bulabildikleri en kısa çözüm için bir saat, kâğıt ve kalem verilir. Rekor yalnızca 16 hamle!
+35. Rastgele karıştırılmış küplerin çoğunda en kısa çözüm tam 18 hamledir.
+36. Yalnızca çeyrek dönüşleri sayarsan, yani yarım dönüş iki hamle sayılırsa, her küp 26 hamlede çözülebilir. Bu 2014'te kanıtlandı.
+37. 4×4 bir küpün yaklaşık 7,4 × 10^45 konumu vardır: 46 basamaklı bir sayı!
+38. Resmî yarışmalardaki en büyük küp olan 7×7'nin o kadar çok konumu var ki bu sayı 161 basamaklı.
+39. 2013'te Mats Valk, 5,55 ile yarışmada 6 saniyenin altına inen ilk kişi oldu.
+40. 2018'de Yusheng Du bir küpü 3,47 saniyede çözdü ve bu dünya rekoru neredeyse beş yıl kırılamadı.
+41. 2×2 dünya rekoru yarım saniyenin altına indi. Gözünü kırparsan kaçırırsın!
+42. Gözü kapalı çözen en iyiler, 3×3'ü ezberleme dâhil toplam 15 saniyenin altında çözüyor!
+43. Gözü kapalı çözenler parçaları harflere, harfleri de komik kelimelere ve hikâyelere dönüştürür; böylece tüm karışımı akıllarında tutarlar.
+44. 2016'da Sub1 Reloaded adlı robot, küpü bir saniyenin altında çözen ilk makine oldu: 0,637!
+45. 2018'de MIT'den iki öğrenci, küpü 0,38 saniyede çözen bir robot yaptı.
+46. Oskar van Deventer 2011'de, parçaları 3D yazıcıda tek tek basılan, çalışan bir 17×17×17 küp tasarladı.
+47. Merkezlerdeki resim de önemliyse, 3×3'ün konum sayısı normal bir küpünkinin 2.048 katıdır.
+48. Megaminx'in 12 yüzü ve yaklaşık 10^68 konumu vardır: 69 basamaklı bir sayı.
+49. 2×2 bir küpün 3.674.160 konumu vardır ve her biri en fazla 11 hamlede çözülebilir.
+50. Matematikçiler küpü "grup teorisi"ni öğretmek için kullanır: birleştirilebilen ve geri alınabilen hamlelerle ilgili bir matematik dalı.
+51. Çözülmüş bir küpten 18 farklı hamle yapılabilir ve yalnızca iki hamle sonra 243 farklı konum oluşur.
+52. Tek bir kenarı yerinde ters çevirmek de, geri çevirene kadar 3×3'ü çözülemez yapar.
+53. 4×4'ün sabit merkezleri yoktur. Büyük küplerde "parity" bu yüzden olur: 3×3'te asla çıkmayan tuhaf durumlar.
+54. 3×3'te merkezler birbiriyle asla yer değiştirmez. Bu yüzden standart bir küpte beyaz her zaman sarının karşısındadır.
+55. Netflix belgeseli "The Speed Cubers" (2020), şampiyon Feliks Zemdegs ile Max Park'ın dostluğunu anlatır.
+56. Avustralyalı küpçü Feliks Zemdegs, 2010'lu yıllarda 3×3 dünya rekorlarını defalarca kırdı.
+57. Küp ilk olarak 1977'de Macaristan'da "Sihirli Küp" adıyla satışa çıktı.
+58. Küp 1980'de tüm dünyada satışa çıktı ve o günden beri yüz milyonlarcası satıldı: gelmiş geçmiş en çok satan oyuncaklardan biri.
+59. 1983'te küp, yüzü olan sihirli bir küp olarak kendi cumartesi sabahı çizgi filminde bile başrol oynadı.
+60. Küp, New York'taki Modern Sanat Müzesi'nin tasarım koleksiyonunda yer alır.
+61. Resmî yarışmaları yürüten World Cube Association 2004'te kuruldu. O günden beri yüz binlerce kişi yarıştı.
+62. 100'den fazla ülkede resmî küp yarışmaları düzenleniyor.
+63. En hızlı küpçüler çözüm sırasında saniyede 10'dan fazla dönüş yapar.
+64. En iyi küpçüler 3×3'ü tek elle 7 saniyenin altında çözebilir.
+65. Popüler hız yöntemleri adlarını mucitlerinden alır: Roux, Gilles Roux'dan; ZZ ise Zbigniew Zborowski'den.
+66. CFOP hız yönteminde yalnızca son katman için 78 algoritma vardır: 57'si OLL, 21'i PLL.
+67. Başlangıç yöntemi yaklaşık 100 hamle sürer. CFOP kullanan hızlı küpçüler ortalama yalnızca 55–60 hamle yapar.
+68. Jessica Fridrich hız yöntemini daha 1997'de internette paylaştı ve yöntem bugün hâlâ en popüleri.
+69. Herbert Kociemba'nın 1992 tarihli iki aşamalı algoritması, her küp için saniyenin küçük bir bölümünde yaklaşık 20 hamlelik bir çözüm bulur.
+70. Küpçülerin hamleler için kullandığı R, U ve F gibi harfler, 1980 civarında matematikçi David Singmaster'dan geldi.
+71. Dama tahtası deseni yalnızca üç hamle ister: M2 E2 S2.
+72. Küpçüler sevdikleri algoritmalara Sune, Niklas ve T-perm gibi komik adlar verir.
+73. Yarışmada süre başlamadan önce küpü incelemek için 15 saniyen vardır, ama katmanlarını çeviremezsin.
+74. Yarışma kronometresi ellerini pedlerden kaldırınca başlar, iki elini de geri koyunca durur.
+75. "5'in ortalaması"nda en iyi ve en kötü süre atılır, ortadaki üçünün ortalaması alınır.
+76. 2016 civarından beri hız küplerinin çoğunun içinde mıknatıs var. Katmanların tam yerine oturmasına yardım ederler.
+77. Hız küplerinde her merkez kapağının altında bir vida ve bir yay saklıdır; böylece küpü sıkılaştırabilir ya da gevşetebilirsin.
+78. Hızlı küpçüler, küpleri daha hızlı ve akıcı dönsün diye özel silikon yağı kullanır.
+79. Bluetooth'lu akıllı küpler, yaptığın her dönüşü telefonundaki bir uygulamaya gönderir.
+80. Hızlı küpçüler küpün tamamını neredeyse hiç döndürmez. Onun yerine hızlı "parmak hileleri"yle katmanları iterler.
+81. Square-1 çevirdikçe şekil değiştirir, bu yüzden çözmek için önce onu yeniden küp hâline getirmek gerekir.
+82. Clock, dönen hiçbir yüzü olmayan resmî bir yarışma dalıdır: kadranları çevirir, pimlere basarsın.
+83. Pyraminx, kolay uçları sayılmazsa 933.120 konumu olan piramit şeklinde bir bulmacadır.
+84. Mirror Blocks, her yüzü aynı renkte olan bir 3×3'tür. Onu parçaların şekline ve boyutuna bakarak çözersin.
+85. Void Cube, hiç merkezi olmayan bir 3×3'tür: her yüzündeki delikten karşıyı görebilirsin.
+86. Gear Cube'da bir yüzü çevirmek, bulmacanın her yanındaki küçük dişlileri döndürür.
+87. Floppy Cube, tek katmana indirilmiş bir 3×3'tür; bu yüzden harika bir ilk çevirme bulmacasıdır.
+88. Japonya'da birçok küpün renk düzeni farklıdır: beyazın karşısında sarı yerine mavi vardır.
+89. Sanatçılar yüzlerce küpten dev portreler yapar; her küpü, yüzü resmin birkaç pikseli olacak şekilde çevirirler.
+90. Küp dünyasındaki birçok dünya rekorunu ergenlik çağındaki gençler kırdı.
+91. 2×2'nin hiç merkezi yoktur, bu yüzden herhangi bir köşeyi yerinde duran köşe sayabilirsin.
+92. 3×3'ün görünen 26 parçası vardır: 8 köşe, 12 kenar ve 6 merkez.
+93. Köşelerde 3, kenarlarda 2, merkezlerde ise yalnızca 1 çıkartma vardır: 3×3'te toplam 54 çıkartma.
+94. Macaristan'daki orijinal küpün adı "Bűvös kocka" idi; Macarca "Sihirli Küp" demektir.
+95. 2020'de Ernő Rubik, icadının hikâyesini anlatan "Cubed" adlı bir kitap yazdı.
+96. Pyraminx, Megaminx, Square-1 ve Clock, 2×2'den 7×7'ye kadar olan küplerle birlikte resmî yarışma dallarıdır.
+97. Resmî yarışmalarda her karıştırmayı bilgisayar üretir, böylece kimse aynı küpü önceden çalışamaz.
+98. 3×3'ün 6 rengi vardır ve her rengin asla değişmeyen kendi karşı yüzü bulunur.
+99. Küpçüler en iyi sürelerine "PB" der; İngilizce "personal best", yani kişisel rekor.
+100. Küpü istediğin yüzden başlayarak çözebilirsin: merkezlerin renkleri her parçanın nereye ait olduğunu hep gösterir.

@@ -3526,403 +3526,403 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      'Puwedeng guluhin ang 3×3 na cube sa 43,252,003,274,489,856,000 magkakaibang paraan. Kung isa kada segundo ang titingnan mo, aabot ito ng mga 1.4 trilyong taon: halos 100 beses ng edad ng uniberso!';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      'Kayang buuin ang bawat gulong 3×3 sa 20 galaw o mas kaunti. Para mapatunayan ito noong 2010, kinailangan ang mga computer na ipinagamit ng Google at mga 35 taong oras ng pagkukuwenta!';
 
   @override
   String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+      'Noong 2024, binuo ng robot na gawa ng mga inhinyero ng Mitsubishi Electric ang cube sa loob ng 0.305 segundo: halos kasintagal ng isang kurap mo!';
 
   @override
   String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+      'Si Ernő Rubik, ang imbentor ng cube, ay inabot ng mahigit isang buwan bago nabuo ang sarili niyang puzzle sa unang pagkakataon.';
 
   @override
   String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+      'Ulit-ulitin ang kahit anong serye ng galaw at laging babalik sa buo ang cube. Ang pinakamahaba ay nangangailangan ng hanggang 1,260 ulit!';
 
   @override
   String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+      'Ang pinakamagagaling na nakapiring na cuber ay nagsasaulo ng mahigit 60 gulong cube, nagpipiring, at binubuo ang lahat sa loob ng wala pang isang oras.';
 
   @override
   String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+      'Kalasin ang cube at ibalik ang mga piyesa nang kahit paano: 1 beses lang sa 12 na mabubuo pa ito.';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      'Mga 490 milyong posisyon lang ang talagang nangangailangan ng 20 galaw. Sa 43 quintillion, halos 1 iyon sa bawat 90 bilyon!';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      'Noong 2019, natuto ang kamay ng robot na sinanay ng OpenAI na bumuo ng cube gamit ang isang kamay, kahit may suot na gomang guwantes o sinusundot ng laruang giraffe!';
 
   @override
   String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+      'Noong 1981, sumulat ang 12 taong gulang na si Patrick Bossert ng libro kung paano buuin ang cube, at mahigit isang milyong kopya ang nabenta!';
 
   @override
   String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+      'Gawin ang R U R\' U\' nang anim na sunod-sunod na beses at babalik ang cube mo sa mismong pinagsimulan nito. Subukan mo ngayon!';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      'Noong 2019, tinuruan ng AI na DeepCubeA ang sarili nitong bumuo ng cube nang walang anumang tulong ng tao, at madalas nitong makita ang pinakamaikling solusyon.';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      'Noong 2023, binuo ni Max Park ang 3×3 sa loob ng 3.13 segundo sa opisyal na kompetisyon. Mga 3 segundo na lang ang kailangan ng pinakamagagaling!';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      'Sa \"superflip\", baligtad ang lahat ng edge pero mukhang buo ang lahat ng iba pa. Noong 1995, ito ang unang posisyong napatunayang nangangailangan ng buong 20 galaw.';
 
   @override
   String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+      'Noong 2015, ang 14 taong gulang na si Lucas Etter ang unang nakabuo ng cube nang wala pang 5 segundo sa kompetisyon: 4.90!';
 
   @override
   String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+      'Ang Masterpiece Cube, na gawa noong 1995 sa tunay na ginto at 185 karat ng mamahaling bato, ay tinatayang nagkakahalaga ng 1.5 milyong dolyar.';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      'Noong 1981, ang kaya lang patunayan ng mga matematiko ay nabubuo ang bawat cube sa 52 galaw. Halos 30 taon pa bago ito naibaba sa 20.';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      'Noong 2014, binuo ng CubeStormer 3, isang robot na gawa sa LEGO at smartphone, ang cube sa loob ng 3.253 segundo.';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      'Noong 2017, gumawa ang Pranses na si Grégoire Pfennig ng gumaganang 33×33×33 na cube na may mahigit 6,000 piyesa!';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      'Ginawa ni Ernő Rubik ang unang cube noong 1974 mula sa kahoy, para tulungan ang mga estudyante niya sa disenyo na maunawaan kung paano gumagalaw ang mga bagay sa 3D.';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      'Napanalunan ang unang World Championship, sa Budapest noong 1982, sa oras na 22.95 segundo. Ngayon, libo-libong bata na ang mas mabilis doon.';
 
   @override
   String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+      'May mga cuber na nakabuo ng mga cube sa ilalim ng tubig sa isang hinga lang, at itinatala ng Guinness World Records kung sino ang pinakamarami.';
 
   @override
   String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+      'Nagtala ng Guinness World Record ang Tsinong cuber na si Que Jianyu nang buuin niya ang tatlong cube habang jina-juggle ang mga ito!';
 
   @override
   String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+      'Gumawa si Tony Fisher ng higanteng 3×3 na mahigit 1.5 metro ang bawat gilid, at talagang umiikot ito!';
 
   @override
   String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+      'Opisyal na event ang pagbuo gamit ang paa hanggang 2019, at natatapos ng pinakamagagaling nang wala pang 20 segundo!';
 
   @override
   String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+      'Kapag may pumihit ng kahit isang kanto lang sa puwesto nito, hindi na mabubuo ang cube, kahit gaano karaming galaw ang subukan mo.';
 
   @override
   String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+      'Sa 3×3, hindi mo kailanman mapagpapalit ang dalawang piyesa lang nang walang ibang nagbabago: laging pares-pares ang palitan.';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      'Sa pelikulang \"The Pursuit of Happyness\" (2006), napahanga ng karakter ni Will Smith ang magiging boss niya nang buuin niya ang cube habang nakasakay sa taxi.';
 
   @override
   String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+      'Sa pelikulang WALL-E (2008) ng Pixar, ipinakita ng maliit na robot kay EVE ang isang cube, at nabuo niya ito sa isang iglap.';
 
   @override
   String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+      'Noong 2014, ipinagdiwang ng Google ang ika-40 kaarawan ng cube sa isang Doodle na talagang napipihit at nalalaro.';
 
   @override
   String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+      'Si Jessica Fridrich, na nagpasikat sa pinakakilalang mabilis na paraan, ay propesor sa unibersidad na nag-aaral ng mga nakatagong mensahe sa digital na larawan.';
 
   @override
   String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+      'Noong 1976, nagpa-patent si Terutoshi Ishige sa Japan ng halos kaparehong cube, na siya mismo ang nakaimbento.';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      'Noon pang 1972, bago nagkaroon ng 3×3, nagpa-patent na si Larry Nichols ng 2×2 na puzzle na magnet ang nagdidikit sa mga piyesa.';
 
   @override
   String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+      'Sa Fewest Moves na event, may isang oras, papel, at bolpen ang mga cuber para hanapin ang pinakamaikling solusyon. 16 na galaw lang ang record!';
 
   @override
   String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+      'Karamihan sa mga cube na ginulo nang random ay may pinakamaikling solusyon na eksaktong 18 galaw.';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      'Kung quarter turn lang ang bibilangin, kaya dalawang galaw ang kalahating ikot, mabubuo ang bawat cube sa 26 galaw. Napatunayan ito noong 2014.';
 
   @override
   String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+      'May mga 7.4 × 10^45 posisyon ang 4×4 na cube: numerong may 46 na digit!';
 
   @override
   String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+      'Ang 7×7, ang pinakamalaking cube sa opisyal na kompetisyon, ay may napakaraming posisyon na umaabot sa 161 digit ang numero.';
 
   @override
   String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+      'Noong 2013, si Mats Valk ang unang nakababa sa 6 na segundo sa kompetisyon, sa oras na 5.55.';
 
   @override
   String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+      'Noong 2018, binuo ni Yusheng Du ang cube sa loob ng 3.47 segundo, at halos limang taong tumagal ang world record na iyon.';
 
   @override
   String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+      'Bumaba na sa kalahating segundo ang world record sa 2×2. Kumurap ka lang, tapos na!';
 
   @override
   String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+      'Ang pinakamagagaling na nakapiring na cuber ay nagsasaulo at bumubuo ng 3×3 sa kabuuang wala pang 15 segundo, kasama na ang pagsasaulo!';
 
   @override
   String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+      'Ginagawang letra ng mga nakapiring na cuber ang mga piyesa, at ang mga letra naman ay ginagawang nakakatawang salita at kuwento, para matandaan ang buong scramble.';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      'Noong 2016, ang robot na Sub1 Reloaded ang unang makinang nakabuo ng cube nang wala pang isang segundo: 0.637!';
 
   @override
   String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+      'Noong 2018, gumawa ang dalawang estudyante ng MIT ng robot na nakabuo ng cube sa loob ng 0.38 segundo.';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      'Noong 2011, dinisenyo ni Oskar van Deventer ang gumaganang 17×17×17 na cube, na inimprenta nang isa-isang piyesa sa 3D printer.';
 
   @override
   String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+      'Kapag mahalaga rin ang larawan sa mga center, may 2,048 beses na mas maraming posisyon ang 3×3 kaysa sa karaniwan.';
 
   @override
   String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+      'May 12 mukha at mga 10^68 posisyon ang Megaminx: numerong may 69 na digit.';
 
   @override
   String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+      'May 3,674,160 posisyon ang 2×2 na cube, at bawat isa ay nabubuo sa 11 galaw o mas kaunti.';
 
   @override
   String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+      'Ginagamit ng mga matematiko ang cube para ituro ang \"group theory\", isang bahagi ng math tungkol sa mga galaw na puwedeng pagsamahin at bawiin.';
 
   @override
   String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+      'Mula sa buong cube, may 18 magkakaibang galaw, at pagkatapos ng dalawang galaw lang ay may 243 magkakaibang posisyon na.';
 
   @override
   String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+      'Kapag binaligtad ang kahit isang edge lang sa puwesto nito, hindi na rin mabubuo ang 3×3 hanggang sa baligtarin mo itong muli.';
 
   @override
   String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+      'Walang nakapirming center ang 4×4. Kaya may \"parity\" ang malalaking cube: mga kakaibang kaso na hindi kailanman nangyayari sa 3×3.';
 
   @override
   String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+      'Sa 3×3, hindi kailanman nagpapalit ng puwesto ang mga center. Kaya laging katapat ng puti ang dilaw sa karaniwang cube.';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      'Ikinukuwento ng dokumentaryo ng Netflix na \"The Speed Cubers\" (2020) ang pagkakaibigan ng mga kampeong sina Feliks Zemdegs at Max Park.';
 
   @override
   String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+      'Paulit-ulit na binasag ng Australyanong cuber na si Feliks Zemdegs ang mga world record sa 3×3 noong dekada 2010.';
 
   @override
   String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+      'Unang ibinenta ang cube sa Hungary noong 1977, sa pangalang \"Magic Cube\".';
 
   @override
   String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+      'Ibinenta ang cube sa buong mundo simula 1980, at daan-daang milyon na ang nabili mula noon: isa sa pinakamabentang laruan sa kasaysayan.';
 
   @override
   String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+      'Noong 1983, bumida pa ang cube sa sarili nitong cartoon tuwing Sabado ng umaga, bilang mahiwagang cube na may mukha.';
 
   @override
   String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+      'Kasama ang cube sa koleksiyon ng disenyo ng Museum of Modern Art sa New York.';
 
   @override
   String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+      'Itinatag noong 2004 ang World Cube Association, na namamahala sa mga opisyal na kompetisyon. Daan-daang libong tao na ang sumali mula noon.';
 
   @override
   String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+      'Ginaganap ang mga opisyal na kompetisyon ng cube sa mahigit 100 bansa.';
 
   @override
   String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+      'Mahigit 10 pihit kada segundo ang nagagawa ng pinakamabibilis na cuber habang bumubuo.';
 
   @override
   String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+      'Kayang buuin ng pinakamagagaling na cuber ang 3×3 gamit ang isang kamay lang nang wala pang 7 segundo.';
 
   @override
   String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+      'Ipinangalan sa mga imbentor ang mga sikat na mabilis na paraan: Roux kay Gilles Roux, at ZZ kay Zbigniew Zborowski.';
 
   @override
   String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+      'May 78 algorithm ang mabilis na paraang CFOP para lang sa huling layer: 57 para sa OLL at 21 para sa PLL.';
 
   @override
   String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+      'Mga 100 galaw ang paraan para sa baguhan. Mga 55 hanggang 60 lang ang karaniwan ng mga speedcuber na gumagamit ng CFOP.';
 
   @override
   String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+      'Ibinahagi ni Jessica Fridrich ang mabilis niyang paraan sa internet noon pang 1997, at ito pa rin ang pinakasikat ngayon.';
 
   @override
   String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+      'Ang Two-Phase Algorithm ni Herbert Kociemba mula 1992 ay nakakahanap ng solusyong mga 20 galaw para sa kahit anong cube sa isang iglap.';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      'Ang mga letrang gamit ng mga cuber para sa galaw, tulad ng R, U, at F, ay galing sa matematikong si David Singmaster noong mga 1980.';
 
   @override
   String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+      'Tatlong galaw lang ang checkerboard na pattern: M2 E2 S2.';
 
   @override
   String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+      'Binibigyan ng mga cuber ng nakakatuwang pangalan ang mga paborito nilang algorithm, tulad ng Sune, Niklas, at T-perm.';
 
   @override
   String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+      'Sa kompetisyon, may 15 segundo kang suriin ang cube bago magsimula ang timer, pero bawal itong pihitin.';
 
   @override
   String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+      'Nagsisimula ang timer ng kompetisyon kapag inangat mo ang mga kamay mo sa mga pad nito, at humihinto kapag ibinalik mo ang dalawang kamay.';
 
   @override
   String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+      'Sa \"average of 5\", inaalis ang pinakamabilis at pinakamabagal na oras, at kinukuha ang average ng tatlong nasa gitna.';
 
   @override
   String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+      'Mula noong mga 2016, may magnet na sa loob ang karamihan sa mga speedcube. Tinutulungan nito ang mga layer na lumapat sa tamang puwesto.';
 
   @override
   String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+      'Sa ilalim ng takip ng bawat center ng speedcube ay may nakatagong turnilyo at spring, para mahigpitan o maluwagan mo ito.';
 
   @override
   String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+      'Naglalagay ang mga speedcuber ng espesyal na silicone lube sa cube nila para mas mabilis at mas madulas ang ikot.';
 
   @override
   String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+      'Ipinapadala ng mga smart cube na may Bluetooth ang bawat pihit mo sa isang app sa telepono.';
 
   @override
   String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+      'Bihirang iikot ng mabibilis na cuber ang buong cube. Pinipitik nila ang mga layer gamit ang mabilis na \"finger trick\".';
 
   @override
   String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+      'Nagbabago ang hugis ng Square-1 habang pinipihit mo, kaya para mabuo ito, kailangan muna itong ibalik sa pagiging cube.';
 
   @override
   String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+      'Ang Clock ay opisyal na event na walang umiikot na mukha: nagpipihit ka ng mga dial at pumipindot ng mga pin.';
 
   @override
   String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+      'Ang Pyraminx ay puzzle na hugis-piramide na may 933,120 posisyon, hindi pa kasama ang madadaling dulo nito.';
 
   @override
   String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+      'Ang Mirror Blocks ay 3×3 na iisa ang kulay ng lahat ng mukha. Binubuo mo ito ayon sa hugis at laki ng mga piyesa.';
 
   @override
   String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+      'Ang Void Cube ay 3×3 na walang kahit isang center: tagos ang tingin mo sa butas ng bawat mukha.';
 
   @override
   String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+      'Sa Gear Cube, kapag pinihit mo ang isang mukha, umiikot ang maliliit na gear sa buong puzzle.';
 
   @override
   String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+      'Ang Floppy Cube ay 3×3 na pinatag sa iisang layer, kaya magandang unang puzzle ito.';
 
   @override
   String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+      'Sa Japan, iba ang ayos ng kulay ng maraming cube: asul ang katapat ng puti sa halip na dilaw.';
 
   @override
   String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+      'Gumagawa ang mga artist ng higanteng larawan mula sa daan-daang cube, at pinipihit ang bawat isa para maging ilang pixel ng larawan ang mukha nito.';
 
   @override
   String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+      'Maraming world record sa cubing ang naitala ng mga tinedyer.';
 
   @override
   String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+      'Walang kahit isang center ang 2×2, kaya puwede mong ituring ang alinmang kanto na siyang hindi gumagalaw.';
 
   @override
   String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+      'May 26 na nakikitang piyesa ang 3×3: 8 kanto, 12 edge, at 6 na center.';
 
   @override
   String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+      'May 3 sticker ang bawat kanto, 2 ang bawat edge, at 1 lang ang bawat center: 54 na sticker lahat sa 3×3.';
 
   @override
   String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+      '\"Bűvös kocka\" ang tawag sa orihinal na cube sa Hungary, na ang ibig sabihin sa wikang Hungarian ay \"Magic Cube\".';
 
   @override
   String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+      'Noong 2020, sumulat si Ernő Rubik ng librong pinamagatang \"Cubed\" tungkol sa kuwento ng imbensiyon niya.';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      'Opisyal na event sa kompetisyon ang Pyraminx, Megaminx, Square-1, at Clock, kasama ng mga cube mula 2×2 hanggang 7×7.';
 
   @override
   String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+      'Sa mga opisyal na kompetisyon, computer ang gumagawa ng bawat scramble, kaya walang makakapag-ensayo sa mismong cube na iyon nang mas maaga.';
 
   @override
   String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+      'May 6 na kulay ang 3×3, at bawat kulay ay may sariling katapat na hindi kailanman nagbabago.';
 
   @override
   String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+      '\"PB\" ang tawag ng mga cuber sa pinakamabilis nilang oras, pinaikling \"personal best\".';
 
   @override
   String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+      'Puwede mong buuin ang cube simula sa kahit anong mukha: laging sinasabi ng mga kulay ng center kung saan dapat ang bawat piyesa.';
 
   @override
   String coachRepeatOf(int count, int total) {

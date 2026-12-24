@@ -3504,403 +3504,403 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      '3×3 bir küp 43.252.003.274.489.856.000 farklı şekilde karıştırılabilir. Saniyede birine baksan yaklaşık 1,4 trilyon yıl sürerdi: evrenin yaşının aşağı yukarı 100 katı!';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      'Karışık her 3×3 en fazla 20 hamlede çözülebilir. Bunu 2010\'da kanıtlamak için Google\'ın sağladığı bilgisayarlar ve yaklaşık 35 yıllık işlem süresi gerekti!';
 
   @override
   String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+      '2024\'te Mitsubishi Electric mühendislerinin yaptığı bir robot, küpü 0,305 saniyede çözdü: neredeyse göz kırpman kadar kısa!';
 
   @override
   String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+      'Küpün mucidi Ernő Rubik\'in kendi bulmacasını ilk kez çözmesi bir aydan uzun sürdü.';
 
   @override
   String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+      'Herhangi bir hamle dizisini tekrar tekrar yap, küp eninde sonunda çözülmüş hâline döner. En uzunu bile en fazla 1.260 tekrar ister!';
 
   @override
   String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+      'Gözü kapalı çözen en iyi küpçüler 60\'tan fazla karışık küpü ezberler, göz bandını takar ve hepsini bir saatten kısa sürede çözer.';
 
   @override
   String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+      'Bir küpü söküp parçalarını rastgele geri tak: hâlâ çözülebilir olma ihtimali yalnızca 12\'de 1.';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      'Yalnızca yaklaşık 490 milyon konum 20 hamlenin tamamını gerektirir. 43 kentilyon içinde bu, aşağı yukarı 90 milyarda 1!';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      '2019\'da OpenAI\'ın eğittiği bir robot el, küpü tek elle çözmeyi öğrendi; üstelik lastik eldiven takarken ya da oyuncak bir zürafayla dürtülürken bile!';
 
   @override
   String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+      '1981\'de 12 yaşındaki Patrick Bossert küpün nasıl çözüleceğini anlatan bir kitap yazdı ve kitap bir milyondan fazla sattı!';
 
   @override
   String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+      'R U R\' U\' hamlelerini art arda altı kez yap, küpün tam başladığı yere döner. Hemen dene!';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      '2019\'da DeepCubeA adlı bir yapay zekâ, insanlardan hiç ipucu almadan küpü çözmeyi kendi kendine öğrendi ve çoğu zaman mümkün olan en kısa çözümü buldu.';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      '2023\'te Max Park resmî bir yarışmada 3×3\'ü 3,13 saniyede çözdü. En iyiler artık yalnızca 3 saniye kadar bir süreye ihtiyaç duyuyor!';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      '\"Superflip\"te tüm kenarlar ters dönmüştür, geri kalan her şey çözülmüş görünür. 1995\'te, 20 hamlenin tamamını gerektirdiği kanıtlanan ilk konum oldu.';
 
   @override
   String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+      '2015\'te 14 yaşındaki Lucas Etter, yarışmada bir küpü 5 saniyenin altında çözen ilk kişi oldu: 4,90!';
 
   @override
   String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+      '1995\'te gerçek altın ve 185 karat değerli taşla yapılan Masterpiece Cube\'a 1,5 milyon dolar değer biçildi.';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      '1981\'de matematikçiler yalnızca her küpün 52 hamlede çözülebildiğini kanıtlayabiliyordu. Bu sayıyı 20\'ye indirmek neredeyse 30 yıl daha sürdü.';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      '2014\'te LEGO parçaları ve bir akıllı telefondan yapılan CubeStormer 3 adlı robot, küpü 3,253 saniyede çözdü.';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      '2017\'de Fransız bulmaca tasarımcısı Grégoire Pfennig, 6.000\'den fazla parçalı, çalışan bir 33×33×33 küp yaptı!';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      'Ernő Rubik ilk küpü 1974\'te, tasarım öğrencilerinin nesnelerin 3 boyutta nasıl hareket ettiğini anlamasına yardımcı olmak için tahtadan yaptı.';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      '1982\'de Budapeşte\'deki ilk Dünya Şampiyonası 22,95 saniyelik bir çözümle kazanıldı. Bugün binlerce çocuk bundan daha hızlı.';
 
   @override
   String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+      'Küpçüler su altında tek nefeste küp çözdü; Guinness Dünya Rekorları da en çok kimin çözdüğünü kaydediyor.';
 
   @override
   String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+      'Çinli küpçü Que Jianyu, üç küpü havada çevirirken çözerek Guinness Dünya Rekoru kırdı!';
 
   @override
   String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+      'Tony Fisher, bir kenarı 1,5 metreden uzun dev bir 3×3 yaptı ve küp gerçekten dönüyor!';
 
   @override
   String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+      'Ayakla çözmek 2019\'a kadar resmî bir yarışma dalıydı ve en iyiler 20 saniyenin altında bitiriyordu!';
 
   @override
   String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+      'Biri tek bir köşeyi bile yerinde çevirirse, kaç hamle denersen dene küp artık çözülemez.';
 
   @override
   String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+      '3×3\'te diğer her şeye dokunmadan yalnızca iki parçanın yerini değiştiremezsin: yer değişimleri hep çift çift olur.';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      '2006 yapımı \"Umudunu Kaybetme\" filminde Will Smith\'in karakteri, taksi yolculuğunda bir küp çözerek gelecekteki patronunu etkiler.';
 
   @override
   String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+      'Pixar filmi WALL-E\'de (2008) küçük robot EVE\'e bir küp gösterir, EVE de onu göz açıp kapayana kadar çözer.';
 
   @override
   String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+      '2014\'te Google, küpün 40. yaşını gerçekten çevirip oynayabildiğin bir Doodle ile kutladı.';
 
   @override
   String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+      'En popüler hız yöntemini ünlü yapan Jessica Fridrich, dijital görüntülerdeki gizli mesajları araştıran bir üniversite profesörüdür.';
 
   @override
   String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+      '1976\'da Terutoshi Ishige, tamamen kendi başına icat ettiği neredeyse aynı bir küpün patentini Japonya\'da aldı.';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      'Daha 1972\'de, 3×3 ortada yokken, Larry Nichols parçaları mıknatısla bir arada duran bir 2×2 bulmacanın patentini aldı.';
 
   @override
   String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+      'En az hamle dalında küpçülere bulabildikleri en kısa çözüm için bir saat, kâğıt ve kalem verilir. Rekor yalnızca 16 hamle!';
 
   @override
   String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+      'Rastgele karıştırılmış küplerin çoğunda en kısa çözüm tam 18 hamledir.';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      'Yalnızca çeyrek dönüşleri sayarsan, yani yarım dönüş iki hamle sayılırsa, her küp 26 hamlede çözülebilir. Bu 2014\'te kanıtlandı.';
 
   @override
   String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+      '4×4 bir küpün yaklaşık 7,4 × 10^45 konumu vardır: 46 basamaklı bir sayı!';
 
   @override
   String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+      'Resmî yarışmalardaki en büyük küp olan 7×7\'nin o kadar çok konumu var ki bu sayı 161 basamaklı.';
 
   @override
   String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+      '2013\'te Mats Valk, 5,55 ile yarışmada 6 saniyenin altına inen ilk kişi oldu.';
 
   @override
   String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+      '2018\'de Yusheng Du bir küpü 3,47 saniyede çözdü ve bu dünya rekoru neredeyse beş yıl kırılamadı.';
 
   @override
   String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+      '2×2 dünya rekoru yarım saniyenin altına indi. Gözünü kırparsan kaçırırsın!';
 
   @override
   String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+      'Gözü kapalı çözen en iyiler, 3×3\'ü ezberleme dâhil toplam 15 saniyenin altında çözüyor!';
 
   @override
   String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+      'Gözü kapalı çözenler parçaları harflere, harfleri de komik kelimelere ve hikâyelere dönüştürür; böylece tüm karışımı akıllarında tutarlar.';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      '2016\'da Sub1 Reloaded adlı robot, küpü bir saniyenin altında çözen ilk makine oldu: 0,637!';
 
   @override
   String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+      '2018\'de MIT\'den iki öğrenci, küpü 0,38 saniyede çözen bir robot yaptı.';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      'Oskar van Deventer 2011\'de, parçaları 3D yazıcıda tek tek basılan, çalışan bir 17×17×17 küp tasarladı.';
 
   @override
   String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+      'Merkezlerdeki resim de önemliyse, 3×3\'ün konum sayısı normal bir küpünkinin 2.048 katıdır.';
 
   @override
   String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+      'Megaminx\'in 12 yüzü ve yaklaşık 10^68 konumu vardır: 69 basamaklı bir sayı.';
 
   @override
   String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+      '2×2 bir küpün 3.674.160 konumu vardır ve her biri en fazla 11 hamlede çözülebilir.';
 
   @override
   String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+      'Matematikçiler küpü \"grup teorisi\"ni öğretmek için kullanır: birleştirilebilen ve geri alınabilen hamlelerle ilgili bir matematik dalı.';
 
   @override
   String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+      'Çözülmüş bir küpten 18 farklı hamle yapılabilir ve yalnızca iki hamle sonra 243 farklı konum oluşur.';
 
   @override
   String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+      'Tek bir kenarı yerinde ters çevirmek de, geri çevirene kadar 3×3\'ü çözülemez yapar.';
 
   @override
   String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+      '4×4\'ün sabit merkezleri yoktur. Büyük küplerde \"parity\" bu yüzden olur: 3×3\'te asla çıkmayan tuhaf durumlar.';
 
   @override
   String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+      '3×3\'te merkezler birbiriyle asla yer değiştirmez. Bu yüzden standart bir küpte beyaz her zaman sarının karşısındadır.';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      'Netflix belgeseli \"The Speed Cubers\" (2020), şampiyon Feliks Zemdegs ile Max Park\'ın dostluğunu anlatır.';
 
   @override
   String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+      'Avustralyalı küpçü Feliks Zemdegs, 2010\'lu yıllarda 3×3 dünya rekorlarını defalarca kırdı.';
 
   @override
   String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+      'Küp ilk olarak 1977\'de Macaristan\'da \"Sihirli Küp\" adıyla satışa çıktı.';
 
   @override
   String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+      'Küp 1980\'de tüm dünyada satışa çıktı ve o günden beri yüz milyonlarcası satıldı: gelmiş geçmiş en çok satan oyuncaklardan biri.';
 
   @override
   String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+      '1983\'te küp, yüzü olan sihirli bir küp olarak kendi cumartesi sabahı çizgi filminde bile başrol oynadı.';
 
   @override
   String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+      'Küp, New York\'taki Modern Sanat Müzesi\'nin tasarım koleksiyonunda yer alır.';
 
   @override
   String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+      'Resmî yarışmaları yürüten World Cube Association 2004\'te kuruldu. O günden beri yüz binlerce kişi yarıştı.';
 
   @override
   String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+      '100\'den fazla ülkede resmî küp yarışmaları düzenleniyor.';
 
   @override
   String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+      'En hızlı küpçüler çözüm sırasında saniyede 10\'dan fazla dönüş yapar.';
 
   @override
   String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+      'En iyi küpçüler 3×3\'ü tek elle 7 saniyenin altında çözebilir.';
 
   @override
   String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+      'Popüler hız yöntemleri adlarını mucitlerinden alır: Roux, Gilles Roux\'dan; ZZ ise Zbigniew Zborowski\'den.';
 
   @override
   String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+      'CFOP hız yönteminde yalnızca son katman için 78 algoritma vardır: 57\'si OLL, 21\'i PLL.';
 
   @override
   String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+      'Başlangıç yöntemi yaklaşık 100 hamle sürer. CFOP kullanan hızlı küpçüler ortalama yalnızca 55–60 hamle yapar.';
 
   @override
   String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+      'Jessica Fridrich hız yöntemini daha 1997\'de internette paylaştı ve yöntem bugün hâlâ en popüleri.';
 
   @override
   String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+      'Herbert Kociemba\'nın 1992 tarihli iki aşamalı algoritması, her küp için saniyenin küçük bir bölümünde yaklaşık 20 hamlelik bir çözüm bulur.';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      'Küpçülerin hamleler için kullandığı R, U ve F gibi harfler, 1980 civarında matematikçi David Singmaster\'dan geldi.';
 
   @override
   String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+      'Dama tahtası deseni yalnızca üç hamle ister: M2 E2 S2.';
 
   @override
   String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+      'Küpçüler sevdikleri algoritmalara Sune, Niklas ve T-perm gibi komik adlar verir.';
 
   @override
   String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+      'Yarışmada süre başlamadan önce küpü incelemek için 15 saniyen vardır, ama katmanlarını çeviremezsin.';
 
   @override
   String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+      'Yarışma kronometresi ellerini pedlerden kaldırınca başlar, iki elini de geri koyunca durur.';
 
   @override
   String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+      '\"5\'in ortalaması\"nda en iyi ve en kötü süre atılır, ortadaki üçünün ortalaması alınır.';
 
   @override
   String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+      '2016 civarından beri hız küplerinin çoğunun içinde mıknatıs var. Katmanların tam yerine oturmasına yardım ederler.';
 
   @override
   String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+      'Hız küplerinde her merkez kapağının altında bir vida ve bir yay saklıdır; böylece küpü sıkılaştırabilir ya da gevşetebilirsin.';
 
   @override
   String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+      'Hızlı küpçüler, küpleri daha hızlı ve akıcı dönsün diye özel silikon yağı kullanır.';
 
   @override
   String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+      'Bluetooth\'lu akıllı küpler, yaptığın her dönüşü telefonundaki bir uygulamaya gönderir.';
 
   @override
   String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+      'Hızlı küpçüler küpün tamamını neredeyse hiç döndürmez. Onun yerine hızlı \"parmak hileleri\"yle katmanları iterler.';
 
   @override
   String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+      'Square-1 çevirdikçe şekil değiştirir, bu yüzden çözmek için önce onu yeniden küp hâline getirmek gerekir.';
 
   @override
   String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+      'Clock, dönen hiçbir yüzü olmayan resmî bir yarışma dalıdır: kadranları çevirir, pimlere basarsın.';
 
   @override
   String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+      'Pyraminx, kolay uçları sayılmazsa 933.120 konumu olan piramit şeklinde bir bulmacadır.';
 
   @override
   String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+      'Mirror Blocks, her yüzü aynı renkte olan bir 3×3\'tür. Onu parçaların şekline ve boyutuna bakarak çözersin.';
 
   @override
   String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+      'Void Cube, hiç merkezi olmayan bir 3×3\'tür: her yüzündeki delikten karşıyı görebilirsin.';
 
   @override
   String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+      'Gear Cube\'da bir yüzü çevirmek, bulmacanın her yanındaki küçük dişlileri döndürür.';
 
   @override
   String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+      'Floppy Cube, tek katmana indirilmiş bir 3×3\'tür; bu yüzden harika bir ilk çevirme bulmacasıdır.';
 
   @override
   String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+      'Japonya\'da birçok küpün renk düzeni farklıdır: beyazın karşısında sarı yerine mavi vardır.';
 
   @override
   String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+      'Sanatçılar yüzlerce küpten dev portreler yapar; her küpü, yüzü resmin birkaç pikseli olacak şekilde çevirirler.';
 
   @override
   String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+      'Küp dünyasındaki birçok dünya rekorunu ergenlik çağındaki gençler kırdı.';
 
   @override
   String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+      '2×2\'nin hiç merkezi yoktur, bu yüzden herhangi bir köşeyi yerinde duran köşe sayabilirsin.';
 
   @override
   String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+      '3×3\'ün görünen 26 parçası vardır: 8 köşe, 12 kenar ve 6 merkez.';
 
   @override
   String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+      'Köşelerde 3, kenarlarda 2, merkezlerde ise yalnızca 1 çıkartma vardır: 3×3\'te toplam 54 çıkartma.';
 
   @override
   String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+      'Macaristan\'daki orijinal küpün adı \"Bűvös kocka\" idi; Macarca \"Sihirli Küp\" demektir.';
 
   @override
   String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+      '2020\'de Ernő Rubik, icadının hikâyesini anlatan \"Cubed\" adlı bir kitap yazdı.';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      'Pyraminx, Megaminx, Square-1 ve Clock, 2×2\'den 7×7\'ye kadar olan küplerle birlikte resmî yarışma dallarıdır.';
 
   @override
   String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+      'Resmî yarışmalarda her karıştırmayı bilgisayar üretir, böylece kimse aynı küpü önceden çalışamaz.';
 
   @override
   String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+      '3×3\'ün 6 rengi vardır ve her rengin asla değişmeyen kendi karşı yüzü bulunur.';
 
   @override
   String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+      'Küpçüler en iyi sürelerine \"PB\" der; İngilizce \"personal best\", yani kişisel rekor.';
 
   @override
   String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+      'Küpü istediğin yüzden başlayarak çözebilirsin: merkezlerin renkleri her parçanın nereye ait olduğunu hep gösterir.';
 
   @override
   String coachRepeatOf(int count, int total) {

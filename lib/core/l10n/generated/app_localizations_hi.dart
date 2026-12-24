@@ -3471,7 +3471,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cubeSecretsCompare =>
-      'दोस्तों से मिलान करें — हो सकता है उन्होंने आपसे ज़्यादा रहस्य खोज लिए हों, और आप उनके रहस्यों में झाँक सकें!';
+      'दोस्तों से मिलान करें — हो सकता है उन्होंने आपसे ज़्यादा राज़ खोज लिए हों, और आप उनके राज़ों में झाँक सकें!';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -3499,7 +3499,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cubeSecretsThanks =>
-      'वाह! देखने के लिए धन्यवाद, आपने अभी एक नया क्यूब रहस्य खोल लिया!';
+      'वाह! देखने के लिए धन्यवाद, आपने अभी क्यूब का एक नया राज़ खोल लिया!';
 
   @override
   String get cubeSecretsAwesome => 'बहुत बढ़िया!';
@@ -3514,403 +3514,403 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      '3×3 क्यूब को 43,252,003,274,489,856,000 अलग-अलग तरीकों से मिलाया जा सकता है। हर सेकंड एक देखें, तो करीब 1.4 ट्रिलियन साल लगेंगे: ब्रह्मांड की उम्र से लगभग 100 गुना!';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      'हर मिला हुआ 3×3 ज़्यादा से ज़्यादा 20 चालों में हल हो सकता है। 2010 में इसे साबित करने में Google के दिए कंप्यूटर और करीब 35 साल का कंप्यूटिंग समय लगा!';
 
   @override
   String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+      '2024 में मित्सुबिशी इलेक्ट्रिक के इंजीनियरों के बनाए रोबोट ने 0.305 सेकंड में क्यूब हल किया: लगभग उतनी देर जितनी आपको पलक झपकाने में लगती है!';
 
   @override
   String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+      'क्यूब के आविष्कारक एर्नो रुबिक को अपनी ही पहेली पहली बार हल करने में एक महीने से ज़्यादा लगा।';
 
   @override
   String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+      'चालों का कोई भी क्रम बार-बार दोहराएँ, क्यूब हमेशा हल हुई हालत में लौट आता है। सबसे लंबे क्रम को भी ज़्यादा से ज़्यादा 1,260 बार दोहराना पड़ता है!';
 
   @override
   String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+      'आँखों पर पट्टी बाँधकर खेलने वाले सबसे अच्छे क्यूबर 60 से ज़्यादा मिले हुए क्यूब याद करते हैं, फिर पट्टी बाँधकर सबको एक घंटे से कम में हल कर देते हैं।';
 
   @override
   String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+      'क्यूब को खोलकर उसके टुकड़े बिना सोचे वापस लगा दें: 12 में से सिर्फ़ 1 बार वह हल होने लायक रहेगा।';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      'सिर्फ़ करीब 49 करोड़ स्थितियों को पूरी 20 चालें चाहिए। 43 क्विंटिलियन में से यह लगभग 90 अरब में 1 है!';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      '2019 में OpenAI के सिखाए एक रोबोट हाथ ने एक ही हाथ से क्यूब हल करना सीखा, रबर का दस्ताना पहने हुए या खिलौना जिराफ़ से टोके जाने पर भी!';
 
   @override
   String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+      '1981 में 12 साल के पैट्रिक बॉसर्ट ने क्यूब हल करने पर एक किताब लिखी, और उसकी 10 लाख से ज़्यादा प्रतियाँ बिकीं!';
 
   @override
   String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+      'R U R\' U\' लगातार छह बार करें और आपका क्यूब ठीक वहीं लौट आएगा जहाँ से शुरू हुआ था। अभी आज़माएँ!';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      '2019 में DeepCubeA नाम के AI ने इंसानों की किसी मदद के बिना खुद क्यूब हल करना सीखा, और अक्सर सबसे छोटा हल ढूँढ निकाला।';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      '2023 में मैक्स पार्क ने एक आधिकारिक प्रतियोगिता में 3×3 को 3.13 सेकंड में हल किया। सबसे अच्छे खिलाड़ियों को अब बस करीब 3 सेकंड चाहिए!';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      '\"सुपरफ़्लिप\" में हर एज पलटा होता है, जबकि बाकी सब हल हुआ दिखता है। 1995 में यह पहली स्थिति बनी जिसके लिए पूरी 20 चालें ज़रूरी साबित हुईं।';
 
   @override
   String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+      '2015 में 14 साल के लुकास एटर प्रतियोगिता में 5 सेकंड से कम में क्यूब हल करने वाले पहले इंसान बने: 4.90!';
 
   @override
   String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+      '1995 में असली सोने और 185 कैरेट के रत्नों से बने मास्टरपीस क्यूब की कीमत 15 लाख डॉलर आँकी गई।';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      '1981 में गणितज्ञ बस इतना साबित कर पाए थे कि हर क्यूब 52 चालों में हल हो सकता है। इसे 20 तक लाने में लगभग 30 साल और लगे।';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      '2014 में LEGO के टुकड़ों और एक स्मार्टफ़ोन से बने रोबोट CubeStormer 3 ने 3.253 सेकंड में क्यूब हल किया।';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      '2017 में फ़्रांस के पहेली निर्माता ग्रेग्वार फ़ेनिग ने सचमुच घूमने वाला 33×33×33 क्यूब बनाया, जिसमें 6,000 से ज़्यादा टुकड़े हैं!';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      'एर्नो रुबिक ने पहला क्यूब 1974 में लकड़ी से बनाया, ताकि डिज़ाइन के उनके छात्र समझ सकें कि चीज़ें 3D में कैसे हिलती हैं।';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      '1982 में बुडापेस्ट में हुई पहली विश्व चैंपियनशिप 22.95 सेकंड के समय से जीती गई थी। आज हज़ारों बच्चे इससे तेज़ हैं।';
 
   @override
   String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+      'क्यूबर पानी के अंदर एक ही साँस में क्यूब हल कर चुके हैं, और गिनीज़ वर्ल्ड रिकॉर्ड्स इसका हिसाब रखता है कि सबसे ज़्यादा किसने किए।';
 
   @override
   String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+      'चीन के क्यूबर चुए जियानयू ने तीन क्यूब हवा में उछालते-उछालते हल करके गिनीज़ वर्ल्ड रिकॉर्ड बनाया!';
 
   @override
   String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+      'टोनी फ़िशर ने एक विशाल 3×3 बनाया जिसकी हर भुजा 1.5 मीटर से लंबी है, और वह सचमुच घूमता है!';
 
   @override
   String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+      'पैरों से क्यूब हल करना 2019 तक एक आधिकारिक मुकाबला था, और सबसे अच्छे खिलाड़ी 20 सेकंड से कम में कर लेते थे!';
 
   @override
   String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+      'अगर कोई सिर्फ़ एक कोना अपनी जगह पर मरोड़ दे, तो आप कितनी भी चालें चलें, क्यूब कभी हल नहीं होगा।';
 
   @override
   String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+      '3×3 पर बाकी सब वैसा ही छोड़कर सिर्फ़ दो टुकड़ों की अदला-बदली कभी नहीं हो सकती: अदला-बदली हमेशा जोड़ों में होती है।';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      '2006 की फ़िल्म \"The Pursuit of Happyness\" में विल स्मिथ का किरदार टैक्सी में क्यूब हल करके अपने होने वाले बॉस को प्रभावित करता है।';
 
   @override
   String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+      'पिक्सार की फ़िल्म WALL-E (2008) में छोटा रोबोट ईव को एक क्यूब दिखाता है, और वह उसे पलक झपकते हल कर देती है।';
 
   @override
   String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+      '2014 में Google ने क्यूब का 40वाँ जन्मदिन ऐसे डूडल से मनाया जिसे सचमुच घुमाकर खेला जा सकता था।';
 
   @override
   String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+      'सबसे लोकप्रिय स्पीड तरीके को मशहूर करने वाली जेसिका फ़्रिडरिच यूनिवर्सिटी में प्रोफ़ेसर हैं और डिजिटल तस्वीरों में छिपे संदेशों पर शोध करती हैं।';
 
   @override
   String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+      '1976 में तेरुतोशी इशिगे ने जापान में लगभग ऐसे ही क्यूब का पेटेंट लिया, जिसे उन्होंने पूरी तरह अपने दम पर ईजाद किया था।';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      '1972 में ही, जब 3×3 बना भी नहीं था, लैरी निकोल्स ने ऐसी 2×2 पहेली का पेटेंट लिया था जिसके टुकड़े चुंबकों से जुड़े रहते थे।';
 
   @override
   String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+      'सबसे कम चालों वाले मुकाबले में सबसे छोटा हल ढूँढने के लिए एक घंटा, कागज़ और कलम मिलते हैं। रिकॉर्ड सिर्फ़ 16 चालों का है!';
 
   @override
   String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+      'बिना किसी क्रम के मिलाए गए ज़्यादातर क्यूब का सबसे छोटा हल ठीक 18 चालों का होता है।';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      'अगर सिर्फ़ चौथाई घुमाव गिनें, यानी आधा घुमाव दो चालें माना जाए, तो हर क्यूब 26 चालों में हल हो सकता है। यह 2014 में साबित हुआ।';
 
   @override
   String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+      '4×4 क्यूब की करीब 7.4 × 10^45 स्थितियाँ होती हैं: यह 46 अंकों की संख्या है!';
 
   @override
   String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+      'आधिकारिक प्रतियोगिताओं के सबसे बड़े क्यूब 7×7 की इतनी स्थितियाँ हैं कि उनकी संख्या 161 अंकों की है।';
 
   @override
   String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+      '2013 में मैट्स वॉक 5.55 के साथ प्रतियोगिता में 6 सेकंड से नीचे जाने वाले पहले इंसान बने।';
 
   @override
   String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+      '2018 में यूशेंग डू ने 3.47 सेकंड में क्यूब हल किया, और वह विश्व रिकॉर्ड लगभग पाँच साल तक कायम रहा।';
 
   @override
   String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+      '2×2 का विश्व रिकॉर्ड आधे सेकंड से भी नीचे आ चुका है। पलक झपकी और आप चूक गए!';
 
   @override
   String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+      'आँखों पर पट्टी वाले सबसे अच्छे खिलाड़ी 3×3 को याद करने और हल करने में कुल मिलाकर 15 सेकंड से भी कम लेते हैं!';
 
   @override
   String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+      'आँखों पर पट्टी बाँधकर खेलने वाले क्यूबर टुकड़ों को अक्षरों में और अक्षरों को मज़ेदार शब्दों और कहानियों में बदलते हैं, ताकि पूरा स्क्रैम्बल याद रहे।';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      '2016 में रोबोट Sub1 Reloaded एक सेकंड से कम में क्यूब हल करने वाली पहली मशीन बना: 0.637!';
 
   @override
   String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+      '2018 में MIT के दो छात्रों ने ऐसा रोबोट बनाया जिसने 0.38 सेकंड में क्यूब हल किया।';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      'ऑस्कर वैन डेवेंटर ने 2011 में सचमुच चलने वाला 17×17×17 क्यूब डिज़ाइन किया, जिसका हर टुकड़ा 3D प्रिंटर से छापा गया।';
 
   @override
   String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+      'जब केंद्रों पर बनी तस्वीर भी सही बैठानी हो, तो 3×3 की स्थितियाँ आम क्यूब से 2,048 गुना हो जाती हैं।';
 
   @override
   String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+      'मेगामिंक्स के 12 फलक और करीब 10^68 स्थितियाँ हैं: यह 69 अंकों की संख्या है।';
 
   @override
   String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+      '2×2 क्यूब की 3,674,160 स्थितियाँ हैं, और हर एक ज़्यादा से ज़्यादा 11 चालों में हल हो सकती है।';
 
   @override
   String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+      'गणितज्ञ क्यूब से \"ग्रुप थ्योरी\" सिखाते हैं: गणित का वह हिस्सा जो जोड़ी और पलटी जा सकने वाली चालों के बारे में है।';
 
   @override
   String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+      'हल किए हुए क्यूब से 18 अलग-अलग चालें चली जा सकती हैं, और सिर्फ़ दो चालों के बाद ही 243 अलग स्थितियाँ बन जाती हैं।';
 
   @override
   String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+      'सिर्फ़ एक एज को उसकी जगह पर पलट देने से भी 3×3 हल करना नामुमकिन हो जाता है, जब तक आप उसे वापस न पलटें।';
 
   @override
   String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+      '4×4 में केंद्र अपनी जगह टिके नहीं रहते। इसीलिए बड़े क्यूब में \"पैरिटी\" आती है: अजीब स्थितियाँ जो 3×3 पर कभी नहीं हो सकतीं।';
 
   @override
   String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+      '3×3 पर केंद्र आपस में कभी जगह नहीं बदलते। इसीलिए मानक क्यूब पर सफ़ेद हमेशा पीले के सामने होता है।';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      'Netflix की डॉक्यूमेंट्री \"The Speed Cubers\" (2020) चैंपियन फ़ेलिक्स ज़ेमडेग्स और मैक्स पार्क की दोस्ती की कहानी सुनाती है।';
 
   @override
   String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+      'ऑस्ट्रेलिया के क्यूबर फ़ेलिक्स ज़ेमडेग्स ने 2010 के दशक में 3×3 के विश्व रिकॉर्ड बार-बार तोड़े।';
 
   @override
   String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+      'क्यूब पहली बार 1977 में हंगरी में \"मैजिक क्यूब\" नाम से बिकना शुरू हुआ।';
 
   @override
   String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+      'क्यूब 1980 में दुनिया भर में बिकने लगा, और तब से करोड़ों बिक चुके हैं: यह अब तक के सबसे ज़्यादा बिकने वाले खिलौनों में से एक है।';
 
   @override
   String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+      '1983 में क्यूब शनिवार सुबह के अपने ही कार्टून का हीरो भी बना, एक चेहरे वाले जादुई क्यूब के रूप में।';
 
   @override
   String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+      'क्यूब न्यूयॉर्क के म्यूज़ियम ऑफ़ मॉडर्न आर्ट के डिज़ाइन संग्रह का हिस्सा है।';
 
   @override
   String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+      'आधिकारिक प्रतियोगिताएँ कराने वाला World Cube Association 2004 में बना। तब से लाखों लोग मुकाबला कर चुके हैं।';
 
   @override
   String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+      'क्यूब की आधिकारिक प्रतियोगिताएँ 100 से ज़्यादा देशों में होती हैं।';
 
   @override
   String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+      'सबसे तेज़ क्यूबर हल करते समय हर सेकंड 10 से ज़्यादा घुमाव करते हैं।';
 
   @override
   String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+      'सबसे अच्छे क्यूबर सिर्फ़ एक हाथ से 3×3 को 7 सेकंड से कम में हल कर सकते हैं।';
 
   @override
   String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+      'लोकप्रिय स्पीड तरीकों के नाम उनके आविष्कारकों पर हैं: Roux जिल रू के नाम पर, और ZZ ज़्बिग्न्येव ज़्बोरोव्स्की के नाम पर।';
 
   @override
   String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+      'CFOP स्पीड तरीके में सिर्फ़ आखिरी परत के लिए 78 एल्गोरिदम हैं: 57 OLL के और 21 PLL के।';
 
   @override
   String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+      'शुरुआती तरीके में करीब 100 चालें लगती हैं। CFOP वाले स्पीडक्यूबर औसतन सिर्फ़ 55 से 60 चालें लेते हैं।';
 
   @override
   String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+      'जेसिका फ़्रिडरिच ने अपना स्पीड तरीका 1997 में ही इंटरनेट पर साझा कर दिया था, और वह आज भी सबसे लोकप्रिय है।';
 
   @override
   String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+      'हर्बर्ट कोसीम्बा का 1992 का टू-फ़ेज़ एल्गोरिदम किसी भी क्यूब के लिए करीब 20 चालों का हल पल भर में ढूँढ लेता है।';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      'चालों के लिए इस्तेमाल होने वाले R, U और F जैसे अक्षर 1980 के आसपास गणितज्ञ डेविड सिंगमास्टर ने दिए।';
 
   @override
   String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+      'चेकरबोर्ड पैटर्न में सिर्फ़ तीन चालें लगती हैं: M2 E2 S2.';
 
   @override
   String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+      'क्यूबर अपने पसंदीदा एल्गोरिदम को मज़ेदार नाम देते हैं, जैसे Sune, Niklas और T-perm.';
 
   @override
   String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+      'प्रतियोगिता में टाइमर शुरू होने से पहले क्यूब को देखने के लिए 15 सेकंड मिलते हैं, लेकिन आप उसकी परतें घुमा नहीं सकते।';
 
   @override
   String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+      'प्रतियोगिता का टाइमर पैड से हाथ उठाते ही शुरू होता है और दोनों हाथ वापस रखते ही रुक जाता है।';
 
   @override
   String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+      '\"5 का औसत\" निकालते समय सबसे अच्छा और सबसे खराब समय हटा दिया जाता है, और बीच के तीन का औसत लिया जाता है।';
 
   @override
   String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+      'करीब 2016 से ज़्यादातर स्पीडक्यूब के अंदर चुंबक होते हैं। वे परतों को ठीक अपनी जगह पर बैठने में मदद करते हैं।';
 
   @override
   String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+      'स्पीडक्यूब के हर केंद्र के ढक्कन के नीचे एक पेंच और एक स्प्रिंग छिपे होते हैं, ताकि आप उसे कस या ढीला कर सकें।';
 
   @override
   String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+      'स्पीडक्यूबर अपने क्यूब में खास सिलिकॉन ल्यूब डालते हैं, ताकि वे ज़्यादा तेज़ और आसानी से घूमें।';
 
   @override
   String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+      'ब्लूटूथ वाले स्मार्ट क्यूब आपका हर घुमाव फ़ोन के ऐप को भेजते हैं।';
 
   @override
   String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+      'तेज़ क्यूबर पूरा क्यूब शायद ही कभी घुमाते हैं। वे फुर्तीली \"फ़िंगर ट्रिक्स\" से परतों को झटका देते हैं।';
 
   @override
   String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+      'Square-1 घुमाने पर अपना आकार बदलता है, इसलिए उसे हल करने के लिए पहले वापस क्यूब के आकार में लाना पड़ता है।';
 
   @override
   String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+      'Clock एक आधिकारिक मुकाबला है जिसमें कोई घूमने वाला फलक नहीं होता: आप डायल घुमाते हैं और पिन दबाते हैं।';
 
   @override
   String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+      'पिरामिंक्स पिरामिड के आकार की पहेली है जिसकी 933,120 स्थितियाँ हैं, आसान नोकों को गिने बिना।';
 
   @override
   String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+      'मिरर ब्लॉक्स ऐसा 3×3 है जिसके सभी फलक एक ही रंग के हैं। इसे टुकड़ों के आकार और नाप से हल किया जाता है।';
 
   @override
   String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+      'वॉइड क्यूब बिना किसी केंद्र वाला 3×3 है: हर फलक के छेद से आप आर-पार देख सकते हैं।';
 
   @override
   String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+      'गियर क्यूब पर एक फलक घुमाने से पूरी पहेली के छोटे-छोटे गियर घूमने लगते हैं।';
 
   @override
   String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+      'फ़्लॉपी क्यूब एक ही परत जितना चपटा किया हुआ 3×3 है, इसलिए यह पहली घुमाने वाली पहेली के तौर पर बढ़िया है।';
 
   @override
   String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+      'जापान में कई क्यूब की रंग योजना अलग होती है, जिसमें सफ़ेद के सामने पीले की जगह नीला होता है।';
 
   @override
   String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+      'कलाकार सैकड़ों क्यूब से विशाल चित्र बनाते हैं और हर क्यूब को ऐसे घुमाते हैं कि उसका फलक तस्वीर के कुछ पिक्सेल बन जाए।';
 
   @override
   String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+      'क्यूबिंग के कई विश्व रिकॉर्ड किशोरों ने बनाए हैं।';
 
   @override
   String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+      '2×2 में कोई केंद्र नहीं होता, इसलिए किसी भी कोने को अपनी जगह टिका हुआ माना जा सकता है।';
 
   @override
   String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+      '3×3 में 26 दिखने वाले टुकड़े होते हैं: 8 कोने, 12 एज और 6 केंद्र।';
 
   @override
   String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+      'कोनों पर 3 स्टिकर, एज पर 2 और केंद्रों पर सिर्फ़ 1 होता है: 3×3 पर कुल 54 स्टिकर।';
 
   @override
   String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+      'हंगरी में असली क्यूब का नाम \"Bűvös kocka\" था, जिसका हंगेरियन भाषा में मतलब है \"जादुई क्यूब\"।';
 
   @override
   String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+      '2020 में एर्नो रुबिक ने अपने आविष्कार की कहानी पर \"Cubed\" नाम की किताब लिखी।';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      'पिरामिंक्स, मेगामिंक्स, Square-1 और Clock सभी आधिकारिक प्रतियोगिता की पहेलियाँ हैं, 2×2 से 7×7 तक के क्यूब के साथ।';
 
   @override
   String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+      'आधिकारिक प्रतियोगिताओं में हर स्क्रैम्बल कंप्यूटर बनाता है, इसलिए कोई भी उसी क्यूब का पहले से अभ्यास नहीं कर सकता।';
 
   @override
   String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+      '3×3 में 6 रंग होते हैं, और हर रंग के सामने का रंग तय होता है जो कभी नहीं बदलता।';
 
   @override
   String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+      'क्यूबर अपने अब तक के सबसे अच्छे समय को \"PB\" कहते हैं, यानी personal best (निजी सर्वश्रेष्ठ)।';
 
   @override
   String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+      'आप क्यूब को किसी भी फलक से शुरू करके हल कर सकते हैं: केंद्रों के रंग हमेशा बताते हैं कि कौन सा टुकड़ा कहाँ जाएगा।';
 
   @override
   String coachRepeatOf(int count, int total) {

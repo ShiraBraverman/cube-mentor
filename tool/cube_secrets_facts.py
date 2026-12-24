@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """The 100 Cube Secrets, ranked #1 (most mind-blowing) to #100.
 
-Each entry is (english, hebrew). `tool/gen_cube_secrets.py` writes them to
-the ARB files as `cubeSecret1` ... `cubeSecret100` (English in every locale
-except Hebrew) and regenerates `lib/core/secrets/secret_texts.dart`.
+Each entry is (english, hebrew); the other 20 locales are in
+`tool/cube_secrets/<tag>.txt`. `tool/gen_cube_secrets.py` writes them all to
+the ARB files as `cubeSecret1` ... `cubeSecret100`
+and regenerates `lib/core/secrets/secret_texts.dart`.
 
 Cube notation inside the Hebrew text is wrapped in U+2066 ... U+2069 so it
 reads left to right. Never use "Rubik's" as a product name here.
@@ -201,7 +202,7 @@ FACTS = [
     # 37
     (
         "A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!",
-        "לקובייה 4×4 יש בערך 7.4 × 10^45 מצבים: מספר עם 46 ספרות!",
+        f"לקובייה 4×4 יש בערך {n('7.4 × 10^45')} מצבים: מספר עם 46 ספרות!",
     ),
     # 38
     (
@@ -256,7 +257,7 @@ FACTS = [
     # 48
     (
         "The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.",
-        "למגהמינקס יש 12 פאות ובערך 10^68 מצבים: מספר עם 69 ספרות.",
+        f"למגהמינקס יש 12 פאות ובערך {n('10^68')} מצבים: מספר עם 69 ספרות.",
     ),
     # 49
     (

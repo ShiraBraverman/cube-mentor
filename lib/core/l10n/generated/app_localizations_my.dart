@@ -3523,403 +3523,402 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      '3×3 ကုဗတစ်ခုကို မတူညီတဲ့ နည်း 43,252,003,274,489,856,000 မျိုးနဲ့ ရောမွှေနိုင်ပါတယ်။ တစ်စက္ကန့်ကို တစ်မျိုးကြည့်ရင် နှစ်ပေါင်း 1.4 ထရီလီယံလောက် ကြာမယ်၊ စကြဝဠာရဲ့ အသက်ထက် အဆ 100 လောက်ပါ!';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      'ရောမွှေထားတဲ့ 3×3 တိုင်းကို 20 ချက် သို့မဟုတ် အဲဒီထက်နည်းပြီး ဖြေရှင်းနိုင်ပါတယ်။ 2010 မှာ ဒါကို သက်သေပြဖို့ Google က ပေးတဲ့ ကွန်ပျူတာတွေနဲ့ တွက်ချက်ချိန် 35 နှစ်လောက် လိုခဲ့ပါတယ်!';
 
   @override
   String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+      '2024 မှာ Mitsubishi Electric အင်ဂျင်နီယာတွေ တည်ဆောက်တဲ့ စက်ရုပ်က ကုဗကို 0.305 စက္ကန့်နဲ့ ဖြေရှင်းခဲ့ပါတယ်။ သင် မျက်တောင်တစ်ခတ် ခတ်ချိန်လောက်ပါပဲ!';
 
   @override
   String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+      'ကုဗကို တီထွင်သူ Ernő Rubik ဟာ ကိုယ့်ပဟေဠိကို ပထမဆုံးအကြိမ် ဖြေရှင်းဖို့ တစ်လကျော် ကြာခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+      'ဘယ်လှည့်ကွက်တွဲကိုမဆို ထပ်ခါထပ်ခါ လုပ်ရင် ကုဗက ဖြေရှင်းပြီး အနေအထားကို အမြဲပြန်ရောက်ပါတယ်။ အရှည်ဆုံးတောင် အများဆုံး 1,260 ကြိမ်ပဲ လိုပါတယ်!';
 
   @override
   String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+      'မျက်လုံးစည်းပြီး ဖြေတဲ့ ထိပ်တန်းကစားသမားတွေဟာ ရောမွှေထားတဲ့ ကုဗ 60 ကျော်ကို မှတ်မိအောင်ကျက်၊ မျက်လုံးစည်းပြီး တစ်နာရီအတွင်း အားလုံး ဖြေရှင်းကြပါတယ်။';
 
   @override
   String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+      'ကုဗကို ဖြုတ်ပြီး အပိုင်းတွေကို ကျပန်း ပြန်တပ်ကြည့်ပါ။ 12 ကြိမ်မှာ 1 ကြိမ်ပဲ ဖြေရှင်းလို့ရတဲ့ ကုဗ ဖြစ်ပါလိမ့်မယ်။';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      '20 ချက်လုံး လိုတဲ့ အနေအထားက သန်း 490 လောက်ပဲ ရှိပါတယ်။ 43 quintillion ထဲမှာဆိုရင် ဘီလီယံ 90 မှာ 1 ခုလောက်ပါ!';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      '2019 မှာ OpenAI က လေ့ကျင့်ပေးတဲ့ စက်ရုပ်လက်က ကုဗကို လက်တစ်ဖက်တည်းနဲ့ ဖြေရှင်းတတ်သွားပါတယ်။ ရာဘာလက်အိတ် ဝတ်ထားလည်း၊ ကစားစရာ သစ်ကုလားအုတ်နဲ့ တို့လည်း ရပါတယ်!';
 
   @override
   String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+      '1981 မှာ အသက် 12 နှစ်အရွယ် Patrick Bossert က ကုဗဖြေရှင်းနည်း စာအုပ်ရေးခဲ့ပြီး အုပ်ရေ တစ်သန်းကျော် ရောင်းခဲ့ရပါတယ်!';
 
   @override
   String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+      'R U R\' U\' ကို ခြောက်ကြိမ်ဆက်တိုက် လုပ်ရင် သင့်ကုဗ စခဲ့တဲ့ အနေအထားကို အတိအကျ ပြန်ရောက်ပါတယ်။ အခုပဲ စမ်းကြည့်ပါ!';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      '2019 မှာ DeepCubeA ဆိုတဲ့ AI က လူ့အကူအညီ လုံးဝမပါဘဲ ကုဗဖြေရှင်းနည်းကို ကိုယ်တိုင်သင်ယူခဲ့ပြီး အတိုဆုံးအဖြေကို မကြာခဏ ရှာတွေ့ခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      '2023 မှာ Max Park က တရားဝင်ပြိုင်ပွဲတစ်ခုမှာ 3×3 ကို 3.13 စက္ကန့်နဲ့ ဖြေရှင်းခဲ့ပါတယ်။ အတော်ဆုံးသူတွေက အခု 3 စက္ကန့်လောက်ပဲ လိုပါတော့တယ်!';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      '\"superflip\" မှာ အနားအားလုံး ပြောင်းပြန်ဖြစ်နေပြီး ကျန်တာအားလုံးက ဖြေရှင်းပြီးသလို မြင်ရပါတယ်။ 1995 မှာ ဒါဟာ 20 ချက်လုံး လိုကြောင်း သက်သေပြနိုင်တဲ့ ပထမဆုံး အနေအထား ဖြစ်လာပါတယ်။';
 
   @override
   String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+      '2015 မှာ အသက် 14 နှစ်အရွယ် Lucas Etter ဟာ ပြိုင်ပွဲမှာ ကုဗကို 5 စက္ကန့်အောက်နဲ့ ဖြေရှင်းနိုင်တဲ့ ပထမဆုံးသူ ဖြစ်လာပါတယ်- 4.90!';
 
   @override
   String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+      '1995 မှာ ရွှေစစ်နဲ့ 185 ကာရက် ကျောက်မျက်တွေသုံးပြီး လုပ်ခဲ့တဲ့ Masterpiece Cube ကို ဒေါ်လာ 1.5 သန်း တန်ဖိုးဖြတ်ခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      '1981 မှာ သင်္ချာပညာရှင်တွေဟာ ကုဗတိုင်းကို 52 ချက်နဲ့ ဖြေရှင်းနိုင်ကြောင်းပဲ သက်သေပြနိုင်ခဲ့ပါတယ်။ ဒီဂဏန်းကို 20 အထိ လျှော့ဖို့ နောက်ထပ် နှစ် 30 နီးပါး ကြာခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      '2014 မှာ LEGO တုံးတွေနဲ့ စမတ်ဖုန်းတစ်လုံးနဲ့ လုပ်ထားတဲ့ စက်ရုပ် CubeStormer 3 က ကုဗကို 3.253 စက္ကန့်နဲ့ ဖြေရှင်းခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      '2017 မှာ ပြင်သစ် ပဟေဠိဖန်တီးသူ Grégoire Pfennig က အပိုင်း 6,000 ကျော်ပါပြီး တကယ်လှည့်လို့ရတဲ့ 33×33×33 ကုဗကို တည်ဆောက်ခဲ့ပါတယ်!';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      'Ernő Rubik က ပထမဆုံးကုဗကို 1974 မှာ သစ်သားနဲ့ လုပ်ခဲ့ပါတယ်။ သူ့ရဲ့ ဒီဇိုင်းကျောင်းသားတွေ အရာဝတ္ထုတွေ 3D မှာ ဘယ်လိုရွေ့လျားလဲ နားလည်အောင် ကူညီဖို့ပါ။';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      '1982 မှာ ဘူဒါပက်မြို့မှာ ကျင်းပတဲ့ ပထမဆုံး ကမ္ဘာ့ချန်ပီယံရှစ်ကို 22.95 စက္ကန့်နဲ့ အနိုင်ရခဲ့ပါတယ်။ ဒီနေ့မှာ ကလေးထောင်ပေါင်းများစွာက အဲဒီထက် မြန်ပါတယ်။';
 
   @override
   String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+      'တချို့က ရေအောက်မှာ အသက်တစ်ရှိုက်တည်းနဲ့ ကုဗတွေ ဖြေရှင်းခဲ့ဖူးပြီး အများဆုံး ဖြေနိုင်သူကို Guinness World Records က မှတ်တမ်းတင်ပါတယ်။';
 
   @override
   String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+      'တရုတ်ကစားသမား Que Jianyu ဟာ ကုဗသုံးခုကို လေထဲပစ်ဖမ်းကစားရင်း ဖြေရှင်းပြီး Guinness ကမ္ဘာ့စံချိန် တင်ခဲ့ပါတယ်!';
 
   @override
   String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+      'Tony Fisher က အနားတစ်ဖက် 1.5 မီတာကျော်ရှည်တဲ့ 3×3 အကြီးကြီးကို တည်ဆောက်ခဲ့ပြီး တကယ်လည်း လှည့်လို့ရပါတယ်!';
 
   @override
   String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+      'ခြေထောက်နဲ့ ဖြေရှင်းတာဟာ 2019 အထိ တရားဝင် ပြိုင်ပွဲအမျိုးအစား ဖြစ်ခဲ့ပြီး အတော်ဆုံးသူတွေက 20 စက္ကန့်အောက်နဲ့ ပြီးပါတယ်!';
 
   @override
   String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+      'တစ်ယောက်ယောက်က ထောင့်တစ်ခုတည်းကို နေရာမှာတင် လိမ်လိုက်ရင် ဘယ်နှစ်ချက်လှည့်လှည့် ကုဗကို ဘယ်တော့မှ ဖြေရှင်းလို့မရတော့ပါဘူး။';
 
   @override
   String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+      '3×3 မှာ ကျန်တာတွေ မပြောင်းဘဲ အပိုင်းနှစ်ခုတည်းကို ဘယ်တော့မှ နေရာလဲလို့မရပါဘူး။ နေရာလဲတာက အမြဲ အတွဲလိုက် ဖြစ်ပါတယ်။';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      '2006 ရုပ်ရှင် \"The Pursuit of Happyness\" မှာ Will Smith ရဲ့ ဇာတ်ကောင်က တက္ကစီပေါ်မှာ ကုဗဖြေရှင်းပြပြီး အနာဂတ်အလုပ်ရှင်ကို အထင်ကြီးသွားစေပါတယ်။';
 
   @override
   String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+      'Pixar ရုပ်ရှင် WALL-E (2008) မှာ စက်ရုပ်လေးက EVE ကို ကုဗတစ်ခု ပြတော့ သူက ချက်ချင်း ဖြေရှင်းလိုက်ပါတယ်။';
 
   @override
   String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+      '2014 မှာ Google က ကုဗရဲ့ နှစ် 40 ပြည့်မွေးနေ့ကို တကယ်လှည့်ကစားလို့ရတဲ့ Doodle နဲ့ ဂုဏ်ပြုခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+      'လူကြိုက်အများဆုံး အမြန်နည်းလမ်းကို ကျော်ကြားစေခဲ့တဲ့ Jessica Fridrich ဟာ ဒစ်ဂျစ်တယ်ပုံတွေထဲက လျှို့ဝှက်စာတွေကို လေ့လာတဲ့ တက္ကသိုလ်ပါမောက္ခ ဖြစ်ပါတယ်။';
 
   @override
   String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+      '1976 မှာ Terutoshi Ishige က ဂျပန်မှာ တူလုနီးပါး ကုဗတစ်ခုကို မူပိုင်ခွင့်တင်ခဲ့ပါတယ်။ သူ့ဘာသာ သီးသန့် တီထွင်ခဲ့တာပါ။';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      '3×3 မပေါ်သေးတဲ့ 1972 ကတည်းက Larry Nichols ဟာ အပိုင်းတွေကို သံလိုက်နဲ့ ဆက်ထားတဲ့ 2×2 ပဟေဠိကို မူပိုင်ခွင့် ရခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+      'လှည့်ချက်အနည်းဆုံး ပြိုင်ပွဲမှာ အတိုဆုံးအဖြေ ရှာဖို့ တစ်နာရီ၊ စာရွက်နဲ့ ဘောပင် ရပါတယ်။ စံချိန်က 16 ချက်တည်းပါ!';
 
   @override
   String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+      'ကျပန်းရောမွှေထားတဲ့ ကုဗအများစုရဲ့ အတိုဆုံးအဖြေက 18 ချက် အတိအကျပါ။';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      'လေးပုံတစ်ပုံလှည့်တာကိုပဲ ရေတွက်ပြီး တစ်ဝက်လှည့်တာကို နှစ်ချက်လို့ယူရင် ကုဗတိုင်းကို 26 ချက်နဲ့ ဖြေရှင်းနိုင်ပါတယ်။ 2014 မှာ သက်သေပြခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+      '4×4 ကုဗမှာ အနေအထား 7.4 × 10^45 လောက် ရှိပါတယ်။ ဂဏန်း 46 လုံးပါတဲ့ ကိန်းပါ!';
 
   @override
   String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+      'တရားဝင်ပြိုင်ပွဲတွေမှာ အကြီးဆုံးဖြစ်တဲ့ 7×7 ရဲ့ အနေအထားအရေအတွက်က အရမ်းများလို့ ဂဏန်း 161 လုံးတောင် ရှိပါတယ်။';
 
   @override
   String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+      '2013 မှာ Mats Valk ဟာ 5.55 နဲ့ ပြိုင်ပွဲမှာ 6 စက္ကန့်အောက် ရောက်တဲ့ ပထမဆုံးသူ ဖြစ်လာပါတယ်။';
 
   @override
   String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+      '2018 မှာ Yusheng Du က ကုဗကို 3.47 စက္ကန့်နဲ့ ဖြေရှင်းခဲ့ပြီး အဲဒီကမ္ဘာ့စံချိန်ဟာ ငါးနှစ်နီးပါး ခံခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+      '2×2 ကမ္ဘာ့စံချိန်က စက္ကန့်ဝက်အောက် ရောက်သွားပါပြီ။ မျက်တောင်ခတ်လိုက်ရင် မမြင်လိုက်ရတော့ဘူး!';
 
   @override
   String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+      'မျက်လုံးစည်းဖြေတဲ့ ထိပ်တန်းသမားတွေဟာ 3×3 ကို မှတ်ချိန်အပါအဝင် စုစုပေါင်း 15 စက္ကန့်အောက်နဲ့ ပြီးပါတယ်!';
 
   @override
   String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+      'မျက်လုံးစည်းကစားသူတွေဟာ အပိုင်းတွေကို စာလုံးအဖြစ်၊ စာလုံးတွေကို ရယ်စရာစကားလုံးနဲ့ ပုံပြင်အဖြစ် ပြောင်းပြီး ရောမွှေမှုတစ်ခုလုံးကို မှတ်ကြပါတယ်။';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      '2016 မှာ စက်ရုပ် Sub1 Reloaded ဟာ ကုဗကို တစ်စက္ကန့်အောက်နဲ့ ဖြေရှင်းတဲ့ ပထမဆုံးစက် ဖြစ်လာပါတယ်- 0.637!';
 
   @override
   String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+      '2018 မှာ MIT ကျောင်းသားနှစ်ယောက်က ကုဗကို 0.38 စက္ကန့်နဲ့ ဖြေရှင်းတဲ့ စက်ရုပ် တည်ဆောက်ခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      '2011 မှာ Oskar van Deventer က တကယ်လှည့်လို့ရတဲ့ 17×17×17 ကုဗကို ဒီဇိုင်းဆွဲခဲ့ပြီး အပိုင်းတစ်ခုချင်းကို 3D ပရင်တာနဲ့ ထုတ်ခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+      'အလယ်တွေပေါ်က ပုံကိုပါ မှန်အောင်လုပ်ရမယ်ဆိုရင် 3×3 ရဲ့ အနေအထားဟာ ပုံမှန်ထက် 2,048 ဆ များပါတယ်။';
 
   @override
   String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+      'Megaminx မှာ မျက်နှာ 12 ခုနဲ့ အနေအထား 10^68 လောက် ရှိပါတယ်။ ဂဏန်း 69 လုံးပါတဲ့ ကိန်းပါ။';
 
   @override
   String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+      '2×2 ကုဗမှာ အနေအထား 3,674,160 မျိုး ရှိပြီး တစ်ခုချင်းစီကို 11 ချက် သို့မဟုတ် အဲဒီထက်နည်းပြီး ဖြေရှင်းနိုင်ပါတယ်။';
 
   @override
   String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+      'သင်္ချာပညာရှင်တွေက ကုဗကိုသုံးပြီး \"group theory\" ကို သင်ကြပါတယ်။ ပေါင်းစပ်လို့ရ၊ ပြန်ဖျက်လို့ရတဲ့ လှုပ်ရှားမှုတွေအကြောင်း သင်္ချာဘာသာရပ်ပါ။';
 
   @override
   String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+      'ဖြေရှင်းပြီးကုဗကနေ မတူညီတဲ့ လှည့်နည်း 18 မျိုးရှိပြီး နှစ်ချက်လှည့်ရုံနဲ့ မတူညီတဲ့ အနေအထား 243 မျိုး ရှိနေပါပြီ။';
 
   @override
   String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+      'အနားတစ်ခုတည်းကို နေရာမှာတင် လှန်လိုက်ရင်လည်း ပြန်မလှန်မချင်း 3×3 ကို ဖြေရှင်းလို့မရပါဘူး။';
 
   @override
   String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+      '4×4 မှာ ပုံသေအလယ်တွေ မရှိပါဘူး။ ဒါကြောင့် ကုဗကြီးတွေမှာ 3×3 မှာ ဘယ်တော့မှ မဖြစ်နိုင်တဲ့ ထူးဆန်းတဲ့အခြေအနေ \"parity\" ရှိပါတယ်။';
 
   @override
   String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+      '3×3 မှာ အလယ်တွေဟာ အချင်းချင်း ဘယ်တော့မှ နေရာမလဲပါဘူး။ ဒါကြောင့် စံကုဗမှာ အဖြူက အဝါရဲ့ မျက်နှာချင်းဆိုင်မှာ အမြဲရှိပါတယ်။';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      'Netflix မှတ်တမ်းရုပ်ရှင် \"The Speed Cubers\" (2020) က ချန်ပီယံ Feliks Zemdegs နဲ့ Max Park တို့ရဲ့ ခင်မင်မှုအကြောင်း ပြောပြပါတယ်။';
 
   @override
   String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+      'ဩစတြေးလျကစားသမား Feliks Zemdegs ဟာ 2010 ပြည့်လွန်နှစ်တွေမှာ 3×3 ကမ္ဘာ့စံချိန်တွေကို အကြိမ်ကြိမ် ချိုးခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+      'ကုဗကို 1977 မှာ ဟန်ဂေရီနိုင်ငံမှာ \"Magic Cube\" ဆိုတဲ့ နာမည်နဲ့ ပထမဆုံး စရောင်းခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+      'ကုဗကို 1980 မှာ ကမ္ဘာတစ်ဝန်း စရောင်းခဲ့ပြီး အဲဒီကတည်းက သန်းရာပေါင်းများစွာ ရောင်းခဲ့ရပါပြီ။ သမိုင်းမှာ အရောင်းရဆုံး ကစားစရာတွေထဲက တစ်ခုပါ။';
 
   @override
   String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+      '1983 မှာ ကုဗဟာ စနေနေ့မနက်တိုင်းပြတဲ့ ကိုယ်ပိုင်ကာတွန်းကားမှာ မျက်နှာပါတဲ့ မှော်ကုဗအဖြစ် သရုပ်ဆောင်ခဲ့ပါသေးတယ်။';
 
   @override
   String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+      'ကုဗဟာ နယူးယောက်က Museum of Modern Art ရဲ့ ဒီဇိုင်းစုဆောင်းမှုထဲမှာ ပါဝင်ပါတယ်။';
 
   @override
   String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+      'တရားဝင်ပြိုင်ပွဲတွေ ကြီးကြပ်တဲ့ World Cube Association ကို 2004 မှာ တည်ထောင်ခဲ့ပါတယ်။ အဲဒီကတည်းက လူသိန်းပေါင်းများစွာ ယှဉ်ပြိုင်ခဲ့ကြပါပြီ။';
 
   @override
   String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+      'တရားဝင် ကုဗပြိုင်ပွဲတွေကို နိုင်ငံ 100 ကျော်မှာ ကျင်းပပါတယ်။';
 
   @override
   String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+      'အမြန်ဆုံးကစားသမားတွေဟာ ဖြေရှင်းနေစဉ် တစ်စက္ကန့်ကို 10 ချက်ကျော် လှည့်ကြပါတယ်။';
 
   @override
   String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+      'ထိပ်တန်းကစားသမားတွေဟာ 3×3 ကို လက်တစ်ဖက်တည်းနဲ့ 7 စက္ကန့်အောက်မှာ ဖြေရှင်းနိုင်ပါတယ်။';
 
   @override
   String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+      'လူသိများတဲ့ အမြန်နည်းလမ်းတွေကို တီထွင်သူတွေရဲ့ နာမည်နဲ့ ခေါ်ပါတယ်။ Roux က Gilles Roux၊ ZZ က Zbigniew Zborowski ကို အစွဲပြုတာပါ။';
 
   @override
   String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+      'CFOP အမြန်နည်းလမ်းမှာ နောက်ဆုံးအလွှာအတွက်ချည်း ဖော်မြူလာ 78 ခု ရှိပါတယ်။ OLL အတွက် 57 ခု၊ PLL အတွက် 21 ခုပါ။';
 
   @override
   String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+      'အခြေခံနည်းလမ်းက 100 ချက်လောက် လိုပါတယ်။ CFOP သုံးတဲ့ အမြန်ကစားသမားတွေက ပျမ်းမျှ 55 ချက်ကနေ 60 လောက်ပဲ လိုပါတယ်။';
 
   @override
   String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+      'Jessica Fridrich က သူ့အမြန်နည်းလမ်းကို 1997 ကတည်းက အင်တာနက်မှာ မျှဝေခဲ့ပြီး ဒီနေ့အထိ လူကြိုက်အများဆုံး ဖြစ်နေဆဲပါ။';
 
   @override
   String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+      'Herbert Kociemba ရဲ့ 1992 နှစ်ဆင့် algorithm က ဘယ်ကုဗအတွက်မဆို 20 ချက်လောက်ရှိတဲ့ အဖြေကို ခဏလေးနဲ့ ရှာပေးပါတယ်။';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      'R, U, F လို လှည့်ချက်ပြစာလုံးတွေဟာ 1980 ဝန်းကျင်က သင်္ချာပညာရှင် David Singmaster ဆီက လာတာပါ။';
 
   @override
-  String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+  String get cubeSecret71 => 'စစ်တုရင်ကွက်ပုံစံက သုံးချက်ပဲ လိုပါတယ်- M2 E2 S2';
 
   @override
   String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+      'ကစားသမားတွေဟာ အကြိုက်ဆုံးဖော်မြူလာတွေကို Sune, Niklas, T-perm လို ရယ်စရာနာမည်တွေ ပေးကြပါတယ်။';
 
   @override
   String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+      'ပြိုင်ပွဲမှာ အချိန်မစခင် ကုဗကို ကြည့်ဖို့ 15 စက္ကန့် ရပါတယ်၊ ဒါပေမဲ့ လှည့်လို့တော့ မရပါဘူး။';
 
   @override
   String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+      'ပြိုင်ပွဲသုံး အချိန်မှတ်စက်က လက်နှစ်ဖက်ကို ခုံပြားပေါ်က မလိုက်တာနဲ့ စပြီး လက်နှစ်ဖက်လုံး ပြန်ချလိုက်ရင် ရပ်ပါတယ်။';
 
   @override
   String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+      '\"5 ကြိမ်ပျမ်းမျှ\" မှာ အကောင်းဆုံးနဲ့ အဆိုးဆုံးအချိန်ကို ဖယ်ပြီး အလယ်သုံးခုကို ပျမ်းမျှယူပါတယ်။';
 
   @override
   String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+      '2016 ဝန်းကျင်ကစပြီး အမြန်ကုဗအများစုထဲမှာ သံလိုက်တွေ ပါပါတယ်။ အလွှာတွေ နေရာတကျ ကပ်သွားအောင် ကူညီပေးပါတယ်။';
 
   @override
   String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+      'အမြန်ကုဗရဲ့ အလယ်အဖုံးတိုင်းအောက်မှာ ဝက်အူတစ်ချောင်းနဲ့ စပရင်တစ်ခု ပုန်းနေပါတယ်။ ဒါကြောင့် တင်းအောင် ဒါမှမဟုတ် လျော့အောင် ချိန်လို့ရပါတယ်။';
 
   @override
   String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+      'အမြန်ကစားသမားတွေဟာ ကုဗပိုမြန်ပြီး ပိုချောအောင် အထူးဆီလီကွန်ချောဆီ ထည့်ကြပါတယ်။';
 
   @override
   String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+      'Bluetooth ပါတဲ့ စမတ်ကုဗတွေက သင်လှည့်သမျှကို ဖုန်းထဲက အက်ပ်ဆီ ပို့ပေးပါတယ်။';
 
   @override
   String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+      'မြန်တဲ့ကစားသမားတွေဟာ ကုဗတစ်ခုလုံးကို လှည့်ခဲပါတယ်။ အဲဒီအစား မြန်ဆန်တဲ့ \"finger tricks\" နဲ့ အလွှာတွေကို တောက်လှည့်ကြပါတယ်။';
 
   @override
   String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+      'Square-1 က လှည့်လိုက်တိုင်း ပုံသဏ္ဌာန်ပြောင်းလို့ ဖြေရှင်းဖို့ အရင်ဆုံး ကုဗပုံစံ ပြန်ဖြစ်အောင် လုပ်ရပါတယ်။';
 
   @override
   String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+      'Clock ဟာ လှည့်လို့ရတဲ့မျက်နှာ လုံးဝမပါတဲ့ တရားဝင်ပြိုင်ပွဲ ပဟေဠိပါ။ ဒိုင်ခွက်တွေကို လှည့်ပြီး ပင်တွေကို နှိပ်ရပါတယ်။';
 
   @override
   String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+      'Pyraminx က ပိရမစ်ပုံ ပဟေဠိဖြစ်ပြီး လွယ်ကူတဲ့ ထိပ်ဖျားတွေ မပါဘဲ အနေအထား 933,120 မျိုး ရှိပါတယ်။';
 
   @override
   String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+      'Mirror Blocks ဟာ မျက်နှာအားလုံး အရောင်တူတဲ့ 3×3 ပါ။ အပိုင်းတွေရဲ့ ပုံသဏ္ဌာန်နဲ့ အရွယ်အစားကို ကြည့်ပြီး ဖြေရှင်းရပါတယ်။';
 
   @override
   String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+      'Void Cube ဟာ အလယ်တွေ လုံးဝမရှိတဲ့ 3×3 ပါ။ မျက်နှာတိုင်းက အပေါက်ကနေ ဟိုဘက်ကို ထွင်းမြင်ရပါတယ်။';
 
   @override
   String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+      'Gear Cube မှာ မျက်နှာတစ်ခုကို လှည့်လိုက်ရင် ပဟေဠိတစ်ခုလုံးက ဂီယာလေးတွေ လည်သွားပါတယ်။';
 
   @override
   String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+      'Floppy Cube ဟာ အလွှာတစ်ခုတည်း ပြားသွားတဲ့ 3×3 ဖြစ်လို့ ပထမဆုံးလှည့်ကစားတဲ့ ပဟေဠိအဖြစ် အရမ်းကောင်းပါတယ်။';
 
   @override
   String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+      'ဂျပန်မှာ ကုဗအများအပြားက အရောင်စီစဉ်ပုံ မတူပါဘူး။ အဖြူရဲ့ မျက်နှာချင်းဆိုင်မှာ အဝါအစား အပြာရှိပါတယ်။';
 
   @override
   String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+      'အနုပညာရှင်တွေဟာ ကုဗရာပေါင်းများစွာနဲ့ ပုံတူကြီးတွေ ဖန်တီးကြပါတယ်။ တစ်ခုချင်းကို လှည့်ပြီး မျက်နှာတစ်ဖက်က ပုံရဲ့ ပစ်ဆယ်အနည်းငယ် ဖြစ်လာစေပါတယ်။';
 
   @override
   String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+      'ကုဗကမ္ဘာ့စံချိန် အများအပြားကို ဆယ်ကျော်သက်တွေက တင်ခဲ့တာပါ။';
 
   @override
   String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+      '2×2 မှာ အလယ်တွေ လုံးဝမရှိလို့ ဘယ်ထောင့်ကိုမဆို နေရာမှာ ငြိမ်နေတဲ့ထောင့်လို့ သတ်မှတ်နိုင်ပါတယ်။';
 
   @override
   String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+      '3×3 မှာ မြင်ရတဲ့အပိုင်း 26 ခု ရှိပါတယ်။ ထောင့် 8 ခု၊ အနား 12 ခုနဲ့ အလယ် 6 ခုပါ။';
 
   @override
   String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+      'ထောင့်မှာ စတစ်ကာ 3 ခု၊ အနားမှာ 2 ခု၊ အလယ်မှာ 1 ခုပဲ ရှိပါတယ်။ 3×3 တစ်ခုလုံးမှာ စတစ်ကာ 54 ခုပါ။';
 
   @override
   String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+      'ဟန်ဂေရီက မူရင်းကုဗကို \"Bűvös kocka\" လို့ ခေါ်ပြီး ဟန်ဂေရီဘာသာနဲ့ \"မှော်ကုဗ\" လို့ အဓိပ္ပာယ်ရပါတယ်။';
 
   @override
   String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+      '2020 မှာ Ernő Rubik က သူ့တီထွင်မှုအကြောင်း \"Cubed\" ဆိုတဲ့ စာအုပ်ကို ရေးခဲ့ပါတယ်။';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      'Pyraminx, Megaminx, Square-1 နဲ့ Clock တို့ဟာ 2×2 ကနေ 7×7 အထိ ကုဗတွေနဲ့အတူ တရားဝင်ပြိုင်ပွဲ ပဟေဠိတွေ ဖြစ်ပါတယ်။';
 
   @override
   String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+      'တရားဝင်ပြိုင်ပွဲတွေမှာ ရောမွှေမှုတိုင်းကို ကွန်ပျူတာက ဖန်တီးလို့ ဘယ်သူမှ အဲဒီကုဗကို ကြိုလေ့ကျင့်လို့မရပါဘူး။';
 
   @override
   String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+      '3×3 မှာ အရောင် 6 ရောင်ရှိပြီး အရောင်တိုင်းမှာ ဘယ်တော့မှမပြောင်းတဲ့ မျက်နှာချင်းဆိုင်အရောင် ရှိပါတယ်။';
 
   @override
   String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+      'ကစားသမားတွေက ကိုယ့်အကောင်းဆုံးအချိန်ကို \"PB\" လို့ ခေါ်ပါတယ်။ personal best (ကိုယ်ပိုင်စံချိန်) ရဲ့ အတိုကောက်ပါ။';
 
   @override
   String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+      'ကုဗကို ကြိုက်တဲ့မျက်နှာကနေ စဖြေရှင်းနိုင်ပါတယ်။ အလယ်တွေရဲ့ အရောင်က အပိုင်းတိုင်း ဘယ်နေရာမှာ ရှိရမလဲ အမြဲပြောပြပါတယ်။';
 
   @override
   String coachRepeatOf(int count, int total) {

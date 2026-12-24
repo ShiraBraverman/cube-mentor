@@ -1,0 +1,100 @@
+1. Kubus 3×3 bisa diacak dengan 43.252.003.274.489.856.000 cara berbeda. Melihat satu acakan per detik akan butuh sekitar 1,4 triliun tahun: kira-kira 100 kali usia alam semesta!
+2. Setiap 3×3 yang teracak bisa diselesaikan dalam 20 gerakan atau kurang. Pembuktiannya pada 2010 butuh komputer sumbangan Google dan sekitar 35 tahun waktu komputasi!
+3. Pada 2024, robot buatan insinyur Mitsubishi Electric menyelesaikan kubus dalam 0,305 detik: kira-kira selama kamu berkedip!
+4. Ernő Rubik, penemu kubus ini, butuh lebih dari sebulan untuk menyelesaikan teka-tekinya sendiri pertama kali.
+5. Ulangi urutan gerakan apa pun terus-menerus, dan kubus pasti kembali ke keadaan selesai. Urutan terpanjang paling banyak butuh 1.260 pengulangan!
+6. Para cuber blindfold terbaik menghafal lebih dari 60 kubus teracak, memakai penutup mata, lalu menyelesaikan semuanya dalam waktu kurang dari satu jam.
+7. Bongkar sebuah kubus lalu pasang lagi kepingannya secara acak: hanya 1 dari 12 kemungkinan kubus itu masih bisa diselesaikan.
+8. Hanya sekitar 490 juta posisi yang benar-benar butuh 20 gerakan. Dari 43 kuintiliun, itu kira-kira 1 dari 90 miliar!
+9. Pada 2019, tangan robot yang dilatih OpenAI belajar menyelesaikan kubus dengan satu tangan, bahkan saat memakai sarung tangan karet atau disodok boneka jerapah!
+10. Pada 1981, Patrick Bossert yang berusia 12 tahun menulis buku cara menyelesaikan kubus, dan bukunya terjual lebih dari satu juta eksemplar!
+11. Lakukan R U R' U' enam kali berturut-turut, dan kubusmu kembali persis ke posisi awal. Coba sekarang!
+12. Pada 2019, AI bernama DeepCubeA belajar sendiri menyelesaikan kubus tanpa petunjuk manusia, dan sering menemukan solusi terpendek yang mungkin.
+13. Pada 2023, Max Park menyelesaikan 3×3 dalam 3,13 detik di kompetisi resmi. Para cuber terbaik kini hanya butuh sekitar 3 detik!
+14. Pada "superflip", semua rusuk terbalik sementara bagian lain tampak selesai. Pada 1995, inilah posisi pertama yang terbukti butuh 20 gerakan penuh.
+15. Pada 2015, Lucas Etter yang berusia 14 tahun menjadi orang pertama yang menyelesaikan kubus di bawah 5 detik dalam kompetisi: 4,90!
+16. Masterpiece Cube, dibuat pada 1995 dari emas asli dan batu permata 185 karat, ditaksir bernilai 1,5 juta dolar.
+17. Pada 1981, matematikawan baru bisa membuktikan bahwa setiap kubus dapat diselesaikan dalam 52 gerakan. Butuh hampir 30 tahun lagi untuk menurunkannya menjadi 20.
+18. Pada 2014, CubeStormer 3, robot dari balok LEGO dan sebuah ponsel pintar, menyelesaikan kubus dalam 3,253 detik.
+19. Pada 2017, pembuat puzzle asal Prancis Grégoire Pfennig membangun kubus 33×33×33 yang benar-benar berfungsi, dengan lebih dari 6.000 keping!
+20. Ernő Rubik membuat kubus pertama pada 1974 dari kayu, untuk membantu mahasiswa desainnya memahami gerak benda dalam 3D.
+21. Kejuaraan Dunia pertama, di Budapest pada 1982, dimenangkan dengan waktu 22,95 detik. Kini ribuan anak bisa lebih cepat dari itu.
+22. Ada cuber yang menyelesaikan kubus di dalam air dengan sekali tarikan napas, dan Guinness World Records mencatat siapa yang terbanyak.
+23. Cuber Tiongkok Que Jianyu mencetak rekor dunia Guinness dengan menyelesaikan tiga kubus sambil melakukan juggling dengan kubus-kubus itu!
+24. Tony Fisher membuat 3×3 raksasa yang setiap sisinya lebih dari 1,5 meter, dan kubus itu benar-benar bisa diputar!
+25. Menyelesaikan kubus dengan kaki adalah nomor lomba resmi hingga 2019, dan yang terbaik selesai dalam waktu kurang dari 20 detik!
+26. Jika seseorang memuntir satu sudut saja di tempatnya, kubus tidak akan pernah bisa diselesaikan, sebanyak apa pun gerakan yang kamu coba.
+27. Pada 3×3, kamu tidak bisa menukar hanya dua keping tanpa mengubah yang lain: pertukaran selalu terjadi berpasangan.
+28. Dalam film "The Pursuit of Happyness" (2006), tokoh yang diperankan Will Smith membuat calon bosnya kagum dengan menyelesaikan kubus di dalam taksi.
+29. Dalam film Pixar WALL-E (2008), si robot kecil menunjukkan kubus kepada EVE, dan EVE menyelesaikannya dalam sekejap.
+30. Pada 2014, Google merayakan ulang tahun ke-40 kubus dengan Doodle yang benar-benar bisa diputar dan dimainkan.
+31. Jessica Fridrich, yang memopulerkan metode cepat paling terkenal, adalah profesor universitas yang meneliti pesan tersembunyi dalam gambar digital.
+32. Pada 1976, Terutoshi Ishige mematenkan kubus yang hampir sama di Jepang, hasil penemuannya sendiri.
+33. Pada 1972, sebelum 3×3 ada, Larry Nichols sudah mematenkan puzzle 2×2 yang kepingannya disatukan dengan magnet.
+34. Di nomor Fewest Moves, cuber diberi waktu satu jam, kertas, dan pena untuk mencari solusi sependek mungkin. Rekornya hanya 16 gerakan!
+35. Sebagian besar kubus yang diacak sembarang punya solusi terpendek tepat 18 gerakan.
+36. Jika hanya seperempat putaran yang dihitung, sehingga setengah putaran bernilai dua gerakan, setiap kubus bisa diselesaikan dalam 26 gerakan. Ini dibuktikan pada 2014.
+37. Kubus 4×4 punya sekitar 7,4 × 10^45 posisi: angka dengan 46 digit!
+38. 7×7, kubus terbesar di kompetisi resmi, punya begitu banyak posisi sampai angkanya terdiri dari 161 digit.
+39. Pada 2013, Mats Valk menjadi orang pertama yang menembus 6 detik dalam kompetisi, dengan waktu 5,55.
+40. Pada 2018, Yusheng Du menyelesaikan kubus dalam 3,47 detik, dan rekor dunia itu bertahan hampir lima tahun.
+41. Rekor dunia 2×2 sudah turun di bawah setengah detik. Berkedip sedikit saja, kamu ketinggalan!
+42. Cuber blindfold terbaik menghafal dan menyelesaikan 3×3 dalam total kurang dari 15 detik, sudah termasuk menghafal!
+43. Cuber blindfold mengubah keping menjadi huruf, lalu huruf menjadi kata dan cerita lucu, supaya bisa mengingat seluruh acakan.
+44. Pada 2016, robot Sub1 Reloaded menjadi mesin pertama yang menyelesaikan kubus di bawah satu detik: 0,637!
+45. Pada 2018, dua mahasiswa MIT membuat robot yang menyelesaikan kubus dalam 0,38 detik.
+46. Oskar van Deventer merancang kubus 17×17×17 yang berfungsi pada 2011, dicetak keping demi keping dengan printer 3D.
+47. Jika gambar pada pusat juga harus benar, 3×3 punya posisi 2.048 kali lebih banyak daripada yang biasa.
+48. Megaminx punya 12 sisi dan sekitar 10^68 posisi: angka dengan 69 digit.
+49. Kubus 2×2 punya 3.674.160 posisi, dan semuanya bisa diselesaikan dalam 11 gerakan atau kurang.
+50. Matematikawan memakai kubus untuk mengajarkan "teori grup", cabang matematika tentang gerakan yang bisa digabungkan dan dibatalkan.
+51. Dari kubus yang sudah selesai ada 18 gerakan berbeda, dan setelah dua gerakan saja sudah ada 243 posisi berbeda.
+52. Membalik satu rusuk saja di tempatnya juga membuat 3×3 mustahil diselesaikan, sampai kamu membaliknya lagi.
+53. 4×4 tidak punya pusat yang tetap. Karena itu kubus besar punya "parity": kasus aneh yang tidak mungkin terjadi pada 3×3.
+54. Pada 3×3, pusat tidak pernah bertukar tempat. Karena itu putih selalu berseberangan dengan kuning pada kubus standar.
+55. Dokumenter Netflix "The Speed Cubers" (2020) menceritakan persahabatan dua juara, Feliks Zemdegs dan Max Park.
+56. Cuber Australia Feliks Zemdegs berkali-kali memecahkan rekor dunia 3×3 sepanjang tahun 2010-an.
+57. Kubus ini pertama kali dijual di Hungaria pada 1977, dengan nama "Kubus Ajaib".
+58. Kubus ini mulai dijual di seluruh dunia pada 1980, dan ratusan juta telah terjual sejak itu: salah satu mainan terlaris sepanjang masa.
+59. Pada 1983, kubus ini bahkan membintangi kartun Sabtu paginya sendiri, sebagai kubus ajaib yang punya wajah.
+60. Kubus ini termasuk koleksi desain Museum of Modern Art di New York.
+61. World Cube Association, penyelenggara kompetisi resmi, didirikan pada 2004. Sejak itu ratusan ribu orang telah ikut bertanding.
+62. Kompetisi kubus resmi diadakan di lebih dari 100 negara.
+63. Para cuber tercepat melakukan lebih dari 10 putaran setiap detik saat menyelesaikan kubus.
+64. Cuber terbaik bisa menyelesaikan 3×3 dengan satu tangan saja dalam waktu kurang dari 7 detik.
+65. Metode cepat yang populer dinamai menurut penemunya: Roux dari Gilles Roux, dan ZZ dari Zbigniew Zborowski.
+66. Metode cepat CFOP punya 78 algoritma hanya untuk lapisan terakhir: 57 untuk OLL dan 21 untuk PLL.
+67. Metode pemula butuh sekitar 100 gerakan. Speedcuber yang memakai CFOP rata-rata hanya sekitar 55 sampai 60.
+68. Jessica Fridrich membagikan metode cepatnya di internet sejak 1997, dan sampai sekarang masih yang paling populer.
+69. Algoritma Dua Fase karya Herbert Kociemba dari 1992 menemukan solusi sekitar 20 gerakan untuk kubus apa pun dalam sekejap.
+70. Huruf yang dipakai cuber untuk gerakan, seperti R, U, dan F, berasal dari matematikawan David Singmaster sekitar 1980.
+71. Pola papan catur hanya butuh tiga gerakan: M2 E2 S2.
+72. Cuber memberi nama lucu pada algoritma favorit mereka, seperti Sune, Niklas, dan T-perm.
+73. Dalam kompetisi, kamu punya 15 detik untuk mengamati kubus sebelum waktu berjalan, tetapi tidak boleh memutarnya.
+74. Timer kompetisi mulai saat kamu mengangkat tangan dari bantalannya dan berhenti saat kedua tanganmu diletakkan kembali.
+75. Dalam "rata-rata dari 5", waktu terbaik dan terburuk dibuang, lalu tiga waktu di tengah dirata-ratakan.
+76. Sejak sekitar 2016, kebanyakan speedcube berisi magnet. Magnet membantu lapisan masuk pas ke tempatnya.
+77. Di balik tutup setiap pusat speedcube tersembunyi sekrup dan pegas, jadi kamu bisa mengencangkan atau melonggarkannya.
+78. Speedcuber memberi pelumas silikon khusus pada kubus mereka agar berputar lebih cepat dan lebih mulus.
+79. Kubus pintar dengan Bluetooth mengirim setiap putaranmu ke aplikasi di ponsel.
+80. Cuber cepat hampir tidak pernah memutar seluruh kubus. Mereka menjentik lapisan dengan "finger trick" yang cepat.
+81. Square-1 berubah bentuk saat diputar, jadi menyelesaikannya dimulai dengan mengembalikannya ke bentuk kubus.
+82. Clock adalah nomor lomba resmi tanpa sisi yang berputar: kamu memutar piringan dan menekan pin.
+83. Pyraminx adalah puzzle berbentuk piramida dengan 933.120 posisi, belum termasuk ujung-ujungnya yang mudah.
+84. Mirror Blocks adalah 3×3 yang semua sisinya berwarna sama. Kamu menyelesaikannya berdasarkan bentuk dan ukuran kepingnya.
+85. Void Cube adalah 3×3 tanpa pusat sama sekali: kamu bisa melihat tembus lewat lubang di setiap sisi.
+86. Pada Gear Cube, memutar satu sisi membuat roda-roda gigi kecil di seluruh puzzle ikut berputar.
+87. Floppy Cube adalah 3×3 yang dipipihkan menjadi satu lapisan, jadi cocok sekali sebagai puzzle putar pertama.
+88. Di Jepang banyak kubus memakai susunan warna lain: putih berseberangan dengan biru, bukan kuning.
+89. Seniman membuat potret raksasa dari ratusan kubus, memutar setiap kubus agar satu sisinya menjadi beberapa piksel gambar.
+90. Banyak rekor dunia kubus dicetak oleh remaja.
+91. 2×2 sama sekali tidak punya pusat, jadi sudut mana pun bisa dianggap sebagai sudut yang diam di tempat.
+92. 3×3 punya 26 keping yang terlihat: 8 sudut, 12 rusuk, dan 6 pusat.
+93. Sudut punya 3 stiker, rusuk punya 2, dan pusat hanya 1: total 54 stiker pada 3×3.
+94. Kubus asli di Hungaria bernama "Bűvös kocka", yang berarti "Kubus Ajaib" dalam bahasa Hungaria.
+95. Pada 2020, Ernő Rubik menulis buku berjudul "Cubed" tentang kisah penemuannya.
+96. Pyraminx, Megaminx, Square-1, dan Clock semuanya nomor lomba resmi, bersama kubus dari 2×2 sampai 7×7.
+97. Dalam kompetisi resmi, setiap acakan dibuat oleh komputer, jadi tak ada yang bisa berlatih dengan kubus yang sama sebelumnya.
+98. 3×3 punya 6 warna, dan setiap warna punya sisi lawannya sendiri yang tidak pernah berubah.
+99. Cuber menyebut waktu terbaik mereka "PB", singkatan dari "personal best" atau rekor pribadi.
+100. Kamu bisa menyelesaikan kubus mulai dari sisi mana pun: warna pusat selalu menunjukkan tempat setiap keping.

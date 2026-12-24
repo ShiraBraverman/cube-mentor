@@ -1,0 +1,100 @@
+1. Ein 3×3-Würfel lässt sich auf 43.252.003.274.489.856.000 verschiedene Arten verdrehen. Bei einer pro Sekunde würde es etwa 1,4 Billionen Jahre dauern, alle zu sehen: rund 100-mal so lange, wie das Universum alt ist!
+2. Jeder verdrehte 3×3 lässt sich in höchstens 20 Zügen lösen. Der Beweis im Jahr 2010 brauchte von Google gespendete Computer und etwa 35 Jahre Rechenzeit!
+3. 2024 löste ein Roboter von Ingenieuren von Mitsubishi Electric einen Würfel in 0,305 Sekunden: ungefähr so lange, wie du zum Blinzeln brauchst!
+4. Ernő Rubik, der Erfinder des Würfels, brauchte über einen Monat, um sein eigenes Rätsel zum allerersten Mal zu lösen.
+5. Wiederhole eine beliebige Zugfolge immer wieder, und der Würfel ist irgendwann wieder gelöst. Dafür braucht es höchstens 1.260 Wiederholungen!
+6. Die besten Blind-Cuber merken sich über 60 verdrehte Würfel, setzen eine Augenbinde auf und lösen alle in weniger als einer Stunde.
+7. Nimm einen Würfel auseinander und steck die Teile zufällig wieder zusammen: Nur in 1 von 12 Fällen ist er dann noch lösbar.
+8. Nur etwa 490 Millionen Stellungen brauchen wirklich alle 20 Züge. Bei 43 Trillionen ist das rund 1 von 90 Milliarden!
+9. 2019 lernte eine von OpenAI trainierte Roboterhand, einen Würfel einhändig zu lösen, sogar mit Gummihandschuh oder wenn eine Spielzeuggiraffe sie anstupste!
+10. 1981 schrieb der 12-jährige Patrick Bossert ein Buch darüber, wie man den Würfel löst, und es verkaufte sich über eine Million Mal!
+11. Mach R U R' U' sechsmal hintereinander, und dein Würfel ist genau wieder da, wo er angefangen hat. Probier es gleich aus!
+12. 2019 brachte sich eine KI namens DeepCubeA das Lösen des Würfels ganz ohne menschliche Tipps selbst bei und fand oft die kürzestmögliche Lösung.
+13. 2023 löste Max Park einen 3×3 bei einem offiziellen Wettbewerb in 3,13 Sekunden. Die Allerbesten brauchen heute nur noch etwa 3 Sekunden!
+14. Beim „Superflip“ sind alle Kanten gekippt, während alles andere gelöst aussieht. 1995 war er die erste Stellung, für die alle 20 Züge nachweislich nötig sind.
+15. 2015 löste der 14-jährige Lucas Etter als erster Mensch einen Würfel im Wettbewerb in unter 5 Sekunden: 4,90!
+16. Der Masterpiece Cube von 1995 aus echtem Gold und mit Edelsteinen von 185 Karat wurde auf 1,5 Millionen Dollar geschätzt.
+17. 1981 konnten Mathematiker nur beweisen, dass jeder Würfel in 52 Zügen lösbar ist. Es dauerte fast 30 weitere Jahre, bis die Zahl auf 20 sank.
+18. 2014 löste CubeStormer 3, ein Roboter aus LEGO-Steinen und einem Smartphone, einen Würfel in 3,253 Sekunden.
+19. 2017 baute der französische Puzzle-Erfinder Grégoire Pfennig einen funktionierenden 33×33×33-Würfel mit mehr als 6.000 Teilen!
+20. Ernő Rubik baute den ersten Würfel 1974 aus Holz, damit seine Design-Studierenden besser verstehen, wie sich Dinge in 3D bewegen.
+21. Die erste Weltmeisterschaft 1982 in Budapest wurde mit 22,95 Sekunden gewonnen. Heute sind Tausende Kinder schneller.
+22. Manche haben Würfel schon unter Wasser mit nur einem Atemzug gelöst, und Guinness World Records hält fest, wer die meisten schafft.
+23. Der chinesische Cuber Que Jianyu stellte einen Guinness-Weltrekord auf: Er löste drei Würfel, während er mit ihnen jonglierte!
+24. Tony Fisher baute einen riesigen 3×3 mit über 1,5 Metern Kantenlänge, und er lässt sich wirklich drehen!
+25. Lösen mit den Füßen war bis 2019 eine offizielle Disziplin, und die Besten waren in unter 20 Sekunden fertig!
+26. Wenn jemand nur eine einzige Ecke an ihrem Platz verdreht, ist der Würfel nicht mehr lösbar, egal wie viele Züge du versuchst.
+27. Bei einem 3×3 kannst du nie nur zwei Teile vertauschen und alles andere lassen, wie es ist: Tausche kommen immer paarweise.
+28. Im Film „Das Streben nach Glück“ (2006) beeindruckt Will Smiths Figur einen künftigen Chef, indem sie während einer Taxifahrt einen Würfel löst.
+29. Im Pixar-Film WALL·E (2008) zeigt der kleine Roboter EVE einen Würfel, und sie löst ihn blitzschnell.
+30. 2014 feierte Google den 40. Geburtstag des Würfels mit einem Doodle, das man wirklich drehen und spielen konnte.
+31. Jessica Fridrich hat die beliebteste Speed-Methode bekannt gemacht. Sie ist Professorin und erforscht versteckte Botschaften in digitalen Bildern.
+32. 1976 ließ Terutoshi Ishige in Japan einen fast identischen Würfel patentieren, den er ganz unabhängig erfunden hatte.
+33. Schon 1972, bevor es den 3×3 gab, ließ Larry Nichols ein 2×2-Puzzle patentieren, dessen Teile von Magneten zusammengehalten wurden.
+34. Bei der Disziplin „Fewest Moves“ hat man eine Stunde, Stift und Papier, um eine möglichst kurze Lösung zu finden. Der Rekord liegt bei nur 16 Zügen!
+35. Bei den meisten zufällig verdrehten Würfeln hat die kürzeste Lösung genau 18 Züge.
+36. Zählt man nur Vierteldrehungen, sodass eine halbe Drehung zwei Züge zählt, ist jeder Würfel in 26 Zügen lösbar. Das wurde 2014 bewiesen.
+37. Ein 4×4-Würfel hat etwa 7,4 × 10^45 Stellungen: eine Zahl mit 46 Stellen!
+38. Der 7×7, der größte Würfel bei offiziellen Wettbewerben, hat so viele Stellungen, dass die Zahl 161 Stellen lang ist.
+39. 2013 knackte Mats Valk mit 5,55 als Erster im Wettbewerb die 6-Sekunden-Marke.
+40. 2018 löste Yusheng Du einen Würfel in 3,47 Sekunden, und dieser Weltrekord hielt fast fünf Jahre.
+41. Der Weltrekord beim 2×2 liegt inzwischen unter einer halben Sekunde. Einmal blinzeln, und du hast es verpasst!
+42. Die besten Blind-Cuber merken sich und lösen einen 3×3 in insgesamt unter 15 Sekunden, das Einprägen mitgerechnet!
+43. Blind-Cuber machen aus den Teilen Buchstaben und aus den Buchstaben lustige Wörter und Geschichten, um sich einen ganzen Scramble zu merken.
+44. 2016 löste der Roboter Sub1 Reloaded als erste Maschine einen Würfel in unter einer Sekunde: 0,637!
+45. 2018 bauten zwei Studierende am MIT einen Roboter, der einen Würfel in 0,38 Sekunden löste.
+46. Oskar van Deventer entwarf 2011 einen funktionierenden 17×17×17-Würfel, Teil für Teil mit dem 3D-Drucker gedruckt.
+47. Wenn auch das Bild auf den Mitten stimmen muss, hat ein 3×3 2.048-mal so viele Stellungen wie ein normaler.
+48. Der Megaminx hat 12 Seiten und etwa 10^68 Stellungen: eine Zahl mit 69 Stellen.
+49. Ein 2×2-Würfel hat 3.674.160 Stellungen, und jede davon ist in höchstens 11 Zügen lösbar.
+50. In der Mathematik erklärt man mit dem Würfel die „Gruppentheorie“: Da geht es um Züge, die man kombinieren und rückgängig machen kann.
+51. Von einem gelösten Würfel aus gibt es 18 verschiedene Züge, und nach nur zwei Zügen sind es schon 243 verschiedene Stellungen.
+52. Auch eine einzige an ihrem Platz gekippte Kante macht einen 3×3 unlösbar, bis du sie zurückkippst.
+53. Ein 4×4 hat keine festen Mitten. Deshalb gibt es bei großen Würfeln „Parität“: seltsame Fälle, die beim 3×3 nie vorkommen.
+54. Bei einem 3×3 tauschen die Mitten nie die Plätze. Deshalb liegt Weiß bei einem Standardwürfel immer gegenüber von Gelb.
+55. Die Netflix-Doku „The Speed Cubers“ (2020) erzählt von der Freundschaft zwischen den Champions Feliks Zemdegs und Max Park.
+56. Der australische Cuber Feliks Zemdegs brach in den 2010er-Jahren immer wieder die 3×3-Weltrekorde.
+57. Der Würfel kam 1977 zuerst in Ungarn in den Handel, unter dem Namen „Zauberwürfel“.
+58. Seit 1980 gibt es den Würfel weltweit zu kaufen, und seitdem wurden Hunderte Millionen verkauft: eines der meistverkauften Spielzeuge aller Zeiten.
+59. 1983 bekam der Würfel sogar seine eigene Zeichentrickserie am Samstagmorgen, als magischer Würfel mit Gesicht.
+60. Der Würfel gehört zur Designsammlung des Museum of Modern Art in New York.
+61. Die World Cube Association, die offizielle Wettbewerbe regelt, wurde 2004 gegründet. Seitdem haben Hunderttausende Menschen teilgenommen.
+62. Offizielle Würfel-Wettbewerbe finden in mehr als 100 Ländern statt.
+63. Die schnellsten Cuber schaffen beim Lösen mehr als 10 Drehungen pro Sekunde.
+64. Spitzen-Cuber lösen einen 3×3 mit nur einer Hand in unter 7 Sekunden.
+65. Bekannte Speed-Methoden sind nach ihren Erfindern benannt: Roux nach Gilles Roux und ZZ nach Zbigniew Zborowski.
+66. Die Speed-Methode CFOP hat allein für die letzte Ebene 78 Algorithmen: 57 für OLL und 21 für PLL.
+67. Eine Anfängermethode braucht rund 100 Züge. Speedcuber mit CFOP kommen im Schnitt mit nur etwa 55 bis 60 aus.
+68. Jessica Fridrich stellte ihre Speed-Methode schon 1997 ins Internet, und sie ist bis heute die beliebteste.
+69. Herbert Kociembas Zwei-Phasen-Algorithmus von 1992 findet für jeden Würfel im Bruchteil einer Sekunde eine Lösung mit etwa 20 Zügen.
+70. Die Buchstaben für die Züge, zum Beispiel R, U und F, gehen auf den Mathematiker David Singmaster um 1980 zurück.
+71. Das Schachbrettmuster braucht nur drei Züge: M2 E2 S2.
+72. Cuber geben ihren Lieblingsalgorithmen lustige Namen, zum Beispiel Sune, Niklas oder T-Perm.
+73. Im Wettbewerb darfst du dir den Würfel 15 Sekunden lang ansehen, bevor die Zeit läuft, aber nicht daran drehen.
+74. Der Wettkampf-Timer startet, wenn du die Hände von den Flächen hebst, und stoppt, wenn du beide wieder auflegst.
+75. Bei einem „Average of 5“ fallen die beste und die schlechteste Zeit weg, und aus den drei mittleren wird der Schnitt berechnet.
+76. Seit etwa 2016 stecken in den meisten Speedcubes Magnete. Sie helfen den Ebenen, sauber einzurasten.
+77. Unter jeder Mittenkappe eines Speedcubes stecken eine Schraube und eine Feder, mit denen du ihn fester oder lockerer einstellst.
+78. Speedcuber geben spezielles Silikonöl in ihre Würfel, damit sie schneller und geschmeidiger drehen.
+79. Smarte Würfel mit Bluetooth senden jede deiner Drehungen an eine App auf deinem Handy.
+80. Schnelle Cuber drehen fast nie den ganzen Würfel. Sie schnippen die Ebenen mit schnellen „Fingertricks“.
+81. Der Square-1 ändert beim Drehen seine Form. Zum Lösen muss man ihn also erst wieder zu einem Würfel machen.
+82. Die Clock ist eine offizielle Disziplin ganz ohne drehbare Seiten: Man dreht an Rädchen und drückt Stifte.
+83. Der Pyraminx ist ein Puzzle in Pyramidenform mit 933.120 Stellungen, die leichten Spitzen nicht mitgezählt.
+84. Der Mirror Blocks ist ein 3×3, bei dem alle Seiten dieselbe Farbe haben. Gelöst wird er nach Form und Größe der Teile.
+85. Der Void Cube ist ein 3×3 ganz ohne Mitten: Durch das Loch in jeder Seite kannst du hindurchschauen.
+86. Drehst du beim Gear Cube eine Seite, drehen sich rundherum kleine Zahnräder mit.
+87. Der Floppy Cube ist ein 3×3, der auf eine einzige Ebene geschrumpft ist: ein tolles erstes Drehpuzzle.
+88. In Japan haben viele Würfel ein anderes Farbschema: Weiß liegt gegenüber von Blau statt von Gelb.
+89. Künstler bauen riesige Porträts aus Hunderten Würfeln und drehen jeden so, dass seine Seite ein paar Pixel des Bildes zeigt.
+90. Viele Würfel-Weltrekorde wurden von Teenagern aufgestellt.
+91. Der 2×2 hat gar keine Mitten, also kannst du jede beliebige Ecke als die nehmen, die an ihrem Platz bleibt.
+92. Ein 3×3 hat 26 sichtbare Teile: 8 Ecken, 12 Kanten und 6 Mitten.
+93. Ecken haben 3 Aufkleber, Kanten 2 und Mitten nur 1: insgesamt 54 Aufkleber auf einem 3×3.
+94. Der ursprüngliche Würfel hieß in Ungarn „Bűvös kocka“, das ist Ungarisch für „Zauberwürfel“.
+95. 2020 schrieb Ernő Rubik ein Buch mit dem Titel „Cubed“ über die Geschichte seiner Erfindung.
+96. Pyraminx, Megaminx, Square-1 und Clock sind offizielle Disziplinen, neben den Würfeln von 2×2 bis 7×7.
+97. Bei offiziellen Wettbewerben erstellt ein Computer jeden Scramble, damit niemand vorher genau denselben Würfel üben kann.
+98. Ein 3×3 hat 6 Farben, und jede Farbe hat ihre eigene Gegenseite, die sich nie ändert.
+99. Cuber nennen ihre beste Zeit „PB“, kurz für „personal best“, also persönliche Bestzeit.
+100. Du kannst einen Würfel von jeder Seite aus lösen: Die Farben der Mitten zeigen dir immer, wohin jedes Teil gehört.

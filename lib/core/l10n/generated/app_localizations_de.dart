@@ -3546,7 +3546,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get cubeSecretsThanks =>
-      'Super! Dank des Videos hast du gerade ein brandneues Würfelgeheimnis freigeschaltet!';
+      'Super! Dank des Videos hast du gerade ein brandneues Würfel-Geheimnis freigeschaltet!';
 
   @override
   String get cubeSecretsAwesome => 'Super!';
@@ -3561,403 +3561,403 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      'Ein 3×3-Würfel lässt sich auf 43.252.003.274.489.856.000 verschiedene Arten verdrehen. Bei einer pro Sekunde würde es etwa 1,4 Billionen Jahre dauern, alle zu sehen: rund 100-mal so lange, wie das Universum alt ist!';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      'Jeder verdrehte 3×3 lässt sich in höchstens 20 Zügen lösen. Der Beweis im Jahr 2010 brauchte von Google gespendete Computer und etwa 35 Jahre Rechenzeit!';
 
   @override
   String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+      '2024 löste ein Roboter von Ingenieuren von Mitsubishi Electric einen Würfel in 0,305 Sekunden: ungefähr so lange, wie du zum Blinzeln brauchst!';
 
   @override
   String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+      'Ernő Rubik, der Erfinder des Würfels, brauchte über einen Monat, um sein eigenes Rätsel zum allerersten Mal zu lösen.';
 
   @override
   String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+      'Wiederhole eine beliebige Zugfolge immer wieder, und der Würfel ist irgendwann wieder gelöst. Dafür braucht es höchstens 1.260 Wiederholungen!';
 
   @override
   String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+      'Die besten Blind-Cuber merken sich über 60 verdrehte Würfel, setzen eine Augenbinde auf und lösen alle in weniger als einer Stunde.';
 
   @override
   String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+      'Nimm einen Würfel auseinander und steck die Teile zufällig wieder zusammen: Nur in 1 von 12 Fällen ist er dann noch lösbar.';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      'Nur etwa 490 Millionen Stellungen brauchen wirklich alle 20 Züge. Bei 43 Trillionen ist das rund 1 von 90 Milliarden!';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      '2019 lernte eine von OpenAI trainierte Roboterhand, einen Würfel einhändig zu lösen, sogar mit Gummihandschuh oder wenn eine Spielzeuggiraffe sie anstupste!';
 
   @override
   String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+      '1981 schrieb der 12-jährige Patrick Bossert ein Buch darüber, wie man den Würfel löst, und es verkaufte sich über eine Million Mal!';
 
   @override
   String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+      'Mach R U R\' U\' sechsmal hintereinander, und dein Würfel ist genau wieder da, wo er angefangen hat. Probier es gleich aus!';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      '2019 brachte sich eine KI namens DeepCubeA das Lösen des Würfels ganz ohne menschliche Tipps selbst bei und fand oft die kürzestmögliche Lösung.';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      '2023 löste Max Park einen 3×3 bei einem offiziellen Wettbewerb in 3,13 Sekunden. Die Allerbesten brauchen heute nur noch etwa 3 Sekunden!';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      'Beim „Superflip“ sind alle Kanten gekippt, während alles andere gelöst aussieht. 1995 war er die erste Stellung, für die alle 20 Züge nachweislich nötig sind.';
 
   @override
   String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+      '2015 löste der 14-jährige Lucas Etter als erster Mensch einen Würfel im Wettbewerb in unter 5 Sekunden: 4,90!';
 
   @override
   String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+      'Der Masterpiece Cube von 1995 aus echtem Gold und mit Edelsteinen von 185 Karat wurde auf 1,5 Millionen Dollar geschätzt.';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      '1981 konnten Mathematiker nur beweisen, dass jeder Würfel in 52 Zügen lösbar ist. Es dauerte fast 30 weitere Jahre, bis die Zahl auf 20 sank.';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      '2014 löste CubeStormer 3, ein Roboter aus LEGO-Steinen und einem Smartphone, einen Würfel in 3,253 Sekunden.';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      '2017 baute der französische Puzzle-Erfinder Grégoire Pfennig einen funktionierenden 33×33×33-Würfel mit mehr als 6.000 Teilen!';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      'Ernő Rubik baute den ersten Würfel 1974 aus Holz, damit seine Design-Studierenden besser verstehen, wie sich Dinge in 3D bewegen.';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      'Die erste Weltmeisterschaft 1982 in Budapest wurde mit 22,95 Sekunden gewonnen. Heute sind Tausende Kinder schneller.';
 
   @override
   String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+      'Manche haben Würfel schon unter Wasser mit nur einem Atemzug gelöst, und Guinness World Records hält fest, wer die meisten schafft.';
 
   @override
   String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+      'Der chinesische Cuber Que Jianyu stellte einen Guinness-Weltrekord auf: Er löste drei Würfel, während er mit ihnen jonglierte!';
 
   @override
   String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+      'Tony Fisher baute einen riesigen 3×3 mit über 1,5 Metern Kantenlänge, und er lässt sich wirklich drehen!';
 
   @override
   String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+      'Lösen mit den Füßen war bis 2019 eine offizielle Disziplin, und die Besten waren in unter 20 Sekunden fertig!';
 
   @override
   String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+      'Wenn jemand nur eine einzige Ecke an ihrem Platz verdreht, ist der Würfel nicht mehr lösbar, egal wie viele Züge du versuchst.';
 
   @override
   String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+      'Bei einem 3×3 kannst du nie nur zwei Teile vertauschen und alles andere lassen, wie es ist: Tausche kommen immer paarweise.';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      'Im Film „Das Streben nach Glück“ (2006) beeindruckt Will Smiths Figur einen künftigen Chef, indem sie während einer Taxifahrt einen Würfel löst.';
 
   @override
   String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+      'Im Pixar-Film WALL·E (2008) zeigt der kleine Roboter EVE einen Würfel, und sie löst ihn blitzschnell.';
 
   @override
   String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+      '2014 feierte Google den 40. Geburtstag des Würfels mit einem Doodle, das man wirklich drehen und spielen konnte.';
 
   @override
   String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+      'Jessica Fridrich hat die beliebteste Speed-Methode bekannt gemacht. Sie ist Professorin und erforscht versteckte Botschaften in digitalen Bildern.';
 
   @override
   String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+      '1976 ließ Terutoshi Ishige in Japan einen fast identischen Würfel patentieren, den er ganz unabhängig erfunden hatte.';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      'Schon 1972, bevor es den 3×3 gab, ließ Larry Nichols ein 2×2-Puzzle patentieren, dessen Teile von Magneten zusammengehalten wurden.';
 
   @override
   String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+      'Bei der Disziplin „Fewest Moves“ hat man eine Stunde, Stift und Papier, um eine möglichst kurze Lösung zu finden. Der Rekord liegt bei nur 16 Zügen!';
 
   @override
   String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+      'Bei den meisten zufällig verdrehten Würfeln hat die kürzeste Lösung genau 18 Züge.';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      'Zählt man nur Vierteldrehungen, sodass eine halbe Drehung zwei Züge zählt, ist jeder Würfel in 26 Zügen lösbar. Das wurde 2014 bewiesen.';
 
   @override
   String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+      'Ein 4×4-Würfel hat etwa 7,4 × 10^45 Stellungen: eine Zahl mit 46 Stellen!';
 
   @override
   String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+      'Der 7×7, der größte Würfel bei offiziellen Wettbewerben, hat so viele Stellungen, dass die Zahl 161 Stellen lang ist.';
 
   @override
   String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+      '2013 knackte Mats Valk mit 5,55 als Erster im Wettbewerb die 6-Sekunden-Marke.';
 
   @override
   String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+      '2018 löste Yusheng Du einen Würfel in 3,47 Sekunden, und dieser Weltrekord hielt fast fünf Jahre.';
 
   @override
   String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+      'Der Weltrekord beim 2×2 liegt inzwischen unter einer halben Sekunde. Einmal blinzeln, und du hast es verpasst!';
 
   @override
   String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+      'Die besten Blind-Cuber merken sich und lösen einen 3×3 in insgesamt unter 15 Sekunden, das Einprägen mitgerechnet!';
 
   @override
   String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+      'Blind-Cuber machen aus den Teilen Buchstaben und aus den Buchstaben lustige Wörter und Geschichten, um sich einen ganzen Scramble zu merken.';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      '2016 löste der Roboter Sub1 Reloaded als erste Maschine einen Würfel in unter einer Sekunde: 0,637!';
 
   @override
   String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+      '2018 bauten zwei Studierende am MIT einen Roboter, der einen Würfel in 0,38 Sekunden löste.';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      'Oskar van Deventer entwarf 2011 einen funktionierenden 17×17×17-Würfel, Teil für Teil mit dem 3D-Drucker gedruckt.';
 
   @override
   String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+      'Wenn auch das Bild auf den Mitten stimmen muss, hat ein 3×3 2.048-mal so viele Stellungen wie ein normaler.';
 
   @override
   String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+      'Der Megaminx hat 12 Seiten und etwa 10^68 Stellungen: eine Zahl mit 69 Stellen.';
 
   @override
   String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+      'Ein 2×2-Würfel hat 3.674.160 Stellungen, und jede davon ist in höchstens 11 Zügen lösbar.';
 
   @override
   String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+      'In der Mathematik erklärt man mit dem Würfel die „Gruppentheorie“: Da geht es um Züge, die man kombinieren und rückgängig machen kann.';
 
   @override
   String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+      'Von einem gelösten Würfel aus gibt es 18 verschiedene Züge, und nach nur zwei Zügen sind es schon 243 verschiedene Stellungen.';
 
   @override
   String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+      'Auch eine einzige an ihrem Platz gekippte Kante macht einen 3×3 unlösbar, bis du sie zurückkippst.';
 
   @override
   String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+      'Ein 4×4 hat keine festen Mitten. Deshalb gibt es bei großen Würfeln „Parität“: seltsame Fälle, die beim 3×3 nie vorkommen.';
 
   @override
   String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+      'Bei einem 3×3 tauschen die Mitten nie die Plätze. Deshalb liegt Weiß bei einem Standardwürfel immer gegenüber von Gelb.';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      'Die Netflix-Doku „The Speed Cubers“ (2020) erzählt von der Freundschaft zwischen den Champions Feliks Zemdegs und Max Park.';
 
   @override
   String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+      'Der australische Cuber Feliks Zemdegs brach in den 2010er-Jahren immer wieder die 3×3-Weltrekorde.';
 
   @override
   String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+      'Der Würfel kam 1977 zuerst in Ungarn in den Handel, unter dem Namen „Zauberwürfel“.';
 
   @override
   String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+      'Seit 1980 gibt es den Würfel weltweit zu kaufen, und seitdem wurden Hunderte Millionen verkauft: eines der meistverkauften Spielzeuge aller Zeiten.';
 
   @override
   String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+      '1983 bekam der Würfel sogar seine eigene Zeichentrickserie am Samstagmorgen, als magischer Würfel mit Gesicht.';
 
   @override
   String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+      'Der Würfel gehört zur Designsammlung des Museum of Modern Art in New York.';
 
   @override
   String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+      'Die World Cube Association, die offizielle Wettbewerbe regelt, wurde 2004 gegründet. Seitdem haben Hunderttausende Menschen teilgenommen.';
 
   @override
   String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+      'Offizielle Würfel-Wettbewerbe finden in mehr als 100 Ländern statt.';
 
   @override
   String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+      'Die schnellsten Cuber schaffen beim Lösen mehr als 10 Drehungen pro Sekunde.';
 
   @override
   String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+      'Spitzen-Cuber lösen einen 3×3 mit nur einer Hand in unter 7 Sekunden.';
 
   @override
   String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+      'Bekannte Speed-Methoden sind nach ihren Erfindern benannt: Roux nach Gilles Roux und ZZ nach Zbigniew Zborowski.';
 
   @override
   String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+      'Die Speed-Methode CFOP hat allein für die letzte Ebene 78 Algorithmen: 57 für OLL und 21 für PLL.';
 
   @override
   String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+      'Eine Anfängermethode braucht rund 100 Züge. Speedcuber mit CFOP kommen im Schnitt mit nur etwa 55 bis 60 aus.';
 
   @override
   String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+      'Jessica Fridrich stellte ihre Speed-Methode schon 1997 ins Internet, und sie ist bis heute die beliebteste.';
 
   @override
   String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+      'Herbert Kociembas Zwei-Phasen-Algorithmus von 1992 findet für jeden Würfel im Bruchteil einer Sekunde eine Lösung mit etwa 20 Zügen.';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      'Die Buchstaben für die Züge, zum Beispiel R, U und F, gehen auf den Mathematiker David Singmaster um 1980 zurück.';
 
   @override
   String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+      'Das Schachbrettmuster braucht nur drei Züge: M2 E2 S2.';
 
   @override
   String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+      'Cuber geben ihren Lieblingsalgorithmen lustige Namen, zum Beispiel Sune, Niklas oder T-Perm.';
 
   @override
   String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+      'Im Wettbewerb darfst du dir den Würfel 15 Sekunden lang ansehen, bevor die Zeit läuft, aber nicht daran drehen.';
 
   @override
   String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+      'Der Wettkampf-Timer startet, wenn du die Hände von den Flächen hebst, und stoppt, wenn du beide wieder auflegst.';
 
   @override
   String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+      'Bei einem „Average of 5“ fallen die beste und die schlechteste Zeit weg, und aus den drei mittleren wird der Schnitt berechnet.';
 
   @override
   String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+      'Seit etwa 2016 stecken in den meisten Speedcubes Magnete. Sie helfen den Ebenen, sauber einzurasten.';
 
   @override
   String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+      'Unter jeder Mittenkappe eines Speedcubes stecken eine Schraube und eine Feder, mit denen du ihn fester oder lockerer einstellst.';
 
   @override
   String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+      'Speedcuber geben spezielles Silikonöl in ihre Würfel, damit sie schneller und geschmeidiger drehen.';
 
   @override
   String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+      'Smarte Würfel mit Bluetooth senden jede deiner Drehungen an eine App auf deinem Handy.';
 
   @override
   String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+      'Schnelle Cuber drehen fast nie den ganzen Würfel. Sie schnippen die Ebenen mit schnellen „Fingertricks“.';
 
   @override
   String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+      'Der Square-1 ändert beim Drehen seine Form. Zum Lösen muss man ihn also erst wieder zu einem Würfel machen.';
 
   @override
   String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+      'Die Clock ist eine offizielle Disziplin ganz ohne drehbare Seiten: Man dreht an Rädchen und drückt Stifte.';
 
   @override
   String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+      'Der Pyraminx ist ein Puzzle in Pyramidenform mit 933.120 Stellungen, die leichten Spitzen nicht mitgezählt.';
 
   @override
   String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+      'Der Mirror Blocks ist ein 3×3, bei dem alle Seiten dieselbe Farbe haben. Gelöst wird er nach Form und Größe der Teile.';
 
   @override
   String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+      'Der Void Cube ist ein 3×3 ganz ohne Mitten: Durch das Loch in jeder Seite kannst du hindurchschauen.';
 
   @override
   String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+      'Drehst du beim Gear Cube eine Seite, drehen sich rundherum kleine Zahnräder mit.';
 
   @override
   String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+      'Der Floppy Cube ist ein 3×3, der auf eine einzige Ebene geschrumpft ist: ein tolles erstes Drehpuzzle.';
 
   @override
   String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+      'In Japan haben viele Würfel ein anderes Farbschema: Weiß liegt gegenüber von Blau statt von Gelb.';
 
   @override
   String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+      'Künstler bauen riesige Porträts aus Hunderten Würfeln und drehen jeden so, dass seine Seite ein paar Pixel des Bildes zeigt.';
 
   @override
   String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+      'Viele Würfel-Weltrekorde wurden von Teenagern aufgestellt.';
 
   @override
   String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+      'Der 2×2 hat gar keine Mitten, also kannst du jede beliebige Ecke als die nehmen, die an ihrem Platz bleibt.';
 
   @override
   String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+      'Ein 3×3 hat 26 sichtbare Teile: 8 Ecken, 12 Kanten und 6 Mitten.';
 
   @override
   String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+      'Ecken haben 3 Aufkleber, Kanten 2 und Mitten nur 1: insgesamt 54 Aufkleber auf einem 3×3.';
 
   @override
   String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+      'Der ursprüngliche Würfel hieß in Ungarn „Bűvös kocka“, das ist Ungarisch für „Zauberwürfel“.';
 
   @override
   String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+      '2020 schrieb Ernő Rubik ein Buch mit dem Titel „Cubed“ über die Geschichte seiner Erfindung.';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      'Pyraminx, Megaminx, Square-1 und Clock sind offizielle Disziplinen, neben den Würfeln von 2×2 bis 7×7.';
 
   @override
   String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+      'Bei offiziellen Wettbewerben erstellt ein Computer jeden Scramble, damit niemand vorher genau denselben Würfel üben kann.';
 
   @override
   String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+      'Ein 3×3 hat 6 Farben, und jede Farbe hat ihre eigene Gegenseite, die sich nie ändert.';
 
   @override
   String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+      'Cuber nennen ihre beste Zeit „PB“, kurz für „personal best“, also persönliche Bestzeit.';
 
   @override
   String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+      'Du kannst einen Würfel von jeder Seite aus lösen: Die Farben der Mitten zeigen dir immer, wohin jedes Teil gehört.';
 
   @override
   String coachRepeatOf(int count, int total) {

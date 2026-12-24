@@ -3561,403 +3561,403 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      'يمكن خلط مكعب 3×3 بـ 43,252,003,274,489,856,000 طريقة مختلفة. لو شاهدت خلطة واحدة كل ثانية لاحتجت إلى نحو 1.4 تريليون سنة: أي حوالي 100 ضعف عمر الكون!';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      'يمكن حل أي مكعب 3×3 مخلوط في 20 حركة أو أقل. إثبات ذلك عام 2010 احتاج إلى حواسيب قدّمتها جوجل ونحو 35 سنة من وقت الحوسبة!';
 
   @override
   String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+      'في عام 2024 حلّ روبوت بناه مهندسو ميتسوبيشي إلكتريك المكعب في 0.305 ثانية: تقريبًا الوقت الذي تستغرقه لترمش!';
 
   @override
   String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+      'احتاج إرنو روبيك، مخترع المكعب، إلى أكثر من شهر ليحل لغزه بنفسه لأول مرة.';
 
   @override
   String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+      'كرّر أي سلسلة حركات مرة بعد مرة، وسيعود المكعب دائمًا إلى حالته المحلولة. أطول سلسلة تحتاج إلى 1,260 تكرارًا على الأكثر!';
 
   @override
   String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+      'أفضل اللاعبين معصوبي العينين يحفظون أكثر من 60 مكعبًا مخلوطًا، ثم يضعون العصابة ويحلونها كلها في أقل من ساعة.';
 
   @override
   String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+      'فكّك المكعب ثم أعد تركيب قطعه عشوائيًا: لن يكون قابلًا للحل إلا في حالة واحدة من كل 12.';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      'نحو 490 مليون وضعية فقط تحتاج إلى الحركات العشرين كلها. من بين 43 كوينتليون، هذا يعني تقريبًا واحدة من كل 90 مليارًا!';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      'في عام 2019 تعلّمت يد روبوتية درّبتها OpenAI حل المكعب بيد واحدة، حتى وهي ترتدي قفازًا مطاطيًا أو تنكزها زرافة لعبة!';
 
   @override
   String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+      'في عام 1981 ألّف باتريك بوسرت، وعمره 12 عامًا، كتابًا عن طريقة حل المكعب، وبيع منه أكثر من مليون نسخة!';
 
   @override
   String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+      'نفّذ ⁦R U R\' U\'⁩ ست مرات متتالية وسيعود مكعبك تمامًا إلى نقطة البداية. جرّبها الآن!';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      'في عام 2019 علّم ذكاء اصطناعي اسمه DeepCubeA نفسه حل المكعب دون أي تلميح من البشر، وكثيرًا ما وجد أقصر حل ممكن.';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      'في عام 2023 حلّ ماكس بارك مكعب 3×3 في 3.13 ثانية في مسابقة رسمية. الأفضل في العالم يحتاجون الآن إلى نحو 3 ثوانٍ فقط!';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      'في وضعية «السوبرفليب» تكون كل الحواف مقلوبة بينما يبدو كل ما عداها محلولًا. وفي عام 1995 أصبحت أول وضعية يثبت أنها تحتاج إلى 20 حركة كاملة.';
 
   @override
   String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+      'في عام 2015 أصبح لوكاس إيتر، وعمره 14 عامًا، أول شخص يحل المكعب في أقل من 5 ثوانٍ في مسابقة: 4.90!';
 
   @override
   String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+      'مكعب Masterpiece Cube، المصنوع عام 1995 من ذهب حقيقي وأحجار كريمة وزنها 185 قيراطًا، قُدّرت قيمته بـ 1.5 مليون دولار.';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      'في عام 1981 لم يستطع علماء الرياضيات إلا إثبات أن كل مكعب يُحل في 52 حركة. واستغرق خفض هذا الرقم إلى 20 نحو 30 عامًا أخرى.';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      'في عام 2014 حلّ CubeStormer 3، وهو روبوت مصنوع من قطع ليغو وهاتف ذكي، المكعب في 3.253 ثانية.';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      'في عام 2017 بنى صانع الألغاز الفرنسي غريغوار فينيغ مكعب 33×33×33 يعمل فعلًا، وفيه أكثر من 6,000 قطعة!';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      'صنع إرنو روبيك أول مكعب عام 1974 من الخشب، ليساعد طلابه في التصميم على فهم حركة الأجسام في الأبعاد الثلاثة.';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      'فاز بأول بطولة للعالم، في بودابست عام 1982، حلٌّ زمنه 22.95 ثانية. واليوم يتفوّق آلاف الأطفال على هذا الزمن.';
 
   @override
   String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+      'هناك من حلّ المكعبات تحت الماء بنَفَس واحد، وموسوعة غينيس للأرقام القياسية تسجّل من يحل أكبر عدد منها.';
 
   @override
   String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+      'سجّل اللاعب الصيني تشيويه جيانيو رقمًا قياسيًا في غينيس بحل ثلاثة مكعبات وهو يتلاعب بها في الهواء!';
 
   @override
   String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+      'بنى توني فيشر مكعب 3×3 عملاقًا يزيد طول ضلعه على 1.5 متر، وهو يدور فعلًا!';
 
   @override
   String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+      'كان الحل بالقدمين منافسة رسمية حتى عام 2019، وكان الأفضل ينهونه في أقل من 20 ثانية!';
 
   @override
   String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+      'إذا لوى أحدهم زاوية واحدة فقط في مكانها، فلن يمكن حل المكعب أبدًا مهما جرّبت من حركات.';
 
   @override
   String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+      'في مكعب 3×3 لا يمكنك أبدًا تبديل قطعتين فقط وترك كل شيء آخر كما هو: التبديلات تأتي دائمًا أزواجًا.';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      'في فيلم «السعي نحو السعادة» (2006) تُبهر شخصية ويل سميث مديرًا مستقبليًا بحل مكعب خلال رحلة في سيارة أجرة.';
 
   @override
   String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+      'في فيلم بيكسار WALL-E (2008) يعرض الروبوت الصغير مكعبًا على إيف، فتحله في لمح البصر.';
 
   @override
   String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+      'في عام 2014 احتفلت جوجل بعيد ميلاد المكعب الأربعين برسم «دودل» يمكنك تدويره واللعب به فعلًا.';
 
   @override
   String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+      'جيسيكا فريدريش، التي اشتهرت بفضلها أكثر طرق الحل السريع انتشارًا، أستاذة جامعية تدرس الرسائل المخفية في الصور الرقمية.';
 
   @override
   String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+      'في عام 1976 سجّل تيروتوشي إيشيغي في اليابان براءة اختراع لمكعب شبه مطابق، ابتكره وحده تمامًا.';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      'منذ عام 1972، قبل ظهور مكعب 3×3، سجّل لاري نيكولز براءة اختراع للغز 2×2 تتماسك قطعه بالمغناطيس.';
 
   @override
   String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+      'في منافسة أقل عدد من الحركات يحصل اللاعبون على ساعة وورقة وقلم لإيجاد أقصر حل ممكن. الرقم القياسي 16 حركة فقط!';
 
   @override
   String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+      'معظم المكعبات المخلوطة عشوائيًا أقصر حل لها هو 18 حركة بالضبط.';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      'إذا حسبت أرباع الدورات فقط، بحيث تُعد نصف الدورة حركتين، فيمكن حل كل مكعب في 26 حركة. أُثبت ذلك عام 2014.';
 
   @override
   String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+      'لمكعب 4×4 نحو ⁦7.4 × 10^45⁩ وضعية: عدد مكوّن من 46 رقمًا!';
 
   @override
   String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+      'مكعب 7×7، أكبر مكعب في المسابقات الرسمية، له وضعيات كثيرة جدًا لدرجة أن عددها يتكوّن من 161 رقمًا.';
 
   @override
   String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+      'في عام 2013 أصبح ماتس فالك أول شخص ينزل عن 6 ثوانٍ في مسابقة، بزمن 5.55.';
 
   @override
   String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+      'في عام 2018 حلّ يوشنغ دو المكعب في 3.47 ثانية، وصمد هذا الرقم القياسي العالمي نحو خمس سنوات.';
 
   @override
   String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+      'نزل الرقم القياسي العالمي لمكعب 2×2 إلى أقل من نصف ثانية. إن رمشت فاتك المشهد!';
 
   @override
   String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+      'أفضل اللاعبين معصوبي العينين يحفظون مكعب 3×3 ويحلونه في أقل من 15 ثانية إجمالًا، شاملةً وقت الحفظ!';
 
   @override
   String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+      'يحوّل اللاعبون معصوبو العينين القطع إلى حروف، والحروف إلى كلمات وقصص مضحكة، ليتذكروا البعثرة كلها.';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      'في عام 2016 أصبح الروبوت Sub1 Reloaded أول آلة تحل المكعب في أقل من ثانية: 0.637!';
 
   @override
   String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+      'في عام 2018 بنى طالبان من معهد MIT روبوتًا حلّ المكعب في 0.38 ثانية.';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      'صمّم أوسكار فان ديفنتر عام 2011 مكعب 17×17×17 يعمل فعلًا، مطبوعًا قطعة قطعة بطابعة ثلاثية الأبعاد.';
 
   @override
   String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+      'عندما تكون الصورة على المراكز مهمة أيضًا، يصبح لمكعب 3×3 عدد وضعيات يساوي 2,048 ضعف المكعب العادي.';
 
   @override
   String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+      'للميغامينكس 12 وجهًا ونحو ⁦10^68⁩ وضعية: عدد مكوّن من 69 رقمًا.';
 
   @override
   String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+      'لمكعب 2×2 عدد 3,674,160 وضعية، ويمكن حل كل واحدة منها في 11 حركة أو أقل.';
 
   @override
   String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+      'يستخدم علماء الرياضيات المكعب لتعليم «نظرية الزمر»، وهي فرع من الرياضيات عن الحركات التي يمكن دمجها والتراجع عنها.';
 
   @override
   String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+      'من المكعب المحلول يمكنك تنفيذ 18 حركة مختلفة، وبعد حركتين فقط توجد بالفعل 243 وضعية مختلفة.';
 
   @override
   String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+      'قلب حافة واحدة فقط في مكانها يجعل حل مكعب 3×3 مستحيلًا أيضًا، إلى أن تقلبها مرة أخرى.';
 
   @override
   String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+      'ليس لمكعب 4×4 مراكز ثابتة. لذلك يظهر في المكعبات الكبيرة «التكافؤ»: حالات غريبة لا تحدث أبدًا في 3×3.';
 
   @override
   String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+      'في مكعب 3×3 لا تتبادل المراكز أماكنها أبدًا. لذلك يكون الأبيض دائمًا مقابل الأصفر في المكعب القياسي.';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      'يحكي وثائقي نتفليكس «⁦The Speed Cubers⁩» (2020) قصة الصداقة بين البطلين فيليكس زيمديغز وماكس بارك.';
 
   @override
   String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+      'حطّم اللاعب الأسترالي فيليكس زيمديغز الأرقام القياسية العالمية لمكعب 3×3 مرة بعد مرة خلال العقد الثاني من الألفية.';
 
   @override
   String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+      'طُرح المكعب للبيع لأول مرة في المجر عام 1977 باسم «المكعب السحري».';
 
   @override
   String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+      'طُرح المكعب للبيع حول العالم عام 1980، وبيعت منه منذ ذلك الحين مئات الملايين: إنه من أكثر الألعاب مبيعًا على الإطلاق.';
 
   @override
   String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+      'في عام 1983 صار المكعب بطل مسلسل كرتوني خاص به يُعرض صباح كل سبت، على هيئة مكعب سحري له وجه.';
 
   @override
   String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+      'المكعب جزء من مجموعة التصميم في متحف الفن الحديث في نيويورك.';
 
   @override
   String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+      'تأسست الرابطة العالمية للمكعب (WCA)، التي تنظّم المسابقات الرسمية، عام 2004. ومنذ ذلك الحين شارك مئات الآلاف.';
 
   @override
   String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+      'تُقام مسابقات المكعب الرسمية في أكثر من 100 دولة.';
 
   @override
   String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+      'أسرع اللاعبين ينفّذون أكثر من 10 لفّات في الثانية أثناء الحل.';
 
   @override
   String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+      'يستطيع أفضل اللاعبين حل مكعب 3×3 بيد واحدة في أقل من 7 ثوانٍ.';
 
   @override
   String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+      'تحمل طرق الحل السريع المشهورة أسماء مخترعيها: Roux نسبةً إلى جيل رو، وZZ نسبةً إلى زبيغنيف زبوروفسكي.';
 
   @override
   String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+      'في طريقة CFOP السريعة 78 خوارزمية للطبقة الأخيرة وحدها: 57 لمرحلة OLL و21 لمرحلة PLL.';
 
   @override
   String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+      'تحتاج طريقة المبتدئين إلى نحو 100 حركة. أما محترفو السرعة بطريقة CFOP فمتوسطهم بين 55 و60 فقط.';
 
   @override
   String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+      'نشرت جيسيكا فريدريش طريقتها السريعة على الإنترنت منذ عام 1997، وما زالت الأكثر شعبية حتى اليوم.';
 
   @override
   String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+      'خوارزمية المرحلتين التي ابتكرها هربرت كوتسيمبا عام 1992 تجد حلًا من نحو 20 حركة لأي مكعب في جزء من الثانية.';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      'الحروف المستخدمة للحركات، مثل R وU وF، تعود إلى عالم الرياضيات ديفيد سينغماستر نحو عام 1980.';
 
   @override
   String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+      'نقش رقعة الشطرنج يحتاج إلى ثلاث حركات فقط: ⁦M2 E2 S2⁩.';
 
   @override
   String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+      'يطلق اللاعبون على خوارزمياتهم المفضلة أسماء طريفة، مثل Sune وNiklas وT-perm.';
 
   @override
   String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+      'في المسابقات لديك 15 ثانية لتفحّص المكعب قبل بدء المؤقت، لكن لا يجوز لك تدوير طبقاته.';
 
   @override
   String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+      'يبدأ مؤقت المسابقات عندما ترفع يديك عن لوحتيه، ويتوقف عندما تعيد كلتا يديك إليهما.';
 
   @override
   String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+      'في «متوسط 5» يُحذف أفضل زمن وأسوأ زمن، ويُحسب متوسط الثلاثة الباقية.';
 
   @override
   String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+      'منذ نحو عام 2016 تحتوي معظم مكعبات السرعة على مغناطيس في داخلها، يساعد الطبقات على الاستقرار في مكانها بدقة.';
 
   @override
   String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+      'تحت غطاء كل مركز في مكعب السرعة يختبئ برغي ونابض، لتتمكن من شدّه أو إرخائه.';
 
   @override
   String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+      'يضع محترفو السرعة زيت سيليكون خاصًا داخل مكعباتهم لتدور أسرع وبسلاسة أكبر.';
 
   @override
   String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+      'المكعبات الذكية المزوّدة بالبلوتوث ترسل كل لفّة تقوم بها إلى تطبيق على هاتفك.';
 
   @override
   String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+      'اللاعبون السريعون نادرًا ما يديرون المكعب كله، بل يحرّكون الطبقات بنقرات سريعة من أصابعهم.';
 
   @override
   String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+      'يتغيّر شكل Square-1 كلما أدرته، لذلك يبدأ حله بإعادته إلى شكل المكعب أولًا.';
 
   @override
   String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+      'لغز Clock منافسة رسمية بلا أي أوجه تدور: تدير أقراصًا وتضغط على دبابيس.';
 
   @override
   String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+      'البيرامينكس لغز على شكل هرم له 933,120 وضعية، دون احتساب رؤوسه السهلة.';
 
   @override
   String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+      'مكعب Mirror Blocks هو 3×3 كل أوجهه بلون واحد. تحلّه بالاعتماد على أشكال القطع وأحجامها.';
 
   @override
   String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+      'مكعب Void Cube هو 3×3 بلا مراكز إطلاقًا: يمكنك أن تنظر عبر الفتحة الموجودة في كل وجه.';
 
   @override
   String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+      'في مكعب Gear Cube يؤدي تدوير وجه واحد إلى دوران تروس صغيرة في كل أنحاء اللغز.';
 
   @override
   String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+      'مكعب Floppy Cube هو 3×3 مسطّح في طبقة واحدة، لذلك فهو لغز أول رائع للمبتدئين.';
 
   @override
   String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+      'في اليابان تستخدم مكعبات كثيرة ترتيب ألوان مختلفًا، يكون فيه الأبيض مقابل الأزرق بدلًا من الأصفر.';
 
   @override
   String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+      'يصنع فنانون لوحات عملاقة من مئات المكعبات، ويديرون كل مكعب حتى يصبح وجهه بضع بكسلات من الصورة.';
 
   @override
   String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+      'كثير من الأرقام القياسية العالمية في حل المكعب سجّلها مراهقون.';
 
   @override
   String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+      'ليس لمكعب 2×2 أي مراكز، لذلك يمكنك اعتبار أي زاوية هي الزاوية الثابتة في مكانها.';
 
   @override
   String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+      'لمكعب 3×3 عدد 26 قطعة ظاهرة: 8 زوايا و12 حافة و6 مراكز.';
 
   @override
   String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+      'على كل زاوية 3 ملصقات، وعلى كل حافة ملصقان، وعلى كل مركز ملصق واحد: 54 ملصقًا في مكعب 3×3 كله.';
 
   @override
   String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+      'كان المكعب الأصلي في المجر يُسمّى «Bűvös kocka»، ومعناه بالمجرية «المكعب السحري».';
 
   @override
   String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+      'في عام 2020 ألّف إرنو روبيك كتابًا بعنوان «Cubed» عن قصة اختراعه.';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      'البيرامينكس والميغامينكس وSquare-1 وClock كلها منافسات رسمية، إلى جانب المكعبات من 2×2 إلى 7×7.';
 
   @override
   String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+      'في المسابقات الرسمية يصنع الحاسوب كل بعثرة، فلا يستطيع أحد أن يتدرّب مسبقًا على المكعب نفسه.';
 
   @override
   String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+      'لمكعب 3×3 ستة ألوان، ولكل لون جهة مقابلة خاصة به لا تتغيّر أبدًا.';
 
   @override
   String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+      'يسمّي اللاعبون أفضل زمن لهم «PB»، وهو اختصار إنجليزي يعني «أفضل رقم شخصي».';
 
   @override
   String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+      'يمكنك حل المكعب بدءًا من أي وجه تريده: ألوان المراكز تخبرك دائمًا أين مكان كل قطعة.';
 
   @override
   String coachRepeatOf(int count, int total) {

@@ -1,0 +1,100 @@
+1. Un cubo 3×3 se puede mezclar de 43 252 003 274 489 856 000 formas distintas. Ver una mezcla por segundo llevaría unos 1,4 billones de años: ¡unas 100 veces la edad del universo!
+2. Cualquier 3×3 mezclado se puede resolver en 20 movimientos o menos. ¡Demostrarlo en 2010 requirió ordenadores cedidos por Google y unos 35 años de tiempo de cálculo!
+3. En 2024, un robot construido por ingenieros de Mitsubishi Electric resolvió un cubo en 0,305 segundos: ¡más o menos lo que tardas en parpadear!
+4. Ernő Rubik, el inventor del cubo, necesitó más de un mes para resolver su propio rompecabezas por primera vez.
+5. Repite cualquier secuencia de movimientos una y otra vez y el cubo siempre volverá a estar resuelto. ¡La secuencia más larga necesita como máximo 1260 repeticiones!
+6. Los mejores cuberos a ciegas memorizan más de 60 cubos mezclados, se ponen una venda en los ojos y los resuelven todos en menos de una hora.
+7. Desmonta un cubo y vuelve a encajar las piezas al azar: solo 1 de cada 12 veces se podrá resolver.
+8. Solo unos 490 millones de posiciones necesitan los 20 movimientos. De un total de 43 trillones, ¡es más o menos 1 de cada 90 000 millones!
+9. En 2019, una mano robótica entrenada por OpenAI aprendió a resolver un cubo con una sola mano, ¡incluso con un guante de goma puesto o mientras la empujaban con una jirafa de juguete!
+10. En 1981, Patrick Bossert, de 12 años, escribió un libro sobre cómo resolver el cubo, ¡y vendió más de un millón de ejemplares!
+11. Haz R U R' U' seis veces seguidas y el cubo volverá justo a como estaba al principio. ¡Pruébalo ahora!
+12. En 2019, una IA llamada DeepCubeA aprendió sola a resolver el cubo, sin ninguna pista humana, y muchas veces encontraba la solución más corta posible.
+13. En 2023, Max Park resolvió un 3×3 en 3,13 segundos en una competición oficial. ¡Los mejores del mundo ya necesitan solo unos 3 segundos!
+14. En el «superflip», todas las aristas están volteadas y todo lo demás parece resuelto. En 1995 fue la primera posición de la que se demostró que necesita los 20 movimientos.
+15. En 2015, Lucas Etter, de 14 años, fue la primera persona en resolver un cubo en menos de 5 segundos en competición: ¡4,90!
+16. El Masterpiece Cube, fabricado en 1995 con oro de verdad y 185 quilates de piedras preciosas, se valoró en 1,5 millones de dólares.
+17. En 1981, los matemáticos solo podían demostrar que cualquier cubo se resuelve en 52 movimientos. Hicieron falta casi 30 años más para bajar ese número a 20.
+18. En 2014, CubeStormer 3, un robot hecho con piezas de LEGO y un teléfono, resolvió un cubo en 3,253 segundos.
+19. En 2017, el creador de rompecabezas francés Grégoire Pfennig construyó un cubo 33×33×33 que funciona, ¡con más de 6000 piezas!
+20. Ernő Rubik construyó el primer cubo en 1974, de madera, para ayudar a sus alumnos de diseño a entender cómo se mueven los objetos en 3D.
+21. El primer Campeonato Mundial, celebrado en Budapest en 1982, se ganó con un tiempo de 22,95 segundos. Hoy miles de niños lo superan.
+22. Hay cuberos que resuelven cubos bajo el agua sin salir a respirar, y Guinness World Records lleva la cuenta de quién resuelve más.
+23. ¡El cubero chino Que Jianyu logró un récord Guinness al resolver tres cubos mientras hacía malabares con ellos!
+24. Tony Fisher construyó un 3×3 gigante de más de 1,5 metros de lado, ¡y gira de verdad!
+25. Resolver con los pies fue una prueba oficial hasta 2019, ¡y los mejores terminaban en menos de 20 segundos!
+26. Si alguien gira una sola esquina en su sitio, el cubo ya no se puede resolver, por muchos movimientos que pruebes.
+27. En un 3×3 nunca puedes intercambiar solo dos piezas y dejar todo lo demás igual: los intercambios siempre van por pares.
+28. En la película «En busca de la felicidad» (2006), el personaje de Will Smith impresiona a su futuro jefe resolviendo un cubo durante un viaje en taxi.
+29. En la película de Pixar WALL-E (2008), el pequeño robot le enseña un cubo a EVA, y ella lo resuelve en un instante.
+30. En 2014, Google celebró el 40.º cumpleaños del cubo con un Doodle que se podía girar y jugar de verdad.
+31. Jessica Fridrich, que hizo famoso el método de velocidad más popular, es una profesora universitaria que estudia mensajes ocultos en imágenes digitales.
+32. En 1976, Terutoshi Ishige patentó en Japón un cubo casi idéntico, que inventó totalmente por su cuenta.
+33. Ya en 1972, antes de que existiera el 3×3, Larry Nichols patentó un rompecabezas 2×2 cuyas piezas se mantenían unidas con imanes.
+34. En la prueba de menos movimientos, los cuberos tienen una hora, papel y bolígrafo para encontrar la solución más corta que puedan. ¡El récord es de solo 16 movimientos!
+35. La mayoría de los cubos mezclados al azar tienen una solución más corta de exactamente 18 movimientos.
+36. Si solo cuentas cuartos de vuelta, de modo que media vuelta vale por dos movimientos, cualquier cubo se resuelve en 26 movimientos. Se demostró en 2014.
+37. Un cubo 4×4 tiene unas 7,4 × 10^45 posiciones: ¡un número de 46 cifras!
+38. El 7×7, el cubo más grande de las competiciones oficiales, tiene tantas posiciones que el número ocupa 161 cifras.
+39. En 2013, Mats Valk fue la primera persona en bajar de 6 segundos en competición, con 5,55.
+40. En 2018, Yusheng Du resolvió un cubo en 3,47 segundos, y ese récord mundial aguantó casi cinco años.
+41. El récord mundial del 2×2 ya ha bajado de medio segundo. ¡Si parpadeas, te lo pierdes!
+42. Los mejores a ciegas memorizan y resuelven un 3×3 en menos de 15 segundos en total, ¡memorización incluida!
+43. Los cuberos a ciegas convierten las piezas en letras, y las letras en palabras e historias divertidas, para recordar la mezcla completa.
+44. En 2016, el robot Sub1 Reloaded fue la primera máquina en resolver un cubo en menos de un segundo: ¡0,637!
+45. En 2018, dos estudiantes del MIT construyeron un robot que resolvió un cubo en 0,38 segundos.
+46. Oskar van Deventer diseñó en 2011 un cubo 17×17×17 que funciona, impreso pieza a pieza con una impresora 3D.
+47. Cuando también importa el dibujo de los centros, un 3×3 tiene 2048 veces más posiciones que uno normal.
+48. El Megaminx tiene 12 caras y unas 10^68 posiciones: un número de 69 cifras.
+49. Un cubo 2×2 tiene 3 674 160 posiciones, y todas se pueden resolver en 11 movimientos o menos.
+50. Los matemáticos usan el cubo para enseñar «teoría de grupos», una parte de las matemáticas sobre movimientos que se pueden combinar y deshacer.
+51. Desde un cubo resuelto hay 18 movimientos posibles, y con solo dos movimientos ya hay 243 posiciones distintas.
+52. Voltear una sola arista en su sitio también hace que un 3×3 sea imposible de resolver hasta que la vuelvas a voltear.
+53. Un 4×4 no tiene centros fijos. Por eso los cubos grandes tienen «paridad»: casos raros que nunca pueden darse en un 3×3.
+54. En un 3×3, los centros nunca cambian de sitio entre sí. Por eso el blanco siempre está enfrente del amarillo en un cubo estándar.
+55. El documental de Netflix «The Speed Cubers» (2020) cuenta la historia de amistad entre los campeones Feliks Zemdegs y Max Park.
+56. El cubero australiano Feliks Zemdegs batió récords mundiales de 3×3 una y otra vez durante la década de 2010.
+57. El cubo se puso a la venta por primera vez en Hungría en 1977, con el nombre de «Cubo Mágico».
+58. El cubo salió a la venta en todo el mundo en 1980 y desde entonces se han vendido cientos de millones: es uno de los juguetes más vendidos de la historia.
+59. En 1983, el cubo hasta protagonizó sus propios dibujos animados de los sábados por la mañana, como un cubo mágico con cara.
+60. El cubo forma parte de la colección de diseño del Museo de Arte Moderno de Nueva York.
+61. La World Cube Association, que organiza las competiciones oficiales, se fundó en 2004. Desde entonces han competido cientos de miles de personas.
+62. Se celebran competiciones oficiales de cubos en más de 100 países.
+63. Los cuberos más rápidos hacen más de 10 giros por segundo durante una resolución.
+64. Los mejores cuberos resuelven un 3×3 con una sola mano en menos de 7 segundos.
+65. Los métodos de velocidad más conocidos llevan el nombre de sus inventores: Roux por Gilles Roux y ZZ por Zbigniew Zborowski.
+66. El método de velocidad CFOP tiene 78 algoritmos solo para la última capa: 57 de OLL y 21 de PLL.
+67. Un método para principiantes necesita unos 100 movimientos. Los speedcubers que usan CFOP hacen de media solo entre 55 y 60.
+68. Jessica Fridrich publicó su método de velocidad en internet en 1997, y sigue siendo el más popular hoy en día.
+69. El algoritmo de dos fases de Herbert Kociemba, de 1992, encuentra una solución de unos 20 movimientos para cualquier cubo en una fracción de segundo.
+70. Las letras que usan los cuberos para los movimientos, como R, U y F, vienen del matemático David Singmaster, hacia 1980.
+71. El patrón de tablero de ajedrez se hace con solo tres movimientos: M2 E2 S2.
+72. Los cuberos ponen nombres graciosos a sus algoritmos favoritos, como Sune, Niklas o la T-perm.
+73. En competición tienes 15 segundos para inspeccionar el cubo antes de que arranque el cronómetro, pero no puedes girarlo.
+74. El cronómetro de competición arranca cuando levantas las manos de sus sensores y se para cuando vuelves a apoyar las dos.
+75. En una «media de 5» se descartan el mejor y el peor tiempo y se hace la media de los tres del medio.
+76. Casi todos los cubos de velocidad llevan imanes dentro desde 2016, más o menos. Ayudan a que las capas encajen en su sitio.
+77. Bajo la tapa de cada centro de un cubo de velocidad se esconden un tornillo y un muelle, para que puedas apretarlo o aflojarlo.
+78. Los speedcubers ponen un lubricante especial de silicona en sus cubos para que giren más rápido y más suave.
+79. Los cubos inteligentes con Bluetooth envían cada giro que haces a una app de tu teléfono.
+80. Los cuberos rápidos casi nunca rotan el cubo entero. En su lugar mueven las capas con toques rápidos de los dedos, los «finger tricks».
+81. El Square-1 cambia de forma al girarlo, así que para resolverlo primero hay que devolverle la forma de cubo.
+82. El Clock es una prueba oficial sin ninguna cara que gire: se mueven ruedecitas y se pulsan clavijas.
+83. El Pyraminx es un rompecabezas con forma de pirámide y 933 120 posiciones, sin contar sus puntas, que son fáciles.
+84. El Mirror Blocks es un 3×3 con todas las caras del mismo color. Se resuelve por la forma y el tamaño de las piezas.
+85. El Void Cube es un 3×3 sin ningún centro: puedes mirar a través del agujero de cada cara.
+86. En un Gear Cube, girar una cara hace girar pequeños engranajes por todo el rompecabezas.
+87. El Floppy Cube es un 3×3 aplanado en una sola capa, así que es un primer rompecabezas giratorio estupendo.
+88. En Japón, muchos cubos usan otra combinación de colores, con el blanco enfrente del azul en vez del amarillo.
+89. Hay artistas que crean retratos gigantes con cientos de cubos, girando cada uno para que su cara forme unos pocos píxeles de la imagen.
+90. Muchos récords mundiales de cubos los han logrado adolescentes.
+91. El 2×2 no tiene ningún centro, así que puedes tomar cualquier esquina como la que se queda quieta.
+92. Un 3×3 tiene 26 piezas visibles: 8 esquinas, 12 aristas y 6 centros.
+93. Las esquinas tienen 3 pegatinas, las aristas 2 y los centros solo 1: en total, 54 pegatinas en un 3×3.
+94. El cubo original de Hungría se llamaba «Bűvös kocka», que en húngaro significa «Cubo Mágico».
+95. En 2020, Ernő Rubik escribió un libro titulado «Cubed» sobre la historia de su invento.
+96. El Pyraminx, el Megaminx, el Square-1 y el Clock son pruebas oficiales de competición, junto con los cubos del 2×2 al 7×7.
+97. En las competiciones oficiales, un ordenador genera todas las mezclas, así que nadie puede practicar antes con el mismo cubo.
+98. Un 3×3 tiene 6 colores, y cada color tiene su propio lado opuesto, que nunca cambia.
+99. Los cuberos llaman «PB» a su mejor tiempo, por las siglas en inglés de «mejor marca personal».
+100. Puedes resolver un cubo empezando por la cara que quieras: los colores de los centros siempre te dicen dónde va cada pieza.

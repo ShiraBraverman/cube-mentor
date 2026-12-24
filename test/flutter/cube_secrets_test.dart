@@ -7,6 +7,7 @@ import 'package:cube_mentor/core/l10n/generated/app_localizations.dart';
 import 'package:cube_mentor/core/secrets/cube_secrets.dart';
 import 'package:cube_mentor/core/secrets/secret_texts.dart';
 import 'package:cube_mentor/core/settings/clock.dart';
+import 'package:cube_mentor/core/settings/locale_controller.dart';
 import 'package:cube_mentor/core/settings/preferences.dart';
 import 'package:cube_mentor/features/home/home_screen.dart';
 import 'package:cube_mentor/features/secrets/cube_secrets_screen.dart';
@@ -92,14 +93,12 @@ Future<ProviderContainer> _pump(
 
 void main() {
   group('the 100 ranked secrets', () {
-    test('there are exactly 100, every one written in English and Hebrew', () {
+    test('there are exactly 100, all different', () {
       expect(kCubeSecretCount, 100);
       final english = <String>{};
       for (var n = 1; n <= kCubeSecretCount; n++) {
         final en = cubeSecretText(_en, n);
-        final he = cubeSecretText(_he, n);
         expect(en.trim(), isNotEmpty, reason: '#$n');
-        expect(he, isNot(en), reason: '#$n has no Hebrew text');
         // The app's trademark rule.
         expect(en, isNot(contains("Rubik's")), reason: '#$n');
         english.add(en);
@@ -108,6 +107,26 @@ void main() {
       expect(() => cubeSecretText(_en, 0), throwsRangeError);
       expect(() => cubeSecretText(_en, 101), throwsRangeError);
     });
+
+    for (final language in kAppLanguages.where((l) => l.tag != 'en')) {
+      test('every secret is translated in ${language.tag}', () {
+        final l10n = lookupAppLocalizations(language.locale);
+        final texts = <String>{};
+        for (var n = 1; n <= kCubeSecretCount; n++) {
+          final text = cubeSecretText(l10n, n);
+          expect(text.trim(), isNotEmpty, reason: '#$n');
+          expect(
+            text,
+            isNot(cubeSecretText(_en, n)),
+            reason: '#$n still carries the English text',
+          );
+          expect(text, isNot(contains("Rubik's")), reason: '#$n');
+          expect(text, isNot(contains('[[')), reason: '#$n raw markup');
+          texts.add(text);
+        }
+        expect(texts, hasLength(kCubeSecretCount), reason: 'duplicates');
+      });
+    }
 
     test('#1 is the 43-quintillion hook', () {
       expect(cubeSecretText(_en, 1), contains('43,252,003,274,489,856,000'));
@@ -119,12 +138,13 @@ void main() {
         r'[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}]',
         unicode: true,
       );
-      for (final l10n in [_en, _he]) {
+      for (final language in kAppLanguages) {
+        final l10n = lookupAppLocalizations(language.locale);
         for (var n = 1; n <= kCubeSecretCount; n++) {
           expect(
             emoji.hasMatch(cubeSecretText(l10n, n)),
             isFalse,
-            reason: '#$n',
+            reason: '${language.tag} #$n',
           );
         }
       }
@@ -453,6 +473,34 @@ void main() {
       expect(find.byKey(const ValueKey('cube-secrets-album')), findsOneWidget);
     });
   });
+
+  // The longest secret of every language fits the reveal sheet.
+  for (final language in kAppLanguages) {
+    testWidgets('longest secret fits in ${language.tag}', (tester) async {
+      final l10n = lookupAppLocalizations(language.locale);
+      var longest = 1;
+      for (var n = 2; n <= kCubeSecretCount; n++) {
+        if (cubeSecretText(l10n, n).length >
+            cubeSecretText(l10n, longest).length) {
+          longest = n;
+        }
+      }
+      final prefs = await _prefs({CubeSecrets.key: longest});
+      await _pump(
+        tester,
+        Scaffold(
+          body: Align(
+            alignment: Alignment.bottomCenter,
+            child: SecretRevealSheet(number: longest),
+          ),
+        ),
+        prefs,
+        locale: language.locale,
+      );
+      expect(find.text(cubeSecretText(l10n, longest)), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   // English and Hebrew (RTL) on a 360 x 780 dp phone: home, album with a
   // few long facts, and the reveal sheet.

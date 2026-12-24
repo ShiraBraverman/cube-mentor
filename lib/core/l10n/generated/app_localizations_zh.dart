@@ -3270,403 +3270,323 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      '一个 3×3 魔方有 43,252,003,274,489,856,000 种不同的打乱状态。每秒看一种，大约要 1.4 万亿年：差不多是宇宙年龄的 100 倍！';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      '任何打乱的 3×3 都能在 20 步以内还原。2010 年证明这一点时，用上了谷歌提供的计算机，总计算时间约 35 年！';
 
   @override
-  String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+  String get cubeSecret3 => '2024 年，三菱电机工程师打造的机器人用 0.305 秒还原了魔方：差不多就是你眨一下眼的时间！';
 
   @override
-  String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+  String get cubeSecret4 => '魔方的发明者厄尔诺·鲁比克第一次还原自己的谜题，花了一个多月。';
 
   @override
-  String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+  String get cubeSecret5 => '把任意一串步骤一遍遍重复下去，魔方总会回到还原状态。最长的也只需要重复 1,260 次！';
 
   @override
-  String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+  String get cubeSecret6 => '顶尖的盲拧选手能记住 60 多个打乱的魔方，然后戴上眼罩，在一小时内全部还原。';
 
   @override
-  String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+  String get cubeSecret7 => '把魔方拆开，再随便装回去：12 次里只有 1 次还能还原。';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      '只有大约 4.9 亿种状态真的需要 20 步。在 4300 亿亿种状态里，差不多是 900 亿分之一！';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      '2019 年，OpenAI 训练的机械手学会了单手还原魔方，哪怕戴着橡胶手套，或者被玩具长颈鹿戳来戳去！';
 
   @override
-  String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+  String get cubeSecret10 => '1981 年，12 岁的帕特里克·博塞特写了一本教人还原魔方的书，卖出了一百多万册！';
 
   @override
-  String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+  String get cubeSecret11 => '连续做六次 R U R\' U\'，魔方就会完全回到开始的样子。现在就试试吧！';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      '2019 年，一个名叫 DeepCubeA 的人工智能在没有任何人类提示的情况下自学还原魔方，而且常常能找到最短的解法。';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      '2023 年，马克斯·帕克在正式比赛中用 3.13 秒还原了 3×3。如今最顶尖的选手只需要 3 秒左右！';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      '“超级翻转”是所有棱块都翻了面、其他部分看起来都已还原的状态。1995 年，它成为第一个被证明必须用满 20 步的状态。';
 
   @override
-  String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+  String get cubeSecret15 => '2015 年，14 岁的卢卡斯·埃特成为第一个在比赛中跑进 5 秒的人：4.90 秒！';
 
   @override
-  String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+  String get cubeSecret16 => '1995 年用真金和 185 克拉宝石制成的“杰作魔方”，估价高达 150 万美元。';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      '1981 年，数学家只能证明任何魔方都能在 52 步内还原。又过了将近 30 年，这个数字才降到 20。';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      '2014 年，用乐高积木和一部智能手机做成的机器人 CubeStormer 3 用 3.253 秒还原了魔方。';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      '2017 年，法国谜题制作者格雷瓜尔·普芬尼希造出了一个真能转动的 33×33×33 魔方，零件超过 6,000 个！';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      '1974 年，厄尔诺·鲁比克用木头做出了第一个魔方，想帮助设计专业的学生理解物体在三维空间里怎样运动。';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      '1982 年，首届世界锦标赛在布达佩斯举行，冠军成绩是 22.95 秒。今天有成千上万的孩子比这更快。';
 
   @override
-  String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+  String get cubeSecret22 => '有人能在水下一口气还原好几个魔方，吉尼斯世界纪录会记下谁还原得最多。';
 
   @override
-  String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+  String get cubeSecret23 => '中国选手阙剑宇一边抛接三个魔方，一边把它们全部还原，创造了吉尼斯世界纪录！';
 
   @override
-  String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+  String get cubeSecret24 => '托尼·费希尔造了一个边长超过 1.5 米的巨型 3×3，而且真的能转！';
 
   @override
-  String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+  String get cubeSecret25 => '直到 2019 年，用脚还原魔方还是正式比赛项目，最厉害的选手不到 20 秒就能完成！';
 
   @override
-  String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+  String get cubeSecret26 => '只要有人把一个角块在原地拧了一下，无论你转多少步，魔方都不可能还原。';
 
   @override
-  String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+  String get cubeSecret27 => '在 3×3 上，你永远无法只交换两个块而让其他部分保持不变：交换总是成对出现的。';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      '在 2006 年的电影《当幸福来敲门》里，威尔·史密斯饰演的主角在出租车上还原了魔方，让未来的老板刮目相看。';
 
   @override
-  String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+  String get cubeSecret29 => '在皮克斯电影《机器人总动员》（2008）里，小机器人瓦力把魔方拿给伊娃看，她一眨眼就还原了。';
 
   @override
-  String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+  String get cubeSecret30 => '2014 年，谷歌用一个真的可以转着玩的涂鸦，庆祝魔方诞生 40 周年。';
 
   @override
-  String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+  String get cubeSecret31 => '让最流行的速拧方法广为人知的杰西卡·弗里德里希，是一位研究数字图像中隐藏信息的大学教授。';
 
   @override
-  String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+  String get cubeSecret32 => '1976 年，石毛照敏在日本为一个几乎一模一样的魔方申请了专利，那完全是他自己独立发明的。';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      '早在 1972 年，3×3 还没出现时，拉里·尼科尔斯就为一个用磁铁把各块吸在一起的 2×2 谜题取得了专利。';
 
   @override
-  String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+  String get cubeSecret34 => '在“最少步”项目中，选手有一小时的时间，用纸和笔找出尽可能短的解法。纪录只有 16 步！';
 
   @override
-  String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+  String get cubeSecret35 => '大多数随机打乱的魔方，最短解法正好是 18 步。';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      '如果只算 90 度的转动，把 180 度算作两步，那么任何魔方都能在 26 步内还原。这在 2014 年得到了证明。';
 
   @override
-  String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+  String get cubeSecret37 => '4×4 魔方大约有 7.4 × 10^45 种状态：这是一个 46 位数！';
 
   @override
-  String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+  String get cubeSecret38 => '7×7 是正式比赛中最大的魔方，它的状态多到数字足足有 161 位。';
 
   @override
-  String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+  String get cubeSecret39 => '2013 年，马茨·法尔克以 5.55 秒成为第一个在比赛中突破 6 秒的人。';
 
   @override
-  String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+  String get cubeSecret40 => '2018 年，杜宇生用 3.47 秒还原了魔方，这项世界纪录保持了将近五年。';
 
   @override
-  String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+  String get cubeSecret41 => '2×2 的世界纪录已经不到半秒。一眨眼就错过了！';
 
   @override
-  String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+  String get cubeSecret42 => '顶尖盲拧选手记忆加还原一个 3×3，总共不到 15 秒！';
 
   @override
-  String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+  String get cubeSecret43 => '盲拧选手把每个块变成字母，再把字母编成有趣的词语和故事，这样就能记住整个打乱。';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      '2016 年，机器人 Sub1 Reloaded 成为第一台在一秒内还原魔方的机器：0.637 秒！';
 
   @override
-  String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+  String get cubeSecret45 => '2018 年，两名麻省理工学院的学生造出了一台用 0.38 秒还原魔方的机器人。';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      '2011 年，奥斯卡·范德文特设计出一个能转动的 17×17×17 魔方，所有零件都用 3D 打印机一个个打印出来。';
 
   @override
-  String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+  String get cubeSecret47 => '如果中心块上的图案方向也要对，3×3 的状态数就是普通魔方的 2,048 倍。';
 
   @override
-  String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+  String get cubeSecret48 => '五魔方有 12 个面，大约有 10^68 种状态：这是一个 69 位数。';
 
   @override
-  String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+  String get cubeSecret49 => '2×2 魔方有 3,674,160 种状态，每一种都能在 11 步以内还原。';
 
   @override
-  String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+  String get cubeSecret50 => '数学家用魔方来讲解“群论”，这个数学分支研究的是可以组合、也可以撤销的操作。';
 
   @override
-  String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+  String get cubeSecret51 => '从还原好的魔方开始，第一步有 18 种转法，而仅仅两步之后就已经有 243 种不同的状态。';
 
   @override
-  String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+  String get cubeSecret52 => '只把一个棱块在原地翻面，3×3 也会无法还原，直到你把它翻回来。';
 
   @override
-  String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+  String get cubeSecret53 => '4×4 没有固定的中心。所以高阶魔方会出现“奇偶”情况：这些怪事在 3×3 上永远不会发生。';
 
   @override
-  String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+  String get cubeSecret54 => '在 3×3 上，中心块之间永远不会互换位置。所以标准魔方的白色对面总是黄色。';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      '网飞纪录片《The Speed Cubers》（2020）讲述了冠军菲利克斯·曾姆丹格斯和马克斯·帕克的友谊。';
 
   @override
-  String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+  String get cubeSecret56 => '整个 2010 年代，澳大利亚选手菲利克斯·曾姆丹格斯一次又一次打破 3×3 世界纪录。';
 
   @override
-  String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+  String get cubeSecret57 => '1977 年，魔方首先在匈牙利上市，当时的名字意思就是“神奇方块”。';
 
   @override
-  String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+  String get cubeSecret58 => '1980 年，魔方开始在全世界销售，至今已经卖出数亿个：它是史上最畅销的玩具之一。';
 
   @override
-  String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+  String get cubeSecret59 => '1983 年，魔方甚至主演了自己的周六早间动画片，变成一个有脸的神奇魔方。';
 
   @override
-  String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+  String get cubeSecret60 => '魔方是纽约现代艺术博物馆设计藏品的一部分。';
 
   @override
-  String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+  String get cubeSecret61 => '负责正式比赛的世界魔方协会（WCA）成立于 2004 年。从那以后，已有数十万人参加过比赛。';
 
   @override
-  String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+  String get cubeSecret62 => '有 100 多个国家举办过正式的魔方比赛。';
 
   @override
-  String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+  String get cubeSecret63 => '最快的选手在还原时每秒能转 10 次以上。';
 
   @override
-  String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+  String get cubeSecret64 => '顶尖选手只用一只手，不到 7 秒就能还原 3×3。';
 
   @override
-  String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+  String get cubeSecret65 => '流行的速拧方法以发明者的名字命名：Roux 来自吉勒·鲁，ZZ 来自兹比格涅夫·兹博罗夫斯基。';
 
   @override
-  String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+  String get cubeSecret66 => '速拧方法 CFOP 光是最后一层就有 78 个公式：OLL 有 57 个，PLL 有 21 个。';
 
   @override
-  String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+  String get cubeSecret67 => '新手方法大约需要 100 步。使用 CFOP 的速拧玩家平均只要 55 到 60 步。';
 
   @override
-  String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+  String get cubeSecret68 => '早在 1997 年，杰西卡·弗里德里希就把她的速拧方法发布到了网上，直到今天它仍然最受欢迎。';
 
   @override
-  String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+  String get cubeSecret69 => '赫伯特·科先巴在 1992 年提出的二阶段算法，一瞬间就能为任何魔方找到大约 20 步的解法。';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      '玩家用来表示转动的字母，比如 R、U 和 F，出自数学家戴维·辛马斯特，时间大约在 1980 年。';
 
   @override
-  String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+  String get cubeSecret71 => '棋盘图案只需要三步：M2 E2 S2。';
 
   @override
-  String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+  String get cubeSecret72 => '玩家喜欢给公式起有趣的名字，比如 Sune、Niklas 和 T-perm。';
 
   @override
-  String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+  String get cubeSecret73 => '比赛时，计时开始前你有 15 秒观察魔方，但不能转动它。';
 
   @override
-  String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+  String get cubeSecret74 => '比赛计时器在你双手离开感应区时开始，在双手重新放回时停止。';
 
   @override
-  String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+  String get cubeSecret75 => '计算“五次平均”时，去掉最好和最差的成绩，再取中间三次的平均值。';
 
   @override
-  String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+  String get cubeSecret76 => '大约从 2016 年起，大多数竞速魔方里都装了磁铁，能帮助每一层准确地吸到位。';
 
   @override
-  String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+  String get cubeSecret77 => '竞速魔方的每个中心盖下面都藏着一颗螺丝和一根弹簧，你可以把它调得更紧或更松。';
 
   @override
-  String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+  String get cubeSecret78 => '速拧玩家会给魔方加专用的硅油，让它转得更快、更顺滑。';
 
   @override
-  String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+  String get cubeSecret79 => '带蓝牙的智能魔方会把你的每一次转动都发送到手机应用里。';
 
   @override
-  String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+  String get cubeSecret80 => '速度快的玩家很少转动整个魔方，而是用快速的“手法”拨动各层。';
 
   @override
-  String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+  String get cubeSecret81 => 'Square-1 一转就会变形，所以要先把它变回正方体，才能继续还原。';
 
   @override
-  String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+  String get cubeSecret82 => '魔表是正式比赛项目，却没有任何可以转动的面：你要拨动表盘、按下按钮。';
 
   @override
-  String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+  String get cubeSecret83 => '金字塔魔方有 933,120 种状态，这还没算上很容易还原的四个尖角。';
 
   @override
-  String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+  String get cubeSecret84 => '镜面魔方是每个面颜色都相同的 3×3。你要靠各块的形状和大小来还原它。';
 
   @override
-  String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+  String get cubeSecret85 => '空心魔方是完全没有中心块的 3×3：透过每个面上的洞，你可以一眼看穿。';
 
   @override
-  String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+  String get cubeSecret86 => '转动齿轮魔方的一个面，整个魔方上的小齿轮都会跟着转。';
 
   @override
-  String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+  String get cubeSecret87 => '软盘魔方是压扁成一层的 3×3，非常适合作为第一个入门魔方。';
 
   @override
-  String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+  String get cubeSecret88 => '在日本，很多魔方使用另一种配色：白色对面是蓝色，而不是黄色。';
 
   @override
-  String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+  String get cubeSecret89 => '有些艺术家用几百个魔方拼成巨幅肖像，把每个魔方转好，让它的一面变成画中的几个像素。';
 
   @override
-  String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+  String get cubeSecret90 => '很多魔方世界纪录都是青少年创造的。';
 
   @override
-  String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+  String get cubeSecret91 => '2×2 完全没有中心块，所以你可以把任何一个角块当作固定不动的那个。';
 
   @override
-  String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+  String get cubeSecret92 => '3×3 有 26 个看得见的块：8 个角块、12 个棱块和 6 个中心块。';
 
   @override
-  String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+  String get cubeSecret93 => '角块有 3 张贴纸，棱块有 2 张，中心块只有 1 张：整个 3×3 一共 54 张贴纸。';
 
   @override
-  String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+  String get cubeSecret94 => '匈牙利最初的魔方叫“Bűvös kocka”，在匈牙利语里就是“神奇方块”的意思。';
 
   @override
-  String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+  String get cubeSecret95 => '2020 年，厄尔诺·鲁比克写了一本名为《Cubed》的书，讲述他发明魔方的故事。';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      '金字塔魔方、五魔方、Square-1 和魔表都是正式比赛项目，与 2×2 到 7×7 的魔方并列。';
 
   @override
-  String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+  String get cubeSecret97 => '在正式比赛中，每个打乱都由计算机生成，所以没有人能提前练习同样的魔方。';
 
   @override
-  String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+  String get cubeSecret98 => '3×3 有 6 种颜色，每种颜色都有自己固定的对面颜色，永远不会改变。';
 
   @override
-  String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+  String get cubeSecret99 => '玩家把自己的最好成绩叫作“PB”，是英文 personal best（个人最佳）的缩写。';
 
   @override
-  String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+  String get cubeSecret100 => '你可以从任意一面开始还原魔方：中心块的颜色总会告诉你每个块该去哪里。';
 
   @override
   String coachRepeatOf(int count, int total) {
@@ -7164,7 +7084,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       '在 CubeMentor 中每完整看完一部影片，就會揭開一個新的魔術方塊祕密。你能發現多少個？';
 
   @override
-  String get cubeSecretsCompare => '和朋友比一比——也許他們已經發現了比你更多的秘密，你可以偷看一下他們的！';
+  String get cubeSecretsCompare => '和朋友比一比——也許他們已經發現了比你更多的祕密，你可以偷看一下他們的！';
 
   @override
   String cubeSecretsNumber(int number) {
@@ -7190,7 +7110,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get cubeSecretsThanks => '太棒了！多虧觀看影片，你剛剛解鎖了一個全新的魔術方塊秘密！';
+  String get cubeSecretsThanks => '太棒了！多虧觀看影片，你剛剛解鎖了一個全新的魔術方塊祕密！';
 
   @override
   String get cubeSecretsAwesome => '太棒了！';
@@ -7203,403 +7123,326 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get cubeSecret1 =>
-      'A 3×3 cube can be mixed up in 43,252,003,274,489,856,000 different ways. Visiting one mix per second would take about 1.4 trillion years: roughly 100 times the age of the universe!';
+      '一顆 3×3 魔術方塊有 43,252,003,274,489,856,000 種不同的打亂狀態。每秒看一種，大約要 1.4 兆年：差不多是宇宙年齡的 100 倍！';
 
   @override
   String get cubeSecret2 =>
-      'Every scrambled 3×3 can be solved in 20 moves or fewer. Proving it in 2010 took computers donated by Google about 35 years of computing time!';
+      '任何打亂的 3×3 都能在 20 步以內復原。2010 年證明這一點時，動用了 Google 提供的電腦，總運算時間約 35 年！';
 
   @override
   String get cubeSecret3 =>
-      'In 2024 a robot built by Mitsubishi Electric engineers solved a cube in 0.305 seconds: about the time it takes you to blink!';
+      '2024 年，三菱電機工程師打造的機器人用 0.305 秒復原了魔術方塊：差不多就是你眨一下眼的時間！';
 
   @override
-  String get cubeSecret4 =>
-      'Ernő Rubik, the inventor of the cube, needed more than a month to solve his own puzzle for the very first time.';
+  String get cubeSecret4 => '魔術方塊的發明者厄爾諾·魯比克第一次解開自己的謎題，花了一個多月。';
 
   @override
-  String get cubeSecret5 =>
-      'Repeat any move sequence over and over and the cube always comes back to solved. The longest any sequence can need is 1,260 repeats!';
+  String get cubeSecret5 => '把任意一串步驟一遍遍重複下去，方塊總會回到復原狀態。最長的也只需要重複 1,260 次！';
 
   @override
-  String get cubeSecret6 =>
-      'Top blindfolded cubers memorize more than 60 scrambled cubes, put on a blindfold and solve them all in under an hour.';
+  String get cubeSecret6 => '頂尖的盲解選手能記住 60 多顆打亂的方塊，然後戴上眼罩，在一小時內全部復原。';
 
   @override
-  String get cubeSecret7 =>
-      'Take a cube apart and snap the pieces back in at random: only 1 time in 12 will it still be solvable.';
+  String get cubeSecret7 => '把方塊拆開，再隨便裝回去：12 次裡只有 1 次還能復原。';
 
   @override
   String get cubeSecret8 =>
-      'Only about 490 million positions need the full 20 moves. Out of 43 quintillion, that is roughly 1 in 90 billion!';
+      '只有大約 4.9 億種狀態真的需要 20 步。在 4325 京種狀態裡，差不多是 900 億分之一！';
 
   @override
   String get cubeSecret9 =>
-      'In 2019 a robot hand trained by OpenAI learned to solve a cube with one hand, even while wearing a rubber glove or being poked by a toy giraffe!';
+      '2019 年，OpenAI 訓練的機械手學會了單手復原方塊，就算戴著橡膠手套，或被玩具長頸鹿戳來戳去也沒問題！';
 
   @override
-  String get cubeSecret10 =>
-      'In 1981, 12-year-old Patrick Bossert wrote a book on how to solve the cube, and it sold more than a million copies!';
+  String get cubeSecret10 => '1981 年，12 歲的派翠克·波塞特寫了一本教人解魔術方塊的書，賣出了一百多萬本！';
 
   @override
-  String get cubeSecret11 =>
-      'Do R U R\' U\' six times in a row and your cube lands right back where it started. Try it now!';
+  String get cubeSecret11 => '連續做六次 R U R\' U\'，方塊就會完全回到開始的樣子。現在就試試看！';
 
   @override
   String get cubeSecret12 =>
-      'In 2019 an AI called DeepCubeA taught itself to solve the cube with zero human tips, and it often found the shortest possible solution.';
+      '2019 年，名叫 DeepCubeA 的人工智慧在沒有任何人類提示的情況下自學解魔術方塊，而且常常能找到最短的解法。';
 
   @override
   String get cubeSecret13 =>
-      'In 2023 Max Park solved a 3×3 in 3.13 seconds at an official competition. The very best solvers now need about 3 seconds!';
+      '2023 年，馬克斯·帕克在正式比賽中用 3.13 秒復原了 3×3。如今最頂尖的選手只需要 3 秒左右！';
 
   @override
   String get cubeSecret14 =>
-      'The \"superflip\" has every edge flipped while everything else looks solved. In 1995 it became the first position proven to need all 20 moves.';
+      '「超級翻轉」是所有邊塊都翻了面、其他部分看起來都已復原的狀態。1995 年，它成為第一個被證明必須用滿 20 步的狀態。';
 
   @override
-  String get cubeSecret15 =>
-      'In 2015, 14-year-old Lucas Etter became the first person to solve a cube in under 5 seconds in competition: 4.90!';
+  String get cubeSecret15 => '2015 年，14 歲的盧卡斯·艾特成為第一個在比賽中跑進 5 秒的人：4.90 秒！';
 
   @override
-  String get cubeSecret16 =>
-      'The Masterpiece Cube, made in 1995 with real gold and 185 carats of gemstones, was valued at 1.5 million dollars.';
+  String get cubeSecret16 => '1995 年用真金和 185 克拉寶石製成的「傑作方塊」，估價高達 150 萬美元。';
 
   @override
   String get cubeSecret17 =>
-      'In 1981 mathematicians could only prove that every cube was solvable in 52 moves. It took almost 30 more years to bring that number down to 20.';
+      '1981 年，數學家只能證明任何方塊都能在 52 步內復原。又過了將近 30 年，這個數字才降到 20。';
 
   @override
   String get cubeSecret18 =>
-      'In 2014 CubeStormer 3, a robot made of LEGO bricks and a smartphone, solved a cube in 3.253 seconds.';
+      '2014 年，用樂高積木和一支智慧型手機做成的機器人 CubeStormer 3 用 3.253 秒復原了方塊。';
 
   @override
   String get cubeSecret19 =>
-      'In 2017 French puzzle maker Grégoire Pfennig built a working 33×33×33 cube with more than 6,000 pieces!';
+      '2017 年，法國益智玩具設計師格雷瓜爾·普芬尼希造出了一顆真能轉動的 33×33×33 方塊，零件超過 6,000 個！';
 
   @override
   String get cubeSecret20 =>
-      'Ernő Rubik built the first cube in 1974 out of wood, to help his design students understand how objects move in 3D.';
+      '1974 年，厄爾諾·魯比克用木頭做出了第一顆魔術方塊，想幫助設計系的學生理解物體在立體空間裡怎麼移動。';
 
   @override
   String get cubeSecret21 =>
-      'The first World Championship, in Budapest in 1982, was won with a solve of 22.95 seconds. Today thousands of kids beat that time.';
+      '1982 年，首屆世界錦標賽在布達佩斯舉行，冠軍成績是 22.95 秒。今天有成千上萬的孩子比這更快。';
 
   @override
-  String get cubeSecret22 =>
-      'Cubers have solved cubes underwater on a single breath, and Guinness World Records keeps track of who solves the most.';
+  String get cubeSecret22 => '有人能在水下一口氣復原好幾顆方塊，金氏世界紀錄會記下誰復原得最多。';
 
   @override
-  String get cubeSecret23 =>
-      'Chinese cuber Que Jianyu set a Guinness World Record by solving three cubes while juggling them!';
+  String get cubeSecret23 => '中國選手闕劍宇一邊拋接三顆方塊，一邊把它們全部復原，創下金氏世界紀錄！';
 
   @override
-  String get cubeSecret24 =>
-      'Tony Fisher built a giant 3×3 that is more than 1.5 meters tall on each side, and it really turns!';
+  String get cubeSecret24 => '托尼·費雪造了一顆邊長超過 1.5 公尺的巨型 3×3，而且真的能轉！';
 
   @override
-  String get cubeSecret25 =>
-      'Solving with your feet was an official competition event until 2019, and the best \"feet cubers\" finished in under 20 seconds!';
+  String get cubeSecret25 => '直到 2019 年，用腳解方塊還是正式比賽項目，最厲害的選手不到 20 秒就能完成！';
 
   @override
-  String get cubeSecret26 =>
-      'If someone twists just one corner in place, the cube can never be solved, no matter how many moves you try.';
+  String get cubeSecret26 => '只要有人把一個角塊在原地扭了一下，無論你轉多少步，方塊都不可能復原。';
 
   @override
-  String get cubeSecret27 =>
-      'On a 3×3 you can never swap just two pieces and leave everything else alone: swaps always come in pairs.';
+  String get cubeSecret27 => '在 3×3 上，你永遠無法只交換兩個塊而讓其他部分保持不變：交換總是成對出現。';
 
   @override
   String get cubeSecret28 =>
-      'In the 2006 movie \"The Pursuit of Happyness\", Will Smith\'s character impresses a future boss by solving a cube during a taxi ride.';
+      '在 2006 年的電影《當幸福來敲門》裡，威爾·史密斯飾演的主角在計程車上解開魔術方塊，讓未來的老闆刮目相看。';
 
   @override
-  String get cubeSecret29 =>
-      'In the Pixar movie WALL-E (2008), the little robot shows EVE a cube, and she solves it in a flash.';
+  String get cubeSecret29 => '在皮克斯電影《瓦力》（2008）裡，小機器人把魔術方塊拿給伊芙看，她一眨眼就解開了。';
 
   @override
-  String get cubeSecret30 =>
-      'In 2014 Google celebrated the cube\'s 40th birthday with a Doodle you could actually twist and play.';
+  String get cubeSecret30 => '2014 年，Google 用一個真的可以轉著玩的 Doodle，慶祝魔術方塊誕生 40 週年。';
 
   @override
-  String get cubeSecret31 =>
-      'Jessica Fridrich, who made the most popular speed method famous, is a university professor who studies hidden messages in digital images.';
+  String get cubeSecret31 => '讓最流行的速解法廣為人知的潔西卡·弗里德里奇，是一位研究數位影像中隱藏訊息的大學教授。';
 
   @override
-  String get cubeSecret32 =>
-      'In 1976 Terutoshi Ishige patented an almost identical cube in Japan, invented completely on his own.';
+  String get cubeSecret32 => '1976 年，石毛照敏在日本為一顆幾乎一模一樣的方塊申請了專利，那完全是他自己獨立發明的。';
 
   @override
   String get cubeSecret33 =>
-      'Back in 1972, before the 3×3 existed, Larry Nichols patented a 2×2 puzzle whose pieces were held together by magnets.';
+      '早在 1972 年，3×3 還沒出現時，賴瑞·尼可斯就為一個用磁鐵把各塊吸在一起的 2×2 謎題取得了專利。';
 
   @override
-  String get cubeSecret34 =>
-      'In the Fewest Moves event, cubers get one hour, pen and paper to find the shortest solution they can. The record is just 16 moves!';
+  String get cubeSecret34 => '在「最少步數」項目中，選手有一小時的時間，用紙和筆找出盡可能短的解法。紀錄只有 16 步！';
 
   @override
-  String get cubeSecret35 =>
-      'Most randomly scrambled cubes have a shortest solution of exactly 18 moves.';
+  String get cubeSecret35 => '大多數隨機打亂的方塊，最短解法正好是 18 步。';
 
   @override
   String get cubeSecret36 =>
-      'If you only count quarter turns, so a half turn counts as two moves, every cube can be solved in 26 moves. That was proven in 2014.';
+      '如果只算 90 度的轉動，把 180 度算作兩步，那麼任何方塊都能在 26 步內復原。這在 2014 年得到了證明。';
 
   @override
-  String get cubeSecret37 =>
-      'A 4×4 cube has about 7.4 × 10^45 positions: a number with 46 digits!';
+  String get cubeSecret37 => '4×4 方塊大約有 7.4 × 10^45 種狀態：這是一個 46 位數！';
 
   @override
-  String get cubeSecret38 =>
-      'The 7×7, the biggest cube in official competitions, has so many positions that the number has 161 digits.';
+  String get cubeSecret38 => '7×7 是正式比賽中最大的方塊，它的狀態多到數字足足有 161 位。';
 
   @override
-  String get cubeSecret39 =>
-      'In 2013 Mats Valk became the first person to break 6 seconds in competition, with a 5.55.';
+  String get cubeSecret39 => '2013 年，馬茨·瓦爾克以 5.55 秒成為第一個在比賽中突破 6 秒的人。';
 
   @override
-  String get cubeSecret40 =>
-      'In 2018 Yusheng Du solved a cube in 3.47 seconds, and that world record stood for almost five years.';
+  String get cubeSecret40 => '2018 年，杜宇生用 3.47 秒復原了方塊，這項世界紀錄保持了將近五年。';
 
   @override
-  String get cubeSecret41 =>
-      'The world record for the 2×2 has dropped below half a second. Blink and you miss it!';
+  String get cubeSecret41 => '2×2 的世界紀錄已經不到半秒。一眨眼就錯過了！';
 
   @override
-  String get cubeSecret42 =>
-      'Top blindfolded solvers memorize and solve a 3×3 in under 15 seconds in total, memorizing included!';
+  String get cubeSecret42 => '頂尖盲解選手記憶加復原一顆 3×3，總共不到 15 秒！';
 
   @override
-  String get cubeSecret43 =>
-      'Blindfolded cubers turn the pieces into letters and the letters into silly words and stories, so they can remember a whole scramble.';
+  String get cubeSecret43 => '盲解選手把每個塊變成字母，再把字母編成有趣的詞語和故事，這樣就能記住整個打亂。';
 
   @override
   String get cubeSecret44 =>
-      'In 2016 the robot Sub1 Reloaded became the first machine to solve a cube in under one second: 0.637!';
+      '2016 年，機器人 Sub1 Reloaded 成為第一台在一秒內復原方塊的機器：0.637 秒！';
 
   @override
-  String get cubeSecret45 =>
-      'In 2018 two MIT students built a robot that solved a cube in 0.38 seconds.';
+  String get cubeSecret45 => '2018 年，兩名麻省理工學院的學生造出了一台用 0.38 秒復原方塊的機器人。';
 
   @override
   String get cubeSecret46 =>
-      'Oskar van Deventer designed a working 17×17×17 cube in 2011, printed piece by piece on a 3D printer.';
+      '2011 年，奧斯卡·范德文特設計出一顆能轉動的 17×17×17 方塊，所有零件都用 3D 印表機一個個印出來。';
 
   @override
-  String get cubeSecret47 =>
-      'When the picture on the centers matters too, a 3×3 has 2,048 times more positions than a normal one.';
+  String get cubeSecret47 => '如果中心塊上的圖案方向也要對，3×3 的狀態數就是普通方塊的 2,048 倍。';
 
   @override
   String get cubeSecret48 =>
-      'The Megaminx has 12 faces and about 10^68 positions: a number with 69 digits.';
+      '正十二面體方塊（Megaminx）有 12 個面，大約有 10^68 種狀態：這是一個 69 位數。';
 
   @override
-  String get cubeSecret49 =>
-      'A 2×2 cube has 3,674,160 positions, and every one of them can be solved in 11 moves or fewer.';
+  String get cubeSecret49 => '2×2 方塊有 3,674,160 種狀態，每一種都能在 11 步以內復原。';
 
   @override
-  String get cubeSecret50 =>
-      'Mathematicians use the cube to teach \"group theory\", a part of math about moves that can be combined and undone.';
+  String get cubeSecret50 => '數學家用魔術方塊來講解「群論」，這個數學分支研究的是可以組合、也可以還原的操作。';
 
   @override
-  String get cubeSecret51 =>
-      'From a solved cube there are 18 different single moves, and after just two moves there are already 243 different positions.';
+  String get cubeSecret51 => '從復原好的方塊開始，第一步有 18 種轉法，而僅僅兩步之後就已經有 243 種不同的狀態。';
 
   @override
-  String get cubeSecret52 =>
-      'Flipping a single edge in place also makes a 3×3 impossible to solve until you flip it back.';
+  String get cubeSecret52 => '只把一個邊塊在原地翻面，3×3 也會無法復原，直到你把它翻回來。';
 
   @override
   String get cubeSecret53 =>
-      'A 4×4 has no fixed centers. That is why big cubes have \"parity\": strange cases that can never happen on a 3×3.';
+      '4×4 沒有固定的中心。所以高階方塊會出現「Parity」：這些怪情況在 3×3 上永遠不會發生。';
 
   @override
-  String get cubeSecret54 =>
-      'On a 3×3 the centers never change places with each other. That is why white is always opposite yellow on a standard cube.';
+  String get cubeSecret54 => '在 3×3 上，中心塊之間永遠不會互換位置。所以標準方塊的白色對面總是黃色。';
 
   @override
   String get cubeSecret55 =>
-      'The Netflix documentary \"The Speed Cubers\" (2020) tells the story of the friendship between champions Feliks Zemdegs and Max Park.';
+      'Netflix 紀錄片《The Speed Cubers》（2020）講述了冠軍菲力克斯·曾德斯和馬克斯·帕克的友誼。';
 
   @override
-  String get cubeSecret56 =>
-      'Australian cuber Feliks Zemdegs broke 3×3 world records again and again during the 2010s.';
+  String get cubeSecret56 => '整個 2010 年代，澳洲選手菲力克斯·曾德斯一次又一次打破 3×3 世界紀錄。';
 
   @override
-  String get cubeSecret57 =>
-      'The cube first went on sale in Hungary in 1977, under the name \"Magic Cube\".';
+  String get cubeSecret57 => '1977 年，魔術方塊首先在匈牙利上市，當時的名字意思就是「神奇方塊」。';
 
   @override
-  String get cubeSecret58 =>
-      'The cube went on sale around the world in 1980, and hundreds of millions have been sold since: one of the best-selling toys ever.';
+  String get cubeSecret58 => '1980 年，魔術方塊開始在全世界販售，至今已經賣出數億顆：它是史上最暢銷的玩具之一。';
 
   @override
-  String get cubeSecret59 =>
-      'In 1983 the cube even starred in its own Saturday-morning cartoon, as a magic cube with a face.';
+  String get cubeSecret59 => '1983 年，魔術方塊甚至主演了自己的週六早晨卡通，變成一顆有臉的神奇方塊。';
 
   @override
-  String get cubeSecret60 =>
-      'The cube is part of the design collection of the Museum of Modern Art in New York.';
+  String get cubeSecret60 => '魔術方塊是紐約現代藝術博物館設計收藏的一部分。';
 
   @override
-  String get cubeSecret61 =>
-      'The World Cube Association, which runs official competitions, was founded in 2004. Hundreds of thousands of people have competed since.';
+  String get cubeSecret61 => '負責正式比賽的世界方塊協會（WCA）成立於 2004 年。從那以後，已有數十萬人參加過比賽。';
 
   @override
-  String get cubeSecret62 =>
-      'Official cube competitions are held in more than 100 countries.';
+  String get cubeSecret62 => '有 100 多個國家舉辦過正式的魔術方塊比賽。';
 
   @override
-  String get cubeSecret63 =>
-      'The fastest cubers make more than 10 turns every second during a solve.';
+  String get cubeSecret63 => '最快的選手在復原時每秒能轉 10 次以上。';
 
   @override
-  String get cubeSecret64 =>
-      'Top cubers can solve a 3×3 with just one hand in under 7 seconds.';
+  String get cubeSecret64 => '頂尖選手只用一隻手，不到 7 秒就能復原 3×3。';
 
   @override
-  String get cubeSecret65 =>
-      'Popular speed methods are named after their inventors: Roux after Gilles Roux, and ZZ after Zbigniew Zborowski.';
+  String get cubeSecret65 => '流行的速解法以發明者的名字命名：Roux 來自吉勒·魯，ZZ 來自茲比格涅夫·茲博羅夫斯基。';
 
   @override
-  String get cubeSecret66 =>
-      'The CFOP speed method has 78 algorithms just for the last layer: 57 for OLL and 21 for PLL.';
+  String get cubeSecret66 => '速解法 CFOP 光是最後一層就有 78 個公式：OLL 有 57 個，PLL 有 21 個。';
 
   @override
-  String get cubeSecret67 =>
-      'A beginner method takes around 100 moves. Speedcubers using CFOP average only about 55 to 60.';
+  String get cubeSecret67 => '新手解法大約需要 100 步。使用 CFOP 的速解玩家平均只要 55 到 60 步。';
 
   @override
-  String get cubeSecret68 =>
-      'Jessica Fridrich shared her speed method on the internet back in 1997, and it is still the most popular one today.';
+  String get cubeSecret68 => '早在 1997 年，潔西卡·弗里德里奇就把她的速解法放上網路，直到今天它仍然最受歡迎。';
 
   @override
-  String get cubeSecret69 =>
-      'Herbert Kociemba\'s Two-Phase Algorithm from 1992 finds a solution of around 20 moves for any cube in a split second.';
+  String get cubeSecret69 => '赫伯特·科先巴在 1992 年提出的二階段演算法，一瞬間就能為任何方塊找到大約 20 步的解法。';
 
   @override
   String get cubeSecret70 =>
-      'The letters cubers use for moves, like R, U and F, come from mathematician David Singmaster around 1980.';
+      '玩家用來表示轉動的字母，例如 R、U 和 F，出自數學家大衛·辛馬斯特，時間大約在 1980 年。';
 
   @override
-  String get cubeSecret71 =>
-      'The checkerboard pattern takes just three moves: M2 E2 S2.';
+  String get cubeSecret71 => '棋盤圖案只需要三步：M2 E2 S2。';
 
   @override
-  String get cubeSecret72 =>
-      'Cubers give their favorite algorithms funny names, like Sune, Niklas and the T-perm.';
+  String get cubeSecret72 => '玩家喜歡幫公式取有趣的名字，例如 Sune、Niklas 和 T-perm。';
 
   @override
-  String get cubeSecret73 =>
-      'In competition you get 15 seconds to inspect the cube before the timer starts, but you cannot turn it.';
+  String get cubeSecret73 => '比賽時，計時開始前你有 15 秒觀察方塊，但不能轉動它。';
 
   @override
-  String get cubeSecret74 =>
-      'The competition timer starts when you lift your hands off its pads and stops when you put both hands back down.';
+  String get cubeSecret74 => '比賽計時器在你雙手離開感應區時開始，在雙手重新放回時停止。';
 
   @override
-  String get cubeSecret75 =>
-      'In an \"average of 5\", the best and worst solves are dropped and the middle three are averaged.';
+  String get cubeSecret75 => '計算「五次平均」時，去掉最好和最差的成績，再取中間三次的平均值。';
 
   @override
-  String get cubeSecret76 =>
-      'Most speedcubes have had magnets inside since around 2016. They help the layers snap neatly into place.';
+  String get cubeSecret76 => '大約從 2016 年起，大多數競速方塊裡都裝了磁鐵，能幫助每一層準確地吸到定位。';
 
   @override
-  String get cubeSecret77 =>
-      'Under each center cap of a speedcube hides a screw and a spring, so you can make it tighter or looser.';
+  String get cubeSecret77 => '競速方塊的每個中心蓋下面都藏著一顆螺絲和一根彈簧，你可以把它調得更緊或更鬆。';
 
   @override
-  String get cubeSecret78 =>
-      'Speedcubers put special silicone lube on their cubes to make them turn faster and smoother.';
+  String get cubeSecret78 => '速解玩家會幫方塊上專用的矽油，讓它轉得更快、更滑順。';
 
   @override
-  String get cubeSecret79 =>
-      'Smart cubes with Bluetooth send every turn you make to an app on your phone.';
+  String get cubeSecret79 => '有藍牙的智慧方塊會把你的每一次轉動都傳到手機應用程式裡。';
 
   @override
-  String get cubeSecret80 =>
-      'Fast cubers barely rotate the whole cube. They flick layers with quick \"finger tricks\" instead.';
+  String get cubeSecret80 => '速度快的玩家很少轉動整顆方塊，而是用快速的「指法」撥動各層。';
 
   @override
-  String get cubeSecret81 =>
-      'The Square-1 changes its shape as you turn it, so solving means getting it back into a cube first.';
+  String get cubeSecret81 => 'Square-1 一轉就會變形，所以要先把它變回正方體，才能繼續復原。';
 
   @override
-  String get cubeSecret82 =>
-      'The Clock puzzle is an official event with no turning sides at all: you twist dials and push pins.';
+  String get cubeSecret82 => '魔錶是正式比賽項目，卻沒有任何可以轉動的面：你要撥動錶盤、按下按鈕。';
 
   @override
-  String get cubeSecret83 =>
-      'The Pyraminx is a pyramid-shaped puzzle with 933,120 positions, not counting its easy tips.';
+  String get cubeSecret83 => '金字塔方塊有 933,120 種狀態，這還沒算上很容易復原的四個尖角。';
 
   @override
-  String get cubeSecret84 =>
-      'Mirror Blocks are a 3×3 where every side has the same color. You solve it by the shapes and sizes of the pieces instead.';
+  String get cubeSecret84 => '鏡面方塊是每個面顏色都相同的 3×3。你要靠各塊的形狀和大小來復原它。';
 
   @override
-  String get cubeSecret85 =>
-      'The Void Cube is a 3×3 with no centers at all: you can look straight through a hole in every face.';
+  String get cubeSecret85 => '空心方塊是完全沒有中心塊的 3×3：透過每個面上的洞，你可以一眼看穿。';
 
   @override
-  String get cubeSecret86 =>
-      'On a Gear Cube, turning one face spins little gears all around the puzzle.';
+  String get cubeSecret86 => '轉動齒輪方塊的一個面，整顆方塊上的小齒輪都會跟著轉。';
 
   @override
-  String get cubeSecret87 =>
-      'The Floppy Cube is a 3×3 flattened to a single layer, so it is a great first twisty puzzle.';
+  String get cubeSecret87 => 'Floppy Cube 是壓扁成一層的 3×3，非常適合當作第一個入門方塊。';
 
   @override
-  String get cubeSecret88 =>
-      'In Japan many cubes use a different color scheme, with white opposite blue instead of yellow.';
+  String get cubeSecret88 => '在日本，很多方塊使用另一種配色：白色對面是藍色，而不是黃色。';
 
   @override
-  String get cubeSecret89 =>
-      'Artists build giant portraits out of hundreds of cubes, twisting each one so its face becomes a few pixels of the picture.';
+  String get cubeSecret89 => '有些藝術家用幾百顆方塊拼成巨幅肖像，把每顆方塊轉好，讓它的一面變成畫中的幾個像素。';
 
   @override
-  String get cubeSecret90 =>
-      'Many world records in cubing were set by teenagers.';
+  String get cubeSecret90 => '很多魔術方塊世界紀錄都是青少年創下的。';
 
   @override
-  String get cubeSecret91 =>
-      'The 2×2 has no centers at all, so any corner can be treated as the one that stays in place.';
+  String get cubeSecret91 => '2×2 完全沒有中心塊，所以你可以把任何一個角塊當作固定不動的那個。';
 
   @override
-  String get cubeSecret92 =>
-      'A 3×3 has 26 visible pieces: 8 corners, 12 edges and 6 centers.';
+  String get cubeSecret92 => '3×3 有 26 個看得見的塊：8 個角塊、12 個邊塊和 6 個中心塊。';
 
   @override
-  String get cubeSecret93 =>
-      'Corners have 3 stickers, edges have 2 and centers have just 1: 54 stickers in all on a 3×3.';
+  String get cubeSecret93 => '角塊有 3 張貼紙，邊塊有 2 張，中心塊只有 1 張：整顆 3×3 一共 54 張貼紙。';
 
   @override
-  String get cubeSecret94 =>
-      'The original cube in Hungary was called \"Bűvös kocka\", which means \"Magic Cube\" in Hungarian.';
+  String get cubeSecret94 => '匈牙利最初的魔術方塊叫「Bűvös kocka」，在匈牙利語裡就是「神奇方塊」的意思。';
 
   @override
-  String get cubeSecret95 =>
-      'In 2020 Ernő Rubik wrote a book called \"Cubed\" about the story of his invention.';
+  String get cubeSecret95 => '2020 年，厄爾諾·魯比克寫了一本名為《Cubed》的書，講述他發明魔術方塊的故事。';
 
   @override
   String get cubeSecret96 =>
-      'The Pyraminx, Megaminx, Square-1 and Clock are all official competition puzzles, alongside cubes from 2×2 to 7×7.';
+      'Pyraminx、Megaminx、Square-1 和魔錶都是正式比賽項目，與 2×2 到 7×7 的方塊並列。';
 
   @override
-  String get cubeSecret97 =>
-      'In official competitions, every scramble is made by a computer, so nobody can practice the exact same cube ahead of time.';
+  String get cubeSecret97 => '在正式比賽中，每個打亂都由電腦產生，所以沒有人能提前練習同樣的方塊。';
 
   @override
-  String get cubeSecret98 =>
-      'A 3×3 has 6 colors, and every color has its own opposite side that never changes.';
+  String get cubeSecret98 => '3×3 有 6 種顏色，每種顏色都有自己固定的對面顏色，永遠不會改變。';
 
   @override
-  String get cubeSecret99 =>
-      'Cubers call their best time ever a \"PB\", short for personal best.';
+  String get cubeSecret99 => '玩家把自己的最佳成績叫作「PB」，是英文 personal best（個人最佳）的縮寫。';
 
   @override
-  String get cubeSecret100 =>
-      'You can solve a cube from any side you like: the colors of the centers always tell you where every piece belongs.';
+  String get cubeSecret100 => '你可以從任意一面開始復原方塊：中心塊的顏色總會告訴你每個塊該去哪裡。';
 
   @override
   String coachRepeatOf(int count, int total) {
