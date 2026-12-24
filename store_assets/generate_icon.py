@@ -78,13 +78,17 @@ COLORS = {
 }
 
 # Sticker grids in texture order (rows top->bottom, columns left->right;
-# see face_quads). Centers stay authentic (F green, U white, R red); two
-# stickers on the front face's right column are mid-solve.
+# see face_quads). Centers stay authentic (F green, U white, R red); the
+# blue sticker on the front face's bottom row is mid-solve. Every visible
+# corner and edge must exist on a real cube: check_pieces() asserts it.
 GRIDS = {
-    'F': ['GGY', 'GGG', 'GBG'],
+    'F': ['GGG', 'GGG', 'GBG'],
     'U': ['WWW', 'WWW', 'WWW'],
     'R': ['RRR', 'RRR', 'RRR'],
 }
+# The 8 corner pieces of a standard cube, stickers in clockwise order.
+CORNERS = ('WRG', 'WGO', 'WOB', 'WBR', 'YGR', 'YOG', 'YBO', 'YRB')
+OPPOSITE = {'W': 'Y', 'Y': 'W', 'R': 'O', 'O': 'R', 'B': 'G', 'G': 'B'}
 # Studio key light from the upper left front: right face in soft shade.
 SHADE = {'F': 1.0, 'U': 1.0, 'R': 0.84}
 
@@ -128,6 +132,18 @@ def _alpha_ramp(w, h, a0, a1):
     """L image fading from alpha a0 (top) to a1 (bottom)."""
     ramp = Image.linear_gradient('L').resize((max(1, w), max(1, h)))
     return ramp.point(lambda v: round(a0 + (a1 - a0) * v / 255))
+
+
+def check_pieces():
+    """Asserts that the visible edges and the front corner are pieces of a
+    real cube (no opposite or repeated colors, corner not mirrored)."""
+    f, u, r = GRIDS['F'], GRIDS['U'], GRIDS['R']
+    for i in range(3):
+        for a, b in ((u[2][i], f[0][i]), (f[i][2], r[i][0]),
+                     (u[2 - i][2], r[0][i])):
+            assert a != b and OPPOSITE[a] != b, f'impossible edge {a}{b}'
+    corner = u[2][2] + r[0][0] + f[0][2]  # clockwise from the top
+    assert any(corner in c + c for c in CORNERS), f'impossible corner {corner}'
 
 
 # ----------------------------------------------------------------- camera --
@@ -580,6 +596,7 @@ def main():
     ap.add_argument('--preview', help='also write inspection previews here')
     args = ap.parse_args()
 
+    check_pieces()
     assert emblem_radius() <= EMBLEM_RADIUS < SAFE_RADIUS, emblem_radius()
     shares = face_shares()
     print('face shares: ' + ', '.join(f'{k} {v:.0%}' for k, v in
