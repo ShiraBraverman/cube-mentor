@@ -33,7 +33,7 @@ PREFIX = "cubeSecret"
 NBSP = "\u00a0"
 
 # Locales that write thousands with a space: it must never break a line.
-SPACED_THOUSANDS = {"es", "pt", "fr", "ru", "pl", "tt"}
+SPACED_THOUSANDS = {"es", "pt", "fr", "ru", "pl", "tt", "uk", "be", "uz"}
 
 
 def polish(tag, text):

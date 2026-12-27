@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_ar.dart';
+import 'app_localizations_be.dart';
 import 'app_localizations_bn.dart';
 import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
@@ -17,12 +18,18 @@ import 'app_localizations_hi.dart';
 import 'app_localizations_id.dart';
 import 'app_localizations_ja.dart';
 import 'app_localizations_ko.dart';
+import 'app_localizations_lo.dart';
+import 'app_localizations_ms.dart';
 import 'app_localizations_my.dart';
 import 'app_localizations_pl.dart';
 import 'app_localizations_pt.dart';
 import 'app_localizations_ru.dart';
+import 'app_localizations_th.dart';
 import 'app_localizations_tr.dart';
 import 'app_localizations_tt.dart';
+import 'app_localizations_uk.dart';
+import 'app_localizations_ur.dart';
+import 'app_localizations_uz.dart';
 import 'app_localizations_vi.dart';
 import 'app_localizations_zh.dart';
 
@@ -113,6 +120,7 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('ar'),
+    Locale('be'),
     Locale('bn'),
     Locale('de'),
     Locale('en'),
@@ -124,13 +132,19 @@ abstract class AppLocalizations {
     Locale('id'),
     Locale('ja'),
     Locale('ko'),
+    Locale('lo'),
+    Locale('ms'),
     Locale('my'),
     Locale('pl'),
     Locale('pt'),
     Locale('pt', 'BR'),
     Locale('ru'),
+    Locale('th'),
     Locale('tr'),
     Locale('tt'),
+    Locale('uk'),
+    Locale('ur'),
+    Locale('uz'),
     Locale('vi'),
     Locale('zh'),
     Locale('zh', 'TW'),
@@ -6881,6 +6895,7 @@ class _AppLocalizationsDelegate
   @override
   bool isSupported(Locale locale) => <String>[
     'ar',
+    'be',
     'bn',
     'de',
     'en',
@@ -6892,12 +6907,18 @@ class _AppLocalizationsDelegate
     'id',
     'ja',
     'ko',
+    'lo',
+    'ms',
     'my',
     'pl',
     'pt',
     'ru',
+    'th',
     'tr',
     'tt',
+    'uk',
+    'ur',
+    'uz',
     'vi',
     'zh',
   ].contains(locale.languageCode);
@@ -6931,6 +6952,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'ar':
       return AppLocalizationsAr();
+    case 'be':
+      return AppLocalizationsBe();
     case 'bn':
       return AppLocalizationsBn();
     case 'de':
@@ -6953,6 +6976,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsJa();
     case 'ko':
       return AppLocalizationsKo();
+    case 'lo':
+      return AppLocalizationsLo();
+    case 'ms':
+      return AppLocalizationsMs();
     case 'my':
       return AppLocalizationsMy();
     case 'pl':
@@ -6961,10 +6988,18 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsPt();
     case 'ru':
       return AppLocalizationsRu();
+    case 'th':
+      return AppLocalizationsTh();
     case 'tr':
       return AppLocalizationsTr();
     case 'tt':
       return AppLocalizationsTt();
+    case 'uk':
+      return AppLocalizationsUk();
+    case 'ur':
+      return AppLocalizationsUr();
+    case 'uz':
+      return AppLocalizationsUz();
     case 'vi':
       return AppLocalizationsVi();
     case 'zh':

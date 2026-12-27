@@ -72,12 +72,13 @@ void _smallPhone(WidgetTester tester) {
 
 void main() {
   group('supported languages', () {
-    test('twenty-two languages, English first, every one fully loadable', () {
+    test('twenty-nine languages, English first, every one fully loadable', () {
       expect(kAppLanguages.first.tag, 'en');
-      expect(kAppLanguages, hasLength(22));
+      expect(kAppLanguages, hasLength(29));
       expect(kAppLanguages.map((l) => l.locale.languageCode).toSet(), {
         'en', 'he', 'es', 'pt', 'id', 'hi', 'fil', 'ar', 'fr', //
-        'de', 'ru', 'pl', 'tr', 'ja', 'ko', 'zh', 'vi', 'my', 'bn', 'tt',
+        'de', 'ru', 'pl', 'tr', 'ja', 'ko', 'zh', 'vi', 'my', 'bn', 'tt', //
+        'ms', 'th', 'lo', 'uk', 'be', 'uz', 'ur',
       });
       expect(
         kAppLanguages.map((l) => l.tag),
@@ -170,10 +171,42 @@ void main() {
       expect(lookupAppLocalizations(const Locale('vi')).moveCount(3), '3 nước');
     });
 
+    test('Malay, Thai, Lao, Ukrainian, Belarusian, Uzbek and Urdu speak '
+        'their own words', () {
+      final words = {
+        'ms': ('Bahasa', '3 gerakan'),
+        'th': ('ภาษา', '3 ท่า'),
+        'lo': ('ພາສາ', '3 ທ່າ'),
+        'uk': ('Мова', '3 ходи'),
+        'be': ('Мова', '3 хады'),
+        'uz': ('Til', '3 ta yurish'),
+        'ur': ('زبان', '3 چالیں'),
+      };
+      for (final MapEntry(key: code, value: (language, moves))
+          in words.entries) {
+        final l10n = lookupAppLocalizations(Locale(code));
+        expect(l10n.language, language, reason: code);
+        expect(l10n.moveCount(3), moves, reason: code);
+      }
+    });
+
+    test('Hebrew, Arabic and Urdu are the right-to-left languages', () {
+      expect(
+        [
+          for (final l in kAppLanguages)
+            if (l.isRtl) l.tag,
+        ]..sort(),
+        ['ar', 'he', 'ur'],
+      );
+    });
+
     test('Burmese and Vietnamese get extra line height', () {
       expect(AppTheme.minLineHeightFor('my'), AppTheme.burmeseMinHeight);
       expect(AppTheme.minLineHeightFor('vi'), AppTheme.tallScriptMinHeight);
       expect(AppTheme.minLineHeightFor('hi'), AppTheme.tallScriptMinHeight);
+      expect(AppTheme.minLineHeightFor('th'), AppTheme.thaiLaoMinHeight);
+      expect(AppTheme.minLineHeightFor('lo'), AppTheme.thaiLaoMinHeight);
+      expect(AppTheme.minLineHeightFor('ur'), AppTheme.urduMinHeight);
       expect(AppTheme.minLineHeightFor('en'), isNull);
       final body = AppTheme.dark(languageCode: 'my').textTheme.bodyMedium!;
       expect(body.height, greaterThanOrEqualTo(AppTheme.burmeseMinHeight));
@@ -197,6 +230,13 @@ void main() {
       expect(pl.moveCount(3), '3 ruchy');
       expect(pl.moveCount(5), '5 ruchów');
       expect(pl.moveCount(22), '22 ruchy');
+      final uk = lookupAppLocalizations(const Locale('uk'));
+      expect(uk.moveCount(1), '1 хід');
+      expect(uk.moveCount(5), '5 ходів');
+      expect(uk.moveCount(22), '22 ходи');
+      final be = lookupAppLocalizations(const Locale('be'));
+      expect(be.moveCount(1), '1 ход');
+      expect(be.moveCount(5), '5 хадоў');
       final ar = lookupAppLocalizations(const Locale('ar'));
       expect(ar.moveCount(2), 'حركتان');
       expect(ar.moveCount(3), '3 حركات');
@@ -226,6 +266,13 @@ void main() {
       expect(tag(const Locale('sv')), isNull);
       expect(tag(const Locale('bn', 'BD')), 'bn');
       expect(tag(const Locale('tt', 'RU')), 'tt');
+      expect(tag(const Locale('ms', 'MY')), 'ms');
+      expect(tag(const Locale('th', 'TH')), 'th');
+      expect(tag(const Locale('lo', 'LA')), 'lo');
+      expect(tag(const Locale('uk', 'UA')), 'uk');
+      expect(tag(const Locale('be', 'BY')), 'be');
+      expect(tag(const Locale('uz', 'UZ')), 'uz');
+      expect(tag(const Locale('ur', 'PK')), 'ur');
     });
   });
 

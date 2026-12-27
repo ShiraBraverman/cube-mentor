@@ -19,11 +19,13 @@ from listing_data import LISTINGS  # noqa: E402
 LIMITS = {'title': 30, 'short': 80, 'full': 4000}
 APP_LOCALES = {'en', 'he', 'es', 'pt', 'pt_BR', 'id', 'hi', 'fil', 'ar', 'fr',
                'de', 'ru', 'pl', 'tr', 'ja', 'ko', 'zh', 'zh_TW', 'vi', 'my',
-               'bn', 'tt'}
+               'bn', 'tt', 'ms', 'th', 'lo', 'uk', 'be', 'uz', 'ur'}
 # Play listings with the full ASO copy (app locale codes).
 PRIORITY = {'en', 'he', 'es', 'pt_BR', 'id', 'hi', 'ru', 'ar'}
 EMOJI = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u23E9-\u23FA\uFE0F]')
-TRADEMARKS = re.compile(r"rubik|רוביק|روبيك|рубик|ルービック|루빅|魯比克|鲁比克", re.I)
+TRADEMARKS = re.compile(
+    r"rubik|רוביק|روبيك|روبک|рубик|рубік|ルービック|루빅|魯比克|鲁比克"
+    r"|รูบิ[คก]|[ຣຮລ]ູບິກ", re.I)
 # Scripts whose source holds the screenshot captions: they are store
 # metadata too, so they get the same trademark check.
 CAPTION_SOURCES = ('frame_screenshots.py', 'generate_play_assets.py')
@@ -84,8 +86,9 @@ def main():
            '**Policy notes.** No third-party trademarks or emoji in the metadata; the',
            'Daily Challenge is personal (streak and best time kept on the',
            'device, no leaderboard, nicknames or sign-in), so the Data safety',
-           'form declares no nickname or app user ID. Tatar has no Play listing',
-           'language; its text is kept for the website or other stores.', '',
+           'form declares no nickname or app user ID. Tatar and Uzbek are not Play',
+           'listing languages; their texts are kept for the website or other',
+           'stores.', '',
            '## Graphic assets', '',
            '| Asset | File | Size |', '|---|---|---|',
            '| Hi-res icon | `store_assets/PLAY_ICON_512.png` | 512 x 512 |',

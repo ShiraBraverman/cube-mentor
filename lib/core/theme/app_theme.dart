@@ -6,14 +6,18 @@ import 'app_colors.dart';
 /// radii and touch sizes so every screen gets them without local styling.
 abstract final class AppTheme {
   /// Scripts whose marks reach far above or below the Latin line box
-  /// (Arabic and Hebrew diacritics, Bengali and Devanagari conjuncts,
-  /// Vietnamese stacked tone marks, Burmese stacked vowels and medials).
+  /// (Arabic, Urdu and Hebrew diacritics, Bengali and Devanagari conjuncts,
+  /// Vietnamese stacked tone marks, Thai and Lao vowels under tone marks,
+  /// Burmese stacked vowels and medials).
   static const Set<String> tallScriptLanguages = {
     'ar',
     'he',
     'bn',
     'hi',
     'vi',
+    'th',
+    'lo',
+    'ur',
     'my',
   };
 
@@ -24,10 +28,20 @@ abstract final class AppTheme {
   /// glyphs are taller than Devanagari's, so it needs extra room.
   static const double burmeseMinHeight = 1.7;
 
+  /// Thai and Lao put a tone mark on top of an upper vowel, and other vowels
+  /// below the consonant.
+  static const double thaiLaoMinHeight = 1.5;
+
+  /// Some phones render Urdu in the slanted Nastaliq style, whose words
+  /// descend across the line, so it gets the most generous room too.
+  static const double urduMinHeight = 1.7;
+
   /// Minimum line height for [languageCode], or null for Latin-like scripts.
   static double? minLineHeightFor(String? languageCode) =>
       switch (languageCode) {
         'my' => burmeseMinHeight,
+        'ur' => urduMinHeight,
+        'th' || 'lo' => thaiLaoMinHeight,
         final code when tallScriptLanguages.contains(code) =>
           tallScriptMinHeight,
         _ => null,

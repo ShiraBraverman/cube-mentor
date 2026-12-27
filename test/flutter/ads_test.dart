@@ -704,7 +704,7 @@ void main() {
     });
 
     test('tall scripts get roomier line heights', () {
-      for (final code in ['he', 'ar', 'bn', 'hi', 'vi', 'my']) {
+      for (final code in AppTheme.tallScriptLanguages) {
         final theme = AppTheme.dark(languageCode: code).textTheme;
         for (final style in [
           theme.headlineLarge,

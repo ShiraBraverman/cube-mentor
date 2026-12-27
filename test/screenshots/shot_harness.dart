@@ -55,7 +55,9 @@ Future<void> _loadWindowsFamily(String family, List<String> files) async {
   for (final file in files) {
     final font = File('$_windowsFonts/$file');
     if (font.existsSync()) {
-      loader.addFont(Future.value(ByteData.sublistView(font.readAsBytesSync())));
+      loader.addFont(
+        Future.value(ByteData.sublistView(font.readAsBytesSync())),
+      );
       any = true;
     }
   }
@@ -64,8 +66,8 @@ Future<void> _loadWindowsFamily(String family, List<String> files) async {
 
 /// Bundled Roboto + Material Icons from the Flutter SDK, and Windows script
 /// fonts (when present) as fallbacks so every app language renders without
-/// tofu: Segoe UI (Hebrew, Arabic, Cyrillic, Vietnamese), Nirmala UI
-/// (Devanagari, Bengali), Yu Gothic, Malgun Gothic, Microsoft YaHei /
+/// tofu: Segoe UI (Hebrew, Arabic, Urdu, Cyrillic, Vietnamese), Nirmala
+/// UI (Devanagari, Bengali), Leelawadee UI (Thai, Lao), Yu Gothic, Malgun Gothic, Microsoft YaHei /
 /// JhengHei (Japanese, Korean, Chinese), Myanmar Text and Arial Unicode.
 Future<void> loadShotFonts() async {
   final root =
@@ -110,6 +112,11 @@ Future<void> loadShotFonts() async {
   await _loadWindowsFamily('FallbackUnicode', ['ARIALUNI.TTF']);
   await _loadWindowsFamily('FallbackMyanmar', ['mmrtext.ttf', 'mmrtextb.ttf']);
   await _loadWindowsFamily('FallbackIndic', ['Nirmala.ttc', 'NirmalaB.ttf']);
+  await _loadWindowsFamily('FallbackThaiLao', [
+    'LeelUIsl.ttf',
+    'LeelawUI.ttf',
+    'LeelaUIb.ttf',
+  ]);
   await _loadWindowsFamily('FallbackJa', ['YuGothR.ttc', 'YuGothB.ttc']);
   await _loadWindowsFamily('FallbackKo', ['malgun.ttf', 'malgunbd.ttf']);
   await _loadWindowsFamily('FallbackZhHans', ['msyh.ttc', 'msyhbd.ttc']);
@@ -127,6 +134,7 @@ List<String> shotFallbackFonts(Locale locale) => [
     ('zh', 'TW') => ['FallbackZhHant'],
     ('zh', _) => ['FallbackZhHans'],
     ('hi' || 'bn', _) => ['FallbackIndic'],
+    ('th' || 'lo', _) => ['FallbackThaiLao'],
     _ => const <String>[],
   },
   'FallbackUnicode',

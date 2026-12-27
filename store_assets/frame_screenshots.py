@@ -25,8 +25,8 @@ own tall aspect ratio, and a scan shot that looks cropped is flagged below.
 Captions live in CAPTIONS below (one list per locale; English fallback).
 Non-Latin scripts need a font that covers them: pass --font with a TTF
 (e.g. Noto Sans CJK for ja/ko/zh, Noto Sans Hebrew/Arabic, Noto Sans
-Devanagari/Bengali/Myanmar). Right-to-left captions (he, ar) need
-`pip install python-bidi` (and arabic-reshaper for Arabic) to render in
+Devanagari/Bengali/Myanmar/Thai/Lao). Right-to-left captions (he, ar, ur) need
+`pip install python-bidi` (and arabic-reshaper for Arabic and Urdu) to render in
 visual order; the script uses them when installed.
 
 Requires Pillow (pip install pillow).
@@ -215,9 +215,58 @@ CAPTIONS = {
         'Башлап җибәрүчедән осталыкка',
         'Көнлек сынау һәм серия · ao5 / ao12 белән таймер',
     ],
+    'ms': [
+        'Ikut anak panah 3D, satu demi satu',
+        'Selesai! Lihat bilangan gerakan',
+        'Imbas kiub anda dengan kamera',
+        'Belajar dari pemula hingga mahir',
+        'Cabaran harian & rentetan · Pemasa dengan ao5 / ao12',
+    ],
+    'th': [
+        'หมุนตามลูกศร 3D ทีละท่า',
+        'แก้สำเร็จ! ดูจำนวนท่าของคุณ',
+        'สแกนคิวบ์ด้วยกล้อง',
+        'เรียนรู้จากมือใหม่สู่มือโปร',
+        'ความท้าทายประจำวัน · นาฬิกาจับเวลา ao5 / ao12',
+    ],
+    'lo': [
+        'ໝຸນຕາມລູກສອນ 3D ເທື່ອລະທ່າ',
+        'ແກ້ສຳເລັດ! ເບິ່ງຈຳນວນທ່າ',
+        'ສະແກນລູກບາດດ້ວຍກ້ອງ',
+        'ຮຽນຈາກມືໃໝ່ຈົນເປັນມືໂປຣ',
+        'ສິ່ງທ້າທາຍປະຈຳວັນ · ໂມງຈັບເວລາ ao5 / ao12',
+    ],
+    'uk': [
+        'Стежте за 3D-стрілками, хід за ходом',
+        'Зібрано! З лічильником ходів',
+        'Скануйте кубик камерою',
+        'Від новачка до профі',
+        'Виклик дня та серія · Таймер із ao5 / ao12',
+    ],
+    'be': [
+        'Сачыце за 3D-стрэлкамі, ход за ходам',
+        'Сабрана! З лічыльнікам хадоў',
+        'Скануйце кубік камерай',
+        'Ад пачаткоўца да профі',
+        'Выклік дня і серыя · Таймер з ao5 / ao12',
+    ],
+    'uz': [
+        '3D strelkalarga qarab, birma-bir',
+        'Terildi! Yurishlar sonini koʻring',
+        'Kubikni kamera bilan skanerlang',
+        'Boshlovchidan ustagacha oʻrganing',
+        'Kun sinovi va seriya · ao5 / ao12 li taymer',
+    ],
+    'ur': [
+        '3D تیروں کے ساتھ ہر گھماؤ',
+        'حل ہو گیا! چالوں کی گنتی دیکھیں',
+        'کیمرے سے اپنا کیوب اسکین کریں',
+        'ابتدائی سے ماہر تک سیکھیں',
+        'روزانہ چیلنج اور سلسلہ · ao5 / ao12 والا ٹائمر',
+    ],
 }
 
-RTL = {'he', 'ar'}
+RTL = {'he', 'ar', 'ur'}
 
 FONTS = ['C:/Windows/Fonts/segoeuib.ttf', 'C:/Windows/Fonts/arialbd.ttf',
          '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
@@ -236,7 +285,7 @@ def visual(text, locale):
     if locale.split('_')[0] not in RTL:
         return text
     try:
-        if locale.startswith('ar'):
+        if locale.split('_')[0] in ('ar', 'ur'):
             import arabic_reshaper
             text = arabic_reshaper.reshape(text)
         from bidi.algorithm import get_display

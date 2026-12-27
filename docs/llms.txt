@@ -1,6 +1,6 @@
 # CubeMentor
 
-> CubeMentor is a free Android app that scans a physical puzzle cube with the phone camera, solves it and guides the user through every turn on an interactive 3D cube, for 2x2, 3x3, 4x4, 5x5 and 6x6 cubes. It also teaches people to solve the cube themselves in a 30-lesson academy. It runs offline-first, needs no account and is available in 21 languages.
+> CubeMentor is a free Android app that scans a physical puzzle cube with the phone camera, solves it and guides the user through every turn on an interactive 3D cube, for 2x2, 3x3, 4x4, 5x5 and 6x6 cubes. It also teaches people to solve the cube themselves in a 30-lesson academy. It runs offline-first, needs no account and is available in 28 languages.
 
 ## What it does
 
@@ -29,7 +29,7 @@
 
 ## Languages
 
-21 languages (22 locales): English, Hebrew, Arabic, Spanish, Portuguese (Brazil and Portugal), French, German, Russian, Polish, Turkish, Indonesian, Filipino, Hindi, Bengali, Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese, Burmese and Tatar. Hebrew and Arabic use right-to-left layouts.
+28 languages (29 locales): English, Hebrew, Arabic, Spanish, Portuguese (Brazil and Portugal), French, German, Russian, Polish, Turkish, Indonesian, Filipino, Hindi, Bengali, Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese, Burmese, Malay, Thai, Lao, Ukrainian, Belarusian, Uzbek, Urdu and Tatar. Hebrew, Arabic and Urdu use right-to-left layouts.
 
 ## Platform
 

@@ -22,7 +22,7 @@ class AppLanguage {
   /// Short badge shown next to the name: "EN", "PT-BR".
   String get badge => locale.toLanguageTag().toUpperCase();
 
-  bool get isRtl => const {'ar', 'he'}.contains(locale.languageCode);
+  bool get isRtl => const {'ar', 'he', 'ur'}.contains(locale.languageCode);
 }
 
 /// Every language in the single app binary. English is first and is the
@@ -34,12 +34,16 @@ const List<AppLanguage> kAppLanguages = [
   AppLanguage(Locale('pt', 'BR'), 'Português (Brasil)', 'Portuguese (Brazil)'),
   AppLanguage(Locale('pt'), 'Português (Portugal)', 'Portuguese (Portugal)'),
   AppLanguage(Locale('id'), 'Bahasa Indonesia', 'Indonesian'),
+  AppLanguage(Locale('ms'), 'Bahasa Melayu', 'Malay'),
   AppLanguage(Locale('hi'), 'हिन्दी', 'Hindi'),
   AppLanguage(Locale('fil'), 'Filipino', 'Filipino (Tagalog)'),
   AppLanguage(Locale('ar'), 'العربية', 'Arabic'),
+  AppLanguage(Locale('ur'), 'اردو', 'Urdu'),
   AppLanguage(Locale('fr'), 'Français', 'French'),
   AppLanguage(Locale('de'), 'Deutsch', 'German'),
   AppLanguage(Locale('ru'), 'Русский', 'Russian'),
+  AppLanguage(Locale('uk'), 'Українська', 'Ukrainian'),
+  AppLanguage(Locale('be'), 'Беларуская', 'Belarusian'),
   AppLanguage(Locale('pl'), 'Polski', 'Polish'),
   AppLanguage(Locale('tr'), 'Türkçe', 'Turkish'),
   AppLanguage(Locale('ja'), '日本語', 'Japanese'),
@@ -47,9 +51,12 @@ const List<AppLanguage> kAppLanguages = [
   AppLanguage(Locale('zh'), '简体中文', 'Chinese (Simplified)'),
   AppLanguage(Locale('zh', 'TW'), '繁體中文', 'Chinese (Traditional)'),
   AppLanguage(Locale('vi'), 'Tiếng Việt', 'Vietnamese'),
+  AppLanguage(Locale('th'), 'ไทย', 'Thai'),
+  AppLanguage(Locale('lo'), 'ລາວ', 'Lao'),
   AppLanguage(Locale('my'), 'မြန်မာဘာသာ', 'Burmese (Myanmar)'),
   AppLanguage(Locale('bn'), 'বাংলা', 'Bengali'),
   AppLanguage(Locale('tt'), 'Татарча', 'Tatar'),
+  AppLanguage(Locale('uz'), 'Oʻzbekcha', 'Uzbek'),
 ];
 
 /// Locales handed to [MaterialApp].

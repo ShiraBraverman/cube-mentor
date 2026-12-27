@@ -22,7 +22,7 @@
   <img src="docs/img/shot-solved.webp" width="200" alt="Solved in 17 moves">
 </p>
 
-CubeMentor points the phone camera at a scrambled cube, reads its colors on the device, solves it with a native C++ engine and guides the user through every turn on a custom-rendered 3D cube. A 29-lesson academy then teaches them to solve it on their own. Everything runs offline, with no account and no backend, in 21 languages.
+CubeMentor points the phone camera at a scrambled cube, reads its colors on the device, solves it with a native C++ engine and guides the user through every turn on a custom-rendered 3D cube. A 30-lesson academy then teaches them to solve it on their own. Everything runs offline, with no account and no backend, in 28 languages.
 
 ## Highlights
 
@@ -33,7 +33,7 @@ CubeMentor points the phone camera at a scrambled cube, reads its colors on the 
 | **3D engine** | A dependency-free NxNxN renderer on Flutter's `CustomPainter`: per-sticker projection, painter's-algorithm sorting, smooth 60 fps layer and wide / slice turn animation, orbit gestures, swipe-to-turn, X-ray mode, piece highlighting and on-cube move arrows. |
 | **Academy** | 29 interactive lessons (beginner 3×3, CFOP, 2×2, 4×4 to 6×6) with a live 3D goal per lesson, color-specific coaching read from the cube, realistic walkthroughs and per-lesson stage pictures that never preview the next step (verified by tests). |
 | **Product** | Speedcube timer (WCA inspection, +2 / DNF, ao5 / ao12 / ao100), date-seeded daily challenge with streaks, 3D pattern library, Western / Japanese color schemes, AdMob (banner, paced interstitials, optional rewarded videos; G-rated ad content only). |
-| **i18n** | 22 locales (21 languages) from ARB files, including RTL Hebrew and Arabic, ICU plurals and script-aware line heights; a parity test keeps every key in every language, and a layout test renders every screen in every language on a 360 dp phone. |
+| **i18n** | 29 locales (28 languages) from ARB files, including RTL Hebrew, Arabic and Urdu, ICU plurals and script-aware line heights; a parity test keeps every key in every language, and a layout test renders every screen in every language on a 360 dp phone. |
 
 ## Architecture
 
@@ -42,7 +42,7 @@ flowchart LR
   subgraph Flutter["Flutter app (Dart, Riverpod)"]
     UI["Features<br/>home · scanner · solver_3d · academy<br/>patterns · timer · daily · secrets"]
     R3D["3D renderer<br/>CustomPainter"]
-    L10N["l10n<br/>22 ARB locales"]
+    L10N["l10n<br/>29 ARB locales"]
     ADS["Ads<br/>AdMob wrapper"]
   end
   FFI["Dart FFI bindings<br/>lib/core/ffi"]
@@ -79,7 +79,7 @@ Every pedagogical `SolveStep` carries `cubeState`, `phaseName`, `moveNotation`, 
 
 ## Quality
 
-- **Automated tests:** about 400 Dart tests (model, solvers through FFI, widgets, every lesson move by move, localization parity and 360 dp layout in all 22 locales) and C++ CTest suites for the cube core, all solvers (1,000 random scrambles each for the 2×2, Kociemba and layer-by-layer solvers, 1,200 across 4×4 to 6×6, with timing budgets) and the vision pipeline.
+- **Automated tests:** about 400 Dart tests (model, solvers through FFI, widgets, every lesson move by move, localization parity and 360 dp layout in all 29 locales) and C++ CTest suites for the cube core, all solvers (1,000 random scrambles each for the 2×2, Kociemba and layer-by-layer solvers, 1,200 across 4×4 to 6×6, with timing budgets) and the vision pipeline.
 - **Static analysis:** `flutter analyze` with zero issues.
 - **Living UX board:** `python tool/update_ux_board.py` renders every screen from the real widgets and validates the published board ([screen map](https://shirabraverman.github.io/cube-mentor/board/)).
 - **CI:** GitHub Actions builds the release APK / AAB and deploys the website and board to GitHub Pages.
@@ -109,7 +109,7 @@ ctest --test-dir build/cpp -C Release --output-on-failure
 Store listing and website assets:
 
 ```bash
-python store_assets/build_listing.py         # checks and renders the Play listing (22 languages)
+python store_assets/build_listing.py         # checks and renders the Play listing (29 locales)
 python store_assets/generate_play_assets.py  # icon, feature graphic, framed screenshots
 python tool/update_ux_board.py               # re-renders and checks the UX board
 python tool/build_site_images.py             # landing page images

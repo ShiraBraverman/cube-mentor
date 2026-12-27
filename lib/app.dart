@@ -20,7 +20,7 @@ final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 const double kMaxTextScale = 1.3;
 
 /// Root widget. Locale changes rebuild [MaterialApp], which flips text
-/// direction automatically (Hebrew and Arabic -> RTL).
+/// direction automatically (Hebrew, Arabic and Urdu -> RTL).
 class CubeMentorApp extends ConsumerWidget {
   const CubeMentorApp({super.key});
 
@@ -28,7 +28,7 @@ class CubeMentorApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
     // Extra line height for tall scripts (Arabic, Hebrew, Bengali, Hindi,
-    // Vietnamese and, most of all, Burmese).
+    // Vietnamese, Thai, Lao and, most of all, Urdu and Burmese).
     final theme = AppTheme.dark(languageCode: locale.languageCode);
     final colorScheme = ref.watch(cubeColorSchemeProvider);
     // The three-page intro on first launch only; then the home screen.

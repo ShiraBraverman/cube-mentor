@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """The 100 Cube Secrets, ranked #1 (most mind-blowing) to #100.
 
-Each entry is (english, hebrew); the other 20 locales are in
+Each entry is (english, hebrew); the other 27 locales are in
 `tool/cube_secrets/<tag>.txt`. `tool/gen_cube_secrets.py` writes them all to
 the ARB files as `cubeSecret1` ... `cubeSecret100`
 and regenerates `lib/core/secrets/secret_texts.dart`.
