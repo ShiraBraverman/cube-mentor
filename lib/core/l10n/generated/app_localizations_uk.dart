@@ -480,7 +480,7 @@ class AppLocalizationsUk extends AppLocalizations {
       'Від передньої грані нахиліть низ до себе, щоб він дивився в камеру.';
 
   @override
-  String get scanAlignHint => 'Заповніть сітку й зробіть знімок';
+  String get scanAlignHint => 'Заповніть сітку: знімок зробиться сам';
 
   @override
   String get scanCapture => 'Зняти грань';
@@ -2942,6 +2942,15 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Переверніть кубик (180°)';
+
+  @override
+  String get scanHoldStill => 'Не рухайте…';
+
+  @override
+  String get scanCaptured => 'Знято!';
+
+  @override
+  String get scanSameFace => 'Цю грань уже відскановано';
 
   @override
   String get scanPreviewBadge =>

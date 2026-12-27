@@ -274,7 +274,7 @@
   "scanHintLeft": "From the front, turn the whole cube right once.",
   "scanHintUp": "From the front, tip the top toward you so it faces the camera.",
   "scanHintDown": "From the front, tip the bottom toward you so it faces the camera.",
-  "scanAlignHint": "Fill the grid, then capture",
+  "scanAlignHint": "Fill the grid, it captures by itself",
   "scanCapture": "Capture face",
   "scanGlareTip": "Glare detected: tilt the cube slightly, or hold your phone over it to block the overhead light.",
   "scanDimTip": "Too dim: move to brighter light or turn on the flashlight.",
@@ -2096,6 +2096,18 @@
   "scanFlipCube": "Flip the cube (180°)",
   "@scanFlipCube": {
     "description": "Scanner, last face: single prompt to flip the cube over (top to bottom, 180 degrees)."
+  },
+  "scanHoldStill": "Hold still…",
+  "@scanHoldStill": {
+    "description": "Scanner: short pill under the grid while a cube face is being captured automatically (keep the cube still)."
+  },
+  "scanCaptured": "Captured!",
+  "@scanCaptured": {
+    "description": "Scanner: big confirmation right after a cube face was captured automatically; the arrow showing how to turn the cube follows."
+  },
+  "scanSameFace": "This face is already scanned",
+  "@scanSameFace": {
+    "description": "Scanner: pill under the grid when the cube face in view was captured before, so it is not captured again."
   },
   "scanPreviewBadge": "Preview · final colors checked after 6 faces",
   "@scanPreviewBadge": {

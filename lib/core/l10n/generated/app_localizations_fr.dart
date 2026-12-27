@@ -479,7 +479,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Depuis l\'avant, basculez le bas vers vous pour qu\'il fasse face à l\'appareil photo.';
 
   @override
-  String get scanAlignHint => 'Remplis la grille, puis capture';
+  String get scanAlignHint => 'Remplis la grille, la capture est automatique';
 
   @override
   String get scanCapture => 'Capturer la face';
@@ -2935,6 +2935,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Retournez le cube (180°)';
+
+  @override
+  String get scanHoldStill => 'Ne bouge plus…';
+
+  @override
+  String get scanCaptured => 'Capturée !';
+
+  @override
+  String get scanSameFace => 'Cette face est déjà scannée';
 
   @override
   String get scanPreviewBadge =>

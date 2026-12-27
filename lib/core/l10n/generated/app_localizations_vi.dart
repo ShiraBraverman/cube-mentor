@@ -470,7 +470,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Từ mặt trước, nghiêng mặt dưới về phía bạn để nó hướng vào camera.';
 
   @override
-  String get scanAlignHint => 'Lấp đầy lưới rồi chụp';
+  String get scanAlignHint => 'Lấp đầy lưới, máy sẽ tự chụp';
 
   @override
   String get scanCapture => 'Chụp mặt';
@@ -2887,6 +2887,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Lật ngược khối (180°)';
+
+  @override
+  String get scanHoldStill => 'Giữ yên…';
+
+  @override
+  String get scanCaptured => 'Đã chụp!';
+
+  @override
+  String get scanSameFace => 'Mặt này đã được quét rồi';
 
   @override
   String get scanPreviewBadge =>

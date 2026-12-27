@@ -471,7 +471,7 @@ class AppLocalizationsHe extends AppLocalizations {
       'מהמצב הקדמי, הטו את החלק התחתון אליכם כך שיפנה למצלמה.';
 
   @override
-  String get scanAlignHint => 'מלאו את הרשת, ואז צלמו';
+  String get scanAlignHint => 'מלאו את הרשת, והצילום יקרה לבד';
 
   @override
   String get scanCapture => 'צילום הפאה';
@@ -2891,6 +2891,15 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'הפכו את הקובייה (180°)';
+
+  @override
+  String get scanHoldStill => 'לא לזוז…';
+
+  @override
+  String get scanCaptured => 'צולם!';
+
+  @override
+  String get scanSameFace => 'הפאה הזאת כבר נסרקה';
 
   @override
   String get scanPreviewBadge =>

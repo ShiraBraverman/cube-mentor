@@ -472,7 +472,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'সামনের অবস্থান থেকে নিচের দিকটি নিজের দিকে কাত করুন, যাতে সেটি ক্যামেরার দিকে থাকে।';
 
   @override
-  String get scanAlignHint => 'গ্রিড ভরাও, তারপর ক্যাপচার করো';
+  String get scanAlignHint => 'গ্রিড ভরাও, নিজে থেকেই ক্যাপচার হবে';
 
   @override
   String get scanCapture => 'দিক ক্যাপচার করুন';
@@ -2886,6 +2886,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'কিউবটি উল্টে দিন (180°)';
+
+  @override
+  String get scanHoldStill => 'স্থির রাখো…';
+
+  @override
+  String get scanCaptured => 'ক্যাপচার হয়েছে!';
+
+  @override
+  String get scanSameFace => 'এই দিকটি আগেই স্ক্যান করা হয়েছে';
 
   @override
   String get scanPreviewBadge => 'প্রিভিউ · ৬টি দিক শেষে চূড়ান্ত রং যাচাই হবে';

@@ -1,0 +1,572 @@
+import 'dart:async';
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'package:cube_mentor/core/cube/cube_state.dart';
+import 'package:cube_mentor/core/cube/facelets.dart';
+import 'package:cube_mentor/core/feedback/feedback_service.dart';
+import 'package:cube_mentor/core/l10n/generated/app_localizations.dart';
+import 'package:cube_mentor/core/solver/cube_solver.dart';
+import 'package:cube_mentor/core/vision/color_science.dart';
+import 'package:cube_mentor/core/vision/scan_analyzer.dart';
+import 'package:cube_mentor/features/scanner/camera/auto_capture.dart';
+import 'package:cube_mentor/features/scanner/camera/camera_scan_view.dart';
+import 'package:cube_mentor/features/scanner/camera/frame_sampler.dart';
+import 'package:cube_mentor/features/scanner/model/scan_session.dart';
+import 'package:cube_mentor/features/scanner/scanner_screen.dart';
+import 'package:cube_mentor/core/settings/locale_controller.dart';
+import 'package:cube_mentor/features/scanner/widgets/mini_cube.dart';
+import 'package:cube_mentor/features/scanner/widgets/scan_layout.dart';
+import 'package:cube_mentor/features/scanner/widgets/scan_turn_overlay.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'fake_cube_solver.dart';
+import 'fake_scan_analyzer.dart';
+import 'scanner_test.dart' show scrambledFacelets;
+import 'test_app.dart';
+
+const Size kPicture = Size(480, 640);
+const Rgb kDesk = (r: 96, g: 88, b: 80);
+
+/// A camera picture of one cube face: [colors] drawn over [grid]
+/// (normalized), moved by [shift] cells, scaled and rotated (radians)
+/// around its center. [gap] is the width of the dark line between two
+/// stickers and [line] its color.
+CameraFrame picture(
+  int n,
+  List<Rgb> colors,
+  Rect grid, {
+  Offset shift = Offset.zero,
+  double scale = 1,
+  double angle = 0,
+  double gap = 0.1,
+  Rgb line = (r: 22, g: 22, b: 24),
+  double noise = 4,
+  int seed = 1,
+  Rgb? logo,
+}) {
+  final w = kPicture.width.toInt(), h = kPicture.height.toInt();
+  final bytes = Uint8List(w * h * 4);
+  final rng = math.Random(seed);
+  final center = Offset(grid.center.dx * w, grid.center.dy * h);
+  final cell = grid.width * w / n;
+  final cosA = math.cos(-angle), sinA = math.sin(-angle);
+  for (var y = 0; y < h; y++) {
+    for (var x = 0; x < w; x++) {
+      final d = Offset(x + 0.5, y + 0.5) - center - shift * cell;
+      final u = (d.dx * cosA - d.dy * sinA) / (cell * scale) + n / 2;
+      final v = (d.dx * sinA + d.dy * cosA) / (cell * scale) + n / 2;
+      var c = kDesk;
+      if (u >= 0 && v >= 0 && u < n && v < n) {
+        final fu = u - u.floor(), fv = v - v.floor();
+        final edge = math.min(math.min(fu, 1 - fu), math.min(fv, 1 - fv));
+        c = edge < gap / 2 ? line : colors[v.floor() * n + u.floor()];
+        if (logo != null &&
+            (u - n / 2).abs() < 0.25 &&
+            (v - n / 2).abs() < 0.16) {
+          c = logo;
+        }
+      }
+      int px(int value) =>
+          (value + (rng.nextDouble() - 0.5) * 2 * noise).round().clamp(0, 255);
+      final i = (y * w + x) * 4;
+      bytes[i] = px(c.b);
+      bytes[i + 1] = px(c.g);
+      bytes[i + 2] = px(c.r);
+      bytes[i + 3] = 255;
+    }
+  }
+  return CameraFrame(
+    width: w,
+    height: h,
+    format: FrameFormat.bgra8888,
+    planes: [FramePlane(bytes: bytes, rowStride: w * 4, pixelStride: 4)],
+  );
+}
+
+const _grid = Rect.fromLTWH(0.14, 0.23, 0.72, 0.54);
+
+bool fits(int n, CameraFrame frame) {
+  final cells = sampleGrid(frame, n, _grid, sensorOrientation: 0);
+  return assessFaceFit(frame, n, _grid, cells, sensorOrientation: 0).fits(n);
+}
+
+/// Realistic (not fully saturated) sticker colors under room light.
+const Map<StickerColor, Rgb> kSeen = {
+  StickerColor.white: (r: 205, g: 208, b: 210),
+  StickerColor.yellow: (r: 214, g: 190, b: 40),
+  StickerColor.green: (r: 30, g: 140, b: 75),
+  StickerColor.blue: (r: 25, g: 70, b: 150),
+  StickerColor.red: (r: 165, g: 30, b: 45),
+  StickerColor.orange: (r: 220, g: 105, b: 30),
+};
+
+List<Rgb> mixedFace(int n, int seed) {
+  final rng = math.Random(seed);
+  return [
+    for (var i = 0; i < n * n; i++) kSeen.values.elementAt(rng.nextInt(6)),
+  ];
+}
+
+/// One face of a scrambled cube as the camera sees it.
+List<Rgb> seenFace(String facelets, int size, int face) => [
+  for (var i = face * size * size; i < (face + 1) * size * size; i++)
+    kSeen[stickerColorOf(facelets[i])]!,
+];
+
+List<Rgb> plain(int n, Rgb color) => List.filled(n * n, color);
+
+class RecordingPlayer implements SoundPlayer {
+  final List<FeedbackCue> played = [];
+
+  @override
+  void play(FeedbackCue cue) => played.add(cue);
+
+  @override
+  void dispose() {}
+}
+
+void main() {
+  group('face fit', () {
+    test('every cube size fits, a little off the grid or tilted too', () {
+      for (var n = 2; n <= 6; n++) {
+        for (var seed = 0; seed < 3; seed++) {
+          final colors = mixedFace(n, seed);
+          expect(fits(n, picture(n, colors, _grid)), isTrue, reason: '$n');
+          expect(
+            fits(
+              n,
+              picture(
+                n,
+                colors,
+                _grid,
+                shift: const Offset(0.12, -0.1),
+                angle: 0.03,
+                scale: 1.02,
+              ),
+            ),
+            isTrue,
+            reason: '$n shifted',
+          );
+        }
+      }
+    });
+
+    test('a face of one color fits, also with thin stickerless gaps', () {
+      for (final MapEntry(key: name, value: c) in kSeen.entries) {
+        expect(
+          fits(3, picture(3, plain(3, c), _grid)),
+          isTrue,
+          reason: '$name',
+        );
+        final groove = (
+          r: (c.r * 0.55).round(),
+          g: (c.g * 0.55).round(),
+          b: (c.b * 0.55).round(),
+        );
+        for (final n in [2, 3, 4, 5, 6]) {
+          expect(
+            fits(n, picture(n, plain(n, c), _grid, gap: 0.05, line: groove)),
+            isTrue,
+            reason: '$name stickerless $n',
+          );
+        }
+      }
+    });
+
+    test('a logo on the white center does not get in the way', () {
+      final colors = mixedFace(3, 5)..[4] = kSeen[StickerColor.white]!;
+      const blue = (r: 40, g: 60, b: 160);
+      expect(fits(3, picture(3, colors, _grid, logo: blue)), isTrue);
+    });
+
+    test('a wall, a cube off the grid, too small or turning is refused', () {
+      for (final c in [
+        kDesk,
+        kSeen[StickerColor.white]!,
+        (r: 200, g: 60, b: 50),
+      ]) {
+        expect(
+          fits(3, picture(3, plain(3, c), _grid, gap: 0, noise: 12)),
+          isFalse,
+          reason: 'plain wall $c',
+        );
+      }
+      for (var n = 2; n <= 6; n++) {
+        final colors = mixedFace(n, 9);
+        expect(
+          fits(n, picture(n, colors, _grid, shift: const Offset(0.5, 0))),
+          isFalse,
+          reason: '$n between cells',
+        );
+        expect(
+          fits(n, picture(n, colors, _grid, scale: 0.6)),
+          isFalse,
+          reason: '$n too small',
+        );
+        expect(
+          fits(n, picture(n, colors, _grid, angle: math.pi / 4)),
+          isFalse,
+          reason: '$n turned',
+        );
+      }
+    });
+  });
+
+  group('detector', () {
+    late AutoCaptureDetector detector;
+    late int frame;
+    setUp(() {
+      detector = AutoCaptureDetector();
+      frame = 0;
+    });
+
+    AutoCaptureReading feed(
+      List<Rgb> cells, {
+      bool fits = true,
+      bool light = true,
+      bool paused = false,
+      Iterable<List<Rgb>> known = const [],
+    }) => detector.add(
+      cells: cells,
+      fits: fits,
+      goodLight: light,
+      now: const Duration(milliseconds: 110) * frame++,
+      known: known,
+      paused: paused,
+    );
+
+    /// Frames until a capture, or null within 30 frames.
+    int? framesToCapture(AutoCaptureReading Function() next) {
+      for (var i = 1; i <= 30; i++) {
+        if (next().phase == AutoCapturePhase.captured) return i;
+      }
+      return null;
+    }
+
+    test('captures after a short steady hold, with rising progress', () {
+      final face = mixedFace(3, 1);
+      var last = -1.0;
+      AutoCaptureReading reading;
+      do {
+        reading = feed(face);
+        expect(reading.progress, greaterThanOrEqualTo(last));
+        last = reading.progress;
+      } while (reading.phase == AutoCapturePhase.holding);
+      expect(reading.phase, AutoCapturePhase.captured);
+      expect(reading.colors, face);
+      expect(frame, inInclusiveRange(6, 10));
+    });
+
+    test('moving, bad light and an empty grid never capture', () {
+      final a = mixedFace(3, 1), b = mixedFace(3, 2);
+      expect(framesToCapture(() => feed(frame.isEven ? a : b)), isNull);
+      expect(framesToCapture(() => feed(a, light: false)), isNull);
+      expect(framesToCapture(() => feed(a, fits: false)), isNull);
+      expect(framesToCapture(() => feed(a, paused: true)), isNull);
+    });
+
+    test('one bad frame is forgiven, two start the hold over', () {
+      final face = mixedFace(3, 1);
+      for (var i = 0; i < 4; i++) {
+        feed(face);
+      }
+      expect(feed(face, fits: false).progress, greaterThan(0));
+      expect(framesToCapture(() => feed(face)), lessThanOrEqualTo(4));
+      feed(face);
+      feed(face, fits: false);
+      expect(feed(face, fits: false).phase, AutoCapturePhase.searching);
+    });
+
+    test('the face just captured is not taken again until it moved', () {
+      final first = mixedFace(3, 1), second = mixedFace(3, 2);
+      detector.nextFace(captured: first);
+      expect(detector.moved, isFalse);
+      expect(feed(first).phase, AutoCapturePhase.sameFace);
+      // One reflection does not make it a new face.
+      final glint = [...first]..[0] = (r: 240, g: 240, b: 240);
+      expect(framesToCapture(() => feed(glint)), isNull);
+      // Moved away and back: still the same face.
+      feed(first, fits: false);
+      feed(first, fits: false);
+      expect(detector.moved, isTrue);
+      expect(framesToCapture(() => feed(first, known: [first])), isNull);
+      expect(framesToCapture(() => feed(second, known: [first])), isNotNull);
+    });
+  });
+
+  group('hands-free scan', () {
+    late StreamController<({CameraFrame frame, Duration at})> camera;
+    late RecordingPlayer sounds;
+    late ProviderContainer scope;
+    late Duration at;
+    setUp(() {
+      camera = StreamController.broadcast(sync: true);
+      sounds = RecordingPlayer();
+      at = Duration.zero;
+    });
+    tearDown(() => camera.close());
+
+    Future<void> open(
+      WidgetTester tester,
+      int size, {
+      String locale = 'en',
+    }) async {
+      tester.view.physicalSize = const Size(1080, 2340);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            scanAnalyzerProvider.overrideWithValue(FakeScanAnalyzer()),
+            cubeSolverProvider.overrideWithValue(FakeCubeSolver()),
+            soundPlayerProvider.overrideWithValue(sounds),
+          ],
+          child: testApp(
+            ScannerScreen(
+              size: size,
+              cameraOverride: true,
+              feed: ScanFeed(frames: camera.stream, preview: kPicture),
+            ),
+            locale: Locale(locale),
+          ),
+        ),
+      );
+      await tester.pump();
+      scope = ProviderScope.containerOf(
+        tester.element(find.byType(ScannerScreen)),
+      );
+    }
+
+    ScanSession session(int size) => scope.read(scanSessionProvider(size));
+
+    /// The picture pixels under the grid on screen.
+    Rect gridNow(WidgetTester tester) => previewGridRect(
+      viewport: tester.getSize(find.byType(ScannerScreen)),
+      grid: tester.getRect(find.byType(ScanGridOverlay)),
+      preview: kPicture,
+    );
+
+    Future<void> show(
+      WidgetTester tester,
+      CameraFrame Function() frame, {
+      required int frames,
+      bool Function()? until,
+    }) async {
+      final picture = frame();
+      for (var i = 0; i < frames; i++) {
+        if (until?.call() ?? false) return;
+        at += const Duration(milliseconds: 110);
+        camera.add((frame: picture, at: at));
+        await tester.pump(const Duration(milliseconds: 110));
+      }
+    }
+
+    for (final (size, locale) in [(3, 'en'), (3, 'he'), (2, 'ur'), (5, 'en')]) {
+      testWidgets('all six faces of a $size×$size, no tap ($locale)', (
+        tester,
+      ) async {
+        await open(tester, size, locale: locale);
+        final l10n = lookupAppLocalizations(Locale(locale));
+        final truth = scrambledFacelets(size, 6);
+        for (var k = 0; k < 6; k++) {
+          final face = kScanOrder[k];
+          expect(session(size).face, face);
+          final colors = seenFace(truth, size, face);
+          final grid = gridNow(tester);
+          await show(
+            tester,
+            () => picture(size, colors, grid, shift: const Offset(0.06, 0.05)),
+            frames: 60,
+            until: () => session(size).samples.length > k,
+          );
+          expect(session(size).samples.length, k + 1, reason: 'face $k');
+          expect(sounds.played, List.filled(k + 1, FeedbackCue.capture));
+          if (k == 5) break;
+          await tester.pump();
+          // Big prompt, right after the capture.
+          expect(find.byType(ScanTurnOverlay), findsOneWidget);
+          expect(find.text(l10n.scanCaptured), findsOneWidget);
+          expect(find.byKey(const ValueKey('scan-big-turn-0')), findsOneWidget);
+          expect(
+            find.byKey(const ValueKey('scan-big-turn-1')),
+            k == 3 ? findsOneWidget : findsNothing,
+          );
+          // Holding the same face in view: the prompt stays, no capture.
+          final same = gridNow(tester);
+          await show(tester, () => picture(size, colors, same), frames: 25);
+          expect(session(size).samples.length, k + 1);
+          expect(find.byType(ScanTurnOverlay), findsOneWidget);
+          // The cube turns: nothing in the grid for a moment.
+          await show(
+            tester,
+            () => picture(size, colors, same, angle: math.pi / 4),
+            frames: 4,
+          );
+          expect(tester.takeException(), isNull);
+        }
+        expect(session(size).phase, ScanPhase.review);
+        final saved = session(size);
+        for (final face in kScanOrder) {
+          final want = seenFace(truth, size, face);
+          for (var i = 0; i < want.length; i++) {
+            final got = saved.samples[face]![i];
+            expect((got.r - want[i].r).abs(), lessThan(8));
+            expect((got.g - want[i].g).abs(), lessThan(8));
+            expect((got.b - want[i].b).abs(), lessThan(8));
+          }
+        }
+        await tester.pump(const Duration(seconds: 2));
+      });
+    }
+
+    testWidgets('the prompt arrow points the physical way in RTL too', (
+      tester,
+    ) async {
+      for (final locale in ['en', 'ar']) {
+        await open(tester, 3, locale: locale);
+        final controller = scope.read(scanSessionProvider(3).notifier)
+          ..restart();
+        await tester.pump();
+        controller.capture(seenFace(scrambledFacelets(3, 6), 3, kFaceF));
+        await tester.pump();
+        final icon = find.descendant(
+          of: find.byKey(const ValueKey('scan-big-turn-0')),
+          matching: find.byIcon(Icons.arrow_back_rounded),
+        );
+        expect(icon, findsOneWidget);
+        expect(Directionality.of(tester.element(icon)), TextDirection.ltr);
+        await tester.pumpWidget(const SizedBox());
+      }
+    });
+
+    testWidgets('the prompts fit a small phone in every language', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(720, 1280);
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+      final truth = scrambledFacelets(3, 6);
+      ScanSession turned(int from, int to) => ScanSession(
+        size: 3,
+        phase: ScanPhase.capture,
+        face: to,
+        turnFrom: from,
+        samples: {from: seenFace(truth, 3, from)},
+      );
+      for (final language in kAppLanguages) {
+        // One turn, two turns and the flip.
+        for (final session in [
+          turned(kFaceF, kFaceR),
+          turned(kFaceL, kFaceU),
+          turned(kFaceU, kFaceD),
+        ]) {
+          await tester.pumpWidget(
+            testApp(
+              Scaffold(
+                body: ScanLayout(
+                  background: const SizedBox(),
+                  header: ScanCaptureHeader(
+                    session: session,
+                    showBack: true,
+                    torch: null,
+                    onFaceTap: (_) {},
+                  ),
+                  footer: ScanCaptureFooter(
+                    session: session,
+                    shutter: const SizedBox.square(dimension: 84),
+                    onPillTap: (_) {},
+                    onManual: () {},
+                  ),
+                  grid: const ScanGridOverlay(n: 3, colors: null, hold: 0.5),
+                  tip: const ScanStatusPill(status: ScanStatus.sameFace),
+                  prompt: ScanTurnOverlay(
+                    key: UniqueKey(),
+                    session: session,
+                    stickers: scannedStickers(session),
+                  ),
+                ),
+              ),
+              locale: language.locale,
+            ),
+          );
+          await tester.pump(const Duration(milliseconds: 300));
+          expect(tester.takeException(), isNull, reason: language.tag);
+          final cube = tester.getSize(
+            find.descendant(
+              of: find.byType(ScanTurnOverlay),
+              matching: find.byType(MiniCube),
+            ),
+          );
+          expect(cube.shortestSide, greaterThan(100), reason: language.tag);
+        }
+      }
+    });
+
+    testWidgets('the shutter still works, but not twice in a row', (
+      tester,
+    ) async {
+      await open(tester, 3);
+      final colors = seenFace(scrambledFacelets(3, 6), 3, kFaceF);
+      final grid = gridNow(tester);
+      // Off the grid: never captured by itself.
+      await show(
+        tester,
+        () => picture(3, colors, grid, shift: const Offset(0.27, 0)),
+        frames: 25,
+      );
+      expect(session(3).samples, isEmpty);
+      final shutter = find.byKey(const ValueKey('scan-capture'));
+      await tester.tap(shutter);
+      await tester.pump();
+      expect(session(3).samples.length, 1);
+      expect(sounds.played, [FeedbackCue.capture]);
+      expect(find.byType(ScanTurnOverlay), findsOneWidget);
+      await show(tester, () => picture(3, colors, grid), frames: 2);
+      await tester.tap(shutter);
+      await tester.pump();
+      expect(session(3).samples.length, 1);
+      // Tapping the prompt puts it away; the shutter is back after a moment.
+      await tester.tap(find.byType(ScanTurnOverlay));
+      // The header is shorter now, so the grid has moved a little.
+      final lined = gridNow(tester);
+      await show(tester, () => picture(3, colors, lined), frames: 12);
+      expect(session(3).samples.length, 1);
+      expect(find.byType(ScanTurnOverlay), findsNothing);
+      expect(find.byKey(const ValueKey('scan-same-face')), findsOneWidget);
+      await tester.tap(shutter);
+      await tester.pump();
+      expect(session(3).samples.length, 2);
+      await tester.pump(const Duration(seconds: 2));
+    });
+
+    testWidgets('a rescan waits for the right face', (tester) async {
+      await open(tester, 3);
+      final truth = scrambledFacelets(3, 6);
+      final controller = scope.read(scanSessionProvider(3).notifier);
+      for (final face in kScanOrder) {
+        controller.capture(seenFace(truth, 3, face));
+      }
+      controller.rescanFace(kFaceB);
+      await tester.pump();
+      expect(find.byType(ScanTurnOverlay), findsNothing);
+      final grid = gridNow(tester);
+      // The front is in view: known already, so it is not taken for B.
+      final front = seenFace(truth, 3, kFaceF);
+      await show(tester, () => picture(3, front, grid), frames: 20);
+      expect(session(3).phase, ScanPhase.capture);
+      expect(find.byKey(const ValueKey('scan-same-face')), findsOneWidget);
+      final back = seenFace(truth, 3, kFaceB);
+      await show(
+        tester,
+        () => picture(3, back, grid),
+        frames: 20,
+        until: () => session(3).phase == ScanPhase.review,
+      );
+      expect(session(3).phase, ScanPhase.review);
+      await tester.pump(const Duration(seconds: 2));
+    });
+  });
+}

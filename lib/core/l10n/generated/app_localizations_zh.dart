@@ -441,7 +441,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanHintDown => '从前面开始，把底面朝你翻转，让它对准相机。';
 
   @override
-  String get scanAlignHint => '填满网格，然后拍摄';
+  String get scanAlignHint => '填满网格，自动拍摄';
 
   @override
   String get scanCapture => '拍摄此面';
@@ -2704,6 +2704,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanFlipCube => '把魔方翻过来（180°）';
 
   @override
+  String get scanHoldStill => '保持不动…';
+
+  @override
+  String get scanCaptured => '拍好了！';
+
+  @override
+  String get scanSameFace => '这一面已经扫描过了';
+
+  @override
   String get scanPreviewBadge => '预览 · 扫完 6 个面后再核对最终颜色';
 
   @override
@@ -4280,7 +4289,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get scanHintDown => '從前面開始，把底面朝你傾斜，讓它面向相機。';
 
   @override
-  String get scanAlignHint => '填滿格線，然後拍攝';
+  String get scanAlignHint => '填滿格線，自動拍攝';
 
   @override
   String get scanCapture => '拍下這一面';
@@ -6555,6 +6564,15 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get scanFlipCube => '把方塊翻過來（180°）';
+
+  @override
+  String get scanHoldStill => '保持不動…';
+
+  @override
+  String get scanCaptured => '拍好了！';
+
+  @override
+  String get scanSameFace => '這一面已經掃描過了';
 
   @override
   String get scanPreviewBadge => '預覽 · 掃完 6 個面後再確認最終顏色';

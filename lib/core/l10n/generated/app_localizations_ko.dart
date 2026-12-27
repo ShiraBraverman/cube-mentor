@@ -443,7 +443,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanHintDown => '앞면에서 아랫면을 내 쪽으로 기울여 카메라를 향하게 하세요.';
 
   @override
-  String get scanAlignHint => '격자를 채우고 촬영하세요';
+  String get scanAlignHint => '격자를 채우면 자동으로 촬영돼요';
 
   @override
   String get scanCapture => '면 촬영';
@@ -2747,6 +2747,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get scanFlipCube => '큐브 뒤집기 (180°)';
+
+  @override
+  String get scanHoldStill => '그대로 멈춰요…';
+
+  @override
+  String get scanCaptured => '촬영 완료!';
+
+  @override
+  String get scanSameFace => '이미 스캔한 면이에요';
 
   @override
   String get scanPreviewBadge => '미리보기 · 최종 색은 6면을 모두 찍은 뒤 확인합니다';

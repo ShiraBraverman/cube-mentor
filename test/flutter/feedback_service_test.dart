@@ -59,18 +59,21 @@ void main() {
     feedback.step();
     feedback.success();
     feedback.tap();
+    feedback.capture();
     await Future<void>.delayed(Duration.zero);
     expect(sound.played, [
       FeedbackCue.turn,
       FeedbackCue.step,
       FeedbackCue.success,
       FeedbackCue.tap,
+      FeedbackCue.capture,
     ]);
     expect(haptics, [
       'lightImpact',
       'selectionClick',
       'mediumImpact',
       'selectionClick',
+      'mediumImpact',
     ]);
   });
 
@@ -105,7 +108,8 @@ void main() {
       ..step()
       ..wrong()
       ..success()
-      ..tap();
+      ..tap()
+      ..capture();
     await Future<void>.delayed(const Duration(milliseconds: 150));
     expect(sound.played, isEmpty);
     expect(haptics, isEmpty);

@@ -473,7 +473,7 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ön yüzden başlayarak alt yüzü kameraya bakacak şekilde kendine doğru eğ.';
 
   @override
-  String get scanAlignHint => 'Izgarayı doldur, sonra çek';
+  String get scanAlignHint => 'Izgarayı doldur, kendiliğinden çekilir';
 
   @override
   String get scanCapture => 'Yüzü yakala';
@@ -2895,6 +2895,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Küpü ters çevir (180°)';
+
+  @override
+  String get scanHoldStill => 'Kıpırdatma…';
+
+  @override
+  String get scanCaptured => 'Çekildi!';
+
+  @override
+  String get scanSameFace => 'Bu yüz zaten tarandı';
 
   @override
   String get scanPreviewBadge =>

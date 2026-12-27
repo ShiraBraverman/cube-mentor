@@ -477,7 +477,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Dari depan, miringkan bagian bawah ke arahmu agar menghadap kamera.';
 
   @override
-  String get scanAlignHint => 'Penuhi kisi, lalu ambil';
+  String get scanAlignHint => 'Penuhi kisi, foto diambil otomatis';
 
   @override
   String get scanCapture => 'Ambil sisi';
@@ -2896,6 +2896,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Balik kubusnya (180°)';
+
+  @override
+  String get scanHoldStill => 'Tahan, jangan bergerak…';
+
+  @override
+  String get scanCaptured => 'Terambil!';
+
+  @override
+  String get scanSameFace => 'Sisi ini sudah dipindai';
 
   @override
   String get scanPreviewBadge =>

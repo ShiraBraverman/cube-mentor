@@ -26,6 +26,7 @@ import 'model/scan_turns.dart';
 import 'widgets/cube_net.dart';
 import 'widgets/mini_cube.dart';
 import 'widgets/scan_layout.dart';
+import 'widgets/scan_turn_overlay.dart';
 import '../../shared/widgets/info_button.dart';
 
 /// Scan & Solve: capture the six faces with the camera (or enter them by
@@ -37,9 +38,13 @@ class ScannerScreen extends ConsumerStatefulWidget {
     this.cameraOverride,
     this.embedded = false,
     this.startManual = false,
+    this.feed,
   });
 
   final int size;
+
+  /// Scans these frames instead of the device camera (tests).
+  final ScanFeed? feed;
 
   /// Opens straight on manual color entry (the "Enter colors by hand"
   /// choice on the home screen's Scan & Solve sheet).
@@ -212,9 +217,23 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
       face: session.face,
       initialTorch: _torchOn,
       onTorchChanged: (on) => _torchOn = on,
+      feed: widget.feed,
+      known: [
+        for (final entry in session.samples.entries)
+          if (entry.key != session.face) entry.value,
+      ],
+      turnPrompt: session.turnFrom == null
+          ? null
+          : ScanTurnOverlay(
+              // A fresh prompt (and cube animation) for every face.
+              key: ValueKey('scan-turn-overlay-${session.face}'),
+              session: session,
+              stickers: scannedStickers(session),
+            ),
+      turnSteps: scanTurnPrompts(session.turnFrom, session.face).length,
       onCapture: (cells) {
-        // A soft shutter tick for each captured face.
-        ref.read(feedbackProvider).step();
+        // "Got it": the user looks at the cube, not at the screen.
+        ref.read(feedbackProvider).capture();
         _controller.capture(cells);
       },
       onUnavailable: (problem) => setState(() => _problem = problem),
@@ -222,6 +241,24 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
       footerBuilder: (_, shutter) => footer(shutter),
     );
   }
+}
+
+/// Facelet-order color guesses of the faces scanned so far for the guide
+/// cubes (null = not scanned yet), white balanced like the live dots. The
+/// face being scanned shows [live] when given.
+List<StickerColor?> scannedStickers(ScanSession session, {List<Rgb>? live}) {
+  final balance =
+      estimateWhiteBalance(session.samples.values.expand((s) => s)) ??
+      kNeutralBalance;
+  return [
+    for (var face = 0; face < 6; face++)
+      ...switch (face == session.face && live != null
+          ? live
+          : session.samples[face]) {
+        final samples? => previewColors(samples, balance: balance),
+        null => List<StickerColor?>.filled(session.perFace, null),
+      },
+  ];
 }
 
 /// Top overlay while capturing: back, which face and the flashlight on one
@@ -250,22 +287,10 @@ class ScanCaptureHeader extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final turnFrom = session.turnFrom;
-    final turns = turnFrom == null
-        ? const <({ScanTurn turn, int face})>[]
-        : scanTurns(turnFrom, session.face);
+    final prompts = scanTurnPrompts(turnFrom, session.face);
     // Tall scripts (Burmese) and long hints: the guide text scrolls inside
     // a capped height so the grid keeps the middle of the screen.
     final guideMax = math.max(64.0, MediaQuery.sizeOf(context).height * 0.2);
-    // The guide's colors get the same white balance as the live dots.
-    final balance =
-        estimateWhiteBalance(session.samples.values.expand((s) => s)) ??
-        kNeutralBalance;
-    // Top to bottom is two tips the same way: one "flip" prompt.
-    final flip =
-        turns.length == 2 &&
-        turns[0].turn == turns[1].turn &&
-        (turns[0].turn == ScanTurn.tipTop ||
-            turns[0].turn == ScanTurn.tipBottom);
     return ScanOverlayBar(
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(4, 2, 8, 8),
@@ -323,23 +348,9 @@ class ScanCaptureHeader extends StatelessWidget {
                       face: session.face,
                       turnFrom: turnFrom,
                       semanticLabel: l10n.scanGuideLabel,
-                      stickers: [
-                        for (var face = 0; face < 6; face++)
-                          // The face being aimed at shows what the camera
-                          // sees live, before the shutter is tapped.
-                          ...switch (face == session.face && live != null
-                              ? live
-                              : session.samples[face]) {
-                            final samples? => previewColors(
-                              samples,
-                              balance: balance,
-                            ),
-                            null => List<StickerColor?>.filled(
-                              session.perFace,
-                              null,
-                            ),
-                          },
-                      ],
+                      // The face being aimed at shows what the camera
+                      // sees live, before it is captured.
+                      stickers: scannedStickers(session, live: live),
                       onFaceTap: onFaceTap,
                     ),
                   ),
@@ -352,17 +363,16 @@ class ScanCaptureHeader extends StatelessWidget {
                         children: [
                           // Turning to the next face: just the bold
                           // arrow prompts, nothing else to read.
-                          if (flip)
-                            const _TurnPrompt(
-                              key: ValueKey('scan-turn-flip'),
-                              turn: null,
-                            )
-                          else if (turns.isNotEmpty)
-                            for (var i = 0; i < turns.length; i++)
+                          if (prompts.isNotEmpty)
+                            for (var i = 0; i < prompts.length; i++)
                               _TurnPrompt(
-                                key: ValueKey('scan-turn-$i'),
-                                turn: turns[i].turn,
-                                number: turns.length > 1 ? i + 1 : null,
+                                key: ValueKey(
+                                  prompts[i] == null
+                                      ? 'scan-turn-flip'
+                                      : 'scan-turn-$i',
+                                ),
+                                turn: prompts[i],
+                                number: prompts.length > 1 ? i + 1 : null,
                               )
                           else ...[
                             // One big, clear line. The "hold the cube"
@@ -499,14 +509,7 @@ class _TurnPrompt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final (IconData icon, String text) = switch (turn) {
-      ScanTurn.left => (Icons.arrow_back_rounded, l10n.scanTurnLeftShort),
-      ScanTurn.right => (Icons.arrow_forward_rounded, l10n.scanTurnRightShort),
-      ScanTurn.tipTop => (Icons.arrow_downward_rounded, l10n.scanTurnDownShort),
-      ScanTurn.tipBottom => (Icons.arrow_upward_rounded, l10n.scanTurnUpShort),
-      null => (Icons.swap_vert_rounded, l10n.scanFlipCube),
-    };
+    final (icon, text) = turnPromptOf(AppLocalizations.of(context), turn);
     final style = Theme.of(context).textTheme.titleMedium?.copyWith(
       color: Colors.white,
       fontWeight: FontWeight.w800,

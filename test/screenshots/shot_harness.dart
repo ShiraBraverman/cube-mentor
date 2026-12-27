@@ -22,6 +22,7 @@ import 'package:cube_mentor/features/scanner/camera/camera_scan_view.dart';
 import 'package:cube_mentor/features/scanner/model/scan_session.dart';
 import 'package:cube_mentor/features/scanner/scanner_screen.dart';
 import 'package:cube_mentor/features/scanner/widgets/scan_layout.dart';
+import 'package:cube_mentor/features/scanner/widgets/scan_turn_overlay.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -433,9 +434,20 @@ class CameraPhoto {
 /// [photo], over that real camera frame instead (its own grid and color
 /// dots already in the picture, so the app's grid is left out).
 class SimulatedCameraScan extends ConsumerStatefulWidget {
-  const SimulatedCameraScan({super.key, this.photo});
+  const SimulatedCameraScan({
+    super.key,
+    this.photo,
+    this.hold = 0,
+    this.prompt = false,
+  });
 
   final CameraPhoto? photo;
+
+  /// How far the automatic capture is (0 = no face held yet).
+  final double hold;
+
+  /// Shows the big turn prompt that follows a capture.
+  final bool prompt;
 
   @override
   ConsumerState<SimulatedCameraScan> createState() =>
@@ -498,9 +510,18 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
           onManual: () {},
         ),
         grid: photo == null
-            ? ScanGridOverlay(n: 3, colors: _colors)
+            ? ScanGridOverlay(n: 3, colors: _colors, hold: widget.hold)
             : const SizedBox.expand(),
-        tip: const ScanPreviewBadge(),
+        prompt: widget.prompt
+            ? ScanTurnOverlay(
+                key: ValueKey(session.face),
+                session: session,
+                stickers: scannedStickers(session),
+              )
+            : null,
+        tip: widget.hold > 0
+            ? const ScanStatusPill(status: ScanStatus.holdStill)
+            : const ScanPreviewBadge(),
         onGridRect: (grid, _) {
           if (grid != _grid) {
             WidgetsBinding.instance.addPostFrameCallback((_) {

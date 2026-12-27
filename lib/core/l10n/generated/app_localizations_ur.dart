@@ -474,7 +474,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'سامنے سے شروع کر کے نیچے والا حصہ اپنی طرف جھکائیں تاکہ وہ کیمرے کی طرف ہو۔';
 
   @override
-  String get scanAlignHint => 'گرڈ بھریں، پھر تصویر لیں';
+  String get scanAlignHint => 'گرڈ بھریں، تصویر خود بخود لی جائے گی';
 
   @override
   String get scanCapture => 'رخ کی تصویر لیں';
@@ -2902,6 +2902,15 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'کیوب پلٹیں (⁦180°⁩)';
+
+  @override
+  String get scanHoldStill => 'ہلائیں نہیں…';
+
+  @override
+  String get scanCaptured => 'تصویر لے لی!';
+
+  @override
+  String get scanSameFace => 'یہ رخ پہلے ہی اسکین ہو چکا ہے';
 
   @override
   String get scanPreviewBadge =>

@@ -466,7 +466,7 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຈາກດ້ານໜ້າ, ອຽງດ້ານລຸ່ມເຂົ້າຫາທ່ານ ໃຫ້ຫັນໄປຫາກ້ອງ.';
 
   @override
-  String get scanAlignHint => 'ຈັດໃຫ້ເຕັມຕາຕະລາງ ແລ້ວຖ່າຍ';
+  String get scanAlignHint => 'ຈັດໃຫ້ເຕັມຕາຕະລາງ ແລ້ວຈະຖ່າຍເອງ';
 
   @override
   String get scanCapture => 'ຖ່າຍດ້ານນີ້';
@@ -2869,6 +2869,15 @@ class AppLocalizationsLo extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'ປີ້ນລູກບາດ (180°)';
+
+  @override
+  String get scanHoldStill => 'ຖືໄວ້ນິ້ງໆ…';
+
+  @override
+  String get scanCaptured => 'ຖ່າຍແລ້ວ!';
+
+  @override
+  String get scanSameFace => 'ດ້ານນີ້ສະແກນແລ້ວ';
 
   @override
   String get scanPreviewBadge => 'ຕົວຢ່າງ · ກວດສີຈິງຫຼັງຈາກຄົບ 6 ດ້ານ';

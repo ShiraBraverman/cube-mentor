@@ -478,7 +478,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kippe von vorne aus die Unterseite zu dir, sodass sie zur Kamera zeigt.';
 
   @override
-  String get scanAlignHint => 'Raster füllen, dann aufnehmen';
+  String get scanAlignHint => 'Raster füllen, Aufnahme erfolgt automatisch';
 
   @override
   String get scanCapture => 'Seite aufnehmen';
@@ -2934,6 +2934,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Würfel umdrehen (180°)';
+
+  @override
+  String get scanHoldStill => 'Stillhalten…';
+
+  @override
+  String get scanCaptured => 'Aufgenommen!';
+
+  @override
+  String get scanSameFace => 'Diese Seite ist schon gescannt';
 
   @override
   String get scanPreviewBadge =>

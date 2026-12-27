@@ -464,7 +464,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'จากด้านหน้า เอียงด้านล่างเข้าหาตัวให้หันไปทางกล้อง';
 
   @override
-  String get scanAlignHint => 'จัดให้เต็มตาราง แล้วถ่าย';
+  String get scanAlignHint => 'จัดให้เต็มตาราง แล้วจะถ่ายเอง';
 
   @override
   String get scanCapture => 'ถ่ายด้านนี้';
@@ -2869,6 +2869,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'พลิกคิวบ์ (180°)';
+
+  @override
+  String get scanHoldStill => 'ถือนิ่งๆ…';
+
+  @override
+  String get scanCaptured => 'ถ่ายแล้ว!';
+
+  @override
+  String get scanSameFace => 'ด้านนี้สแกนไปแล้ว';
 
   @override
   String get scanPreviewBadge => 'ตัวอย่าง · ตรวจสีจริงหลังสแกนครบ 6 ด้าน';

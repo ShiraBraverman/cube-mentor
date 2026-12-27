@@ -36,6 +36,7 @@ An offline-first, high-performance mobile application (Android-first via Flutter
     - Real-time camera frame processing (`camera` plugin buffer) with a dynamic $N \times N$ screen overlay grid.
     - Convert sampled grid patches to **CIELAB** color space to decouple luminance from chromaticity.
     - Run **K-Means Clustering (K=6)** across all 6 scanned faces (54 to 216 stickers) using the fixed center pieces (or relative clustering for even cubes) to achieve lighting-invariant color classification.
+    - **Auto-Scan** (`lib/features/scanner/camera/auto_capture.dart`, pure Dart, tested with drawn frames in `test/flutter/auto_capture_test.dart`): a face is captured by itself after ~0.7 s of good fit (even cells, visible sticker borders), good light and steady colors; faces scanned before are never taken again. Each capture plays the `capture` cue and shows the full-width `ScanTurnOverlay` (physical arrows, never mirrored in RTL) until the next face is in the grid. The shutter stays as a fallback.
     - Cube state validator + manual tap-to-fix color override in UI.
 - **Local Storage:** `shared_preferences` or `hive` for saving language preference, completed tutorial modules, and unlocked rewarded states.
 

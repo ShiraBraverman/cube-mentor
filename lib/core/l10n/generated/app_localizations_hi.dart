@@ -473,7 +473,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'सामने वाले फ़ेस से, निचले हिस्से को अपनी ओर झुकाएँ ताकि वह कैमरे की ओर हो।';
 
   @override
-  String get scanAlignHint => 'ग्रिड भरें, फिर कैप्चर करें';
+  String get scanAlignHint => 'ग्रिड भरें, कैप्चर अपने आप होगा';
 
   @override
   String get scanCapture => 'फ़ेस कैप्चर करें';
@@ -2892,6 +2892,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'क्यूब को पलटें (180°)';
+
+  @override
+  String get scanHoldStill => 'स्थिर रखें…';
+
+  @override
+  String get scanCaptured => 'कैप्चर हो गया!';
+
+  @override
+  String get scanSameFace => 'यह फ़ेस पहले ही स्कैन हो चुका है';
 
   @override
   String get scanPreviewBadge =>

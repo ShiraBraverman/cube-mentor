@@ -477,7 +477,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Dari depan, condongkan bahagian bawah ke arah anda supaya menghadap kamera.';
 
   @override
-  String get scanAlignHint => 'Penuhkan grid, kemudian tangkap';
+  String get scanAlignHint => 'Penuhkan grid, tangkapan dibuat automatik';
 
   @override
   String get scanCapture => 'Tangkap muka';
@@ -2919,6 +2919,15 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Terbalikkan kiub (180°)';
+
+  @override
+  String get scanHoldStill => 'Jangan bergerak…';
+
+  @override
+  String get scanCaptured => 'Berjaya ditangkap!';
+
+  @override
+  String get scanSameFace => 'Muka ini sudah diimbas';
 
   @override
   String get scanPreviewBadge =>

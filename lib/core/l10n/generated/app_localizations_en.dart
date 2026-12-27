@@ -474,7 +474,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'From the front, tip the bottom toward you so it faces the camera.';
 
   @override
-  String get scanAlignHint => 'Fill the grid, then capture';
+  String get scanAlignHint => 'Fill the grid, it captures by itself';
 
   @override
   String get scanCapture => 'Capture face';
@@ -2912,6 +2912,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Flip the cube (180°)';
+
+  @override
+  String get scanHoldStill => 'Hold still…';
+
+  @override
+  String get scanCaptured => 'Captured!';
+
+  @override
+  String get scanSameFace => 'This face is already scanned';
 
   @override
   String get scanPreviewBadge => 'Preview · final colors checked after 6 faces';

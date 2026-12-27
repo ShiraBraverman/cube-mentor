@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:camera/camera.dart';
@@ -9,12 +10,16 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/vision/color_science.dart';
 import '../widgets/lighting_tip.dart';
 import '../widgets/scan_layout.dart';
+import 'auto_capture.dart';
 import 'frame_sampler.dart';
 
 /// Live camera preview with an `n x n` alignment grid. Every grid cell shows
 /// the color it currently sees, smoothed over a few frames and white
-/// balanced for the preview, and [onCapture] receives the raw averaged
-/// colors (row-major) when the user taps the shutter.
+/// balanced for the preview. A face that sits in the grid with steady
+/// colors is captured by itself (see [AutoCaptureDetector]); the shutter
+/// stays as a fallback. Either way [onCapture] receives the raw averaged
+/// colors (row-major), and [turnPrompt] then covers the picture until the
+/// next face comes into the grid.
 ///
 /// One instance stays mounted for all six faces: the camera keeps running
 /// (no black frame between faces) and the flashlight stays as the user set
@@ -28,14 +33,31 @@ class CameraScanView extends StatefulWidget {
     required this.headerBuilder,
     required this.footerBuilder,
     this.face,
+    this.known = const [],
+    this.turnPrompt,
+    this.turnSteps = 1,
     this.initialTorch = false,
     this.onTorchChanged,
+    this.feed,
   });
 
   final int size;
 
   /// Face being captured; a change resets the smoothed preview colors.
   final int? face;
+
+  /// Raw samples of the other faces scanned so far: never captured again.
+  final List<List<Rgb>> known;
+
+  /// Shows how to turn the cube to [face], large, over the picture. Null
+  /// when there is nothing to turn (first face, rescans).
+  final Widget? turnPrompt;
+
+  /// Quarter turns [turnPrompt] asks for (it stays longer for two).
+  final int turnSteps;
+
+  /// Frames to scan instead of the device camera (tests).
+  final ScanFeed? feed;
 
   /// Turns the flashlight on as soon as the camera starts (it was on when
   /// the scanner last showed the camera, e.g. before a rescan).
@@ -66,6 +88,24 @@ class CameraScanView extends StatefulWidget {
 
 enum CameraProblem { missing, denied, failed }
 
+/// Camera frames from somewhere else than the camera plugin, each with its
+/// time, and the (upright) picture size they belong to.
+class ScanFeed {
+  const ScanFeed({required this.frames, required this.preview});
+
+  final Stream<({CameraFrame frame, Duration at})> frames;
+  final Size preview;
+}
+
+/// After a capture the shutter ignores taps this long, so a tap meant for
+/// a face that was just captured by itself does not take it twice.
+const Duration kShutterPause = Duration(milliseconds: 1200);
+
+/// The turn prompt stays at least this long per quarter turn, and at most
+/// [kPromptAfterMove] once the cube is seen moving.
+const Duration kPromptMin = Duration(milliseconds: 1300);
+const Duration kPromptAfterMove = Duration(milliseconds: 2500);
+
 class _CameraScanViewState extends State<CameraScanView>
     with WidgetsBindingObserver {
   CameraController? _controller;
@@ -93,6 +133,19 @@ class _CameraScanViewState extends State<CameraScanView>
   Rect? _screenGrid;
   Size? _viewport;
 
+  final AutoCaptureDetector _auto = AutoCaptureDetector();
+  AutoCaptureReading _reading = AutoCaptureReading.searching;
+  final Stopwatch _clock = Stopwatch()..start();
+  StreamSubscription<({CameraFrame frame, Duration at})>? _feed;
+
+  /// The turn prompt is up, since when, and when the cube started moving
+  /// (in frame time; null until the next frame).
+  bool _prompting = false;
+  Duration? _promptSince;
+  Duration? _movedAt;
+
+  Timer? _shutterPause;
+
   static const _frameInterval = Duration(milliseconds: 110);
   static const _smoothing = 0.45;
 
@@ -100,20 +153,49 @@ class _CameraScanViewState extends State<CameraScanView>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _start();
+    final feed = widget.feed;
+    if (feed == null) {
+      _start();
+    } else {
+      _feed = feed.frames.listen((f) {
+        if (mounted) _process(f.frame, feed.preview, 0, f.at);
+      });
+    }
   }
 
   @override
   void didUpdateWidget(CameraScanView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.size != widget.size || oldWidget.face != widget.face) {
+      final taken = _justCaptured;
+      _justCaptured = null;
       _smoothed = null;
+      _auto.nextFace(captured: taken);
+      _reading = AutoCaptureReading.searching;
+      _prompting = widget.turnPrompt != null;
+      _promptSince = null;
+      _movedAt = null;
     }
+  }
+
+  /// The colors just handed to [CameraScanView.onCapture], until the
+  /// parent moves on to the next face.
+  List<Rgb>? _justCaptured;
+
+  void _capture(List<Rgb> colors) {
+    _shutterPause?.cancel();
+    _shutterPause = Timer(kShutterPause, () {
+      if (mounted) setState(() => _shutterPause = null);
+    });
+    _justCaptured = colors;
+    widget.onCapture(colors);
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _feed?.cancel();
+    _shutterPause?.cancel();
     _stop();
     super.dispose();
   }
@@ -123,7 +205,9 @@ class _CameraScanViewState extends State<CameraScanView>
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused) {
       _stop();
-    } else if (state == AppLifecycleState.resumed && _controller == null) {
+    } else if (state == AppLifecycleState.resumed &&
+        _controller == null &&
+        widget.feed == null) {
       _start();
     }
   }
@@ -213,53 +297,90 @@ class _CameraScanViewState extends State<CameraScanView>
     try {
       final frame = _toFrame(image);
       if (frame == null) return;
-      final n = widget.size;
       final value = _controller?.value;
       final upright = _uprightPreview();
       if (value == null || upright == null) return;
-      final rotation = _rotation(value);
-      final screenGrid = _screenGrid;
-      final viewport = _viewport;
-      // The preview covers the whole screen: sample what the on-screen
-      // grid actually frames (the centered default before first layout).
-      final grid = screenGrid == null || viewport == null || viewport.isEmpty
-          ? gridRect(upright)
-          : previewGridRect(
-              viewport: viewport,
-              grid: screenGrid,
-              preview: upright,
-            );
-      final cells = sampleGrid(frame, n, grid, sensorOrientation: rotation);
-      final smoothed = _smoothed;
-      final next = [
-        for (var i = 0; i < cells.length; i++)
-          () {
-            final c = cells[i].color;
-            final sample = [c.r.toDouble(), c.g.toDouble(), c.b.toDouble()];
-            if (smoothed == null || smoothed.length != cells.length) {
-              return sample;
-            }
-            return [
-              for (var k = 0; k < 3; k++)
-                smoothed[i][k] + _smoothing * (sample[k] - smoothed[i][k]),
-            ];
-          }(),
-      ];
-      final lighting = _monitor.add(assessLighting(cells));
-      final estimate = estimateWhiteBalance([
-        for (final c in cells)
-          if (c.glare < kGlareCellShare) c.color,
-      ]);
-      setState(() {
-        if (estimate != null) {
-          _balance = blendWhiteBalance(_balance, estimate, 0.3);
-        }
-        _smoothed = next;
-        _lighting = lighting;
-        _glare = lighting == LightingHint.glare ? glareCells(cells) : const {};
-      });
+      _process(frame, upright, _rotation(value), _clock.elapsed);
     } finally {
       _busy = false;
+    }
+  }
+
+  void _process(CameraFrame frame, Size upright, int rotation, Duration at) {
+    final n = widget.size;
+    final screenGrid = _screenGrid;
+    final viewport = _viewport;
+    // The preview covers the whole screen: sample what the on-screen
+    // grid actually frames (the centered default before first layout).
+    final grid = screenGrid == null || viewport == null || viewport.isEmpty
+        ? gridRect(upright)
+        : previewGridRect(
+            viewport: viewport,
+            grid: screenGrid,
+            preview: upright,
+          );
+    final cells = sampleGrid(frame, n, grid, sensorOrientation: rotation);
+    final smoothed = _smoothed;
+    final next = [
+      for (var i = 0; i < cells.length; i++)
+        () {
+          final c = cells[i].color;
+          final sample = [c.r.toDouble(), c.g.toDouble(), c.b.toDouble()];
+          if (smoothed == null || smoothed.length != cells.length) {
+            return sample;
+          }
+          return [
+            for (var k = 0; k < 3; k++)
+              smoothed[i][k] + _smoothing * (sample[k] - smoothed[i][k]),
+          ];
+        }(),
+    ];
+    final lighting = _monitor.add(assessLighting(cells));
+    final estimate = estimateWhiteBalance([
+      for (final c in cells)
+        if (c.glare < kGlareCellShare) c.color,
+    ]);
+    final reading = _auto.add(
+      cells: [for (final c in cells) c.color],
+      fits: assessFaceFit(
+        frame,
+        n,
+        grid,
+        cells,
+        sensorOrientation: rotation,
+      ).fits(n),
+      // This frame's own light: the smoothed hint lags behind.
+      goodLight: assessLighting(cells) == LightingHint.ok,
+      now: at,
+      known: widget.known,
+      paused: _prompting,
+    );
+    _updatePrompt(reading, at);
+    setState(() {
+      _reading = reading;
+      if (estimate != null) {
+        _balance = blendWhiteBalance(_balance, estimate, 0.3);
+      }
+      _smoothed = next;
+      _lighting = lighting;
+      _glare = lighting == LightingHint.glare ? glareCells(cells) : const {};
+    });
+    final colors = reading.colors;
+    if (colors != null) _capture(colors);
+  }
+
+  /// Takes the prompt away once it was seen and the next face is in the
+  /// grid, or the cube has been on the move for a while (the user needs the
+  /// picture to line the face up).
+  void _updatePrompt(AutoCaptureReading reading, Duration at) {
+    if (!_prompting) return;
+    final since = _promptSince ??= at;
+    if (_auto.moved) _movedAt ??= at;
+    final moved = _movedAt;
+    if (moved == null || at - since < kPromptMin * widget.turnSteps) return;
+    if (reading.phase == AutoCapturePhase.holding ||
+        at - moved >= kPromptAfterMove * widget.turnSteps) {
+      _prompting = false;
     }
   }
 
@@ -315,6 +436,9 @@ class _CameraScanViewState extends State<CameraScanView>
     final upright = _uprightPreview();
     final ready =
         controller != null && controller.value.isInitialized && upright != null;
+    final held = _reading.phase == AutoCapturePhase.holding && !_prompting
+        ? _reading.progress
+        : 0.0;
     final torch = ready && _hasTorch
         ? IconButton(
             key: const ValueKey('scan-torch-toggle'),
@@ -343,9 +467,9 @@ class _CameraScanViewState extends State<CameraScanView>
         shape: const CircleBorder(
           side: BorderSide(color: Colors.white, width: 5),
         ),
-        onPressed: colors == null
+        onPressed: colors == null || _shutterPause != null
             ? null
-            : () => widget.onCapture(List.unmodifiable(colors)),
+            : () => _capture(List.unmodifiable(colors)),
         child: const Icon(Icons.camera_rounded, size: 46),
       ),
     );
@@ -363,6 +487,8 @@ class _CameraScanViewState extends State<CameraScanView>
                   child: CameraPreview(controller),
                 ),
               )
+            : widget.feed != null
+            ? null
             : const Center(child: CircularProgressIndicator()),
       ),
       header: widget.headerBuilder(context, torch, colors),
@@ -372,13 +498,30 @@ class _CameraScanViewState extends State<CameraScanView>
         colors: colors,
         glare: _glare,
         balance: _balance,
+        hold: held,
       ),
       // Under the grid, never over it, and it never blocks a capture. In
       // good light the slot says the dots are only a preview.
       tip: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
         child: _lighting == LightingHint.ok
-            ? const ScanPreviewBadge(key: ValueKey('scan-preview-badge'))
+            ? switch (_reading.phase) {
+                _ when _prompting => const ScanPreviewBadge(
+                  key: ValueKey('scan-preview-badge'),
+                ),
+                AutoCapturePhase.holding ||
+                AutoCapturePhase.captured => const ScanStatusPill(
+                  key: ValueKey('scan-hold-still'),
+                  status: ScanStatus.holdStill,
+                ),
+                AutoCapturePhase.sameFace => const ScanStatusPill(
+                  key: ValueKey('scan-same-face'),
+                  status: ScanStatus.sameFace,
+                ),
+                AutoCapturePhase.searching => const ScanPreviewBadge(
+                  key: ValueKey('scan-preview-badge'),
+                ),
+              }
             : LightingTip(
                 key: ValueKey(_lighting),
                 hint: _lighting,
@@ -390,6 +533,13 @@ class _CameraScanViewState extends State<CameraScanView>
         _screenGrid = grid;
         _viewport = viewport;
       },
+      prompt: _prompting
+          ? GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => setState(() => _prompting = false),
+              child: widget.turnPrompt,
+            )
+          : null,
     );
   }
 }
@@ -405,6 +555,7 @@ class ScanGridOverlay extends StatelessWidget {
     required this.colors,
     this.glare = const {},
     this.balance = kNeutralBalance,
+    this.hold = 0,
   });
 
   final int n;
@@ -415,6 +566,10 @@ class ScanGridOverlay extends StatelessWidget {
 
   /// White balance applied to the preview dots.
   final WhiteBalance balance;
+
+  /// How much of the hold before an automatic capture is done (0..1): the
+  /// grid turns green and thick as it fills.
+  final double hold;
 
   @override
   Widget build(BuildContext context) {
@@ -434,6 +589,7 @@ class ScanGridOverlay extends StatelessWidget {
                         color: colors?[row * n + col],
                         glare: glare.contains(row * n + col),
                         balance: balance,
+                        hold: hold,
                       ),
                     ),
                 ],
@@ -451,11 +607,13 @@ class _Cell extends StatelessWidget {
     required this.color,
     this.glare = false,
     this.balance = kNeutralBalance,
+    this.hold = 0,
   });
 
   final Rgb? color;
   final bool glare;
   final WhiteBalance balance;
+  final double hold;
 
   @override
   Widget build(BuildContext context) {
@@ -472,8 +630,13 @@ class _Cell extends StatelessWidget {
         border: Border.all(
           color: glare
               ? AppColors.accentWarm
-              : Colors.white.withValues(alpha: 0.85),
-          width: glare ? 3 : 2,
+              : Color.lerp(
+                  Colors.white.withValues(alpha: 0.85),
+                  AppColors.accentSecondary,
+                  // Green is clearly on from the first held frame.
+                  hold == 0 ? 0 : 0.5 + 0.5 * hold,
+                )!,
+          width: glare ? 3 : 2 + 2 * hold,
         ),
       ),
       // The dot sits at the geometric center of the cell: exactly where
@@ -539,6 +702,62 @@ class ScanPreviewBadge extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.labelSmall
                     ?.copyWith(color: Colors.white70, height: 1.2),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+enum ScanStatus { holdStill, sameFace }
+
+/// Short, bold word under the grid while a face is being captured by
+/// itself, or why the face in view is not taken.
+class ScanStatusPill extends StatelessWidget {
+  const ScanStatusPill({super.key, required this.status});
+
+  final ScanStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final (Color color, IconData icon, String text) = switch (status) {
+      ScanStatus.holdStill => (
+        AppColors.accentSecondary,
+        Icons.center_focus_strong_rounded,
+        l10n.scanHoldStill,
+      ),
+      ScanStatus.sameFace => (
+        AppColors.gold,
+        Icons.check_circle_rounded,
+        l10n.scanSameFace,
+      ),
+    };
+    return IgnorePointer(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.72),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: color, width: 1.5),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 18, color: color),
+            const SizedBox(width: 8),
+            Flexible(
+              child: Text(
+                text,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
+                ),
               ),
             ),
           ],

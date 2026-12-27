@@ -477,7 +477,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Old tomondan boshlab, pastki qismini oʻzingizga egib, kameraga qarating.';
 
   @override
-  String get scanAlignHint => 'Toʻrni toʻldiring va suratga oling';
+  String get scanAlignHint => 'Toʻrni toʻldiring, surat oʻzi olinadi';
 
   @override
   String get scanCapture => 'Tomonni suratga olish';
@@ -2929,6 +2929,15 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Kubikni agʻdaring (180°)';
+
+  @override
+  String get scanHoldStill => 'Qimirlatmang…';
+
+  @override
+  String get scanCaptured => 'Olindi!';
+
+  @override
+  String get scanSameFace => 'Bu tomon allaqachon skanerlangan';
 
   @override
   String get scanPreviewBadge =>

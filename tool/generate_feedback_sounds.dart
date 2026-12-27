@@ -173,6 +173,19 @@ Map<String, Float64List> recipes() => {
     attack: 0.0015,
     peak: 0.28,
   ),
+  // Scanner captured a face: a bright two-note bell, a rising fourth
+  // (E6 - A6), clear over room noise without being shrill.
+  'capture': render(
+    const [
+      Partial(1318.5, 0.9, 0.09),
+      Partial(2637, 0.2, 0.04),
+      Partial(1760, 1, 0.16, delay: 0.085),
+      Partial(3520, 0.18, 0.07, delay: 0.085),
+      Partial(880, 0.25, 0.14, delay: 0.085),
+    ],
+    seconds: 0.5,
+    peak: 0.6,
+  ),
 };
 
 void main() {

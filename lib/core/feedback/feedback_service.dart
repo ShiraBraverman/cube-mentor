@@ -26,6 +26,10 @@ enum FeedbackCue {
 
   /// Button taps and tab switches: crisp micro-tick + selection click.
   tap,
+
+  /// The scanner captured a cube face: a clear, bright two-note "got it"
+  /// (the user looks at the cube, not the screen) + medium impact.
+  capture,
 }
 
 /// Plays the short sound for a cue. Implementations must never throw.
@@ -59,6 +63,7 @@ class AssetSoundPlayer implements SoundPlayer {
     FeedbackCue.wrong: 0.5,
     FeedbackCue.success: 0.6,
     FeedbackCue.tap: 0.4,
+    FeedbackCue.capture: 0.85,
   };
 
   final Map<FeedbackCue, List<AudioPlayer>> _players = {};
@@ -148,6 +153,7 @@ class FeedbackService {
     FeedbackCue.wrong: Duration(milliseconds: 250),
     FeedbackCue.success: Duration(milliseconds: 800),
     FeedbackCue.tap: Duration(milliseconds: 40),
+    FeedbackCue.capture: Duration(milliseconds: 300),
   };
 
   bool get enabled => _ref.read(appSettingsProvider).soundHaptics;
@@ -169,6 +175,7 @@ class FeedbackService {
   void wrong() => play(FeedbackCue.wrong);
   void success() => play(FeedbackCue.success);
   void tap() => play(FeedbackCue.tap);
+  void capture() => play(FeedbackCue.capture);
 
   /// The strong haptic kick of a celebration burst (no sound: the success
   /// chime already plays): one heavy impact.
@@ -189,6 +196,7 @@ class FeedbackService {
         HapticFeedback.lightImpact();
         Timer(const Duration(milliseconds: 90), HapticFeedback.lightImpact);
       case FeedbackCue.success:
+      case FeedbackCue.capture:
         HapticFeedback.mediumImpact();
     }
   }

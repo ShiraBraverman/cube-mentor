@@ -475,7 +475,7 @@ class AppLocalizationsMy extends AppLocalizations {
       'ရှေ့မျက်နှာမှစ၍ အောက်မျက်နှာ ကင်မရာဘက် မူလာစေရန် သင့်ဘက်သို့ ငဲ့ပါ။';
 
   @override
-  String get scanAlignHint => 'ဇယားကွက်ကို ဖြည့်ပြီး ရိုက်ပါ';
+  String get scanAlignHint => 'ဇယားကွက်ကို ဖြည့်ပါ၊ အလိုအလျောက် ရိုက်ပါမည်';
 
   @override
   String get scanCapture => 'မျက်နှာကို ရိုက်ယူ';
@@ -2913,6 +2913,15 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'ကုဗကို ပြောင်းပြန်လှန်ပါ (180°)';
+
+  @override
+  String get scanHoldStill => 'ငြိမ်ငြိမ်ထားပါ…';
+
+  @override
+  String get scanCaptured => 'ရိုက်ပြီးပါပြီ!';
+
+  @override
+  String get scanSameFace => 'ဤမျက်နှာကို စကင်ဖတ်ပြီးပါပြီ';
 
   @override
   String get scanPreviewBadge =>

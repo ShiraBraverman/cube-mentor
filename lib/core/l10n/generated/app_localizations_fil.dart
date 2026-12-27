@@ -479,7 +479,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Mula sa harap, ikiling ang ibaba papunta sa iyo para humarap ito sa camera.';
 
   @override
-  String get scanAlignHint => 'Punuin ang grid, saka kunan';
+  String get scanAlignHint => 'Punuin ang grid, kusa itong kukunan';
 
   @override
   String get scanCapture => 'Kunan ang mukha';
@@ -2912,6 +2912,15 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Baligtarin ang cube (180°)';
+
+  @override
+  String get scanHoldStill => 'Huwag igalaw…';
+
+  @override
+  String get scanCaptured => 'Nakuha na!';
+
+  @override
+  String get scanSameFace => 'Na-scan na ang mukhang ito';
 
   @override
   String get scanPreviewBadge =>

@@ -478,7 +478,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Desde la cara frontal, inclina la parte inferior hacia ti para que mire a la cámara.';
 
   @override
-  String get scanAlignHint => 'Llena la cuadrícula y captura';
+  String get scanAlignHint => 'Llena la cuadrícula: se captura sola';
 
   @override
   String get scanCapture => 'Capturar cara';
@@ -2926,6 +2926,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Da la vuelta al cubo (180°)';
+
+  @override
+  String get scanHoldStill => 'No lo muevas…';
+
+  @override
+  String get scanCaptured => '¡Capturada!';
+
+  @override
+  String get scanSameFace => 'Esta cara ya está escaneada';
 
   @override
   String get scanPreviewBadge =>

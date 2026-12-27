@@ -479,7 +479,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Z pozycji przodem przechyl spód do siebie, aby był zwrócony do aparatu.';
 
   @override
-  String get scanAlignHint => 'Wypełnij siatkę i zrób zdjęcie';
+  String get scanAlignHint => 'Wypełnij siatkę, zdjęcie zrobi się samo';
 
   @override
   String get scanCapture => 'Zrób zdjęcie ściany';
@@ -2939,6 +2939,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Odwróć kostkę (180°)';
+
+  @override
+  String get scanHoldStill => 'Nie ruszaj…';
+
+  @override
+  String get scanCaptured => 'Gotowe!';
+
+  @override
+  String get scanSameFace => 'Ta ściana jest już zeskanowana';
 
   @override
   String get scanPreviewBadge =>

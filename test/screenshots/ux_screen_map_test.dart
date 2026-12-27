@@ -47,6 +47,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../flutter/auto_capture_test.dart' show seenFace;
 import '../flutter/scanner_test.dart' show faceSamples, scrambledFacelets;
 import 'shot_harness.dart';
 
@@ -131,6 +132,28 @@ void main() {
 
   // Scan & Solve.
   shot('05_scanner_camera', (t) => _show(t, const SimulatedCameraScan()));
+  // A face in the grid: it turns green while the cube is held still.
+  shot(
+    '51_scan_hold_still',
+    (t) => _show(t, const SimulatedCameraScan(hold: 0.7)),
+  );
+  // Right after a capture: the big prompt to the next face (the last side
+  // of the cube to its top is the only two-step turn).
+  Future<void> turnPrompt(WidgetTester t, int captured) async {
+    await _show(t, const SimulatedCameraScan(prompt: true));
+    final scope = ProviderScope.containerOf(
+      t.element(find.byType(SimulatedCameraScan)),
+    );
+    final scan = scope.read(scanSessionProvider(3).notifier);
+    for (var i = 0; i < captured; i++) {
+      final face = scope.read(scanSessionProvider(3)).face;
+      scan.capture(seenFace(scrambledFacelets(3, 6), 3, face));
+    }
+    await _advance(t, 16);
+  }
+
+  shot('52_scan_turn_prompt', (t) => turnPrompt(t, 1));
+  shot('53_scan_turn_prompt_two_steps', (t) => turnPrompt(t, 4));
   // Without a camera the scanner opens straight on manual entry.
   shot(
     '06_scanner_manual',

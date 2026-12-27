@@ -443,7 +443,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanHintDown => '前面の状態から、下面を手前に起こしてカメラに向けます。';
 
   @override
-  String get scanAlignHint => 'グリッドに合わせて撮影';
+  String get scanAlignHint => 'グリッドに合わせると自動で撮影';
 
   @override
   String get scanCapture => '面を撮影';
@@ -2738,6 +2738,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'キューブをひっくり返す（180°）';
+
+  @override
+  String get scanHoldStill => 'そのまま…';
+
+  @override
+  String get scanCaptured => '撮影完了！';
+
+  @override
+  String get scanSameFace => 'この面はスキャン済みです';
 
   @override
   String get scanPreviewBadge => 'プレビュー · 最終的な色は6面の後に確認';

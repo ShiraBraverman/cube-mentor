@@ -19,12 +19,16 @@ const Map<StickerColor, Rgb> kReferenceStickerRgb = {
   StickerColor.orange: (r: 255, g: 88, b: 0),
 };
 
-double _toLinear(int value) {
-  final c = value / 255.0;
-  return c <= 0.04045
-      ? c / 12.92
-      : math.pow((c + 0.055) / 1.055, 2.4) as double;
-}
+/// sRGB component to linear light, tabulated: the scanner converts
+/// thousands of pixels per second.
+final List<double> _linear = [
+  for (var value = 0; value < 256; value++)
+    value / 255.0 <= 0.04045
+        ? value / 255.0 / 12.92
+        : math.pow((value / 255.0 + 0.055) / 1.055, 2.4) as double,
+];
+
+double _toLinear(int value) => _linear[value];
 
 double _labF(double t) => t > 216 / 24389
     ? math.pow(t, 1 / 3) as double
@@ -56,6 +60,9 @@ double _distance2(Lab x, Lab y) {
   final db = x.b - y.b;
   return dl * dl + da * da + db * db;
 }
+
+/// Lighting-tolerant distance between two colors (see [_distance2]).
+double labDistance(Lab x, Lab y) => math.sqrt(_distance2(x, y));
 
 /// Closest standard sticker color to a single sample. Only used for the live
 /// camera preview: the real classification clusters all faces together in

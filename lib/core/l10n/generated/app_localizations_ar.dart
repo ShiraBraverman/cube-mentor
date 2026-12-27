@@ -475,7 +475,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'من الوجه الأمامي، أمِل الجزء السفلي نحوك ليواجه الكاميرا.';
 
   @override
-  String get scanAlignHint => 'املأ الشبكة، ثم التقط';
+  String get scanAlignHint => 'املأ الشبكة، وسيتم الالتقاط تلقائيًا';
 
   @override
   String get scanCapture => 'التقاط الوجه';
@@ -2928,6 +2928,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'اقلب المكعب (180°)';
+
+  @override
+  String get scanHoldStill => 'اثبت…';
+
+  @override
+  String get scanCaptured => 'تم الالتقاط!';
+
+  @override
+  String get scanSameFace => 'تم مسح هذا الوجه من قبل';
 
   @override
   String get scanPreviewBadge =>

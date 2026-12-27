@@ -477,7 +477,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'A partir da frente, incline a base na sua direção para que fique virada para a câmara.';
 
   @override
-  String get scanAlignHint => 'Preenche a grelha e captura';
+  String get scanAlignHint => 'Preenche a grelha: a captura é automática';
 
   @override
   String get scanCapture => 'Capturar face';
@@ -2927,6 +2927,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scanFlipCube => 'Vire o cubo ao contrário (180°)';
 
   @override
+  String get scanHoldStill => 'Não mexas…';
+
+  @override
+  String get scanCaptured => 'Capturada!';
+
+  @override
+  String get scanSameFace => 'Esta face já foi digitalizada';
+
+  @override
   String get scanPreviewBadge =>
       'Pré-visualização · as cores finais são verificadas após as 6 faces';
 
@@ -4703,7 +4712,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'A partir da frente, incline a base na sua direção para que ela fique virada para a câmera.';
 
   @override
-  String get scanAlignHint => 'Preencha a grade e capture';
+  String get scanAlignHint => 'Preencha a grade: a captura é automática';
 
   @override
   String get scanCapture => 'Capturar face';
@@ -7146,6 +7155,15 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get scanFlipCube => 'Vire o cubo de cabeça para baixo (180°)';
+
+  @override
+  String get scanHoldStill => 'Não mexa…';
+
+  @override
+  String get scanCaptured => 'Capturada!';
+
+  @override
+  String get scanSameFace => 'Esta face já foi escaneada';
 
   @override
   String get scanPreviewBadge =>

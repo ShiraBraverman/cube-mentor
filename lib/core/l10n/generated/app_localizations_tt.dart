@@ -473,7 +473,7 @@ class AppLocalizationsTt extends AppLocalizations {
       'Алгы яктан аскы якны үзегезгә таба авыштырыгыз, ул камерага карасын.';
 
   @override
-  String get scanAlignHint => 'Челтәрне тутырыгыз, аннары төшерегез';
+  String get scanAlignHint => 'Челтәрне тутырыгыз, үзе төшерер';
 
   @override
   String get scanCapture => 'Якны төшерү';
@@ -2883,6 +2883,15 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get scanFlipCube => 'Кубны әйләндерегез (180°)';
+
+  @override
+  String get scanHoldStill => 'Кыймылдатмагыз…';
+
+  @override
+  String get scanCaptured => 'Төшерелде!';
+
+  @override
+  String get scanSameFace => 'Бу як инде сканерланган';
 
   @override
   String get scanPreviewBadge =>

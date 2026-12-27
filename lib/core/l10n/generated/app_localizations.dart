@@ -921,7 +921,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanAlignHint.
   ///
   /// In en, this message translates to:
-  /// **'Fill the grid, then capture'**
+  /// **'Fill the grid, it captures by itself'**
   String get scanAlignHint;
 
   /// No description provided for @scanCapture.
@@ -4883,6 +4883,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flip the cube (180°)'**
   String get scanFlipCube;
+
+  /// Scanner: short pill under the grid while a cube face is being captured automatically (keep the cube still).
+  ///
+  /// In en, this message translates to:
+  /// **'Hold still…'**
+  String get scanHoldStill;
+
+  /// Scanner: big confirmation right after a cube face was captured automatically; the arrow showing how to turn the cube follows.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured!'**
+  String get scanCaptured;
+
+  /// Scanner: pill under the grid when the cube face in view was captured before, so it is not captured again.
+  ///
+  /// In en, this message translates to:
+  /// **'This face is already scanned'**
+  String get scanSameFace;
 
   /// Scanner: small badge under the grid saying the live color dots are only a preview.
   ///
