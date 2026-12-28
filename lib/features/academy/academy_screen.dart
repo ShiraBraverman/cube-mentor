@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/app_banner_ad.dart';
 import '../../core/ads/free_entries.dart';
 import '../../core/l10n/crown_words.dart';
 import '../../core/l10n/generated/app_localizations.dart';
@@ -80,6 +81,7 @@ class _AcademyScreenState extends ConsumerState<AcademyScreen> {
     return GlassBackground(
       child: Scaffold(
         appBar: AppBar(title: Text(l10n.academyTitle)),
+        bottomNavigationBar: const DockedBanner(),
         body: SafeArea(
           top: false,
           child: PageFrame(

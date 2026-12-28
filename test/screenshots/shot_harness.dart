@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:cube_mentor/core/ads/ad_service.dart';
+import 'package:cube_mentor/core/ads/app_banner_ad.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
 import 'package:cube_mentor/core/l10n/generated/app_localizations.dart';
 import 'package:cube_mentor/core/notifications/daily_reminder.dart';
@@ -523,6 +524,7 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
     final session = ref.watch(scanSessionProvider(3));
     final photo = widget.photo;
     return Scaffold(
+      bottomNavigationBar: const DockedBanner(),
       backgroundColor: Colors.black,
       body: ScanLayout(
         background: CustomPaint(

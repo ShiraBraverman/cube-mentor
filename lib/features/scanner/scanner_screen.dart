@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/app_banner_ad.dart';
 import '../../core/cube/cube_state.dart';
 import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
@@ -142,6 +143,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
         child: Scaffold(
           backgroundColor: Colors.black,
           body: _captureBody(l10n, session),
+          // Under the camera picture, not on it. The shutter keeps 8 dp
+          // of its own above this gap.
+          bottomNavigationBar: const DockedBanner(),
         ),
       );
     }

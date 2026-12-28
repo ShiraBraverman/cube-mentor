@@ -375,11 +375,12 @@ class _HoldHint extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final first = session.samples.isEmpty;
+    final height = MediaQuery.sizeOf(context).height;
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxHeight: math.max(
           kScanGuideSide,
-          MediaQuery.sizeOf(context).height * 0.2,
+          height * (height < 700 ? 0.15 : 0.2),
         ),
       ),
       child: SingleChildScrollView(

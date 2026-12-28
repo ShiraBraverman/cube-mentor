@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/app_banner_ad.dart';
 import '../../core/ads/free_entries.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
@@ -76,6 +77,7 @@ class _PatternsScreenState extends ConsumerState<PatternsScreen> {
             const SizedBox(width: AppSpace.xs),
           ],
         ),
+        bottomNavigationBar: const DockedBanner(),
         body: SafeArea(
           top: false,
           child: Center(

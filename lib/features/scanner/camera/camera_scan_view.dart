@@ -558,8 +558,10 @@ class _CameraScanViewState extends State<CameraScanView>
           )
         : null;
     // A big, prominent shutter: easy to hit while holding the cube.
+    // Smaller on short phones, where the grid needs the room.
+    final short = MediaQuery.sizeOf(context).height < 700;
     final shutter = SizedBox.square(
-      dimension: 84,
+      dimension: short ? 68 : 84,
       child: FloatingActionButton.large(
         key: const ValueKey('scan-capture'),
         tooltip: l10n.scanCapture,
@@ -570,7 +572,7 @@ class _CameraScanViewState extends State<CameraScanView>
         onPressed: colors == null || _shutterPause != null || widget.paused
             ? null
             : () => _capture(List.unmodifiable(colors)),
-        child: const Icon(Icons.camera_rounded, size: 46),
+        child: Icon(Icons.camera_rounded, size: short ? 38 : 46),
       ),
     );
     return ScanLayout(

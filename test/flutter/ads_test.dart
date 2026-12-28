@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cube_mentor/app.dart';
@@ -462,40 +463,60 @@ void main() {
       expect(find.byKey(const ValueKey('fake-banner')), findsNothing);
     });
 
-    testWidgets('a hidden banner keeps its ad and takes no space', (
+    testWidgets('a docked banner holds its room while it loads', (
       tester,
     ) async {
-      final ads = FakeAdService();
-      Widget host(bool visible) => ProviderScope(
-        overrides: adsOnOverrides(ads),
-        child: testApp(
-          Scaffold(
-            body: Column(
-              children: [
-                const Expanded(child: SizedBox.expand(key: ValueKey('page'))),
-                AppBannerAd(visible: visible),
-              ],
+      final ads = _SlowBannerService();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: adsOnOverrides(ads),
+          child: testApp(
+            const Scaffold(
+              body: SizedBox.expand(key: ValueKey('page')),
+              bottomNavigationBar: DockedBanner(),
             ),
           ),
         ),
       );
-      await tester.pumpWidget(host(true));
       await _advance(tester, 2);
-      final full = tester.getSize(find.byKey(const ValueKey('page'))).height;
-      expect(find.byKey(const ValueKey('fake-banner')), findsOneWidget);
+      double page() =>
+          tester.getSize(find.byKey(const ValueKey('page'))).height;
+      final screen = tester.getSize(find.byType(MaterialApp)).height;
+      expect(page(), screen - 16 - AdConfig.maxBannerHeight);
 
-      await tester.pumpWidget(host(false));
-      await tester.pump();
-      expect(find.byKey(const ValueKey('fake-banner')), findsNothing);
-      expect(
-        tester.getSize(find.byKey(const ValueKey('page'))).height,
-        full + 50,
-      );
-      expect(ads.bannersLoaded, 1);
-      expect(ads.banners.single.disposed, isFalse);
+      // The ad arrives: the page never gets shorter.
+      final slot = FakeBannerSlot(AdConfig.maxBannerHeight);
+      ads.answer.complete(slot);
+      await _advance(tester, 2);
+      expect(find.byKey(const ValueKey('fake-banner')), findsOneWidget);
+      expect(page(), screen - 16 - AdConfig.maxBannerHeight);
 
       await tester.pumpWidget(const SizedBox());
-      expect(ads.banners.single.disposed, isTrue);
+      expect(slot.disposed, isTrue);
+    });
+
+    testWidgets('a docked banner without a fill gives its room back', (
+      tester,
+    ) async {
+      final ads = _SlowBannerService();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: adsOnOverrides(ads),
+          child: testApp(
+            const Scaffold(
+              body: SizedBox.expand(key: ValueKey('page')),
+              bottomNavigationBar: DockedBanner(),
+            ),
+          ),
+        ),
+      );
+      await _advance(tester, 2);
+      ads.answer.complete(null);
+      await _advance(tester, 2);
+      expect(
+        tester.getSize(find.byKey(const ValueKey('page'))).height,
+        tester.getSize(find.byType(MaterialApp)).height,
+      );
     });
   });
 
@@ -731,4 +752,12 @@ void main() {
       );
     });
   });
+}
+
+/// Answers the banner request when told to.
+class _SlowBannerService extends FakeAdService {
+  final Completer<BannerSlot?> answer = Completer();
+
+  @override
+  Future<BannerSlot?> loadBanner(int width) => answer.future;
 }

@@ -15,6 +15,7 @@
 // with fakes for the native solver, ads, scrambler and clock so every shot
 // is deterministic. The camera preview has no plugin in tests, so the
 // scanner's capture shot draws a simulated cube under the real grid overlay.
+import 'package:cube_mentor/core/ads/app_banner_ad.dart';
 import 'package:cube_mentor/core/secrets/cube_secrets.dart';
 import 'package:cube_mentor/features/secrets/cube_secrets_screen.dart';
 import 'package:cube_mentor/features/secrets/secret_reveal_sheet.dart';
@@ -630,6 +631,7 @@ class _SimulatedCameraProblem extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final session = ref.watch(scanSessionProvider(3));
     return Scaffold(
+      bottomNavigationBar: const DockedBanner(),
       backgroundColor: Colors.black,
       body: ScanLayout(
         background: const GlassBackground(child: SizedBox.expand()),

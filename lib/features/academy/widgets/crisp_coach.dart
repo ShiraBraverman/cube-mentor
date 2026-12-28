@@ -8,9 +8,11 @@ import '../../solver_3d/widgets/cube_viewport.dart';
 import 'fit_text.dart';
 import 'lesson_coach.dart';
 
-/// Total height of the coach under the lesson cube: fixed, so the cube
-/// never jumps between moves.
+/// Total height of the coach under the lesson cube: the same on every move
+/// and page, so the cube never jumps. Short phones give some of it to the
+/// cube, down to [kCoachMinHeight] (the green box scrolls).
 const double kCoachHeight = 212;
+const double kCoachMinHeight = 152;
 
 /// The lesson coach under the cube, always open (nothing hides behind a
 /// "?"): the catchy name of the algorithm on screen with a "2 of 4"
@@ -28,7 +30,10 @@ class LessonCoach extends StatelessWidget {
     required this.items,
     this.repeat,
     this.captionLeading,
+    this.height = kCoachHeight,
   });
+
+  final double height;
 
   /// Name of the group of moves on screen.
   final String title;
@@ -53,7 +58,7 @@ class LessonCoach extends StatelessWidget {
     const accent = AppColors.accentSecondary;
     return SizedBox(
       key: const ValueKey('lesson-coach'),
-      height: kCoachHeight,
+      height: height,
       child: GlassCard(
         padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 8),
         child: Column(

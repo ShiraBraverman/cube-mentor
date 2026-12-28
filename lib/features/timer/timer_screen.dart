@@ -22,7 +22,7 @@ import 'model/timer_stats.dart';
 /// fresh WCA-style scramble above the pad (the refresh icon draws another
 /// one); the daily challenge passes a fixed [scramble] instead. While the
 /// inspection counts down and while the clock runs, everything but the pad
-/// is hidden.
+/// and the docked banner is hidden.
 class TimerScreen extends ConsumerStatefulWidget {
   const TimerScreen({
     super.key,
@@ -216,11 +216,9 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
                   const SizedBox(width: 4),
                 ],
               ),
-        // No ad while inspecting or timing: the whole screen is the pad.
-        bottomNavigationBar: SafeArea(
-          top: false,
-          child: AppBannerAd(visible: state.phase == TimerPhase.idle),
-        ),
+        // Always there, also while timing: it never appears or moves under
+        // a finger, and a strip that takes no touches keeps it off the pad.
+        bottomNavigationBar: const DockedBanner(),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(

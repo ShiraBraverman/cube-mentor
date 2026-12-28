@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/app_banner_ad.dart';
 import '../../core/celebration/celebration.dart';
 import '../../core/cube/color_scheme.dart';
 import '../../core/cube/cube_move.dart';
@@ -329,6 +330,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     CubeSession session,
     WalkBeat? beat,
     CubeColorScheme scheme,
+    double height,
   ) {
     final size = _lesson.size;
     final playing = session.hasPlayback && session.currentStep != null;
@@ -371,6 +373,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       items: _checklist(l10n, beat, chunks, local, scheme),
       captionLeading: hint == null ? null : StepHintText(hint: hint),
       repeat: repeat,
+      height: height,
     );
   }
 
@@ -507,7 +510,25 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       // Two fixed rows: the hold anchor and where we are, then the name of
       // the case (or concept) on screen.
       final label = _pageLabel(l10n, page);
-      final header = Column(
+      Widget caseTitle(int lines) => FitText(
+        _caseTitle(l10n, page),
+        key: const ValueKey('lesson-case-title'),
+        maxLines: lines,
+        style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+      );
+      final dots = label == null || page.count < 2
+          ? null
+          : _PageDots(
+              index: page.index,
+              count: page.count,
+              labelOf: (i) => page.stage == LessonStage.practice
+                  ? l10n.lessonPracticeOf(i + 1, page.count)
+                  : l10n.lessonExampleOf(i + 1, page.count),
+              onSelect: session.isHandTurning || session.isPreviewing
+                  ? null
+                  : (i) => _jumpWithin(page.stage, i),
+            );
+      Widget header({required bool tight}) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
@@ -555,35 +576,30 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             ),
           ),
           const SizedBox(height: 4),
-          SizedBox(
-            height: 24,
-            child: FitText(
-              _caseTitle(l10n, page),
-              key: const ValueKey('lesson-case-title'),
-              maxLines: 1,
-              style: textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w800,
+          // The name of the case, then one dot per example (or practice
+          // round): tap any to jump straight there. The dots keep their
+          // room on every page so the cube never changes size; short
+          // phones show both on one line.
+          if (tight)
+            SizedBox(
+              height: _kPageDotsHeight,
+              child: Row(
+                children: [
+                  Expanded(child: caseTitle(2)),
+                  if (dots != null) ...[
+                    const SizedBox(width: AppSpace.xs),
+                    SizedBox(
+                      width: math.min(32.0 * page.count, 184),
+                      child: dots,
+                    ),
+                  ],
+                ],
               ),
-            ),
-          ),
-          // One dot per example (or practice round): tap any to jump
-          // straight there. The row is kept on every page so the cube
-          // never changes size.
-          SizedBox(
-            height: _kPageDotsHeight,
-            child: label == null || page.count < 2
-                ? null
-                : _PageDots(
-                    index: page.index,
-                    count: page.count,
-                    labelOf: (i) => page.stage == LessonStage.practice
-                        ? l10n.lessonPracticeOf(i + 1, page.count)
-                        : l10n.lessonExampleOf(i + 1, page.count),
-                    onSelect: session.isHandTurning || session.isPreviewing
-                        ? null
-                        : (i) => _jumpWithin(page.stage, i),
-                  ),
-          ),
+            )
+          else ...[
+            SizedBox(height: 24, child: caseTitle(1)),
+            SizedBox(height: _kPageDotsHeight, child: dots),
+          ],
         ],
       );
       // Explanation and examples: pieces that do not matter yet are gray,
@@ -701,29 +717,47 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
         last: _pages[_page + 1].isDone,
       );
       // The cube takes all the room the fixed-height panels under it leave,
-      // the same on every page and every move.
-      body = Column(
-        children: [
-          header,
-          const SizedBox(height: 6),
-          Expanded(child: viewport),
-          const SizedBox(height: 6),
-          if (page.hasDemo)
-            _coach(l10n, session, beat, scheme)
-          else
-            SizedBox(
-              height: kCoachHeight,
-              child: _Explanation(lesson: _lesson, page: page),
-            ),
-          const SizedBox(height: AppSpace.xs),
-          nav,
-        ],
+      // the same on every page and every move. On a short phone (or under a
+      // banner) the panels step back first.
+      body = LayoutBuilder(
+        builder: (context, constraints) {
+          // Hold row, case title, dots, navigation and the gaps between.
+          const rows = 34 + 4 + 24 + _kPageDotsHeight + 48 + 12 + AppSpace.xs;
+          final room = constraints.maxHeight - rows;
+          final tight = room - kCoachHeight < _kLessonCubeHeight;
+          final coach = (room + (tight ? 24 : 0) - _kLessonCubeHeight).clamp(
+            kCoachMinHeight,
+            kCoachHeight,
+          );
+          return Column(
+            children: [
+              header(tight: tight),
+              const SizedBox(height: 6),
+              Expanded(child: viewport),
+              const SizedBox(height: 6),
+              if (page.hasDemo)
+                _coach(l10n, session, beat, scheme, coach)
+              else
+                SizedBox(
+                  height: coach,
+                  child: _Explanation(lesson: _lesson, page: page),
+                ),
+              const SizedBox(height: AppSpace.xs),
+              nav,
+            ],
+          );
+        },
       );
     }
 
     return GlassBackground(
       child: Scaffold(
-        appBar: AppBar(title: Text(lessonTitle(l10n, _lesson.id))),
+        appBar: AppBar(
+          // Short phones: the cube needs the room more.
+          toolbarHeight: MediaQuery.sizeOf(context).height < 700 ? 52 : null,
+          title: Text(lessonTitle(l10n, _lesson.id)),
+        ),
+        bottomNavigationBar: const DockedBanner(gap: 8),
         body: SafeArea(
           top: false,
           child: Center(
@@ -899,6 +933,10 @@ class LessonStageBar extends StatelessWidget {
     );
   }
 }
+
+/// The lesson cube gets at least this much height where the panels around
+/// it can make room.
+const double _kLessonCubeHeight = 160;
 
 /// Height of the example / practice-round dots under the case title: a
 /// full 48 dp touch target around each small dot.

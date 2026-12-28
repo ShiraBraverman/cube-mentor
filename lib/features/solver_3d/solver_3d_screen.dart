@@ -602,7 +602,7 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
           ),
           // The banner (when one loaded) sits below the playback controls and
           // keeps the system navigation inset under it.
-          bottomNavigationBar: const SafeArea(top: false, child: AppBannerAd()),
+          bottomNavigationBar: const DockedBanner(gap: 8),
           body: SafeArea(
             top: false,
             child: Column(

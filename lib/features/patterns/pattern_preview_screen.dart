@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/ads/app_banner_ad.dart';
 import '../../core/cube/cube_state.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
@@ -82,6 +83,7 @@ class _PatternPreviewScreenState extends ConsumerState<PatternPreviewScreen> {
             l10n.patternTitle(patternName(l10n, pattern.id), widget.size),
           ),
         ),
+        bottomNavigationBar: const DockedBanner(gap: 8),
         body: SafeArea(
           top: false,
           child: Center(
