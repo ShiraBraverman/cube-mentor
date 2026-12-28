@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter/services.dart' show DeviceOrientation;
 
 import '../../../core/vision/color_science.dart';
+import 'face_quad.dart';
 
 /// Pixel layouts delivered by the camera image stream.
 enum FrameFormat {
@@ -72,6 +73,56 @@ class CameraFrame {
           u.bytes[cy * u.rowStride + cx * u.pixelStride],
           v.bytes[cy * v.rowStride + cx * v.pixelStride],
         );
+    }
+  }
+
+  /// Fills [luma], [cb] and [cr] (each [w] x [h]) with every [step]-th
+  /// pixel, in sensor coordinates. The luma is the average of four pixels,
+  /// so sensor noise does not look like an edge.
+  void shrink(
+    int step,
+    int w,
+    int h,
+    Uint8List luma,
+    Uint8List cb,
+    Uint8List cr,
+  ) {
+    final near = step > 1 ? 1 : 0;
+    for (var y = 0, i = 0; y < h; y++) {
+      final sy = y * step;
+      for (var x = 0; x < w; x++, i++) {
+        final sx = x * step;
+        if (format == FrameFormat.bgra8888) {
+          final p = planes[0];
+          final bytes = p.bytes;
+          final a = sy * p.rowStride + sx * 4;
+          final d = a + near * (p.rowStride + 4);
+          final b = (bytes[a] + bytes[d]) >> 1;
+          final g = (bytes[a + 1] + bytes[d + 1]) >> 1;
+          final r = (bytes[a + 2] + bytes[d + 2]) >> 1;
+          final l = (77 * r + 150 * g + 29 * b) >> 8;
+          luma[i] = l;
+          cb[i] = 128 + ((b - l) * 9 >> 4);
+          cr[i] = 128 + ((r - l) * 11 >> 4);
+          continue;
+        }
+        final p = planes[0];
+        final a = sy * p.rowStride + sx;
+        final d = a + near * p.rowStride;
+        final bytes = p.bytes;
+        luma[i] =
+            (bytes[a] + bytes[a + near] + bytes[d] + bytes[d + near]) >> 2;
+        if (format == FrameFormat.nv21) {
+          final c = planes[1];
+          final k = (sy >> 1) * c.rowStride + (sx >> 1) * 2;
+          cr[i] = c.bytes[k];
+          cb[i] = c.bytes[k + 1];
+        } else {
+          final u = planes[1], v = planes[2];
+          cb[i] = u.bytes[(sy >> 1) * u.rowStride + (sx >> 1) * u.pixelStride];
+          cr[i] = v.bytes[(sy >> 1) * v.rowStride + (sx >> 1) * v.pixelStride];
+        }
+      }
     }
   }
 
@@ -200,10 +251,22 @@ List<CellSample> sampleGrid(
   int n,
   Rect grid, {
   required int sensorOrientation,
+}) => sampleFace(
+  frame,
+  n,
+  FaceQuad.rect(grid),
+  sensorOrientation: sensorOrientation,
+);
+
+/// [sampleGrid] for a face anywhere in the picture, a little turned or
+/// tilted too.
+List<CellSample> sampleFace(
+  CameraFrame frame,
+  int n,
+  FaceQuad face, {
+  required int sensorOrientation,
 }) {
   const lattice = 5;
-  final cell = grid.width / n;
-  final cellH = grid.height / n;
   return [
     for (var row = 0; row < n; row++)
       for (var col = 0; col < n; col++)
@@ -212,11 +275,13 @@ List<CellSample> sampleGrid(
           var gr = 0, gg = 0, gb = 0;
           for (var i = 0; i < lattice; i++) {
             for (var j = 0; j < lattice; j++) {
-              final u =
-                  grid.left + (col + 0.25 + 0.5 * (j + 0.5) / lattice) * cell;
-              final v =
-                  grid.top + (row + 0.25 + 0.5 * (i + 0.5) / lattice) * cellH;
-              final s = displayToSensor(Offset(u, v), sensorOrientation);
+              final s = displayToSensor(
+                face.at(
+                  (col + 0.25 + 0.5 * (j + 0.5) / lattice) / n,
+                  (row + 0.25 + 0.5 * (i + 0.5) / lattice) / n,
+                ),
+                sensorOrientation,
+              );
               final x = (s.dx * frame.width).floor().clamp(0, frame.width - 1);
               final y = (s.dy * frame.height).floor().clamp(
                 0,

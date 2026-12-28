@@ -128,7 +128,7 @@
   "scanHintLeft": "Depuis l'avant, tournez le cube entier une fois vers la droite.",
   "scanHintUp": "Depuis l'avant, basculez le haut vers vous pour qu'il fasse face à l'appareil photo.",
   "scanHintDown": "Depuis l'avant, basculez le bas vers vous pour qu'il fasse face à l'appareil photo.",
-  "scanAlignHint": "Remplis la grille, la capture est automatique",
+  "scanAlignHint": "Montre une face entière, la capture est automatique",
   "scanCapture": "Capturer la face",
   "scanGlareTip": "Reflets détectés : inclinez légèrement le cube ou placez votre téléphone au-dessus pour masquer la lumière du plafond.",
   "scanDimTip": "Trop sombre : placez-vous à la lumière ou allumez la lampe torche.",

@@ -128,7 +128,7 @@
   "scanHintLeft": "從前面開始，把整顆方塊向右轉一次。",
   "scanHintUp": "從前面開始，把頂面朝你傾斜，讓它面向相機。",
   "scanHintDown": "從前面開始，把底面朝你傾斜，讓它面向相機。",
-  "scanAlignHint": "填滿格線，自動拍攝",
+  "scanAlignHint": "露出完整的一面，自動拍攝",
   "scanCapture": "拍下這一面",
   "scanGlareTip": "偵測到反光：稍微傾斜方塊，或用手機遮住上方的燈光。",
   "scanDimTip": "太暗了：移到較亮的地方或開啟手電筒。",

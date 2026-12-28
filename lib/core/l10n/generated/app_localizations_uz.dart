@@ -477,7 +477,7 @@ class AppLocalizationsUz extends AppLocalizations {
       'Old tomondan boshlab, pastki qismini oʻzingizga egib, kameraga qarating.';
 
   @override
-  String get scanAlignHint => 'Toʻrni toʻldiring, surat oʻzi olinadi';
+  String get scanAlignHint => 'Tomonni toʻliq koʻrsating, surat oʻzi olinadi';
 
   @override
   String get scanCapture => 'Tomonni suratga olish';

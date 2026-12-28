@@ -472,7 +472,7 @@ class AppLocalizationsBn extends AppLocalizations {
       'সামনের অবস্থান থেকে নিচের দিকটি নিজের দিকে কাত করুন, যাতে সেটি ক্যামেরার দিকে থাকে।';
 
   @override
-  String get scanAlignHint => 'গ্রিড ভরাও, নিজে থেকেই ক্যাপচার হবে';
+  String get scanAlignHint => 'পুরো দিকটা দেখাও, নিজে থেকেই ক্যাপচার হবে';
 
   @override
   String get scanCapture => 'দিক ক্যাপচার করুন';

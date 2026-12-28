@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/cube/cube_state.dart';
@@ -11,13 +12,17 @@ import '../../../core/vision/color_science.dart';
 import '../widgets/lighting_tip.dart';
 import '../widgets/scan_layout.dart';
 import 'auto_capture.dart';
+import 'face_finder.dart';
+import 'face_quad.dart';
 import 'frame_sampler.dart';
 
 /// Live camera preview with an `n x n` alignment grid. Every grid cell shows
 /// the color it currently sees, smoothed over a few frames and white
-/// balanced for the preview. A face that sits in the grid with steady
-/// colors is captured by itself (see [AutoCaptureDetector]); the shutter
-/// stays as a fallback. Either way [onCapture] receives the raw averaged
+/// balanced for the preview. The grid is only a guide: a face anywhere in
+/// the picture is found (see [findFace]), outlined and, held still,
+/// captured by itself (see [AutoCaptureDetector]). A face the finder cannot
+/// make out (glossy, no gaps) is still taken through the grid, and the
+/// shutter takes whatever is outlined, or else what the grid frames. Either way [onCapture] receives the raw averaged
 /// colors (row-major), and [turnPrompt] then covers the picture until the
 /// next face comes into the grid.
 ///
@@ -135,6 +140,11 @@ class _CameraScanViewState extends State<CameraScanView>
 
   final AutoCaptureDetector _auto = AutoCaptureDetector();
   AutoCaptureReading _reading = AutoCaptureReading.searching;
+
+  /// The face found in the last frame, outlined on the picture, and the
+  /// size of that picture. Null while only the grid is read.
+  FaceQuad? _found;
+  Size? _picture;
   final Stopwatch _clock = Stopwatch()..start();
   StreamSubscription<({CameraFrame frame, Duration at})>? _feed;
 
@@ -172,6 +182,7 @@ class _CameraScanViewState extends State<CameraScanView>
       _smoothed = null;
       _auto.nextFace(captured: taken);
       _reading = AutoCaptureReading.searching;
+      _found = null;
       _prompting = widget.turnPrompt != null;
       _promptSince = null;
       _movedAt = null;
@@ -307,7 +318,6 @@ class _CameraScanViewState extends State<CameraScanView>
   }
 
   void _process(CameraFrame frame, Size upright, int rotation, Duration at) {
-    final n = widget.size;
     final screenGrid = _screenGrid;
     final viewport = _viewport;
     // The preview covers the whole screen: sample what the on-screen
@@ -319,8 +329,20 @@ class _CameraScanViewState extends State<CameraScanView>
             grid: screenGrid,
             preview: upright,
           );
-    final cells = sampleGrid(frame, n, grid, sensorOrientation: rotation);
-    final smoothed = _smoothed;
+    final (:quad, :cells, :fits) = _locate(
+      frame,
+      grid: grid,
+      visible: viewport == null || viewport.isEmpty
+          ? const Rect.fromLTWH(0, 0, 1, 1)
+          : previewGridRect(
+              viewport: viewport,
+              grid: Offset.zero & viewport,
+              preview: upright,
+            ),
+      rotation: rotation,
+    );
+    // From the grid to a face elsewhere (or back): other stickers.
+    final smoothed = (quad == null) == (_found == null) ? _smoothed : null;
     final next = [
       for (var i = 0; i < cells.length; i++)
         () {
@@ -342,13 +364,8 @@ class _CameraScanViewState extends State<CameraScanView>
     ]);
     final reading = _auto.add(
       cells: [for (final c in cells) c.color],
-      fits: assessFaceFit(
-        frame,
-        n,
-        grid,
-        cells,
-        sensorOrientation: rotation,
-      ).fits(n),
+      fits: fits,
+      place: quad ?? FaceQuad.rect(grid),
       // This frame's own light: the smoothed hint lags behind.
       goodLight: assessLighting(cells) == LightingHint.ok,
       now: at,
@@ -358,6 +375,8 @@ class _CameraScanViewState extends State<CameraScanView>
     _updatePrompt(reading, at);
     setState(() {
       _reading = reading;
+      _found = quad;
+      _picture = upright;
       if (estimate != null) {
         _balance = blendWhiteBalance(_balance, estimate, 0.3);
       }
@@ -367,6 +386,54 @@ class _CameraScanViewState extends State<CameraScanView>
     });
     final colors = reading.colors;
     if (colors != null) _capture(colors);
+  }
+
+  /// Looks for the face: anywhere in the [visible] picture first, then
+  /// where it was a moment ago, and last right under the [grid] (`quad` is
+  /// null then).
+  ({FaceQuad? quad, List<CellSample> cells, bool fits}) _locate(
+    CameraFrame frame, {
+    required Rect grid,
+    required Rect visible,
+    required int rotation,
+  }) {
+    final n = widget.size;
+    final found = findFace(
+      frame,
+      n,
+      sensorOrientation: rotation,
+      visible: visible,
+    );
+    if (found != null) {
+      return (quad: found.quad, cells: found.cells, fits: true);
+    }
+    ({List<CellSample> cells, FaceFit fit}) look(
+      FaceQuad quad, {
+      bool outline = false,
+    }) {
+      final cells = sampleFace(frame, n, quad, sensorOrientation: rotation);
+      return (
+        cells: cells,
+        fit: assessFace(
+          frame,
+          n,
+          quad,
+          cells,
+          sensorOrientation: rotation,
+          outline: outline,
+        ),
+      );
+    }
+
+    final last = _found;
+    if (last != null) {
+      final (:cells, :fit) = look(last, outline: true);
+      if (fit.fits(n) && fit.borders >= kMinFreeBorders) {
+        return (quad: last, cells: cells, fits: true);
+      }
+    }
+    final (:cells, :fit) = look(FaceQuad.rect(grid));
+    return (quad: null, cells: cells, fits: fit.fits(n));
   }
 
   /// Takes the prompt away once it was seen and the next face is in the
@@ -424,6 +491,33 @@ class _CameraScanViewState extends State<CameraScanView>
     );
   }
 
+  /// The camera [picture] with the found face outlined on it.
+  Widget? _withOutline(
+    FaceQuad? face,
+    double hold,
+    List<Rgb>? colors,
+    Widget? picture,
+  ) {
+    final size = _picture;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ?picture,
+        if (face != null && size != null)
+          FoundFaceOverlay(
+            key: const ValueKey('scan-found-face'),
+            n: widget.size,
+            face: face,
+            preview: size,
+            colors: colors,
+            glare: _glare,
+            balance: _balance,
+            hold: hold,
+          ),
+      ],
+    );
+  }
+
   List<Rgb>? get _currentColors => _smoothed
       ?.map((c) => (r: c[0].round(), g: c[1].round(), b: c[2].round()))
       .toList();
@@ -439,6 +533,7 @@ class _CameraScanViewState extends State<CameraScanView>
     final held = _reading.phase == AutoCapturePhase.holding && !_prompting
         ? _reading.progress
         : 0.0;
+    final outlined = _prompting ? null : _found;
     final torch = ready && _hasTorch
         ? IconButton(
             key: const ValueKey('scan-torch-toggle'),
@@ -476,29 +571,36 @@ class _CameraScanViewState extends State<CameraScanView>
     return ScanLayout(
       background: ColoredBox(
         color: Colors.black,
-        child: ready
-            // Full bleed: the preview covers the screen, cropping the
-            // overflow; sampling maps the grid through the same crop.
-            ? FittedBox(
-                fit: BoxFit.cover,
-                clipBehavior: Clip.hardEdge,
-                child: SizedBox.fromSize(
-                  size: upright,
-                  child: CameraPreview(controller),
-                ),
-              )
-            : widget.feed != null
-            ? null
-            : const Center(child: CircularProgressIndicator()),
+        child: _withOutline(
+          outlined,
+          held,
+          colors,
+          ready
+              // Full bleed: the preview covers the screen, cropping the
+              // overflow; sampling maps the grid through the same crop.
+              ? FittedBox(
+                  fit: BoxFit.cover,
+                  clipBehavior: Clip.hardEdge,
+                  child: SizedBox.fromSize(
+                    size: upright,
+                    child: CameraPreview(controller),
+                  ),
+                )
+              : widget.feed != null
+              ? null
+              : const Center(child: CircularProgressIndicator()),
+        ),
       ),
       header: widget.headerBuilder(context, torch, colors),
       footer: widget.footerBuilder(context, shutter),
       grid: ScanGridOverlay(
         n: widget.size,
-        colors: colors,
-        glare: _glare,
+        // The dots sit on the outlined face instead.
+        colors: outlined == null ? colors : null,
+        glare: outlined == null ? _glare : const {},
         balance: _balance,
-        hold: held,
+        hold: outlined == null ? held : 0,
+        faded: outlined != null,
       ),
       // Under the grid, never over it, and it never blocks a capture. In
       // good light the slot says the dots are only a preview.
@@ -556,6 +658,7 @@ class ScanGridOverlay extends StatelessWidget {
     this.glare = const {},
     this.balance = kNeutralBalance,
     this.hold = 0,
+    this.faded = false,
   });
 
   final int n;
@@ -571,34 +674,177 @@ class ScanGridOverlay extends StatelessWidget {
   /// grid turns green and thick as it fills.
   final double hold;
 
+  /// Steps back while a face is outlined somewhere in the picture.
+  final bool faded;
+
   @override
   Widget build(BuildContext context) {
     // ScanLayout hands this a square exactly the size of the grid.
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: Column(
-        children: [
-          for (var row = 0; row < n; row++)
-            Expanded(
-              child: Row(
-                children: [
-                  for (var col = 0; col < n; col++)
-                    Expanded(
-                      child: _Cell(
-                        key: ValueKey('scan-cell-${row * n + col}'),
-                        color: colors?[row * n + col],
-                        glare: glare.contains(row * n + col),
-                        balance: balance,
-                        hold: hold,
+    return AnimatedOpacity(
+      opacity: faded ? 0.25 : 1,
+      duration: const Duration(milliseconds: 180),
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: Column(
+          children: [
+            for (var row = 0; row < n; row++)
+              Expanded(
+                child: Row(
+                  children: [
+                    for (var col = 0; col < n; col++)
+                      Expanded(
+                        child: _Cell(
+                          key: ValueKey('scan-cell-${row * n + col}'),
+                          color: colors?[row * n + col],
+                          glare: glare.contains(row * n + col),
+                          balance: balance,
+                          hold: hold,
+                        ),
                       ),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
+}
+
+/// The face found in the camera picture: a bright frame around it, thin
+/// lines between its stickers and a dot with the color seen on each. Fills
+/// the same box as the cover-fitted [preview] and follows the face smoothly
+/// from frame to frame.
+class FoundFaceOverlay extends StatelessWidget {
+  const FoundFaceOverlay({
+    super.key,
+    required this.n,
+    required this.face,
+    required this.preview,
+    this.colors,
+    this.glare = const {},
+    this.balance = kNeutralBalance,
+    this.hold = 0,
+  });
+
+  final int n;
+  final FaceQuad face;
+
+  /// Size of the upright picture [face] was found in.
+  final Size preview;
+  final List<Rgb>? colors;
+  final Set<int> glare;
+  final WhiteBalance balance;
+
+  /// How much of the hold before the capture is done (0..1).
+  final double hold;
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: TweenAnimationBuilder<FaceQuad>(
+      tween: _FaceTween(face),
+      duration: const Duration(milliseconds: 110),
+      builder: (_, at, _) => CustomPaint(
+        painter: _FoundFacePainter(
+          n: n,
+          face: at,
+          preview: preview,
+          dots: [
+            for (final c in colors ?? const <Rgb>[])
+              AppColors.stickers[nearestStickerColor(
+                applyWhiteBalance(c, balance),
+              )]!,
+          ],
+          glare: glare,
+          hold: hold,
+        ),
+      ),
+    ),
+  );
+}
+
+class _FaceTween extends Tween<FaceQuad> {
+  _FaceTween(FaceQuad end) : super(end: end);
+
+  @override
+  FaceQuad lerp(double t) => FaceQuad.lerp(begin ?? end!, end!, t);
+}
+
+class _FoundFacePainter extends CustomPainter {
+  const _FoundFacePainter({
+    required this.n,
+    required this.face,
+    required this.preview,
+    required this.dots,
+    required this.glare,
+    required this.hold,
+  });
+
+  final int n;
+  final FaceQuad face;
+  final Size preview;
+  final List<Color> dots;
+  final Set<int> glare;
+  final double hold;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final shown = coverRect(size, preview);
+    Offset at(double u, double v) {
+      final p = face.at(u, v);
+      return shown.topLeft + Offset(p.dx * shown.width, p.dy * shown.height);
+    }
+
+    const color = AppColors.accentSecondary;
+    final frame = Path()
+      ..addPolygon([at(0, 0), at(1, 0), at(1, 1), at(0, 1)], true);
+    canvas.drawPath(
+      frame,
+      Paint()..color = color.withValues(alpha: 0.08 + 0.14 * hold),
+    );
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..color = color.withValues(alpha: 0.55);
+    for (var i = 1; i < n; i++) {
+      canvas
+        ..drawLine(at(i / n, 0), at(i / n, 1), line)
+        ..drawLine(at(0, i / n), at(1, i / n), line);
+    }
+    // A dark edge keeps the frame visible on green and white stickers.
+    for (final (extra, paint) in [(3.0, Colors.black54), (0.0, color)]) {
+      canvas.drawPath(
+        frame,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = 4 + 3 * hold + extra
+          ..color = paint,
+      );
+    }
+    final cell = (at(1 / n, 0) - at(0, 0)).distance;
+    final radius = (cell * 0.17).clamp(4.0, 9.0);
+    for (var i = 0; i < dots.length; i++) {
+      final center = at((i % n + 0.5) / n, (i ~/ n + 0.5) / n);
+      canvas
+        ..drawCircle(
+          center,
+          radius + 1.5,
+          Paint()
+            ..color = glare.contains(i) ? AppColors.accentWarm : Colors.white,
+        )
+        ..drawCircle(center, radius, Paint()..color = dots[i]);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FoundFacePainter old) =>
+      old.face != face ||
+      old.hold != hold ||
+      old.n != n ||
+      old.preview != preview ||
+      !setEquals(old.glare, glare) ||
+      !listEquals(old.dots, dots);
 }
 
 class _Cell extends StatelessWidget {

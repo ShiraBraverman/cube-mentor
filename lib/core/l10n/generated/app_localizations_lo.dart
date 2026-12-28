@@ -466,7 +466,7 @@ class AppLocalizationsLo extends AppLocalizations {
       'ຈາກດ້ານໜ້າ, ອຽງດ້ານລຸ່ມເຂົ້າຫາທ່ານ ໃຫ້ຫັນໄປຫາກ້ອງ.';
 
   @override
-  String get scanAlignHint => 'ຈັດໃຫ້ເຕັມຕາຕະລາງ ແລ້ວຈະຖ່າຍເອງ';
+  String get scanAlignHint => 'ໃຫ້ເຫັນໝົດດ້ານ ແລ້ວຈະຖ່າຍເອງ';
 
   @override
   String get scanCapture => 'ຖ່າຍດ້ານນີ້';

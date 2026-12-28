@@ -7,6 +7,7 @@ import '../../../core/cube/facelets.dart';
 import '../../../core/settings/app_settings.dart';
 import '../../../core/vision/color_science.dart';
 import '../../../core/vision/scan_analyzer.dart';
+import 'face_arrangement.dart';
 
 /// Facelet face indices (URFDLB order of the native format).
 const int kFaceU = 0;
@@ -216,6 +217,9 @@ class ScanSessionController extends Notifier<ScanSession> {
       edited: {...state.edited, index},
     );
     _validate();
+    // The last wrong color of a camera scan is fixed: the faces may still
+    // be out of order.
+    _arrange(sureOnly: true);
   }
 
   void _classify(Map<int, List<Rgb>> samples, {required int rescanned}) {
@@ -250,7 +254,46 @@ class ScanSessionController extends Notifier<ScanSession> {
       analysis: analysis,
       manual: false,
     );
+    if (_arrange()) return;
     if (edited.isNotEmpty || scheme != CubeColorScheme.western) _validate();
+  }
+
+  /// Faces scanned in another order or turned are put where they belong,
+  /// without a word: the pieces only fit together one way. Returns whether
+  /// anything moved. With [sureOnly] a cube that could be put together in
+  /// more than one way (a 2x2 now and then) is left alone.
+  bool _arrange({bool sureOnly = false}) {
+    if (!state.isCaptured || state.stickers.length != 6 * state.perFace) {
+      return false;
+    }
+    final found = arrangeFaces(size, state.stickers);
+    if (found == null || found.isAsScanned) return false;
+    if (sureOnly && !found.unique) return false;
+    final before = state;
+    List<T> moved<T>(List<T> values) =>
+        List.unmodifiable(found.apply(size, values));
+    final samples = moved([for (var f = 0; f < 6; f++) ...state.samples[f]!]);
+    final edited = moved([
+      for (var i = 0; i < state.stickers.length; i++) state.edited.contains(i),
+    ]);
+    final confidence = state.confidence;
+    state = state.copyWith(
+      samples: {
+        for (var f = 0; f < 6; f++)
+          f: samples.sublist(f * state.perFace, (f + 1) * state.perFace),
+      },
+      stickers: moved(state.stickers),
+      confidence: confidence == null ? null : moved(confidence),
+      edited: {
+        for (var i = 0; i < edited.length; i++)
+          if (edited[i]) i,
+      },
+    );
+    _validate();
+    if (state.isValid) return true;
+    // The native validator has the last word.
+    state = before;
+    return false;
   }
 
   void _validate() {

@@ -479,7 +479,8 @@ class AppLocalizationsFr extends AppLocalizations {
       'Depuis l\'avant, basculez le bas vers vous pour qu\'il fasse face à l\'appareil photo.';
 
   @override
-  String get scanAlignHint => 'Remplis la grille, la capture est automatique';
+  String get scanAlignHint =>
+      'Montre une face entière, la capture est automatique';
 
   @override
   String get scanCapture => 'Capturer la face';

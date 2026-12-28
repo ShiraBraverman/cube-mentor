@@ -479,7 +479,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Mula sa harap, ikiling ang ibaba papunta sa iyo para humarap ito sa camera.';
 
   @override
-  String get scanAlignHint => 'Punuin ang grid, kusa itong kukunan';
+  String get scanAlignHint => 'Ipakita ang buong mukha, kusa itong kukunan';
 
   @override
   String get scanCapture => 'Kunan ang mukha';

@@ -274,7 +274,7 @@
   "scanHintLeft": "From the front, turn the whole cube right once.",
   "scanHintUp": "From the front, tip the top toward you so it faces the camera.",
   "scanHintDown": "From the front, tip the bottom toward you so it faces the camera.",
-  "scanAlignHint": "Fill the grid, it captures by itself",
+  "scanAlignHint": "Show one whole face, it captures by itself",
   "scanCapture": "Capture face",
   "scanGlareTip": "Glare detected: tilt the cube slightly, or hold your phone over it to block the overhead light.",
   "scanDimTip": "Too dim: move to brighter light or turn on the flashlight.",

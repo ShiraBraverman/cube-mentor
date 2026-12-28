@@ -6,6 +6,12 @@ the Batch 2 scanner overhaul).
 - `model/scan_session.dart`: state machine (capture F R B L U D, rescan any
   face, classify all six together, tap-to-fix review, manual entry). Tracks
   the face just captured (`turnFrom`) so the guide knows which way to turn.
+- `model/face_arrangement.dart`: puts faces scanned in the wrong order or
+  turned where they belong (`arrangeFaces`): backtracking over the places and
+  quarter turns of the six pictures, checking centers, corners, edges, wing
+  handedness, twist, flip and parity. The arrangement closest to the scan
+  wins. From 3x3 up it is the user's own cube; on a 2x2 the same six faces
+  sometimes make up a second real cube (about 2 in 100 fully shuffled scans).
 - `model/scan_turns.dart`: how each face is held while scanned, and the
   shortest list of whole-cube quarter turns (left, right, tip top/bottom
   toward you) from one face to another.
@@ -25,6 +31,13 @@ the Batch 2 scanner overhaul).
   left out of each sticker's average), the screen-grid to preview mapping
   (`coverRect`, `previewGridRect`) and lighting checks (glare share, dim
   mean L*, debounced by `LightingMonitor`).
+- `camera/auto_capture.dart` decides when a face is captured by itself.
+  `camera/face_finder.dart` finds it anywhere on screen: even patches on a
+  small copy of the frame, a lattice through their centers (tilt included),
+  the n x n part with a border around every cell, then a check on the full
+  picture. Order of trust: found face, where it was a moment ago, the fixed
+  grid. `FoundFaceOverlay` outlines a found face while the grid fades; the
+  shutter takes the outlined face, or else what the grid frames.
 - `widgets/mini_cube.dart`: 3D scan guide in the header. Scanned faces in
   their colors, others light slate, the face to scan framed in white;
   animates each quarter turn with a bold gold arrow; tap a scanned face to

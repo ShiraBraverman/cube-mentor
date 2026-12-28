@@ -470,7 +470,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Từ mặt trước, nghiêng mặt dưới về phía bạn để nó hướng vào camera.';
 
   @override
-  String get scanAlignHint => 'Lấp đầy lưới, máy sẽ tự chụp';
+  String get scanAlignHint => 'Đưa trọn một mặt vào khung hình, máy sẽ tự chụp';
 
   @override
   String get scanCapture => 'Chụp mặt';

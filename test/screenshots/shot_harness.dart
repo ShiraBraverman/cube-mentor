@@ -19,6 +19,7 @@ import 'package:cube_mentor/core/solver/solve_step.dart';
 import 'package:cube_mentor/core/vision/color_science.dart';
 import 'package:cube_mentor/core/vision/scan_analyzer.dart';
 import 'package:cube_mentor/features/scanner/camera/camera_scan_view.dart';
+import 'package:cube_mentor/features/scanner/camera/face_quad.dart';
 import 'package:cube_mentor/features/scanner/model/scan_session.dart';
 import 'package:cube_mentor/features/scanner/scanner_screen.dart';
 import 'package:cube_mentor/features/scanner/widgets/scan_layout.dart';
@@ -439,9 +440,14 @@ class SimulatedCameraScan extends ConsumerStatefulWidget {
     this.photo,
     this.hold = 0,
     this.prompt = false,
+    this.loose = false,
   });
 
   final CameraPhoto? photo;
+
+  /// The cube is held away from the grid, a little turned: it is outlined
+  /// where it is.
+  final bool loose;
 
   /// How far the automatic capture is (0 = no face held yet).
   final double hold;
@@ -456,6 +462,38 @@ class SimulatedCameraScan extends ConsumerStatefulWidget {
 
 class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
   Rect? _grid;
+
+  static const _looseAngle = 0.2;
+
+  /// Where the loosely held cube is, on the screen.
+  Rect? get _cube {
+    final g = _grid;
+    if (g == null || !widget.loose) return g;
+    return Rect.fromCenter(
+      center: g.center + Offset(-0.1 * g.width, 0.1 * g.height),
+      width: 0.76 * g.width,
+      height: 0.76 * g.height,
+    );
+  }
+
+  Widget _outline(Rect cube, Size size) {
+    Offset turned(double x, double y) => Offset(
+      x * math.cos(_looseAngle) - y * math.sin(_looseAngle),
+      x * math.sin(_looseAngle) + y * math.cos(_looseAngle),
+    );
+    Offset normal(Offset p) => Offset(p.dx / size.width, p.dy / size.height);
+    return FoundFaceOverlay(
+      n: 3,
+      face: FaceQuad(
+        normal(cube.center + turned(-cube.width / 2, -cube.height / 2)),
+        normal(turned(cube.width, 0)),
+        normal(turned(0, cube.height)),
+      ),
+      preview: size,
+      colors: _colors,
+      hold: widget.hold,
+    );
+  }
 
   static const _face = 'GRWBGYOWG';
 
@@ -481,8 +519,15 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
       body: ScanLayout(
         background: CustomPaint(
           painter: photo == null
-              ? _CameraPainter(_grid, _colors)
+              ? _CameraPainter(
+                  _cube,
+                  _colors,
+                  widget.loose ? _looseAngle : -0.025,
+                )
               : _PhotoPainter(_grid, photo),
+          child: widget.loose && _cube != null
+              ? _outline(_cube!, MediaQuery.sizeOf(context))
+              : null,
         ),
         header: ScanCaptureHeader(
           session: session,
@@ -510,7 +555,12 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
           onManual: () {},
         ),
         grid: photo == null
-            ? ScanGridOverlay(n: 3, colors: _colors, hold: widget.hold)
+            ? ScanGridOverlay(
+                n: 3,
+                colors: widget.loose ? null : _colors,
+                hold: widget.loose ? 0 : widget.hold,
+                faded: widget.loose,
+              )
             : const SizedBox.expand(),
         prompt: widget.prompt
             ? ScanTurnOverlay(
@@ -567,10 +617,11 @@ class _PhotoPainter extends CustomPainter {
 }
 
 class _CameraPainter extends CustomPainter {
-  _CameraPainter(this.grid, this.colors);
+  _CameraPainter(this.grid, this.colors, this.angle);
 
   final Rect? grid;
   final List<Rgb> colors;
+  final double angle;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -589,7 +640,7 @@ class _CameraPainter extends CustomPainter {
     // The cube body, slightly larger than the grid and a touch rotated.
     canvas.save();
     canvas.translate(g.center.dx, g.center.dy);
-    canvas.rotate(-0.025);
+    canvas.rotate(angle);
     canvas.translate(-g.center.dx, -g.center.dy);
     final body = g.inflate(10);
     canvas.drawShadow(

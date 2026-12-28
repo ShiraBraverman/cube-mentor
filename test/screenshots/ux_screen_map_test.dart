@@ -132,10 +132,11 @@ void main() {
 
   // Scan & Solve.
   shot('05_scanner_camera', (t) => _show(t, const SimulatedCameraScan()));
-  // A face in the grid: it turns green while the cube is held still.
+  // A cube held away from the grid: it is outlined where it is, and the
+  // outline fills while it is held still.
   shot(
     '51_scan_hold_still',
-    (t) => _show(t, const SimulatedCameraScan(hold: 0.7)),
+    (t) => _show(t, const SimulatedCameraScan(hold: 0.7, loose: true)),
   );
   // Right after a capture: the big prompt to the next face (the last side
   // of the cube to its top is the only two-step turn).

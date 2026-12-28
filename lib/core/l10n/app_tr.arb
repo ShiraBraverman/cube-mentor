@@ -128,7 +128,7 @@
   "scanHintLeft": "Ön yüzden başlayarak tüm küpü bir kez sağa çevir.",
   "scanHintUp": "Ön yüzden başlayarak üst yüzü kameraya bakacak şekilde kendine doğru eğ.",
   "scanHintDown": "Ön yüzden başlayarak alt yüzü kameraya bakacak şekilde kendine doğru eğ.",
-  "scanAlignHint": "Izgarayı doldur, kendiliğinden çekilir",
+  "scanAlignHint": "Bir yüzün tamamını göster, kendiliğinden çekilir",
   "scanCapture": "Yüzü yakala",
   "scanGlareTip": "Parlama algılandı: küpü biraz eğ ya da tepedeki ışığı engellemek için telefonunu üzerinde tut.",
   "scanDimTip": "Çok karanlık: daha aydınlık bir yere geç veya feneri aç.",

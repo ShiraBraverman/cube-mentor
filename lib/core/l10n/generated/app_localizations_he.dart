@@ -471,7 +471,7 @@ class AppLocalizationsHe extends AppLocalizations {
       'מהמצב הקדמי, הטו את החלק התחתון אליכם כך שיפנה למצלמה.';
 
   @override
-  String get scanAlignHint => 'מלאו את הרשת, והצילום יקרה לבד';
+  String get scanAlignHint => 'הראו פאה שלמה, והצילום יקרה לבד';
 
   @override
   String get scanCapture => 'צילום הפאה';

@@ -128,7 +128,7 @@
   "scanHintLeft": "Từ mặt trước, xoay cả khối sang phải một lần.",
   "scanHintUp": "Từ mặt trước, nghiêng mặt trên về phía bạn để nó hướng vào camera.",
   "scanHintDown": "Từ mặt trước, nghiêng mặt dưới về phía bạn để nó hướng vào camera.",
-  "scanAlignHint": "Lấp đầy lưới, máy sẽ tự chụp",
+  "scanAlignHint": "Đưa trọn một mặt vào khung hình, máy sẽ tự chụp",
   "scanCapture": "Chụp mặt",
   "scanGlareTip": "Phát hiện lóa sáng: nghiêng khối một chút, hoặc giơ điện thoại che bớt đèn trên đầu.",
   "scanDimTip": "Quá tối: hãy ra chỗ sáng hơn hoặc bật đèn pin.",

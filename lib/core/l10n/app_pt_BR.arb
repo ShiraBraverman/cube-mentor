@@ -128,7 +128,7 @@
   "scanHintLeft": "A partir da frente, gire o cubo inteiro uma vez para a direita.",
   "scanHintUp": "A partir da frente, incline o topo na sua direção para que ele fique virado para a câmera.",
   "scanHintDown": "A partir da frente, incline a base na sua direção para que ela fique virada para a câmera.",
-  "scanAlignHint": "Preencha a grade: a captura é automática",
+  "scanAlignHint": "Mostre uma face inteira: a captura é automática",
   "scanCapture": "Capturar face",
   "scanGlareTip": "Reflexo detectado: incline um pouco o cubo ou segure o celular acima dele para bloquear a luz do teto.",
   "scanDimTip": "Pouca luz: vá para um lugar mais iluminado ou ligue a lanterna.",

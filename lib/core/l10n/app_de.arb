@@ -128,7 +128,7 @@
   "scanHintLeft": "Drehe den ganzen Würfel von vorne aus einmal nach rechts.",
   "scanHintUp": "Kippe von vorne aus die Oberseite zu dir, sodass sie zur Kamera zeigt.",
   "scanHintDown": "Kippe von vorne aus die Unterseite zu dir, sodass sie zur Kamera zeigt.",
-  "scanAlignHint": "Raster füllen, Aufnahme erfolgt automatisch",
+  "scanAlignHint": "Zeig eine ganze Seite, Aufnahme erfolgt automatisch",
   "scanCapture": "Seite aufnehmen",
   "scanGlareTip": "Spiegelung erkannt: Neige den Würfel etwas oder halte dein Handy darüber, um das Deckenlicht abzuschirmen.",
   "scanDimTip": "Zu dunkel: Geh an einen helleren Ort oder schalte die Taschenlampe ein.",

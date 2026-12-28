@@ -2,11 +2,16 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import '../../../core/vision/color_science.dart';
+import 'face_quad.dart';
 import 'frame_sampler.dart';
 
 /// How well a cube face fills the scan grid in one frame.
 class FaceFit {
-  const FaceFit({required this.mixedCells, required this.seams});
+  const FaceFit({
+    required this.mixedCells,
+    required this.seams,
+    this.borders = 0,
+  });
 
   /// Grid cells whose middle is not one even color: the grid line crosses
   /// a sticker border there (cube off the grid, too small, tilted or
@@ -16,6 +21,10 @@ class FaceFit {
   /// Share (0..1) of neighboring cell pairs with a visible border between
   /// them: a dark gap or a change of color. A wall or a table has none.
   final double seams;
+
+  /// Like [seams], with the outline of the face counted in (0 unless asked
+  /// for). A grid one row off the cube has no outline on that side.
+  final double borders;
 
   /// One logo (usually on the white center) must not block a capture; big
   /// cubes have small stickers and get a little more slack.
@@ -50,16 +59,27 @@ FaceFit assessFaceFit(
   Rect grid,
   List<CellSample> cells, {
   required int sensorOrientation,
-}) {
-  final cellW = grid.width / n;
-  final cellH = grid.height / n;
+}) => assessFace(
+  frame,
+  n,
+  FaceQuad.rect(grid),
+  cells,
+  sensorOrientation: sensorOrientation,
+);
 
-  // Pixel at (col, row) in cell units from the grid's top left corner.
+/// [assessFaceFit] for a face anywhere in the picture; with [outline] the
+/// border all around the face is looked at too.
+FaceFit assessFace(
+  CameraFrame frame,
+  int n,
+  FaceQuad face,
+  List<CellSample> cells, {
+  required int sensorOrientation,
+  bool outline = false,
+}) {
+  // Pixel at (col, row) in cell units from the face's top left corner.
   Rgb at(double col, double row) {
-    final s = displayToSensor(
-      Offset(grid.left + col * cellW, grid.top + row * cellH),
-      sensorOrientation,
-    );
+    final s = displayToSensor(face.at(col / n, row / n), sensorOrientation);
     return frame.pixel(
       (s.dx * frame.width).floor().clamp(0, frame.width - 1),
       (s.dy * frame.height).floor().clamp(0, frame.height - 1),
@@ -129,7 +149,44 @@ FaceFit assessFaceFit(
       }
     }
   }
-  return FaceFit(mixedCells: mixed, seams: seams / pairs);
+  if (!outline) return FaceFit(mixedCells: mixed, seams: seams / pairs);
+
+  // Out of the face from an outer cell's center: a dark rim, or another
+  // color that stays.
+  bool rim(int row, int col, int dRow, int dCol) {
+    final from = means[row * n + col];
+    for (var k = 6; k <= 18; k++) {
+      final t = k / 20;
+      var l = 0.0, a = 0.0, b = 0.0;
+      for (final side in const [-0.12, 0.0, 0.12]) {
+        final lab = labOf(
+          at(
+            col + 0.5 + t * dCol + side * dRow,
+            row + 0.5 + t * dRow + side * dCol,
+          ),
+        );
+        l += lab.l / 3;
+        a += lab.a / 3;
+        b += lab.b / 3;
+      }
+      if (l < from.l - kSeamDip) return true;
+      if (labDistance((l: l, a: a, b: b), from) > kSeamColorStep) return true;
+    }
+    return false;
+  }
+
+  var rims = 0;
+  for (var i = 0; i < n; i++) {
+    if (rim(0, i, -1, 0)) rims++;
+    if (rim(n - 1, i, 1, 0)) rims++;
+    if (rim(i, 0, 0, -1)) rims++;
+    if (rim(i, n - 1, 0, 1)) rims++;
+  }
+  return FaceFit(
+    mixedCells: mixed,
+    seams: seams / pairs,
+    borders: (seams + rims) / (pairs + 4 * n),
+  );
 }
 
 enum AutoCapturePhase {
@@ -160,8 +217,9 @@ class AutoCaptureReading {
   final List<Rgb>? colors;
 }
 
-/// Decides when a face is captured without a tap: it has to fit the grid,
-/// in good light, with steady colors, for [hold]. After a capture nothing
+/// Decides when a face is captured without a tap: it has to be found (in
+/// the grid or anywhere in the picture), in good light, held still with
+/// steady colors, for [hold]. After a capture nothing
 /// is taken until the cube has moved, and a face that looks like one
 /// scanned before is never taken again.
 class AutoCaptureDetector {
@@ -185,6 +243,11 @@ class AutoCaptureDetector {
   /// Bad frames forgiven in a row during a hold (a focus or exposure blip).
   static const int graceFrames = 1;
 
+  /// Farthest a face may move between two frames (share of the picture)
+  /// and still count as held still.
+  static const double maxMove = 0.05;
+
+  FaceQuad? _place;
   List<Lab>? _anchor;
   List<List<int>> _sum = const [];
   int _frames = 0;
@@ -204,6 +267,7 @@ class AutoCaptureDetector {
     _drop();
     _leaving = captured?.map(labOf).toList();
     _awayFrames = 0;
+    _place = null;
   }
 
   void _drop() {
@@ -223,9 +287,28 @@ class AutoCaptureDetector {
     return different <= a.length ~/ 9;
   }
 
+  /// Whether [seen] is the scanned face [known], maybe shown turned by a
+  /// quarter or more. On a 2x2 two real faces are too often alike that way.
+  static bool sameFaceTurned(List<Lab> seen, List<Lab> known) {
+    if (sameFace(seen, known)) return true;
+    if (seen.length < 9 || seen.length != known.length) return false;
+    final n = math.sqrt(seen.length).round();
+    var turned = known;
+    for (var t = 0; t < 3; t++) {
+      final from = turned;
+      turned = [
+        for (var row = 0; row < n; row++)
+          for (var col = 0; col < n; col++) from[(n - 1 - col) * n + row],
+      ];
+      if (sameFace(seen, turned)) return true;
+    }
+    return false;
+  }
+
   /// Feeds one frame at time [now]. [known] are the faces already scanned
   /// (without the one being scanned now); with [paused] nothing is held or
-  /// captured, only movement and the face in view are tracked.
+  /// captured, only movement and the face in view are tracked. [place] is
+  /// where the face is in the picture.
   AutoCaptureReading add({
     required List<Rgb> cells,
     required bool fits,
@@ -233,7 +316,15 @@ class AutoCaptureDetector {
     required Duration now,
     Iterable<List<Rgb>> known = const [],
     bool paused = false,
+    FaceQuad? place,
   }) {
+    final before = _place;
+    if (fits) _place = place;
+    final jumped =
+        fits &&
+        place != null &&
+        before != null &&
+        place.distanceTo(before) > maxMove;
     final labs = [for (final c in cells) labOf(c)];
     final leaving = _leaving;
     if (leaving != null) {
@@ -244,7 +335,9 @@ class AutoCaptureDetector {
     if (!fits || !goodLight) return _miss(now);
     final seenBefore =
         _leaving != null ||
-        known.any((face) => sameFace(labs, [for (final c in face) labOf(c)]));
+        known.any(
+          (face) => sameFaceTurned(labs, [for (final c in face) labOf(c)]),
+        );
     if (seenBefore) {
       _drop();
       return const AutoCaptureReading(AutoCapturePhase.sameFace);
@@ -255,7 +348,7 @@ class AutoCaptureDetector {
     }
 
     final anchor = _anchor;
-    if (anchor == null || anchor.length != labs.length) {
+    if (anchor == null || anchor.length != labs.length || jumped) {
       return _begin(labs, cells, now);
     }
     for (var i = 0; i < labs.length; i++) {

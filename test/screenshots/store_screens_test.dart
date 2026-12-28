@@ -63,20 +63,17 @@ List<String> get _allTags => [
   for (final l in AppLocalizations.supportedLocales) l.toString(),
 ];
 
-Future<void> _show(
-  WidgetTester tester,
-  Widget screen, {
-  CubeSolver? solver,
-}) => showScreen(
-  tester,
-  screen,
-  prefs: _prefs,
-  locale: shotLocale(_tag),
-  solver: solver,
-  banner: false,
-  size: _size,
-  pixelRatio: _ratio,
-);
+Future<void> _show(WidgetTester tester, Widget screen, {CubeSolver? solver}) =>
+    showScreen(
+      tester,
+      screen,
+      prefs: _prefs,
+      locale: shotLocale(_tag),
+      solver: solver,
+      banner: false,
+      size: _size,
+      pixelRatio: _ratio,
+    );
 
 /// A fast 3x3 solution of 19 moves (the recording's "Move 1 / 19"),
 /// opening on the left column turned down.

@@ -478,7 +478,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Desde la cara frontal, inclina la parte inferior hacia ti para que mire a la cámara.';
 
   @override
-  String get scanAlignHint => 'Llena la cuadrícula: se captura sola';
+  String get scanAlignHint => 'Muestra una cara entera: se captura sola';
 
   @override
   String get scanCapture => 'Capturar cara';

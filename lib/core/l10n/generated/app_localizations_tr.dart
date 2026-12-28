@@ -473,7 +473,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ön yüzden başlayarak alt yüzü kameraya bakacak şekilde kendine doğru eğ.';
 
   @override
-  String get scanAlignHint => 'Izgarayı doldur, kendiliğinden çekilir';
+  String get scanAlignHint =>
+      'Bir yüzün tamamını göster, kendiliğinden çekilir';
 
   @override
   String get scanCapture => 'Yüzü yakala';

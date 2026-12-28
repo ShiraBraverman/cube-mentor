@@ -443,7 +443,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanHintDown => '앞면에서 아랫면을 내 쪽으로 기울여 카메라를 향하게 하세요.';
 
   @override
-  String get scanAlignHint => '격자를 채우면 자동으로 촬영돼요';
+  String get scanAlignHint => '한 면을 모두 보여 주면 자동으로 촬영돼요';
 
   @override
   String get scanCapture => '면 촬영';

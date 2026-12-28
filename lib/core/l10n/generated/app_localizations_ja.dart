@@ -443,7 +443,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanHintDown => '前面の状態から、下面を手前に起こしてカメラに向けます。';
 
   @override
-  String get scanAlignHint => 'グリッドに合わせると自動で撮影';
+  String get scanAlignHint => '面全体を映すと自動で撮影';
 
   @override
   String get scanCapture => '面を撮影';

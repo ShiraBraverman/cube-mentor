@@ -9,6 +9,7 @@ import 'package:cube_mentor/core/solver/solve_step.dart';
 import 'package:cube_mentor/core/vision/color_science.dart';
 import 'package:cube_mentor/core/vision/scan_analyzer.dart';
 import 'package:cube_mentor/features/scanner/camera/frame_sampler.dart';
+import 'package:cube_mentor/features/scanner/model/face_arrangement.dart';
 import 'package:cube_mentor/features/scanner/model/scan_session.dart';
 import 'package:cube_mentor/features/scanner/scanner_screen.dart';
 import 'package:cube_mentor/features/solver_3d/model/cube_session.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'face_arrangement_test.dart' show sameCube;
 import 'fake_cube_solver.dart';
 import 'fake_scan_analyzer.dart';
 
@@ -43,6 +45,98 @@ void main() {
         isTrue,
       );
       expect(() => cubeFromFacelets(3, 'WWW'), throwsFormatException);
+    });
+  });
+
+  group('faces scanned out of order or turned', () {
+    late ProviderContainer container;
+    setUp(() {
+      container = ProviderContainer(
+        overrides: [scanAnalyzerProvider.overrideWithValue(FakeScanAnalyzer())],
+      );
+    });
+    tearDown(() => container.dispose());
+
+    /// Captures the faces of [truth] with the right and left ones mixed up
+    /// and the top one turned.
+    ScanSessionController scan(int size, String truth) {
+      final ctrl = container.read(scanSessionProvider(size).notifier);
+      container.listen(scanSessionProvider(size), (_, _) {});
+      final wrong = const FaceArrangement(
+        [0, 4, 2, 3, 1, 5],
+        [1, 0, 0, 0, 0, 0],
+      ).apply(size, truth.split('')).join();
+      for (final face in kScanOrder) {
+        ctrl.capture(faceSamples(wrong, size, face));
+      }
+      return ctrl;
+    }
+
+    for (var size = 2; size <= 6; size++) {
+      test('a ${size}x$size goes straight to a valid review', () {
+        final truth = scrambledFacelets(size, 3);
+        scan(size, truth);
+        final session = container.read(scanSessionProvider(size));
+        expect(session.phase, ScanPhase.review);
+        expect(session.isValid, isTrue);
+        // The same cube; a 2x2 may come out held another way.
+        expect(
+          sameCube(size, session.stickers),
+          sameCube(size, [for (final c in truth.split('')) stickerColorOf(c)!]),
+        );
+        if (size > 2) expect(session.facelets, truth);
+        // The samples moved along: a face rescan replaces the right one.
+        for (var f = 0; f < 6; f++) {
+          expect(session.samples[f], faceSamples(session.facelets, size, f));
+        }
+      });
+    }
+
+    test('hand edits and rescans keep working on the arranged faces', () {
+      final truth = scrambledFacelets(3, 3);
+      final ctrl = scan(3, truth);
+      ctrl.setSticker(
+        9,
+        StickerColor.values[(stickerColorOf(truth[9])!.index + 1) % 6],
+      );
+      expect(container.read(scanSessionProvider(3)).isValid, isFalse);
+      ctrl.rescanFace(kFaceR);
+      ctrl.capture(faceSamples(truth, 3, kFaceR));
+      expect(container.read(scanSessionProvider(3)).facelets, truth);
+      expect(container.read(scanSessionProvider(3)).isValid, isTrue);
+    });
+
+    test('fixing the misread sticker of an out-of-order scan is enough', () {
+      final truth = scrambledFacelets(3, 3);
+      final wrong = const FaceArrangement(
+        [0, 4, 2, 3, 1, 5],
+        [0, 0, 0, 0, 0, 0],
+      ).apply(3, truth.split(''));
+      final right = stickerColorOf(wrong[0])!;
+      wrong[0] = stickerLetter(StickerColor.values[(right.index + 1) % 6]);
+      final ctrl = container.read(scanSessionProvider(3).notifier);
+      container.listen(scanSessionProvider(3), (_, _) {});
+      for (final face in kScanOrder) {
+        ctrl.capture(faceSamples(wrong.join(), 3, face));
+      }
+      expect(container.read(scanSessionProvider(3)).isValid, isFalse);
+      ctrl.setSticker(0, right);
+      final session = container.read(scanSessionProvider(3));
+      expect(session.isValid, isTrue);
+      expect(session.facelets, truth);
+      expect(session.edited, {0});
+    });
+
+    test('colors entered by hand are never moved around', () {
+      final ctrl = container.read(scanSessionProvider(3).notifier);
+      container.listen(scanSessionProvider(3), (_, _) {});
+      ctrl.startManual();
+      // Two swapped stickers: right counts, impossible cube.
+      ctrl.setSticker(0, StickerColor.red);
+      ctrl.setSticker(9, StickerColor.white);
+      final letters = container.read(scanSessionProvider(3)).facelets;
+      expect(letters[0], 'R');
+      expect(letters[9], 'W');
     });
   });
 

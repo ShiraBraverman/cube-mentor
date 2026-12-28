@@ -474,7 +474,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'From the front, tip the bottom toward you so it faces the camera.';
 
   @override
-  String get scanAlignHint => 'Fill the grid, it captures by itself';
+  String get scanAlignHint => 'Show one whole face, it captures by itself';
 
   @override
   String get scanCapture => 'Capture face';

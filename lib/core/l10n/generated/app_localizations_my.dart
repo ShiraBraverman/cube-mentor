@@ -475,7 +475,8 @@ class AppLocalizationsMy extends AppLocalizations {
       'ရှေ့မျက်နှာမှစ၍ အောက်မျက်နှာ ကင်မရာဘက် မူလာစေရန် သင့်ဘက်သို့ ငဲ့ပါ။';
 
   @override
-  String get scanAlignHint => 'ဇယားကွက်ကို ဖြည့်ပါ၊ အလိုအလျောက် ရိုက်ပါမည်';
+  String get scanAlignHint =>
+      'မျက်နှာတစ်ခုလုံးကို ပြပါ၊ အလိုအလျောက် ရိုက်ပါမည်';
 
   @override
   String get scanCapture => 'မျက်နှာကို ရိုက်ယူ';

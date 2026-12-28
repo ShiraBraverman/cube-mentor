@@ -835,17 +835,23 @@ class _ReviewBody extends ConsumerWidget {
                       // Valid scans can be reported too: colors that add up can
                       // still be the wrong ones.
                       if (!broken)
-                        TextButton.icon(
-                          key: const ValueKey('scan-report'),
-                          onPressed: () => reportScan(context, ref, session),
-                          style: TextButton.styleFrom(
-                            foregroundColor: AppColors.textSecondary,
-                          ),
-                          icon: const Icon(Icons.bug_report_outlined, size: 16),
-                          label: Text(
-                            l10n.scanReportInaccurate,
-                            style: textTheme.labelSmall?.copyWith(
-                              color: AppColors.textSecondary,
+                        Flexible(
+                          flex: 2,
+                          child: TextButton.icon(
+                            key: const ValueKey('scan-report'),
+                            onPressed: () => reportScan(context, ref, session),
+                            style: TextButton.styleFrom(
+                              foregroundColor: AppColors.textSecondary,
+                            ),
+                            icon: const Icon(
+                              Icons.bug_report_outlined,
+                              size: 16,
+                            ),
+                            label: Text(
+                              l10n.scanReportInaccurate,
+                              style: textTheme.labelSmall?.copyWith(
+                                color: AppColors.textSecondary,
+                              ),
                             ),
                           ),
                         ),

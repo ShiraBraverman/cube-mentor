@@ -441,7 +441,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanHintDown => '从前面开始，把底面朝你翻转，让它对准相机。';
 
   @override
-  String get scanAlignHint => '填满网格，自动拍摄';
+  String get scanAlignHint => '露出完整的一面，自动拍摄';
 
   @override
   String get scanCapture => '拍摄此面';
@@ -4289,7 +4289,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get scanHintDown => '從前面開始，把底面朝你傾斜，讓它面向相機。';
 
   @override
-  String get scanAlignHint => '填滿格線，自動拍攝';
+  String get scanAlignHint => '露出完整的一面，自動拍攝';
 
   @override
   String get scanCapture => '拍下這一面';

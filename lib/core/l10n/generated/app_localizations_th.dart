@@ -464,7 +464,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'จากด้านหน้า เอียงด้านล่างเข้าหาตัวให้หันไปทางกล้อง';
 
   @override
-  String get scanAlignHint => 'จัดให้เต็มตาราง แล้วจะถ่ายเอง';
+  String get scanAlignHint => 'ให้เห็นเต็มด้าน แล้วจะถ่ายเอง';
 
   @override
   String get scanCapture => 'ถ่ายด้านนี้';

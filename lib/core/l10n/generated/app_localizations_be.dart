@@ -480,7 +480,7 @@ class AppLocalizationsBe extends AppLocalizations {
       'Ад пярэдняй грані нахіліце ніз да сябе, каб ён глядзеў у камеру.';
 
   @override
-  String get scanAlignHint => 'Запоўніце сетку: здымак зробіцца сам';
+  String get scanAlignHint => 'Пакажыце грань цалкам: здымак зробіцца сам';
 
   @override
   String get scanCapture => 'Зняць грань';

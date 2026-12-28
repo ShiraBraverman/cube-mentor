@@ -128,7 +128,7 @@
   "scanHintLeft": "从前面开始，把整个魔方向右转一次。",
   "scanHintUp": "从前面开始，把顶面朝你翻转，让它对准相机。",
   "scanHintDown": "从前面开始，把底面朝你翻转，让它对准相机。",
-  "scanAlignHint": "填满网格，自动拍摄",
+  "scanAlignHint": "露出完整的一面，自动拍摄",
   "scanCapture": "拍摄此面",
   "scanGlareTip": "检测到反光：稍微倾斜魔方，或把手机举在魔方上方挡住顶灯。",
   "scanDimTip": "光线太暗：请换到更亮的地方，或打开手电筒。",

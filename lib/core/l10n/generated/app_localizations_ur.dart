@@ -474,7 +474,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'سامنے سے شروع کر کے نیچے والا حصہ اپنی طرف جھکائیں تاکہ وہ کیمرے کی طرف ہو۔';
 
   @override
-  String get scanAlignHint => 'گرڈ بھریں، تصویر خود بخود لی جائے گی';
+  String get scanAlignHint => 'پورا رخ دکھائیں، تصویر خود بخود لی جائے گی';
 
   @override
   String get scanCapture => 'رخ کی تصویر لیں';

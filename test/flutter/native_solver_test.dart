@@ -15,6 +15,7 @@ import 'package:cube_mentor/core/solver/solve_stages.dart';
 import 'package:cube_mentor/core/solver/solve_step.dart';
 import 'package:cube_mentor/core/vision/color_science.dart';
 import 'package:cube_mentor/core/vision/scan_analyzer.dart';
+import 'package:cube_mentor/features/scanner/model/face_arrangement.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -324,7 +325,7 @@ void main() {
   test('scan pipeline: classifies warm-lit stickers and flags bad ones', () {
     final analyzer = NativeScanAnalyzer();
     final random = Random(12);
-    for (final size in [2, 3, 4]) {
+    for (final size in [2, 3, 4, 5, 6]) {
       final facelets = scrambled(size, random).toFacelets();
       // Warm light: blue channel down, a little noise.
       final samples = [
@@ -343,6 +344,25 @@ void main() {
       expect(analysis.isValid, isTrue, reason: '${size}x$size');
       expect(analysis.facelets, facelets);
       expect(analysis.confidence, hasLength(facelets.length));
+
+      // Faces shown in the wrong order and turned: rejected as they are,
+      // accepted once put back together.
+      final mixed = const FaceArrangement(
+        [4, 0, 2, 5, 1, 3],
+        [1, 0, 2, 0, 3, 0],
+      ).apply(size, samples);
+      final rejected = analyzer.classify(size, mixed);
+      expect(rejected.isValid, isFalse, reason: '${size}x$size');
+      final stickers = [
+        for (final c in rejected.facelets!.split('')) stickerColorOf(c)!,
+      ];
+      final arranged = arrangeFaces(
+        size,
+        stickers,
+      )!.apply(size, stickers).map(stickerLetter).join();
+      expect(analyzer.validate(size, arranged).isValid, isTrue);
+      final fixed = cubeFromFacelets(size, arranged);
+      expectSolves(fixed, solve(fixed, SolveMethod.fast));
 
       // One sticker changed by hand: the validator points at it.
       final broken = facelets.replaceRange(

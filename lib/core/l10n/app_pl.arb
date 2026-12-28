@@ -128,7 +128,7 @@
   "scanHintLeft": "Z pozycji przodem obróć całą kostkę raz w prawo.",
   "scanHintUp": "Z pozycji przodem przechyl górę do siebie, aby była zwrócona do aparatu.",
   "scanHintDown": "Z pozycji przodem przechyl spód do siebie, aby był zwrócony do aparatu.",
-  "scanAlignHint": "Wypełnij siatkę, zdjęcie zrobi się samo",
+  "scanAlignHint": "Pokaż całą ścianę, zdjęcie zrobi się samo",
   "scanCapture": "Zrób zdjęcie ściany",
   "scanGlareTip": "Wykryto odblask: lekko przechyl kostkę albo zasłoń telefonem światło z góry.",
   "scanDimTip": "Za ciemno: przejdź do jaśniejszego miejsca lub włącz latarkę.",

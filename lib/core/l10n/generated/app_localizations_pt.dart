@@ -477,7 +477,7 @@ class AppLocalizationsPt extends AppLocalizations {
       'A partir da frente, incline a base na sua direção para que fique virada para a câmara.';
 
   @override
-  String get scanAlignHint => 'Preenche a grelha: a captura é automática';
+  String get scanAlignHint => 'Mostra uma face inteira: a captura é automática';
 
   @override
   String get scanCapture => 'Capturar face';
@@ -4712,7 +4712,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'A partir da frente, incline a base na sua direção para que ela fique virada para a câmera.';
 
   @override
-  String get scanAlignHint => 'Preencha a grade: a captura é automática';
+  String get scanAlignHint => 'Mostre uma face inteira: a captura é automática';
 
   @override
   String get scanCapture => 'Capturar face';

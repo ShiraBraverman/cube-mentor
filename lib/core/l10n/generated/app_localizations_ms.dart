@@ -477,7 +477,8 @@ class AppLocalizationsMs extends AppLocalizations {
       'Dari depan, condongkan bahagian bawah ke arah anda supaya menghadap kamera.';
 
   @override
-  String get scanAlignHint => 'Penuhkan grid, tangkapan dibuat automatik';
+  String get scanAlignHint =>
+      'Tunjukkan seluruh muka, tangkapan dibuat automatik';
 
   @override
   String get scanCapture => 'Tangkap muka';

@@ -478,7 +478,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kippe von vorne aus die Unterseite zu dir, sodass sie zur Kamera zeigt.';
 
   @override
-  String get scanAlignHint => 'Raster füllen, Aufnahme erfolgt automatisch';
+  String get scanAlignHint =>
+      'Zeig eine ganze Seite, Aufnahme erfolgt automatisch';
 
   @override
   String get scanCapture => 'Seite aufnehmen';

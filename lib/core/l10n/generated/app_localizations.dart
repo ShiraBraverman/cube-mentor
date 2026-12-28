@@ -921,7 +921,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanAlignHint.
   ///
   /// In en, this message translates to:
-  /// **'Fill the grid, it captures by itself'**
+  /// **'Show one whole face, it captures by itself'**
   String get scanAlignHint;
 
   /// No description provided for @scanCapture.

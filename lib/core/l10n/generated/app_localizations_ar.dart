@@ -475,7 +475,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'من الوجه الأمامي، أمِل الجزء السفلي نحوك ليواجه الكاميرا.';
 
   @override
-  String get scanAlignHint => 'املأ الشبكة، وسيتم الالتقاط تلقائيًا';
+  String get scanAlignHint => 'أظهر الوجه كاملًا، وسيتم الالتقاط تلقائيًا';
 
   @override
   String get scanCapture => 'التقاط الوجه';
