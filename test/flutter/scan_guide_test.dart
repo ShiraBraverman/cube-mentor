@@ -266,7 +266,11 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       final session = container.read(scanSessionProvider(3));
       expect((session.face, session.turnFrom), (kFaceR, null));
-      expect(find.text('Face 2 of 6'), findsOneWidget);
+      // The bar says which face to show again.
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('scan-main-hint'))).data,
+        'Right face',
+      );
 
       // After the rescan the guide turns from R to L (two quarter turns to
       // the right, through the front), then F can be tapped on its side.

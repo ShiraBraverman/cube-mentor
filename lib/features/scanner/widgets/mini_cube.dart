@@ -23,6 +23,7 @@ class MiniCube extends StatefulWidget {
     required this.stickers,
     required this.face,
     this.turnFrom,
+    this.loop = false,
     this.onFaceTap,
     this.semanticLabel,
   });
@@ -39,6 +40,11 @@ class MiniCube extends StatefulWidget {
   /// it, the cube simply shows [face].
   final int? turnFrom;
 
+  /// Makes the turn over and over. Once this goes false (the next face is
+  /// in view) the cube settles at the end of the turn and stays there until
+  /// the next one.
+  final bool loop;
+
   final ValueChanged<int>? onFaceTap;
   final String? semanticLabel;
 
@@ -47,6 +53,9 @@ class MiniCube extends StatefulWidget {
 
   /// The old view is held this long before the turn starts.
   static const Duration holdBeforeTurn = Duration(milliseconds: 450);
+
+  /// Rest between two rounds of a [loop].
+  static const Duration restAfterTurn = Duration(milliseconds: 1300);
 
   /// How far into the last quarter turn the guide comes to rest: short of
   /// facing the new face, so the face just scanned stays in view beside it.
@@ -79,10 +88,18 @@ class _MiniCubeState extends State<MiniCube>
   List<Quaternion> _keys = [];
   List<ScanTurn> _turns = [];
 
+  /// The cube came to rest for this turn (see [MiniCube.loop]).
+  bool _settled = false;
+  bool _still = false;
+
   @override
-  void initState() {
-    super.initState();
-    _plan();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final still = MediaQuery.disableAnimationsOf(context);
+    if (_keys.isEmpty || still != _still) {
+      _still = still;
+      _plan();
+    }
   }
 
   @override
@@ -91,6 +108,8 @@ class _MiniCubeState extends State<MiniCube>
     if (oldWidget.face != widget.face ||
         oldWidget.turnFrom != widget.turnFrom) {
       _plan();
+    } else if (oldWidget.loop && !widget.loop) {
+      _settle();
     }
   }
 
@@ -110,10 +129,37 @@ class _MiniCubeState extends State<MiniCube>
       return;
     }
     // Hold the old view a moment so the turn is easy to follow.
-    _turn
-      ..duration =
-          MiniCube.quarterTurn * _turns.length + MiniCube.holdBeforeTurn
-      ..forward(from: 0);
+    _turn.duration =
+        MiniCube.holdBeforeTurn +
+        MiniCube.quarterTurn * _turns.length +
+        MiniCube.restAfterTurn;
+    _settled = !widget.loop;
+    if (_still) {
+      // Animations off: the end of the turn, with its arrow.
+      _turn.value = _end;
+    } else if (widget.loop) {
+      _turn
+        ..value = 0
+        ..repeat();
+    } else {
+      _turn.value = 0;
+      _turn.animateTo(_end);
+    }
+  }
+
+  /// Where in the animation the last quarter turn is done.
+  double get _end =>
+      1 -
+      MiniCube.restAfterTurn.inMilliseconds / _turn.duration!.inMilliseconds;
+
+  void _settle() {
+    if (_settled || _turns.isEmpty) return;
+    _settled = true;
+    if (_still || _turn.value >= _end) {
+      _turn.stop();
+    } else {
+      _turn.animateTo(_end, duration: const Duration(milliseconds: 250));
+    }
   }
 
   @override
@@ -126,9 +172,13 @@ class _MiniCubeState extends State<MiniCube>
     if (_turns.isEmpty) {
       return (orientation: _keys.first, turn: null, arrow: 0);
     }
-    final total = _turn.duration!.inMilliseconds;
-    final hold = MiniCube.holdBeforeTurn.inMilliseconds / total;
-    final progress = ((t - hold) / (1 - hold)).clamp(0.0, 1.0) * _turns.length;
+    final played =
+        t * _turn.duration!.inMilliseconds -
+        MiniCube.holdBeforeTurn.inMilliseconds;
+    final progress = (played / MiniCube.quarterTurn.inMilliseconds).clamp(
+      0.0,
+      _turns.length.toDouble(),
+    );
     final index = math.min(progress.floor(), _turns.length - 1);
     var local = Curves.easeInOutCubic.transform(progress - index);
     // The last quarter turn stops short: both faces stay in view.

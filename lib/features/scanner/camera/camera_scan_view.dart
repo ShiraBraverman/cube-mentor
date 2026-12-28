@@ -9,6 +9,7 @@ import '../../../core/cube/cube_state.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/vision/color_science.dart';
+import '../widgets/capture_flash.dart';
 import '../widgets/lighting_tip.dart';
 import '../widgets/scan_layout.dart';
 import 'auto_capture.dart';
@@ -22,9 +23,10 @@ import 'frame_sampler.dart';
 /// the picture is found (see [findFace]), outlined and, held still,
 /// captured by itself (see [AutoCaptureDetector]). A face the finder cannot
 /// make out (glossy, no gaps) is still taken through the grid, and the
-/// shutter takes whatever is outlined, or else what the grid frames. Either way [onCapture] receives the raw averaged
-/// colors (row-major), and [turnPrompt] then covers the picture until the
-/// next face comes into the grid.
+/// shutter takes whatever is outlined, or else what the grid frames. Either
+/// way [onCapture] receives the raw averaged colors (row-major) and a check
+/// mark flashes on the face, while the picture stays live: the next face is
+/// looked for right away.
 ///
 /// One instance stays mounted for all six faces: the camera keeps running
 /// (no black frame between faces) and the flashlight stays as the user set
@@ -39,8 +41,7 @@ class CameraScanView extends StatefulWidget {
     required this.footerBuilder,
     this.face,
     this.known = const [],
-    this.turnPrompt,
-    this.turnSteps = 1,
+    this.paused = false,
     this.initialTorch = false,
     this.onTorchChanged,
     this.feed,
@@ -54,12 +55,8 @@ class CameraScanView extends StatefulWidget {
   /// Raw samples of the other faces scanned so far: never captured again.
   final List<List<Rgb>> known;
 
-  /// Shows how to turn the cube to [face], large, over the picture. Null
-  /// when there is nothing to turn (first face, rescans).
-  final Widget? turnPrompt;
-
-  /// Quarter turns [turnPrompt] asks for (it stays longer for two).
-  final int turnSteps;
+  /// Nothing more to capture (all six faces are in); the picture stays.
+  final bool paused;
 
   /// Frames to scan instead of the device camera (tests).
   final ScanFeed? feed;
@@ -76,8 +73,8 @@ class CameraScanView extends StatefulWidget {
   final ValueChanged<CameraProblem> onUnavailable;
 
   /// The top overlay; gets the flashlight toggle (null without a torch)
-  /// and the live colors under the grid (row-major, null until the first
-  /// frame), so the scan guide can paint them before the shutter is tapped.
+  /// and the colors of the new face in view (row-major) while it is held
+  /// for its capture, null otherwise.
   final Widget Function(BuildContext context, Widget? torch, List<Rgb>? live)
   headerBuilder;
 
@@ -106,10 +103,11 @@ class ScanFeed {
 /// a face that was just captured by itself does not take it twice.
 const Duration kShutterPause = Duration(milliseconds: 1200);
 
-/// The turn prompt stays at least this long per quarter turn, and at most
-/// [kPromptAfterMove] once the cube is seen moving.
-const Duration kPromptMin = Duration(milliseconds: 1300);
-const Duration kPromptAfterMove = Duration(milliseconds: 2500);
+/// A scanned face still in view is only pointed out after this long: right
+/// after its capture, while the user reads how to turn the cube, or when it
+/// passes by during a turn, that would be noise.
+const Duration kSameFaceAfterCapture = Duration(milliseconds: 2500);
+const Duration kSameFaceDelay = Duration(milliseconds: 500);
 
 class _CameraScanViewState extends State<CameraScanView>
     with WidgetsBindingObserver {
@@ -148,11 +146,16 @@ class _CameraScanViewState extends State<CameraScanView>
   final Stopwatch _clock = Stopwatch()..start();
   StreamSubscription<({CameraFrame frame, Duration at})>? _feed;
 
-  /// The turn prompt is up, since when, and when the cube started moving
-  /// (in frame time; null until the next frame).
-  bool _prompting = false;
-  Duration? _promptSince;
-  Duration? _movedAt;
+  /// Where the last frame's grid is in the picture.
+  Rect? _pictureGrid;
+
+  /// Since when a scanned face is in view (frame time), and whether that is
+  /// worth telling the user yet.
+  Duration? _sameSince;
+  bool _tellSame = false;
+
+  /// The check mark on the face just captured; a new key for every capture.
+  ({FaceQuad face, Size preview, Key key})? _flash;
 
   Timer? _shutterPause;
 
@@ -183,9 +186,8 @@ class _CameraScanViewState extends State<CameraScanView>
       _auto.nextFace(captured: taken);
       _reading = AutoCaptureReading.searching;
       _found = null;
-      _prompting = widget.turnPrompt != null;
-      _promptSince = null;
-      _movedAt = null;
+      _sameSince = null;
+      _tellSame = false;
     }
   }
 
@@ -199,6 +201,12 @@ class _CameraScanViewState extends State<CameraScanView>
       if (mounted) setState(() => _shutterPause = null);
     });
     _justCaptured = colors;
+    final grid = _pictureGrid;
+    final picture = _picture;
+    final face = _found ?? (grid == null ? null : FaceQuad.rect(grid));
+    if (face != null && picture != null) {
+      setState(() => _flash = (face: face, preview: picture, key: UniqueKey()));
+    }
     widget.onCapture(colors);
   }
 
@@ -370,9 +378,17 @@ class _CameraScanViewState extends State<CameraScanView>
       goodLight: assessLighting(cells) == LightingHint.ok,
       now: at,
       known: widget.known,
-      paused: _prompting,
+      paused: widget.paused,
     );
-    _updatePrompt(reading, at);
+    if (reading.phase == AutoCapturePhase.sameFace) {
+      final since = _sameSince ??= at;
+      _tellSame =
+          at - since >= (_auto.moved ? kSameFaceDelay : kSameFaceAfterCapture);
+    } else {
+      _sameSince = null;
+      _tellSame = false;
+    }
+    _pictureGrid = grid;
     setState(() {
       _reading = reading;
       _found = quad;
@@ -434,21 +450,6 @@ class _CameraScanViewState extends State<CameraScanView>
     }
     final (:cells, :fit) = look(FaceQuad.rect(grid));
     return (quad: null, cells: cells, fits: fit.fits(n));
-  }
-
-  /// Takes the prompt away once it was seen and the next face is in the
-  /// grid, or the cube has been on the move for a while (the user needs the
-  /// picture to line the face up).
-  void _updatePrompt(AutoCaptureReading reading, Duration at) {
-    if (!_prompting) return;
-    final since = _promptSince ??= at;
-    if (_auto.moved) _movedAt ??= at;
-    final moved = _movedAt;
-    if (moved == null || at - since < kPromptMin * widget.turnSteps) return;
-    if (reading.phase == AutoCapturePhase.holding ||
-        at - moved >= kPromptAfterMove * widget.turnSteps) {
-      _prompting = false;
-    }
   }
 
   // Portrait on phones; tablets and foldables may run in landscape.
@@ -530,10 +531,14 @@ class _CameraScanViewState extends State<CameraScanView>
     final upright = _uprightPreview();
     final ready =
         controller != null && controller.value.isInitialized && upright != null;
-    final held = _reading.phase == AutoCapturePhase.holding && !_prompting
-        ? _reading.progress
-        : 0.0;
-    final outlined = _prompting ? null : _found;
+    final holding =
+        _reading.phase == AutoCapturePhase.holding && !widget.paused;
+    final held = holding ? _reading.progress : 0.0;
+    // A face that is done already is not locked onto.
+    final scanned =
+        widget.paused || _reading.phase == AutoCapturePhase.sameFace;
+    final outlined = scanned ? null : _found;
+    final flash = _flash;
     final torch = ready && _hasTorch
         ? IconButton(
             key: const ValueKey('scan-torch-toggle'),
@@ -562,7 +567,7 @@ class _CameraScanViewState extends State<CameraScanView>
         shape: const CircleBorder(
           side: BorderSide(color: Colors.white, width: 5),
         ),
-        onPressed: colors == null || _shutterPause != null
+        onPressed: colors == null || _shutterPause != null || widget.paused
             ? null
             : () => _capture(List.unmodifiable(colors)),
         child: const Icon(Icons.camera_rounded, size: 46),
@@ -591,13 +596,13 @@ class _CameraScanViewState extends State<CameraScanView>
               : const Center(child: CircularProgressIndicator()),
         ),
       ),
-      header: widget.headerBuilder(context, torch, colors),
+      header: widget.headerBuilder(context, torch, holding ? colors : null),
       footer: widget.footerBuilder(context, shutter),
       grid: ScanGridOverlay(
         n: widget.size,
-        // The dots sit on the outlined face instead.
-        colors: outlined == null ? colors : null,
-        glare: outlined == null ? _glare : const {},
+        // The dots belong to the face that was found, wherever it is.
+        colors: _found == null ? colors : null,
+        glare: _found == null ? _glare : const {},
         balance: _balance,
         hold: outlined == null ? held : 0,
         faded: outlined != null,
@@ -606,23 +611,25 @@ class _CameraScanViewState extends State<CameraScanView>
       // good light the slot says the dots are only a preview.
       tip: AnimatedSwitcher(
         duration: const Duration(milliseconds: 250),
-        child: _lighting == LightingHint.ok
+        child: flash != null
+            ? const ScanStatusPill(
+                key: ValueKey('scan-captured'),
+                status: ScanStatus.captured,
+              )
+            : _lighting == LightingHint.ok
             ? switch (_reading.phase) {
-                _ when _prompting => const ScanPreviewBadge(
-                  key: ValueKey('scan-preview-badge'),
-                ),
                 AutoCapturePhase.holding ||
                 AutoCapturePhase.captured => const ScanStatusPill(
                   key: ValueKey('scan-hold-still'),
                   status: ScanStatus.holdStill,
                 ),
-                AutoCapturePhase.sameFace => const ScanStatusPill(
-                  key: ValueKey('scan-same-face'),
-                  status: ScanStatus.sameFace,
-                ),
-                AutoCapturePhase.searching => const ScanPreviewBadge(
-                  key: ValueKey('scan-preview-badge'),
-                ),
+                AutoCapturePhase.sameFace when _tellSame =>
+                  const ScanStatusPill(
+                    key: ValueKey('scan-same-face'),
+                    status: ScanStatus.sameFace,
+                  ),
+                AutoCapturePhase.sameFace || AutoCapturePhase.searching =>
+                  const ScanPreviewBadge(key: ValueKey('scan-preview-badge')),
               }
             : LightingTip(
                 key: ValueKey(_lighting),
@@ -635,13 +642,14 @@ class _CameraScanViewState extends State<CameraScanView>
         _screenGrid = grid;
         _viewport = viewport;
       },
-      prompt: _prompting
-          ? GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => setState(() => _prompting = false),
-              child: widget.turnPrompt,
-            )
-          : null,
+      flash: flash == null
+          ? null
+          : CaptureFlash(
+              key: flash.key,
+              face: flash.face,
+              preview: flash.preview,
+              onDone: () => setState(() => _flash = null),
+            ),
     );
   }
 }
@@ -957,7 +965,7 @@ class ScanPreviewBadge extends StatelessWidget {
   }
 }
 
-enum ScanStatus { holdStill, sameFace }
+enum ScanStatus { captured, holdStill, sameFace }
 
 /// Short, bold word under the grid while a face is being captured by
 /// itself, or why the face in view is not taken.
@@ -970,6 +978,11 @@ class ScanStatusPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final (Color color, IconData icon, String text) = switch (status) {
+      ScanStatus.captured => (
+        AppColors.accentSecondary,
+        Icons.check_circle_rounded,
+        l10n.scanCaptured,
+      ),
       ScanStatus.holdStill => (
         AppColors.accentSecondary,
         Icons.center_focus_strong_rounded,

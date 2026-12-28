@@ -13,6 +13,7 @@ import 'package:cube_mentor/features/scanner/model/face_neighbors.dart';
 import 'package:cube_mentor/features/scanner/model/scan_report.dart';
 import 'package:cube_mentor/features/scanner/model/scan_session.dart';
 import 'package:cube_mentor/features/scanner/scanner_screen.dart';
+import 'package:cube_mentor/features/scanner/widgets/scan_hud.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

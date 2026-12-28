@@ -23,7 +23,8 @@ import 'package:cube_mentor/features/scanner/camera/face_quad.dart';
 import 'package:cube_mentor/features/scanner/model/scan_session.dart';
 import 'package:cube_mentor/features/scanner/scanner_screen.dart';
 import 'package:cube_mentor/features/scanner/widgets/scan_layout.dart';
-import 'package:cube_mentor/features/scanner/widgets/scan_turn_overlay.dart';
+import 'package:cube_mentor/features/scanner/widgets/capture_flash.dart';
+import 'package:cube_mentor/features/scanner/widgets/scan_hud.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -439,11 +440,26 @@ class SimulatedCameraScan extends ConsumerStatefulWidget {
     super.key,
     this.photo,
     this.hold = 0,
-    this.prompt = false,
+    this.captured = false,
     this.loose = false,
   });
 
   final CameraPhoto? photo;
+
+  static const _face = 'GRWBGYOWG';
+
+  /// The colors of the simulated face.
+  static final List<Rgb> colors = [
+    for (final c in _face.split(''))
+      switch (c) {
+        'W' => (r: 236, g: 238, b: 240),
+        'Y' => (r: 250, g: 214, b: 40),
+        'R' => (r: 205, g: 30, b: 45),
+        'O' => (r: 255, g: 120, b: 20),
+        'B' => (r: 20, g: 80, b: 200),
+        _ => (r: 30, g: 170, b: 80),
+      },
+  ];
 
   /// The cube is held away from the grid, a little turned: it is outlined
   /// where it is.
@@ -452,8 +468,8 @@ class SimulatedCameraScan extends ConsumerStatefulWidget {
   /// How far the automatic capture is (0 = no face held yet).
   final double hold;
 
-  /// Shows the big turn prompt that follows a capture.
-  final bool prompt;
+  /// The moment after a capture: the check mark on the cube.
+  final bool captured;
 
   @override
   ConsumerState<SimulatedCameraScan> createState() =>
@@ -476,38 +492,30 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
     );
   }
 
-  Widget _outline(Rect cube, Size size) {
+  /// The cube on the screen as a found face.
+  FaceQuad _quad(Rect cube, Size size) {
+    final angle = widget.loose ? _looseAngle : 0.0;
     Offset turned(double x, double y) => Offset(
-      x * math.cos(_looseAngle) - y * math.sin(_looseAngle),
-      x * math.sin(_looseAngle) + y * math.cos(_looseAngle),
+      x * math.cos(angle) - y * math.sin(angle),
+      x * math.sin(angle) + y * math.cos(angle),
     );
     Offset normal(Offset p) => Offset(p.dx / size.width, p.dy / size.height);
-    return FoundFaceOverlay(
-      n: 3,
-      face: FaceQuad(
-        normal(cube.center + turned(-cube.width / 2, -cube.height / 2)),
-        normal(turned(cube.width, 0)),
-        normal(turned(0, cube.height)),
-      ),
-      preview: size,
-      colors: _colors,
-      hold: widget.hold,
+    return FaceQuad(
+      normal(cube.center + turned(-cube.width / 2, -cube.height / 2)),
+      normal(turned(cube.width, 0)),
+      normal(turned(0, cube.height)),
     );
   }
 
-  static const _face = 'GRWBGYOWG';
+  Widget _outline(Rect cube, Size size) => FoundFaceOverlay(
+    n: 3,
+    face: _quad(cube, size),
+    preview: size,
+    colors: _colors,
+    hold: widget.hold,
+  );
 
-  List<Rgb> get _colors => [
-    for (final c in _face.split(''))
-      switch (c) {
-        'W' => (r: 236, g: 238, b: 240),
-        'Y' => (r: 250, g: 214, b: 40),
-        'R' => (r: 205, g: 30, b: 45),
-        'O' => (r: 255, g: 120, b: 20),
-        'B' => (r: 20, g: 80, b: 200),
-        _ => (r: 30, g: 170, b: 80),
-      },
-  ];
+  List<Rgb> get _colors => SimulatedCameraScan.colors;
 
   @override
   Widget build(BuildContext context) {
@@ -529,7 +537,7 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
               ? _outline(_cube!, MediaQuery.sizeOf(context))
               : null,
         ),
-        header: ScanCaptureHeader(
+        header: ScanHud(
           session: session,
           showBack: true,
           torch: IconButton(
@@ -562,14 +570,16 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
                 faded: widget.loose,
               )
             : const SizedBox.expand(),
-        prompt: widget.prompt
-            ? ScanTurnOverlay(
+        flash: widget.captured && _cube != null && session.samples.isNotEmpty
+            ? CaptureFlash(
                 key: ValueKey(session.face),
-                session: session,
-                stickers: scannedStickers(session),
+                face: _quad(_cube!, MediaQuery.sizeOf(context)),
+                preview: MediaQuery.sizeOf(context),
               )
             : null,
-        tip: widget.hold > 0
+        tip: widget.captured
+            ? const ScanStatusPill(status: ScanStatus.captured)
+            : widget.hold > 0
             ? const ScanStatusPill(status: ScanStatus.holdStill)
             : const ScanPreviewBadge(),
         onGridRect: (grid, _) {

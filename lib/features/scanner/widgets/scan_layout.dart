@@ -28,7 +28,7 @@ class ScanLayout extends StatelessWidget {
     this.tip,
     this.fillCenter = false,
     this.onGridRect,
-    this.prompt,
+    this.flash,
   });
 
   final Widget background;
@@ -43,9 +43,9 @@ class ScanLayout extends StatelessWidget {
   final bool fillCenter;
   final void Function(Rect grid, Size viewport)? onGridRect;
 
-  /// Covers everything above the footer (the big turn prompt): the shutter
-  /// and the face strip stay in reach.
-  final Widget? prompt;
+  /// A short mark on the picture (a face was captured), over the grid and
+  /// under the overlays. Like the picture, never mirrored.
+  final Widget? flash;
 
   @override
   Widget build(BuildContext context) {
@@ -67,19 +67,16 @@ class ScanLayout extends StatelessWidget {
           children: [
             LayoutId(id: _Slot.grid, child: grid),
             if (tip != null) LayoutId(id: _Slot.tip, child: tip!),
+            if (flash != null)
+              LayoutId(
+                id: _Slot.flash,
+                child: Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: flash!,
+                ),
+              ),
             LayoutId(id: _Slot.header, child: header),
             LayoutId(id: _Slot.footer, child: footer),
-            LayoutId(
-              id: _Slot.prompt,
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 180),
-                layoutBuilder: (current, previous) => Stack(
-                  fit: StackFit.expand,
-                  children: [...previous, ?current],
-                ),
-                child: prompt,
-              ),
-            ),
           ],
         ),
       ],
@@ -87,7 +84,7 @@ class ScanLayout extends StatelessWidget {
   }
 }
 
-enum _Slot { header, footer, grid, tip, prompt }
+enum _Slot { header, footer, grid, tip, flash }
 
 /// Square grid side for a [width]-wide screen with [height] free between
 /// the overlays (and the tip slot already taken out).
@@ -116,11 +113,10 @@ class _ScanLayoutDelegate extends MultiChildLayoutDelegate {
     final bottom = size.height - bottomSize.height;
     positionChild(_Slot.footer, Offset(0, bottom));
     final free = math.max(0.0, bottom - top);
-    layoutChild(
-      _Slot.prompt,
-      BoxConstraints.tight(Size(size.width, math.max(0, bottom))),
-    );
-    positionChild(_Slot.prompt, Offset.zero);
+    if (hasChild(_Slot.flash)) {
+      layoutChild(_Slot.flash, BoxConstraints.tight(size));
+      positionChild(_Slot.flash, Offset.zero);
+    }
 
     if (fillCenter) {
       final gutter = math.min(16.0, size.width / 20);

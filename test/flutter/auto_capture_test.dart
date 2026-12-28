@@ -19,7 +19,8 @@ import 'package:cube_mentor/features/scanner/scanner_screen.dart';
 import 'package:cube_mentor/core/settings/locale_controller.dart';
 import 'package:cube_mentor/features/scanner/widgets/mini_cube.dart';
 import 'package:cube_mentor/features/scanner/widgets/scan_layout.dart';
-import 'package:cube_mentor/features/scanner/widgets/scan_turn_overlay.dart';
+import 'package:cube_mentor/features/scanner/widgets/capture_flash.dart';
+import 'package:cube_mentor/features/scanner/widgets/scan_hud.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -454,19 +455,43 @@ void main() {
           expect(sounds.played, List.filled(k + 1, FeedbackCue.capture));
           if (k == 5) break;
           await tester.pump();
-          // Big prompt, right after the capture.
-          expect(find.byType(ScanTurnOverlay), findsOneWidget);
+          // A check mark on the picture, which stays in view and live.
+          expect(find.byType(CaptureFlash), findsOneWidget);
           expect(find.text(l10n.scanCaptured), findsOneWidget);
-          expect(find.byKey(const ValueKey('scan-big-turn-0')), findsOneWidget);
+          expect(find.byType(ScanGridOverlay), findsOneWidget);
+          // The bar on top moved on: count, check marks, next turn.
+          expect(find.text('${k + 1}/6'), findsOneWidget);
           expect(
-            find.byKey(const ValueKey('scan-big-turn-1')),
+            find.descendant(
+              of: find.byType(ScanHud),
+              matching: find.byIcon(Icons.check_rounded),
+            ),
+            findsNWidgets(k + 1),
+          );
+          expect(
+            find.byKey(ValueKey(k == 4 ? 'scan-turn-flip' : 'scan-turn-0')),
+            findsOneWidget,
+          );
+          expect(
+            find.byKey(const ValueKey('scan-turn-1')),
             k == 3 ? findsOneWidget : findsNothing,
           );
-          // Holding the same face in view: the prompt stays, no capture.
+          final guide = tester.widget<MiniCube>(find.byType(MiniCube));
+          expect(guide.loop, isTrue);
+          expect(
+            guide.stickers.where((c) => c != null).length,
+            (k + 1) * size * size,
+          );
+          // Holding the same face in view: no second capture, and the
+          // warning does not come up while the turn is being read.
           final same = gridNow(tester);
-          await show(tester, () => picture(size, colors, same), frames: 25);
+          await show(tester, () => picture(size, colors, same), frames: 15);
           expect(session(size).samples.length, k + 1);
-          expect(find.byType(ScanTurnOverlay), findsOneWidget);
+          expect(find.byType(CaptureFlash), findsNothing);
+          expect(find.byKey(const ValueKey('scan-same-face')), findsNothing);
+          await show(tester, () => picture(size, colors, same), frames: 12);
+          expect(session(size).samples.length, k + 1);
+          expect(find.byKey(const ValueKey('scan-same-face')), findsOneWidget);
           // The cube turns: nothing in the grid for a moment.
           await show(
             tester,
@@ -476,6 +501,14 @@ void main() {
           expect(tester.takeException(), isNull);
         }
         expect(session(size).phase, ScanPhase.review);
+        // The last check mark is seen before the colors open.
+        await tester.pump();
+        expect(find.text('6/6'), findsOneWidget);
+        expect(find.byType(CaptureFlash), findsOneWidget);
+        expect(find.byType(CameraScanView), findsOneWidget);
+        await tester.pump(const Duration(milliseconds: 800));
+        await tester.pump();
+        expect(find.byType(CameraScanView), findsNothing);
         final saved = session(size);
         for (final face in kScanOrder) {
           final want = seenFace(truth, size, face);
@@ -529,7 +562,10 @@ void main() {
         until: () => session(3).samples.isNotEmpty,
       );
       expect(sounds.played, [FeedbackCue.capture]);
-      expect(find.byType(ScanTurnOverlay), findsOneWidget);
+      await tester.pump();
+      // The check mark is on the cube, not on the grid.
+      final flash = tester.widget<CaptureFlash>(find.byType(CaptureFlash));
+      expect((flash.face.center - want).distance, lessThan(0.02));
       final got = session(3).samples[kFaceF]!;
       for (var i = 0; i < 9; i++) {
         expect(labDistance(labOf(got[i]), labOf(colors[i])), lessThan(8));
@@ -634,7 +670,7 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
     });
 
-    testWidgets('the prompt arrow points the physical way in RTL too', (
+    testWidgets('the turn arrow points the physical way in RTL too', (
       tester,
     ) async {
       for (final locale in ['en', 'ar']) {
@@ -645,7 +681,7 @@ void main() {
         controller.capture(seenFace(scrambledFacelets(3, 6), 3, kFaceF));
         await tester.pump();
         final icon = find.descendant(
-          of: find.byKey(const ValueKey('scan-big-turn-0')),
+          of: find.byKey(const ValueKey('scan-turn-0')),
           matching: find.byIcon(Icons.arrow_back_rounded),
         );
         expect(icon, findsOneWidget);
@@ -654,9 +690,36 @@ void main() {
       }
     });
 
-    testWidgets('the prompts fit a small phone in every language', (
-      tester,
-    ) async {
+    testWidgets('the next face is taken right after the turn', (tester) async {
+      await open(tester, 3);
+      final truth = scrambledFacelets(3, 6);
+      final front = seenFace(truth, 3, kFaceF);
+      final right = seenFace(truth, 3, kFaceR);
+      final grid = gridNow(tester);
+      await show(
+        tester,
+        () => picture(3, front, grid),
+        frames: 20,
+        until: () => session(3).samples.isNotEmpty,
+      );
+      // Nothing to wait for or to tap away: two frames of turning, then the
+      // next face is held and taken within about a second.
+      await show(
+        tester,
+        () => picture(3, front, grid, angle: math.pi / 4),
+        frames: 2,
+      );
+      await show(tester, () => picture(3, right, grid), frames: 3);
+      // Seen: it is painted onto the guide, which stops turning.
+      final guide = tester.widget<MiniCube>(find.byType(MiniCube));
+      expect(guide.loop, isFalse);
+      expect(guide.stickers.skip(9 * kFaceR).take(9), everyElement(isNotNull));
+      await show(tester, () => picture(3, right, grid), frames: 7);
+      expect(session(3).samples.length, 2);
+      await tester.pump(const Duration(seconds: 2));
+    });
+
+    testWidgets('the bar fits a small phone in every language', (tester) async {
       tester.view.physicalSize = const Size(720, 1280);
       tester.view.devicePixelRatio = 2;
       addTearDown(tester.view.reset);
@@ -666,9 +729,13 @@ void main() {
         phase: ScanPhase.capture,
         face: to,
         turnFrom: from,
-        samples: {from: seenFace(truth, 3, from)},
+        samples: {
+          for (final face in kScanOrder.take(kScanOrder.indexOf(to)))
+            face: seenFace(truth, 3, face),
+        },
       );
       for (final language in kAppLanguages) {
+        final grids = <Rect>{};
         // One turn, two turns and the flip.
         for (final session in [
           turned(kFaceF, kFaceR),
@@ -680,10 +747,13 @@ void main() {
               Scaffold(
                 body: ScanLayout(
                   background: const SizedBox(),
-                  header: ScanCaptureHeader(
+                  header: ScanHud(
                     session: session,
                     showBack: true,
-                    torch: null,
+                    torch: const IconButton(
+                      onPressed: null,
+                      icon: Icon(Icons.flashlight_on_rounded),
+                    ),
                     onFaceTap: (_) {},
                   ),
                   footer: ScanCaptureFooter(
@@ -694,11 +764,6 @@ void main() {
                   ),
                   grid: const ScanGridOverlay(n: 3, colors: null, hold: 0.5),
                   tip: const ScanStatusPill(status: ScanStatus.sameFace),
-                  prompt: ScanTurnOverlay(
-                    key: UniqueKey(),
-                    session: session,
-                    stickers: scannedStickers(session),
-                  ),
                 ),
               ),
               locale: language.locale,
@@ -706,14 +771,38 @@ void main() {
           );
           await tester.pump(const Duration(milliseconds: 300));
           expect(tester.takeException(), isNull, reason: language.tag);
-          final cube = tester.getSize(
-            find.descendant(
-              of: find.byType(ScanTurnOverlay),
-              matching: find.byType(MiniCube),
-            ),
-          );
-          expect(cube.shortestSide, greaterThan(100), reason: language.tag);
+          final hud = tester.getRect(find.byType(ScanHud));
+          // Less than a quarter of the screen, and a full-size grid.
+          expect(hud.height, lessThan(160), reason: language.tag);
+          final grid = tester.getRect(find.byType(ScanGridOverlay));
+          expect(grid.width, closeTo(0.72 * 360, 1), reason: language.tag);
+          expect(grid.top, greaterThanOrEqualTo(hud.bottom));
+          grids.add(grid);
+          for (final face in kScanOrder) {
+            final badge = tester.getRect(
+              find.byKey(ValueKey('scan-badge-$face')),
+            );
+            expect(hud.contains(badge.topLeft), isTrue);
+            expect(badge.width, greaterThan(16), reason: language.tag);
+          }
+          // Readable words beside the arrow, whatever the script.
+          for (final turn in scanTurnPrompts(session.turnFrom, session.face)) {
+            final words = turnPromptOf(
+              lookupAppLocalizations(language.locale),
+              turn,
+            ).$2;
+            final text = find.descendant(
+              of: find.byType(ScanHud),
+              matching: find.text(words),
+            );
+            final shrunk =
+                tester.getRect(text).height / tester.getSize(text).height;
+            // The test font is about twice as wide as the real ones.
+            expect(shrunk, greaterThan(0.4), reason: '${language.tag} $words');
+          }
         }
+        // The picture under the bar does not jump from face to face.
+        expect(grids, hasLength(1), reason: language.tag);
       }
     });
 
@@ -735,18 +824,16 @@ void main() {
       await tester.pump();
       expect(session(3).samples.length, 1);
       expect(sounds.played, [FeedbackCue.capture]);
-      expect(find.byType(ScanTurnOverlay), findsOneWidget);
+      expect(find.byType(CaptureFlash), findsOneWidget);
       await show(tester, () => picture(3, colors, grid), frames: 2);
       await tester.tap(shutter);
       await tester.pump();
       expect(session(3).samples.length, 1);
-      // Tapping the prompt puts it away; the shutter is back after a moment.
-      await tester.tap(find.byType(ScanTurnOverlay));
+      // The shutter is back after a moment.
       // The header is shorter now, so the grid has moved a little.
       final lined = gridNow(tester);
-      await show(tester, () => picture(3, colors, lined), frames: 12);
+      await show(tester, () => picture(3, colors, lined), frames: 28);
       expect(session(3).samples.length, 1);
-      expect(find.byType(ScanTurnOverlay), findsNothing);
       expect(find.byKey(const ValueKey('scan-same-face')), findsOneWidget);
       await tester.tap(shutter);
       await tester.pump();
@@ -763,7 +850,7 @@ void main() {
       }
       controller.rescanFace(kFaceB);
       await tester.pump();
-      expect(find.byType(ScanTurnOverlay), findsNothing);
+      expect(find.byKey(const ValueKey('scan-turn-0')), findsNothing);
       final grid = gridNow(tester);
       // The front is in view: known already, so it is not taken for B.
       final front = seenFace(truth, 3, kFaceF);

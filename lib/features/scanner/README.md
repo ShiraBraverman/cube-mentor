@@ -38,10 +38,15 @@ the Batch 2 scanner overhaul).
   picture. Order of trust: found face, where it was a moment ago, the fixed
   grid. `FoundFaceOverlay` outlines a found face while the grid fades; the
   shutter takes the outlined face, or else what the grid frames.
-- `widgets/mini_cube.dart`: 3D scan guide in the header. Scanned faces in
-  their colors, others light slate, the face to scan framed in white;
-  animates each quarter turn with a bold gold arrow; tap a scanned face to
-  rescan it.
+- `widgets/scan_hud.dart`: the compact bar on top of the live picture:
+  "2/6" with a check badge per face, the guide cube and the next turn as an
+  arrow and two words. Same height for every turn, so the grid stays put.
+- `widgets/capture_flash.dart`: green frame and check mark on the face just
+  captured (0.7 s); the camera stays live and nothing is blocked.
+- `widgets/mini_cube.dart`: 3D scan guide in the bar. Scanned faces in
+  their colors, others bare, the face to scan framed in white; loops the
+  next turn with a bold gold arrow until that face is in view; tap a
+  scanned face to rescan it.
 - `widgets/scan_layout.dart`: the full-screen capture frame: compact
   translucent header / footer overlays on the edges, the square grid
   (~72% of the width) centered between them, the tip slot under it.
@@ -50,9 +55,8 @@ the Batch 2 scanner overhaul).
 - `widgets/cube_net.dart`: cross-shaped net for the review. Flagged
   stickers get a dark + white double ring and a "!" ("?" when uncertain)
   badge that reads on every sticker color; invalid ones pulse.
-- `scanner_screen.dart`: the flow. Header: bold arrow + two-word turn
-  prompts ("Turn left"), a single "Flip the cube (180°)" from top to
-  bottom; footer face pills auto-scroll to the current face. Review:
+- `scanner_screen.dart`: the flow. After the sixth face the camera stays
+  0.7 s so the last check mark is seen. Footer face pills auto-scroll to the current face. Review:
   "Rescan this face" for the face with the flagged stickers, "Start over"
   only after a confirmation, the enlarged face editor (4x4-6x6, stickers
   >= 48 dp) and the scan report; a valid cube opens in the 3D viewport and

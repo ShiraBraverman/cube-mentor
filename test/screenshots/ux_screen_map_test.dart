@@ -36,6 +36,7 @@ import 'package:cube_mentor/features/patterns/patterns_screen.dart';
 import 'package:cube_mentor/features/scanner/camera/camera_scan_view.dart';
 import 'package:cube_mentor/features/scanner/model/scan_session.dart';
 import 'package:cube_mentor/features/scanner/scanner_screen.dart';
+import 'package:cube_mentor/features/scanner/widgets/scan_hud.dart';
 import 'package:cube_mentor/features/scanner/widgets/scan_layout.dart';
 import 'package:cube_mentor/features/solver_3d/model/cube_session.dart';
 import 'package:cube_mentor/features/solver_3d/model/guide_script.dart';
@@ -138,23 +139,36 @@ void main() {
     '51_scan_hold_still',
     (t) => _show(t, const SimulatedCameraScan(hold: 0.7, loose: true)),
   );
-  // Right after a capture: the big prompt to the next face (the last side
-  // of the cube to its top is the only two-step turn).
-  Future<void> turnPrompt(WidgetTester t, int captured) async {
-    await _show(t, const SimulatedCameraScan(prompt: true));
+  // Between faces the picture stays: a check mark right after a capture,
+  // then the bar on top shows the turn to the next face (the last side of
+  // the cube to its top is the only two-step turn).
+  Future<void> scanned(WidgetTester t, int faces, Widget screen) async {
+    await _show(t, screen);
     final scope = ProviderScope.containerOf(
       t.element(find.byType(SimulatedCameraScan)),
     );
     final scan = scope.read(scanSessionProvider(3).notifier);
-    for (var i = 0; i < captured; i++) {
+    for (var i = 0; i < faces; i++) {
       final face = scope.read(scanSessionProvider(3)).face;
-      scan.capture(seenFace(scrambledFacelets(3, 6), 3, face));
+      scan.capture(
+        faces == 1
+            ? SimulatedCameraScan.colors
+            : seenFace(scrambledFacelets(3, 6), 3, face),
+      );
     }
-    await _advance(t, 16);
+    await t.pump();
+    await t.pump();
   }
 
-  shot('52_scan_turn_prompt', (t) => turnPrompt(t, 1));
-  shot('53_scan_turn_prompt_two_steps', (t) => turnPrompt(t, 4));
+  shot('52_scan_captured', (t) async {
+    await scanned(t, 1, const SimulatedCameraScan(captured: true, loose: true));
+    await t.pump(const Duration(milliseconds: 350));
+  });
+  shot('53_scan_next_turn', (t) async {
+    await scanned(t, 4, const SimulatedCameraScan());
+    // In the middle of the first of the two turns.
+    await t.pump(const Duration(milliseconds: 1100));
+  });
   // Without a camera the scanner opens straight on manual entry.
   shot(
     '06_scanner_manual',
@@ -619,7 +633,7 @@ class _SimulatedCameraProblem extends ConsumerWidget {
       backgroundColor: Colors.black,
       body: ScanLayout(
         background: const GlassBackground(child: SizedBox.expand()),
-        header: ScanCaptureHeader(
+        header: ScanHud(
           session: session,
           showBack: true,
           torch: null,

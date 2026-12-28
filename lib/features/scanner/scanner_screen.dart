@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -22,11 +23,10 @@ import 'camera/camera_scan_view.dart';
 import 'model/face_neighbors.dart';
 import 'model/scan_report.dart';
 import 'model/scan_session.dart';
-import 'model/scan_turns.dart';
+import 'widgets/capture_flash.dart';
 import 'widgets/cube_net.dart';
-import 'widgets/mini_cube.dart';
 import 'widgets/scan_layout.dart';
-import 'widgets/scan_turn_overlay.dart';
+import 'widgets/scan_hud.dart';
 import '../../shared/widgets/info_button.dart';
 
 /// Scan & Solve: capture the six faces with the camera (or enter them by
@@ -70,7 +70,26 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
   /// with the scanner.
   bool _torchOn = false;
 
+  /// The sixth face was just captured: the camera stays a moment longer,
+  /// so the check mark on it and "6/6" are seen before the colors open.
+  Timer? _finishing;
+
   int get size => widget.size;
+
+  void _endFinishing() {
+    _finishing?.cancel();
+    _finishing = null;
+  }
+
+  void _onCapture(List<Rgb> cells) {
+    // "Got it": the user looks at the cube, not at the screen.
+    ref.read(feedbackProvider).capture();
+    _controller.capture(cells);
+    if (ref.read(scanSessionProvider(size)).phase == ScanPhase.capture) return;
+    _finishing = Timer(CaptureFlash.duration, () {
+      if (mounted) setState(() => _finishing = null);
+    });
+  }
 
   @override
   void initState() {
@@ -86,6 +105,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
 
   @override
   void dispose() {
+    _endFinishing();
     SystemChrome.setPreferredOrientations(const []);
     super.dispose();
   }
@@ -115,7 +135,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final session = ref.watch(scanSessionProvider(size));
-    if (session.phase == ScanPhase.capture) {
+    if (session.phase == ScanPhase.capture || _finishing != null) {
       // Full bleed: the camera fills the screen under compact overlays.
       return AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
@@ -171,18 +191,26 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
   }
 
   Widget _captureBody(AppLocalizations l10n, ScanSession session) {
-    final rescanning = session.isCaptured && session.stickers.isNotEmpty;
+    final done = session.phase != ScanPhase.capture;
+    final rescanning =
+        !done && session.isCaptured && session.stickers.isNotEmpty;
     void rescan(int face) {
-      if (face != session.face && session.samples.containsKey(face)) {
+      if (!done && face != session.face && session.samples.containsKey(face)) {
         _controller.rescanFace(face);
       }
     }
 
-    Widget header(Widget? torch, [List<Rgb>? live]) => ScanCaptureHeader(
+    void manual() {
+      setState(_endFinishing);
+      _controller.startManual();
+    }
+
+    Widget header(Widget? torch, [List<Rgb>? live]) => ScanHud(
       session: session,
       showBack: !widget.embedded && Navigator.of(context).canPop(),
       torch: torch,
       live: live,
+      done: done,
       onFaceTap: rescan,
     );
 
@@ -190,7 +218,7 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
       session: session,
       shutter: shutter,
       onPillTap: rescan,
-      onManual: _controller.startManual,
+      onManual: manual,
       onCancelRescan: rescanning ? _controller.cancelRescan : null,
     );
 
@@ -222,194 +250,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
         for (final entry in session.samples.entries)
           if (entry.key != session.face) entry.value,
       ],
-      turnPrompt: session.turnFrom == null
-          ? null
-          : ScanTurnOverlay(
-              // A fresh prompt (and cube animation) for every face.
-              key: ValueKey('scan-turn-overlay-${session.face}'),
-              session: session,
-              stickers: scannedStickers(session),
-            ),
-      turnSteps: scanTurnPrompts(session.turnFrom, session.face).length,
-      onCapture: (cells) {
-        // "Got it": the user looks at the cube, not at the screen.
-        ref.read(feedbackProvider).capture();
-        _controller.capture(cells);
-      },
+      paused: done,
+      onCapture: _onCapture,
       onUnavailable: (problem) => setState(() => _problem = problem),
       headerBuilder: (_, torch, live) => header(torch, live),
       footerBuilder: (_, shutter) => footer(shutter),
-    );
-  }
-}
-
-/// Facelet-order color guesses of the faces scanned so far for the guide
-/// cubes (null = not scanned yet), white balanced like the live dots. The
-/// face being scanned shows [live] when given.
-List<StickerColor?> scannedStickers(ScanSession session, {List<Rgb>? live}) {
-  final balance =
-      estimateWhiteBalance(session.samples.values.expand((s) => s)) ??
-      kNeutralBalance;
-  return [
-    for (var face = 0; face < 6; face++)
-      ...switch (face == session.face && live != null
-          ? live
-          : session.samples[face]) {
-        final samples? => previewColors(samples, balance: balance),
-        null => List<StickerColor?>.filled(session.perFace, null),
-      },
-  ];
-}
-
-/// Top overlay while capturing: back, which face and the flashlight on one
-/// compact row, then the turn guide (mini cube + what to do) under it.
-class ScanCaptureHeader extends StatelessWidget {
-  const ScanCaptureHeader({
-    super.key,
-    required this.session,
-    required this.showBack,
-    required this.torch,
-    required this.onFaceTap,
-    this.live,
-  });
-
-  final ScanSession session;
-  final bool showBack;
-  final Widget? torch;
-  final ValueChanged<int> onFaceTap;
-
-  /// What the camera sees right now on the face being scanned (before the
-  /// shutter is tapped): painted live onto the guide cube.
-  final List<Rgb>? live;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    final turnFrom = session.turnFrom;
-    final prompts = scanTurnPrompts(turnFrom, session.face);
-    // Tall scripts (Burmese) and long hints: the guide text scrolls inside
-    // a capped height so the grid keeps the middle of the screen.
-    final guideMax = math.max(64.0, MediaQuery.sizeOf(context).height * 0.2);
-    return ScanOverlayBar(
-      child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(4, 2, 8, 8),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                if (showBack)
-                  const BackButton(color: Colors.white)
-                else
-                  const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        l10n.scanFaceProgress(session.captureStep, 6),
-                        key: const ValueKey('scan-step'),
-                        style: textTheme.labelSmall?.copyWith(
-                          color: AppColors.accent,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(
-                        faceName(l10n, session.face),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.titleSmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                ?torch,
-              ],
-            ),
-            const SizedBox(height: 4),
-            ConstrainedBox(
-              constraints: BoxConstraints(maxHeight: guideMax),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const SizedBox(width: 8),
-                  SizedBox(
-                    width: 76,
-                    height: 76,
-                    child: MiniCube(
-                      key: const ValueKey('scan-minicube'),
-                      size: session.size,
-                      face: session.face,
-                      turnFrom: turnFrom,
-                      semanticLabel: l10n.scanGuideLabel,
-                      // The face being aimed at shows what the camera
-                      // sees live, before it is captured.
-                      stickers: scannedStickers(session, live: live),
-                      onFaceTap: onFaceTap,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      key: const ValueKey('scan-guide-text'),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Turning to the next face: just the bold
-                          // arrow prompts, nothing else to read.
-                          if (prompts.isNotEmpty)
-                            for (var i = 0; i < prompts.length; i++)
-                              _TurnPrompt(
-                                key: ValueKey(
-                                  prompts[i] == null
-                                      ? 'scan-turn-flip'
-                                      : 'scan-turn-$i',
-                                ),
-                                turn: prompts[i],
-                                number: prompts.length > 1 ? i + 1 : null,
-                              )
-                          else ...[
-                            // One big, clear line. The "hold the cube"
-                            // advice shows on the first face only (the
-                            // others get the turn arrows), and lighting
-                            // tips only when glare or dim light is seen.
-                            Text(
-                              session.samples.isEmpty
-                                  ? l10n.scanAlignHint
-                                  : l10n.scanTapToRescan,
-                              key: const ValueKey('scan-main-hint'),
-                              style: textTheme.titleSmall?.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            if (session.captureStep == 1) ...[
-                              const SizedBox(height: 2),
-                              Text(
-                                faceHint(l10n, session.face),
-                                key: const ValueKey('scan-face-hint'),
-                                style: textTheme.labelSmall?.copyWith(
-                                  color: Colors.white70,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }
@@ -492,56 +337,6 @@ class ScanCaptureFooter extends StatelessWidget {
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// How to turn the physical cube to the next face: a bold arrow and two
-/// words ("Turn left"). A null [turn] is the 180° flip from top to bottom.
-class _TurnPrompt extends StatelessWidget {
-  const _TurnPrompt({super.key, required this.turn, this.number});
-
-  final ScanTurn? turn;
-
-  /// Position in a multi-step turn (1, 2), shown before the arrow.
-  final int? number;
-
-  @override
-  Widget build(BuildContext context) {
-    final (icon, text) = turnPromptOf(AppLocalizations.of(context), turn);
-    final style = Theme.of(context).textTheme.titleMedium?.copyWith(
-      color: Colors.white,
-      fontWeight: FontWeight.w800,
-      shadows: const [Shadow(color: Colors.black, blurRadius: 4)],
-    );
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 4),
-      child: Row(
-        children: [
-          if (number != null)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: 6),
-              child: Text(
-                '$number',
-                style: style?.copyWith(color: AppColors.gold),
-              ),
-            ),
-          Container(
-            padding: const EdgeInsets.all(3),
-            decoration: BoxDecoration(
-              color: AppColors.gold,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            // Left and right are physical directions: never mirrored.
-            child: Directionality(
-              textDirection: TextDirection.ltr,
-              child: Icon(icon, size: 22, color: AppColors.onAccent),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(child: Text(text, style: style)),
-        ],
       ),
     );
   }
@@ -1591,24 +1386,6 @@ class _StatusCard extends StatelessWidget {
     );
   }
 }
-
-String faceName(AppLocalizations l10n, int face) => switch (face) {
-  kFaceU => l10n.faceUp,
-  kFaceR => l10n.faceRight,
-  kFaceF => l10n.faceFront,
-  kFaceD => l10n.faceDown,
-  kFaceL => l10n.faceLeft,
-  _ => l10n.faceBack,
-};
-
-String faceHint(AppLocalizations l10n, int face) => switch (face) {
-  kFaceU => l10n.scanHintUp,
-  kFaceR => l10n.scanHintRight,
-  kFaceF => l10n.scanHintFront,
-  kFaceD => l10n.scanHintDown,
-  kFaceL => l10n.scanHintLeft,
-  _ => l10n.scanHintBack,
-};
 
 String issueText(AppLocalizations l10n, ScanIssue issue, ScanSession session) =>
     switch (issue) {
