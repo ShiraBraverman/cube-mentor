@@ -96,6 +96,7 @@ flutter test
 flutter run                      # USB-connected Android device
 flutter run -d windows           # Windows desktop
 flutter build appbundle          # release bundle
+python tool/build_beta_apk.py    # "CubeMentor Beta" test APK, installs next to the Play version
 ```
 
 Native tests:

@@ -1,8 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../config/build_flags.dart';
 import '../settings/preferences.dart';
 import 'secret_texts.dart';
+
+/// Whether the album starts complete (the `UNLOCK_ALL_SECRETS` build flag,
+/// off by default); tests override it.
+final unlockAllSecretsProvider = Provider<bool>(
+  (ref) => BuildFlags.unlockAllSecrets,
+);
 
 /// Progress through the Cube Secrets album.
 @immutable
@@ -44,6 +51,9 @@ class CubeSecrets extends Notifier<CubeSecretsState> {
 
   @override
   CubeSecretsState build() {
+    if (ref.watch(unlockAllSecretsProvider)) {
+      return const CubeSecretsState(unlocked: kCubeSecretCount);
+    }
     final stored = ref.watch(sharedPreferencesProvider).getInt(key) ?? 0;
     return CubeSecretsState(unlocked: stored.clamp(0, kCubeSecretCount));
   }

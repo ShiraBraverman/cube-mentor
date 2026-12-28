@@ -150,10 +150,13 @@ void main() {
       return c;
     }
 
-    test('defaults to the kDisableAdsForPromo flag', () {
+    test('is off (ads on) unless DISABLE_ADS is passed', () {
       final c = ProviderContainer();
       addTearDown(c.dispose);
-      expect(c.read(adsTestingBypassProvider), kDisableAdsForPromo);
+      expect(
+        c.read(adsTestingBypassProvider),
+        const String.fromEnvironment('DISABLE_ADS') == 'true',
+      );
     });
 
     test('opens every rewarded lock without a video', () async {

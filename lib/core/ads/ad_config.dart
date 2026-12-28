@@ -1,18 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// PROMO MODE: ad-free switch. Set back to `false` before any Play release.
-///
-/// While `true` the AdMob SDK is never started (no consent form, no ad
-/// requests), no banner takes any space, no interstitial plays, and every
-/// rewarded lock (daily hints, the Cube Secrets video) opens on tap without
-/// a video or dialog. The pacing bookkeeping and UI stay in place, so
-/// flipping it only switches the ad flows on or off.
-const bool kDisableAdsForPromo = true;
+import '../config/build_flags.dart';
 
-/// Whether ads are bypassed ([kDisableAdsForPromo]); tests override it to
-/// exercise the real ad flows.
-final adsTestingBypassProvider = Provider<bool>((ref) => kDisableAdsForPromo);
+/// Whether ads are bypassed (the `DISABLE_ADS` build flag, off by default);
+/// tests override it. The pacing bookkeeping and UI stay in place, so the
+/// flag only switches the ad flows on or off.
+final adsTestingBypassProvider = Provider<bool>((ref) => BuildFlags.disableAds);
 
 /// AdMob identifiers in one place.
 ///

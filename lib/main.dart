@@ -5,12 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
 import 'core/ads/ad_config.dart';
 import 'core/ads/ad_service.dart';
 import 'core/ads/admob_service.dart';
+import 'core/config/build_flags.dart';
 import 'core/diagnostics/error_reporter.dart';
 import 'core/notifications/daily_reminder.dart';
 import 'core/review/review_service.dart';
@@ -23,15 +23,15 @@ Future<void> main() async {
   installErrorHandlers();
   // Nothing before runApp() may throw or hang: an error here would leave
   // the native launch window on screen forever (a stuck blank screen).
-  final prefs = await _sharedPreferences();
+  final prefs = await loadPreferences();
   final android = !kIsWeb && Platform.isAndroid;
   final container = ProviderContainer(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(prefs),
       appVersionProvider.overrideWithValue(await _appVersion()),
       // Google Mobile Ads on Android and iOS; no ads on desktop, and the
-      // SDK is never touched while promo mode (kDisableAdsForPromo) is on.
-      if (AdConfig.isSupported && !kDisableAdsForPromo)
+      // SDK is never touched while the DISABLE_ADS build flag is on.
+      if (AdConfig.isSupported && !BuildFlags.disableAds)
         adServiceProvider.overrideWithValue(AdMobService()),
       // Google Play In-App Review and local reminders on Android only.
       if (android) ...[
@@ -51,17 +51,6 @@ Future<void> main() async {
   unawaited(container.read(adsProvider.notifier).start());
   // Refreshes the opt-in Daily Challenge reminders (a no-op when off).
   unawaited(container.read(dailyReminderProvider.notifier).sync());
-}
-
-/// The app's preferences; a failed first load (the platform channel not
-/// ready yet) is retried once instead of aborting startup.
-Future<SharedPreferences> _sharedPreferences() async {
-  try {
-    return await SharedPreferences.getInstance();
-  } catch (error, stack) {
-    reportError(error, stack, context: 'shared preferences');
-    return SharedPreferences.getInstance();
-  }
 }
 
 /// "1.0.0+1"; review requests are capped per version.

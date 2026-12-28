@@ -1,4 +1,6 @@
+import groovy.json.JsonSlurper
 import java.io.FileInputStream
+import java.util.Base64
 import java.util.Properties
 
 plugins {
@@ -16,6 +18,17 @@ val keystoreProperties = Properties().apply {
     }
 }
 val hasReleaseKeystore = keystorePropertiesFile.exists()
+
+// Side-by-side test app ("CubeMentor Beta"): only with the explicit
+// `--dart-define=BETA_APP=true` (see tool/build_beta_apk.py). The Flutter tool
+// hands the defines over as comma-separated Base64 "KEY=value" entries.
+// Without it the application ID and name are the production ones.
+val isBetaApp = (project.findProperty("dart-defines") as String?)
+    .orEmpty()
+    .split(",")
+    .filter { it.isNotEmpty() }
+    .map { String(Base64.getDecoder().decode(it), Charsets.UTF_8) }
+    .any { it == "BETA_APP=true" }
 
 android {
     namespace = "com.cubementor.cube_mentor"
@@ -56,6 +69,13 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        manifestPlaceholders["appLabel"] = "CubeMentor"
+        if (isBetaApp) {
+            applicationIdSuffix = ".beta"
+            versionNameSuffix = "-beta"
+            manifestPlaceholders["appLabel"] = "CubeMentor Beta"
+        }
 
         externalNativeBuild {
             cmake {
@@ -128,6 +148,31 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+// A release build without the generated plugin registrant compiles fine but
+// has no native plugins: SharedPreferences fails before runApp() and the app
+// stays on a black screen. `flutter build --no-pub` does not generate that
+// (git-ignored) file in a fresh checkout or git worktree, so stop here.
+tasks.matching { it.name == "preReleaseBuild" }.configureEach {
+    val pluginList = rootProject.file("../.flutter-plugins-dependencies")
+    val registrant = file("src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java")
+    doFirst {
+        val source = if (registrant.exists()) registrant.readText() else ""
+        val plugins = (JsonSlurper().parse(pluginList) as Map<*, *>)["plugins"] as Map<*, *>
+        val missing = (plugins["android"] as List<*>)
+            .map { it as Map<*, *> }
+            .filter { it["native_build"] == true && it["dev_dependency"] != true }
+            .map { it["name"] as String }
+            .filterNot { source.contains("plugin $it,") }
+        if (missing.isNotEmpty()) {
+            throw GradleException(
+                "Plugins missing from GeneratedPluginRegistrant.java: $missing. " +
+                    "Build without --no-pub (in a git worktree on Windows, set " +
+                    "FLUTTER_WINDOWS=false first)."
+            )
+        }
+    }
 }
 
 dependencies {

@@ -1,15 +1,15 @@
 name: Promo APK (signed)
 
 # Builds a release APK signed with the upload key, for recording promo
-# videos on a real phone. Whether it shows ads follows kDisableAdsForPromo
-# in lib/core/ads/ad_config.dart (true = ad-free promo build).
+# videos on a real phone. Ad-free through --dart-define=DISABLE_ADS=true;
+# the app itself has ads on by default (lib/core/config/build_flags.dart).
 #
 # Needs the repository secrets UPLOAD_KEYSTORE_BASE64,
 # UPLOAD_KEYSTORE_PASSWORD and UPLOAD_KEY_ALIAS (see build-release-aab.yml).
 
 on:
   workflow_dispatch:
-  # Also runs by itself when the promo flag or this workflow changes.
+  # Also runs by itself when the ad setup or this workflow changes.
   push:
     branches: [main]
     paths:
@@ -72,10 +72,7 @@ jobs:
       - run: flutter pub get
       - run: flutter gen-l10n
 
-      - name: Report promo mode
-        run: grep -n "const bool kDisableAdsForPromo" lib/core/ads/ad_config.dart | tee -a "$GITHUB_STEP_SUMMARY"
-
-      - run: flutter build apk --release
+      - run: flutter build apk --release --dart-define=DISABLE_ADS=true
 
       - name: Verify release signature
         run: |

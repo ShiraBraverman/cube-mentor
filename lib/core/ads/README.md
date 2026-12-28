@@ -2,11 +2,11 @@
 
 Google AdMob (banner + rewarded video + frequency-capped interstitial) and Google UMP consent.
 
-**Ad-free testing switch:** `kDisableAdsForPromo` in `ad_config.dart` (read
-through `adsTestingBypassProvider`). While it is `true` there are no banners,
+**Ad-free builds:** `--dart-define=DISABLE_ADS=true` (`BuildFlags.disableAds`,
+read through `adsTestingBypassProvider`). With it there are no banners,
 no interstitials and no consent form, and every rewarded lock (daily
-hints) opens on tap. It is `false` (ads on)
-for release builds; ad tests override the provider either way.
+hints) opens on tap. The default is `false` (ads on), so a normal release
+build always has ads; ad tests override the provider either way.
 
 | File | Role |
 | --- | --- |

@@ -92,6 +92,42 @@ Future<ProviderContainer> _pump(
 }
 
 void main() {
+  group('UNLOCK_ALL_SECRETS build flag', () {
+    test('is off unless it is passed', () async {
+      final passed =
+          const String.fromEnvironment('UNLOCK_ALL_SECRETS') == 'true';
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(await _prefs({})),
+        ],
+      );
+      addTearDown(container.dispose);
+      expect(container.read(unlockAllSecretsProvider), passed);
+      expect(
+        container.read(cubeSecretsProvider).unlocked,
+        passed ? kCubeSecretCount : 0,
+      );
+    });
+
+    test('reveals every secret and never touches stored progress', () async {
+      final prefs = await _prefs({CubeSecrets.key: 3});
+      final container = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          unlockAllSecretsProvider.overrideWithValue(true),
+        ],
+      );
+      addTearDown(container.dispose);
+      final state = container.read(cubeSecretsProvider);
+      expect(state.unlocked, 100);
+      expect(state.allFound, isTrue);
+      expect(state.pendingReveal, isNull);
+      final secrets = container.read(cubeSecretsProvider.notifier);
+      expect(await secrets.recordAdFinished(), isNull);
+      expect(prefs.getInt(CubeSecrets.key), 3);
+    });
+  });
+
   group('the 100 ranked secrets', () {
     test('there are exactly 100, all different', () {
       expect(kCubeSecretCount, 100);
