@@ -1,7 +1,8 @@
 """Builds the side-by-side "CubeMentor Beta" test APK.
 
 It installs next to the Google Play version (application ID suffix `.beta`),
-has no ads and starts with all 100 Cube Secrets revealed. Everything is
+has no ads (a labeled empty box shows where each banner goes) and starts with
+all 100 Cube Secrets revealed. Everything is
 switched with `--dart-define` flags that are off by default, so normal builds
 are not affected. The APK is copied to build/beta/CubeMentor-Beta.apk.
 
@@ -22,7 +23,12 @@ import sys
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FLAGS = ["BETA_APP", "DISABLE_ADS", "UNLOCK_ALL_SECRETS"]
+FLAGS = [
+    "BETA_APP",
+    "DISABLE_ADS",
+    "SHOW_BANNER_PLACEHOLDER",
+    "UNLOCK_ALL_SECRETS",
+]
 
 
 def missing_plugins(apk: pathlib.Path) -> list[str]:

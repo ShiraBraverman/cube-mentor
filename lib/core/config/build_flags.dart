@@ -11,6 +11,13 @@ abstract final class BuildFlags {
   /// Cube Secrets video) opens on tap without a video or dialog.
   static const bool disableAds = bool.fromEnvironment('DISABLE_ADS');
 
+  /// `--dart-define=SHOW_BANNER_PLACEHOLDER=true`: a plain labeled box where
+  /// each banner would be, at its height, to check the layout on a phone
+  /// without real ads. Only together with [disableAds]; otherwise ignored.
+  static const bool showBannerPlaceholder = bool.fromEnvironment(
+    'SHOW_BANNER_PLACEHOLDER',
+  );
+
   /// `--dart-define=UNLOCK_ALL_SECRETS=true`: the Cube Secrets album starts
   /// with every secret revealed. The stored progress is never changed.
   static const bool unlockAllSecrets = bool.fromEnvironment(

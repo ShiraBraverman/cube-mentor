@@ -12,7 +12,7 @@ import 'lesson_coach.dart';
 /// and page, so the cube never jumps. Short phones give some of it to the
 /// cube, down to [kCoachMinHeight] (the green box scrolls).
 const double kCoachHeight = 212;
-const double kCoachMinHeight = 152;
+const double kCoachMinHeight = 136;
 
 /// The lesson coach under the cube, always open (nothing hides behind a
 /// "?"): the catchy name of the algorithm on screen with a "2 of 4"
@@ -56,11 +56,15 @@ class LessonCoach extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     const accent = AppColors.accentSecondary;
+    // Short: the frame gives way before the text does.
+    final snug = height < 180;
     return SizedBox(
       key: const ValueKey('lesson-coach'),
       height: height,
       child: GlassCard(
-        padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 8),
+        padding: snug
+            ? const EdgeInsetsDirectional.fromSTEB(10, 4, 10, 6)
+            : const EdgeInsetsDirectional.fromSTEB(10, 6, 10, 8),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -84,12 +88,12 @@ class LessonCoach extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: snug ? 2 : 4),
             SizedBox(
-              height: 40,
+              height: snug ? 36 : 40,
               child: RhythmChips(moves: moves, active: active, size: size),
             ),
-            const SizedBox(height: 6),
+            SizedBox(height: snug ? 4 : 6),
             Expanded(
               child: CoachChecklist(
                 items: items,

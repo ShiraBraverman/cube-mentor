@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/cube/cube_state.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/screen_room.dart';
 import '../../../core/vision/color_science.dart';
 import '../widgets/capture_flash.dart';
 import '../widgets/lighting_tip.dart';
@@ -559,9 +560,9 @@ class _CameraScanViewState extends State<CameraScanView>
         : null;
     // A big, prominent shutter: easy to hit while holding the cube.
     // Smaller on short phones, where the grid needs the room.
-    final short = MediaQuery.sizeOf(context).height < 700;
+    final short = ScreenRoom.of(context) == ScreenRoom.tight;
     final shutter = SizedBox.square(
-      dimension: short ? 68 : 84,
+      dimension: short ? 64 : 84,
       child: FloatingActionButton.large(
         key: const ValueKey('scan-capture'),
         tooltip: l10n.scanCapture,
@@ -572,7 +573,7 @@ class _CameraScanViewState extends State<CameraScanView>
         onPressed: colors == null || _shutterPause != null || widget.paused
             ? null
             : () => _capture(List.unmodifiable(colors)),
-        child: Icon(Icons.camera_rounded, size: short ? 38 : 46),
+        child: Icon(Icons.camera_rounded, size: short ? 36 : 46),
       ),
     );
     return ScanLayout(

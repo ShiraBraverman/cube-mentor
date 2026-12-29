@@ -8,6 +8,13 @@ no interstitials and no consent form, and every rewarded lock (daily
 hints) opens on tap. The default is `false` (ads on), so a normal release
 build always has ads; ad tests override the provider either way.
 
+**Banner placeholder:** `--dart-define=SHOW_BANNER_PLACEHOLDER=true` together
+with `DISABLE_ADS=true` (`bannerPlaceholderProvider`) shows an empty box labeled
+"Ad Banner Placeholder" in every banner slot, as high as an anchored adaptive
+banner (`AdConfig.anchoredBannerHeight`, 56 dp on a 360 dp phone), so spacing
+can be checked on a phone without ad requests. Off by default and ignored while
+ads are on.
+
 | File | Role |
 | --- | --- |
 | `ad_config.dart` | All ad IDs (production Android IDs in release builds, Google **test** ad units in debug builds; iOS still test IDs) and the one pacing rule `adDueAt`: 2 grace events, then 2 free / 1 interstitial, from the first launch. |

@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+import 'dart:ui' show Size;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -7,6 +10,14 @@ import '../config/build_flags.dart';
 /// tests override it. The pacing bookkeeping and UI stay in place, so the
 /// flag only switches the ad flows on or off.
 final adsTestingBypassProvider = Provider<bool>((ref) => BuildFlags.disableAds);
+
+/// Whether ad-free builds show an empty labeled box where the banners go
+/// (the `SHOW_BANNER_PLACEHOLDER` build flag, off by default). It never
+/// shows while ads are on.
+final bannerPlaceholderProvider = Provider<bool>(
+  (ref) =>
+      BuildFlags.showBannerPlaceholder && ref.watch(adsTestingBypassProvider),
+);
 
 /// AdMob identifiers in one place.
 ///
@@ -82,6 +93,24 @@ abstract final class AdConfig {
 
   /// Tallest banner the layout reserves room for (dp).
   static const double maxBannerHeight = 60;
+
+  /// Height of an anchored adaptive banner on a [screen] (dp), by Google's
+  /// sizing rules (50 to 90 dp, at most 15% of the screen height), within
+  /// the [maxBannerHeight] this app asks for: 56 dp on a 360 dp phone.
+  static double anchoredBannerHeight(Size screen) {
+    final width = screen.width;
+    final height = switch (width) {
+      > 655 => width / 728 * 90,
+      > 632 => 81.0,
+      > 526 => width / 468 * 60,
+      > 432 => 68.0,
+      _ => width / 320 * 50,
+    };
+    return math
+        .max(math.min(height, math.min(90, screen.height * 0.15)), 50)
+        .roundToDouble()
+        .clamp(50, maxBannerHeight);
+  }
 
   /// How long a gated feature waits for a rewarded ad to load before it
   /// falls back to unlocking for free.

@@ -9,6 +9,7 @@ import '../../core/feedback/feedback_service.dart';
 import '../../core/settings/clock.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
+import '../../core/theme/screen_room.dart';
 import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/game_glyphs.dart';
 import '../../shared/widgets/info_button.dart';
@@ -189,6 +190,7 @@ class _TimerScreenState extends ConsumerState<TimerScreen>
         appBar: busy
             ? null
             : AppBar(
+                toolbarHeight: ScreenRoom.of(context).toolbar,
                 title: Text(
                   widget.switcher == null ? l10n.timerTitle : l10n.homePractice,
                 ),
@@ -298,19 +300,31 @@ class _SizePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Wrap(
-      spacing: AppSpace.xs,
-      runSpacing: AppSpace.xs,
-      alignment: WrapAlignment.center,
-      children: [
-        for (final size in kCubeSizes)
-          ChoiceChip(
-            key: ValueKey('timer-size-$size'),
-            label: Text(l10n.cubeSizeLabel(size)),
-            selected: size == selected,
-            onSelected: (_) => onSelect(size),
-          ),
-      ],
+    // Always one line, so the time below keeps its room.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 400),
+      child: Row(
+        children: [
+          for (final size in kCubeSizes) ...[
+            if (size != kCubeSizes.first) const SizedBox(width: 6),
+            Expanded(
+              child: ChoiceChip(
+                key: ValueKey('timer-size-$size'),
+                label: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(l10n.cubeSizeLabel(size)),
+                  ),
+                ),
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+                selected: size == selected,
+                onSelected: (_) => onSelect(size),
+              ),
+            ),
+          ],
+        ],
+      ),
     );
   }
 }
@@ -328,12 +342,13 @@ class _ScrambleCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final scramble = state.scramble;
+    final gap = ScreenRoom.of(context).isSnug ? AppSpace.sm : AppSpace.md;
     return GlassCard(
-      padding: const EdgeInsetsDirectional.fromSTEB(
+      padding: EdgeInsetsDirectional.fromSTEB(
         AppSpace.md + 2,
-        AppSpace.md,
+        gap,
         AppSpace.xs,
-        AppSpace.md,
+        gap,
       ),
       child: Row(
         children: [

@@ -18,6 +18,7 @@ import '../../core/solver/cube_solver.dart';
 import '../../core/solver/solve_step.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
+import '../../core/theme/screen_room.dart';
 import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/cube_icons/cube_icons.dart';
 import '../academy/widgets/hold_prompt.dart';
@@ -544,6 +545,8 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
       },
     );
 
+    final room = ScreenRoom.of(context);
+    final tightDock = isBigCube(size) || room.isSnug;
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         // The screen is gone: the app-wide host shows the secret sheet.
@@ -557,6 +560,7 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
           appBar: AppBar(
             // Never cut off ("3×3 Playground" on a 360 dp phone with the
             // status pill and two icons): long titles shrink a little.
+            toolbarHeight: room.toolbar,
             titleSpacing: AppSpace.xxs,
             title: FittedBox(
               key: const ValueKey('solver-title'),
@@ -721,12 +725,16 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 560),
                     child: Padding(
-                      // Big cubes: tighter docks leave the cube more room.
+                      // Big cubes and smaller phones: tighter docks leave
+                      // the cube more room.
                       padding: EdgeInsetsDirectional.fromSTEB(
                         AppSpace.md,
-                        isBigCube(size) ? AppSpace.xxs : AppSpace.xs,
+                        tightDock ? AppSpace.xxs : AppSpace.xs,
                         AppSpace.md,
-                        isBigCube(size) ? AppSpace.sm : AppSpace.md,
+                        // With the banner's own gap: 16 dp or more.
+                        room.isSnug
+                            ? AppSpace.xs
+                            : (isBigCube(size) ? AppSpace.sm : AppSpace.md),
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -737,7 +745,7 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                             if (session.steps.isNotEmpty)
                               Padding(
                                 padding: EdgeInsetsDirectional.only(
-                                  bottom: isBigCube(size)
+                                  bottom: tightDock
                                       ? AppSpace.xxs
                                       : AppSpace.xs,
                                 ),

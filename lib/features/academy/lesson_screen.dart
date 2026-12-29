@@ -14,6 +14,7 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/settings/preferences.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
+import '../../core/theme/screen_room.dart';
 import '../../core/theme/sticker_palette.dart';
 import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/game_glyphs.dart';
@@ -448,6 +449,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final size = _lesson.size;
+    final screen = ScreenRoom.of(context);
     final session = ref.watch(cubeSessionProvider(size));
     final page = _current;
     final beats = _beatsOf(_page);
@@ -582,7 +584,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           // phones show both on one line.
           if (tight)
             SizedBox(
-              height: _kPageDotsHeight,
+              height: _kTightTitleHeight,
               child: Row(
                 children: [
                   Expanded(child: caseTitle(2)),
@@ -721,11 +723,15 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       // banner) the panels step back first.
       body = LayoutBuilder(
         builder: (context, constraints) {
-          // Hold row, case title, dots, navigation and the gaps between.
-          const rows = 34 + 4 + 24 + _kPageDotsHeight + 48 + 12 + AppSpace.xs;
-          final room = constraints.maxHeight - rows;
-          final tight = room - kCoachHeight < _kLessonCubeHeight;
-          final coach = (room + (tight ? 24 : 0) - _kLessonCubeHeight).clamp(
+          // Hold row, navigation and the gaps between; then the title and
+          // the dots, on one line where a short text box is not enough.
+          final rows = 34 + 4 + _navHeight(screen) + 12 + AppSpace.xs;
+          final free = constraints.maxHeight - rows;
+          final tight =
+              free - 24 - _kPageDotsHeight - kCoachMinHeight <
+              _kLessonCubeHeight;
+          final titles = tight ? _kTightTitleHeight : 24 + _kPageDotsHeight;
+          final coach = (free - titles - _kLessonCubeHeight).clamp(
             kCoachMinHeight,
             kCoachHeight,
           );
@@ -753,8 +759,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     return GlassBackground(
       child: Scaffold(
         appBar: AppBar(
-          // Short phones: the cube needs the room more.
-          toolbarHeight: MediaQuery.sizeOf(context).height < 700 ? 52 : null,
+          toolbarHeight: screen.toolbar,
           title: Text(lessonTitle(l10n, _lesson.id)),
         ),
         bottomNavigationBar: const DockedBanner(gap: 8),
@@ -764,16 +769,21 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 640),
               child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
+                padding: EdgeInsetsDirectional.fromSTEB(
                   AppSpace.md,
                   AppSpace.xxs,
                   AppSpace.md,
-                  AppSpace.md,
+                  // With the banner's own gap: 16 dp or more.
+                  screen.isSnug ? AppSpace.xs : AppSpace.md,
                 ),
                 child: Column(
                   children: [
                     LessonStageBar(active: page.stage, onSelect: _openStage),
-                    const SizedBox(height: AppSpace.xs),
+                    SizedBox(
+                      height: screen == ScreenRoom.tight
+                          ? AppSpace.xxs
+                          : AppSpace.xs,
+                    ),
                     Expanded(child: body),
                   ],
                 ),
@@ -823,6 +833,7 @@ class LessonStageBar extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     const stages = LessonStage.values;
+    final tight = ScreenRoom.of(context) == ScreenRoom.tight;
     return IntrinsicHeight(
       child: Row(
         key: const ValueKey('lesson-stages'),
@@ -866,12 +877,10 @@ class LessonStageBar extends StatelessWidget {
                       onTap: () => onSelect(stage),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
-                        constraints: const BoxConstraints(minHeight: 48),
-                        padding: const EdgeInsetsDirectional.fromSTEB(
-                          4,
-                          6,
-                          4,
-                          6,
+                        constraints: BoxConstraints(minHeight: tight ? 40 : 48),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: tight ? 3 : 6,
                         ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(AppRadius.md),
@@ -936,11 +945,17 @@ class LessonStageBar extends StatelessWidget {
 
 /// The lesson cube gets at least this much height where the panels around
 /// it can make room.
-const double _kLessonCubeHeight = 160;
+const double _kLessonCubeHeight = 240;
 
 /// Height of the example / practice-round dots under the case title: a
 /// full 48 dp touch target around each small dot.
 const double _kPageDotsHeight = 48;
+
+/// The case title and the dots on one line, on phones short of room.
+const double _kTightTitleHeight = 40;
+
+/// Previous / Next.
+double _navHeight(ScreenRoom room) => room == ScreenRoom.tight ? 44 : 48;
 
 /// Width of each dot's touch target, when the row has room for it.
 const double _kPageDotWidth = 48;
@@ -1042,6 +1057,7 @@ class _LessonNav extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final finish = last && !stepsMove;
+    final height = _navHeight(ScreenRoom.of(context));
     final rtl = Directionality.of(context) == TextDirection.rtl;
     Widget label(String text) =>
         FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1));
@@ -1063,7 +1079,8 @@ class _LessonNav extends StatelessWidget {
           child: OutlinedButton.icon(
             key: const ValueKey('lesson-prev'),
             style: OutlinedButton.styleFrom(
-              minimumSize: const Size(0, 48),
+              minimumSize: Size(0, height),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               foregroundColor: AppColors.textPrimary,
               side: BorderSide(
                 color: onPrevious == null
@@ -1080,7 +1097,10 @@ class _LessonNav extends StatelessWidget {
         Expanded(
           child: FilledButton.icon(
             key: const ValueKey('lesson-next'),
-            style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+            style: FilledButton.styleFrom(
+              minimumSize: Size(0, height),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
             onPressed: onNext,
             icon: nextIcon,
             label: label(finish ? l10n.lessonFinish : l10n.lessonNext),

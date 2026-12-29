@@ -6,6 +6,7 @@ import '../../core/cube/cube_state.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
+import '../../core/theme/screen_room.dart';
 import '../../core/theme/ui_kit.dart';
 import '../academy/widgets/lesson_coach.dart';
 import '../solver_3d/model/guide_script.dart';
@@ -76,9 +77,13 @@ class _PatternPreviewScreenState extends ConsumerState<PatternPreviewScreen> {
     final subtitle = patternSubtitle(l10n, pattern.id);
     final moves = pattern.movesFor(widget.size).length;
 
+    final room = ScreenRoom.of(context);
+    final tight = room == ScreenRoom.tight;
+
     return GlassBackground(
       child: Scaffold(
         appBar: AppBar(
+          toolbarHeight: room.toolbar,
           title: Text(
             l10n.patternTitle(patternName(l10n, pattern.id), widget.size),
           ),
@@ -90,11 +95,12 @@ class _PatternPreviewScreenState extends ConsumerState<PatternPreviewScreen> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 640),
               child: Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(
+                padding: EdgeInsetsDirectional.fromSTEB(
                   AppSpace.gutter,
-                  AppSpace.xs,
+                  tight ? 0 : AppSpace.xs,
                   AppSpace.gutter,
-                  AppSpace.md,
+                  // With the banner's own gap: 16 dp or more.
+                  tight ? AppSpace.xs : AppSpace.md,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -153,7 +159,7 @@ class _PatternPreviewScreenState extends ConsumerState<PatternPreviewScreen> {
                     // The moves as a chant (direction words over their
                     // notation); long patterns scroll inside a short box.
                     ConstrainedBox(
-                      constraints: const BoxConstraints(maxHeight: 96),
+                      constraints: BoxConstraints(maxHeight: tight ? 64 : 96),
                       child: SingleChildScrollView(
                         key: const ValueKey('pattern-preview-rhythm'),
                         child: RhythmFlow(
@@ -168,7 +174,7 @@ class _PatternPreviewScreenState extends ConsumerState<PatternPreviewScreen> {
                     FilledButton.icon(
                       key: const ValueKey('pattern-play'),
                       style: FilledButton.styleFrom(
-                        minimumSize: const Size.fromHeight(52),
+                        minimumSize: Size.fromHeight(tight ? 48 : 52),
                       ),
                       onPressed: () =>
                           openPatternGuide(context, pattern, widget.size),

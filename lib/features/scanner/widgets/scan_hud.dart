@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/cube/cube_state.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/screen_room.dart';
 import '../../../core/vision/color_science.dart';
 import '../camera/camera_scan_view.dart' show previewColors;
 import '../model/scan_session.dart';
@@ -57,6 +58,10 @@ List<StickerColor?> scannedStickers(ScanSession session, {List<Rgb>? live}) {
 /// every turn, so the camera picture and the grid stay where they are.
 const double kScanGuideSide = 88;
 
+/// [kScanGuideSide], smaller on short phones for a full-size grid.
+double scanGuideSide(BuildContext context) =>
+    ScreenRoom.of(context) == ScreenRoom.tight ? 76 : kScanGuideSide;
+
 /// Compact bar on top of the live camera picture, always there while
 /// scanning. First row: back, how many faces are done ("2/6" and a check
 /// mark for each) and the flashlight. Second row: a cube that fills in with
@@ -88,6 +93,7 @@ class ScanHud extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final side = scanGuideSide(context);
     final prompts = done
         ? const <ScanTurn?>[]
         : scanTurnPrompts(session.turnFrom, session.face);
@@ -121,7 +127,7 @@ class ScanHud extends StatelessWidget {
               children: [
                 const SizedBox(width: 8),
                 SizedBox.square(
-                  dimension: kScanGuideSide,
+                  dimension: side,
                   child: MiniCube(
                     key: const ValueKey('scan-minicube'),
                     size: session.size,
@@ -140,7 +146,7 @@ class ScanHud extends StatelessWidget {
                 Expanded(
                   child: prompts.isNotEmpty || done
                       ? SizedBox(
-                          height: kScanGuideSide,
+                          height: side,
                           // Read aloud after every capture.
                           child: Semantics(
                             liveRegion: true,
@@ -379,8 +385,8 @@ class _HoldHint extends StatelessWidget {
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxHeight: math.max(
-          kScanGuideSide,
-          height * (height < 700 ? 0.15 : 0.2),
+          scanGuideSide(context),
+          height * (height < 700 ? 0.13 : 0.2),
         ),
       ),
       child: SingleChildScrollView(

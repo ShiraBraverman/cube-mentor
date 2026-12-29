@@ -11,6 +11,7 @@ import '../../../core/solver/solve_stages.dart';
 import '../../../core/solver/solve_step.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/glass.dart';
+import '../../../core/theme/screen_room.dart';
 import '../../../core/theme/sticker_palette.dart';
 import '../../../shared/widgets/game_glyphs.dart';
 import '../../academy/model/cue_text.dart';
@@ -81,9 +82,10 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
     final fast =
         session.solvedWith == SolveMethod.fast &&
         kFastSolveSizes.contains(size);
-    // Big cubes: a tighter dock, so the cube gets the room its small
-    // stickers need.
-    final compact = isBigCube(size);
+    // Big cubes and smaller phones: a tighter dock, so the cube gets the
+    // room. The text scrolls, it never shrinks for this.
+    final room = ScreenRoom.of(context);
+    final compact = isBigCube(size) || room.isSnug;
 
     if (complete) {
       final guided = session.steps.any((s) => s.hasCrown);
@@ -411,6 +413,12 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
                 IconButton(
                   key: const ValueKey('solve-intro-open'),
                   tooltip: l10n.introShowGoal,
+                  style: room == ScreenRoom.tight
+                      ? IconButton.styleFrom(
+                          minimumSize: const Size(48, 40),
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        )
+                      : null,
                   onPressed: () => showSubStepIntro(
                     context,
                     crown: step.crown,
@@ -454,7 +462,10 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
               // The method was chosen after the scan (no switch here): the
               // room goes to the larger, scrolling checklist.
               minHeight: compact ? 48 : 60,
-              maxHeight: compact ? 84 : 112,
+              maxHeight: switch (room) {
+                ScreenRoom.tight => 56,
+                _ => compact ? 84 : 112,
+              },
             ),
             child: CoachChecklist(
               key: const ValueKey('solve-explanation'),
@@ -469,7 +480,7 @@ class _SolveBannerState extends ConsumerState<SolveBanner> {
               leading: session.stepHint == null
                   ? null
                   : StepHintText(hint: session.stepHint!),
-              dense: compact,
+              dense: isBigCube(size),
             ),
           ),
           // How to make a move, once, on the very first step.

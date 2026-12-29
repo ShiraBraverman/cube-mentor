@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:cube_mentor/core/ads/ad_config.dart';
 import 'package:cube_mentor/core/ads/app_banner_ad.dart';
+import 'package:cube_mentor/core/config/build_flags.dart';
 import 'package:cube_mentor/core/cube/cube_move.dart';
 import 'package:cube_mentor/core/cube/cube_state.dart';
 import 'package:cube_mentor/core/scramble/scrambler.dart';
@@ -29,6 +30,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../screenshots/shot_harness.dart' show guidedSolver;
 import 'auto_capture_test.dart' show kPicture, seenFace;
 import 'fake_ad_service.dart';
 import 'fake_cube_solver.dart';
@@ -54,6 +56,8 @@ void main() {
     required double height,
     String locale = 'en',
     bool adsOff = false,
+    bool placeholder = false,
+    CubeSolver? solver,
     DateTime Function()? clock,
     FakeAdService? ads,
   }) async {
@@ -70,20 +74,21 @@ void main() {
           scramblerProvider.overrideWithValue(FakeScrambler()),
           scanAnalyzerProvider.overrideWithValue(FakeScanAnalyzer()),
           cubeSolverProvider.overrideWithValue(
-            FakeCubeSolver(
-              plan: SolvePlan(
-                method: 'kociemba',
-                steps: [
-                  for (final move in ['R', 'U', "R'", "U'"])
-                    SolveStep(
-                      cubeState: '',
-                      phaseName: 'kociemba',
-                      moveNotation: move,
-                      explanationKey: 'kociemba',
-                    ),
-                ],
-              ),
-            ),
+            solver ??
+                FakeCubeSolver(
+                  plan: SolvePlan(
+                    method: 'kociemba',
+                    steps: [
+                      for (final move in ['R', 'U', "R'", "U'"])
+                        SolveStep(
+                          cubeState: '',
+                          phaseName: 'kociemba',
+                          moveNotation: move,
+                          explanationKey: 'kociemba',
+                        ),
+                    ],
+                  ),
+                ),
           ),
           if (clock != null) clockProvider.overrideWithValue(clock),
           // DISABLE_ADS builds keep the bypass on, whatever the consent.
@@ -91,6 +96,7 @@ void main() {
             ads ?? FakeAdService(bannerHeight: AdConfig.maxBannerHeight),
           ).where((_) => !adsOff),
           if (adsOff) adsTestingBypassProvider.overrideWithValue(true),
+          if (placeholder) bannerPlaceholderProvider.overrideWithValue(true),
         ],
         child: testApp(screen, locale: Locale(locale)),
       ),
@@ -173,7 +179,11 @@ void main() {
           greaterThanOrEqualTo(24),
           reason: step,
         );
-        expect(grid.width, greaterThanOrEqualTo(220), reason: step);
+        expect(
+          grid.width,
+          greaterThanOrEqualTo(height < 700 ? 245 : 259),
+          reason: step,
+        );
         expect(
           grid.bottom,
           lessThan(tester.getRect(find.byType(ScanCaptureFooter)).top),
@@ -210,7 +220,8 @@ void main() {
           find.byType(CubeViewport),
         ], reason: '$name step $step');
         final cube = tester.getSize(find.byType(CubeViewport));
-        expect(cube.shortestSide, greaterThan(180));
+        // A fast solve keeps the cube at its full size.
+        expect(cube.shortestSide, height < 700 ? greaterThan(320) : 360);
         await tester.tap(key('playback-next'));
         await settle(tester, 80);
       }
@@ -297,10 +308,105 @@ void main() {
         }
         // A cube worth looking at, the same size on every page.
         expect(sizes, hasLength(1), reason: '$name $id');
-        expect(sizes.single.height, greaterThan(120), reason: '$name $id');
+        expect(
+          sizes.single.height,
+          greaterThanOrEqualTo(height < 700 ? 180 : 235),
+          reason: '$name $id',
+        );
       }
     });
   }
+
+  test('an anchored adaptive banner by screen size', () {
+    double at(double w, double h) => AdConfig.anchoredBannerHeight(Size(w, h));
+    expect(at(320, 640), 50);
+    expect(at(360, 640), 56);
+    expect(at(360, 780), 56);
+    // Never more than the app asks for, nor less than a standard banner.
+    expect(at(411, 890), 60);
+    expect(at(800, 1280), 60);
+    expect(at(640, 320), 50);
+  });
+
+  testWidgets('SHOW_BANNER_PLACEHOLDER: a labeled box, no ad', (tester) async {
+    final box = key('app-banner-placeholder');
+    for (final locale in ['en', 'he']) {
+      for (final screen in [
+        const ScannerScreen(size: 3, cameraOverride: false),
+        Solver3DScreen(size: 3, initialCube: solving),
+        const TimerScreen(size: 3),
+        const AcademyScreen(),
+        LessonScreen(lesson: kLessons.first),
+        const PatternsScreen(),
+        PatternPreviewScreen(size: 3, pattern: patternsFor(3).first, index: 0),
+      ]) {
+        final scope = await open(
+          tester,
+          screen,
+          height: 640,
+          locale: locale,
+          adsOff: true,
+          placeholder: true,
+        );
+        if (screen is ScannerScreen) {
+          scope.read(scanSessionProvider(3).notifier).restart();
+          await settle(tester);
+        }
+        expect(tester.getSize(box), const Size(360, 56), reason: '$screen');
+        expect(tester.getRect(box).bottom, 640);
+        expect(find.text('Ad Banner Placeholder'), findsOneWidget);
+        expect(key('app-banner-gap'), findsOneWidget);
+        expect(banner, findsNothing);
+        expect(tester.takeException(), isNull, reason: '$screen');
+      }
+    }
+  });
+
+  test('the placeholder never shows while ads are on', () {
+    final scope = ProviderContainer(
+      overrides: [adsTestingBypassProvider.overrideWithValue(false)],
+    );
+    addTearDown(scope.dispose);
+    expect(scope.read(bannerPlaceholderProvider), isFalse);
+    // Production defaults.
+    if (!const bool.hasEnvironment('DISABLE_ADS')) {
+      expect(BuildFlags.disableAds, isFalse);
+      expect(BuildFlags.showBannerPlaceholder, isFalse);
+      expect(BuildFlags.unlockAllSecrets, isFalse);
+    }
+  });
+
+  testWidgets('guided solves keep a large cube on every size', (tester) async {
+    for (final (height, least) in [(640.0, 215.0), (780.0, 320.0)]) {
+      for (var size = 2; size <= 6; size++) {
+        for (final locale in ['en', 'he']) {
+          await open(
+            tester,
+            Solver3DScreen(
+              size: size,
+              initialCube: CubeState.solved(size)
+                  .applyAll(MoveNotation.parseSequence("U R U' R'", size)),
+              autoSolve: SolveMethod.layerByLayer,
+            ),
+            height: height,
+            locale: locale,
+            solver: guidedSolver,
+          );
+          await settle(tester, 60);
+          final name = '$size at $height $locale';
+          final cube = tester.getSize(find.byType(CubeViewport).first);
+          expect(cube.shortestSide, greaterThan(least), reason: name);
+          expect(
+            tester.getRect(banner).top -
+                tester.getRect(key('guide-dock')).bottom,
+            greaterThanOrEqualTo(16),
+            reason: name,
+          );
+          await tester.pump(const Duration(seconds: 3));
+        }
+      }
+    }
+  });
 
   testWidgets('DISABLE_ADS: every slot is 0 dp high', (tester) async {
     for (final locale in ['en', 'he']) {

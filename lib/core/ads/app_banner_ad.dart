@@ -8,7 +8,8 @@ import 'ad_service.dart';
 /// A bottom adaptive banner slot.
 ///
 /// Takes no space at all without an ad, so offline users, users without ad
-/// consent, `DISABLE_ADS` builds and desktop builds never see an empty box.
+/// consent, `DISABLE_ADS` builds and desktop builds never see an empty box
+/// (test builds can ask for one: `SHOW_BANNER_PLACEHOLDER`).
 /// Once loaded it takes exactly the banner's height (at most
 /// `AdConfig.maxBannerHeight`), always below the content it is placed
 /// under, never on top of it.
@@ -83,6 +84,15 @@ class _AppBannerAdState extends ConsumerState<AppBannerAd> {
 
   @override
   Widget build(BuildContext context) {
+    if (ref.watch(bannerPlaceholderProvider)) {
+      return _BannerFrame(
+        gap: widget.gap,
+        height: AdConfig.anchoredBannerHeight(MediaQuery.sizeOf(context)),
+        child: const _BannerPlaceholder(
+          key: ValueKey('app-banner-placeholder'),
+        ),
+      );
+    }
     if (ref.watch(adsTestingBypassProvider)) return const SizedBox.shrink();
     final canRequestAds = ref.watch(adsProvider.select((c) => c.canRequestAds));
     if (!canRequestAds) return const SizedBox.shrink();
@@ -101,29 +111,74 @@ class _AppBannerAdState extends ConsumerState<AppBannerAd> {
         if (slot == null && !waiting) {
           return const SizedBox(width: double.infinity);
         }
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (widget.gap > 0)
-              SizedBox(
-                key: const ValueKey('app-banner-gap'),
-                width: double.infinity,
-                height: widget.gap,
-                // A line tells the app and the ad apart.
-                child: const Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Divider(height: 1, color: AppColors.glassBorder),
-                ),
-              ),
-            SizedBox(
-              key: ValueKey(waiting ? 'app-banner-room' : 'app-banner-ad'),
-              width: double.infinity,
-              height: slot?.height ?? AdConfig.maxBannerHeight,
-              child: slot == null ? null : Center(child: slot.build()),
-            ),
-          ],
+        return _BannerFrame(
+          key: const ValueKey('app-banner-frame'),
+          gap: widget.gap,
+          height: slot?.height ?? AdConfig.maxBannerHeight,
+          child: SizedBox.expand(
+            key: ValueKey(waiting ? 'app-banner-room' : 'app-banner-ad'),
+            child: slot == null ? null : Center(child: slot.build()),
+          ),
         );
       },
     );
   }
+}
+
+/// The banner's box under a [gap] that takes no touches.
+class _BannerFrame extends StatelessWidget {
+  const _BannerFrame({
+    super.key,
+    required this.gap,
+    required this.height,
+    required this.child,
+  });
+
+  final double gap;
+  final double height;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      if (gap > 0)
+        SizedBox(
+          key: const ValueKey('app-banner-gap'),
+          width: double.infinity,
+          height: gap,
+          // A line tells the app and the ad apart.
+          child: const Align(
+            alignment: Alignment.bottomCenter,
+            child: Divider(height: 1, color: AppColors.glassBorder),
+          ),
+        ),
+      SizedBox(width: double.infinity, height: height, child: child),
+    ],
+  );
+}
+
+/// Stands in for a banner in test builds. The label is for testers and is
+/// never part of a release, so it is not translated.
+class _BannerPlaceholder extends StatelessWidget {
+  const _BannerPlaceholder({super.key});
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: AppColors.surface,
+        border: Border.all(color: AppColors.glassBorder),
+      ),
+      child: Center(
+        child: Text(
+          'Ad Banner Placeholder',
+          textDirection: TextDirection.ltr,
+          textScaler: TextScaler.noScaling,
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: AppColors.textTertiary),
+        ),
+      ),
+    ),
+  );
 }

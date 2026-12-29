@@ -433,7 +433,17 @@ void main() {
       }
     }
 
-    for (final (size, locale) in [(3, 'en'), (3, 'he'), (2, 'ur'), (5, 'en')]) {
+    for (final (size, locale) in [
+      (2, 'en'),
+      (2, 'ur'),
+      (3, 'en'),
+      (3, 'he'),
+      (4, 'en'),
+      (4, 'ar'),
+      (5, 'en'),
+      (6, 'en'),
+      (6, 'he'),
+    ]) {
       testWidgets('all six faces of a $size×$size, no tap ($locale)', (
         tester,
       ) async {
@@ -623,52 +633,80 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
     });
 
-    testWidgets('hands free, loosely held, in a wrong order and turned', (
-      tester,
-    ) async {
-      await open(tester, 3);
-      final truth = scrambledFacelets(3, 6);
-      // Turned right instead of left, and the top held sideways.
-      final shown = const FaceArrangement(
-        [0, 4, 2, 3, 1, 5],
-        [3, 0, 0, 0, 0, 0],
-      ).apply(3, truth.split('')).join();
-      final rng = math.Random(3);
-      for (var k = 0; k < 6; k++) {
-        final colors = seenFace(shown, 3, kScanOrder[k]);
-        final grid = gridNow(tester);
-        await show(
-          tester,
-          () => picture(
-            3,
-            colors,
-            grid,
-            scale: 0.7 + 0.2 * rng.nextDouble(),
-            shift: Offset(rng.nextDouble() - 0.5, rng.nextDouble() - 0.5),
-            angle: 0.5 * rng.nextDouble() - 0.25,
-            seed: k,
-          ),
-          frames: 60,
-          until: () => session(3).samples.length > k,
-        );
-        expect(session(3).samples.length, k + 1, reason: 'face $k');
-        await tester.pump();
-      }
-      expect(session(3).phase, ScanPhase.review);
-      final saved = session(3);
-      expect(saved.isValid, isTrue);
-      // The faces are where they belong, without asking the user.
-      for (final face in kScanOrder) {
-        final want = seenFace(truth, 3, face);
-        for (var i = 0; i < 9; i++) {
-          expect(
-            labDistance(labOf(saved.samples[face]![i]), labOf(want[i])),
-            lessThan(8),
+    for (var size = 2; size <= 6; size++) {
+      testWidgets(
+        'hands free, loosely held, wrong order, turned: $size×$size',
+        (tester) async {
+          await open(tester, size);
+          final truth = scrambledFacelets(size, 6);
+          // Turned right instead of left, and the top held sideways.
+          final shown = const FaceArrangement(
+            [0, 4, 2, 3, 1, 5],
+            [3, 0, 0, 0, 0, 0],
+          ).apply(size, truth.split('')).join();
+          final rng = math.Random(3);
+          for (var k = 0; k < 6; k++) {
+            final colors = seenFace(shown, size, kScanOrder[k]);
+            final grid = gridNow(tester);
+            await show(
+              tester,
+              () => picture(
+                size,
+                colors,
+                grid,
+                scale: 0.7 + 0.2 * rng.nextDouble(),
+                // Up to a sixth of the face off, whole on the screen.
+                shift:
+                    Offset(rng.nextDouble() - 0.5, rng.nextDouble() - 0.5) *
+                    (size / 3),
+                angle: 0.5 * rng.nextDouble() - 0.25,
+                seed: k,
+              ),
+              frames: 60,
+              until: () => session(size).samples.length > k,
+            );
+            expect(session(size).samples.length, k + 1, reason: 'face $k');
+            await tester.pump();
+          }
+          expect(session(size).phase, ScanPhase.review);
+          final saved = session(size);
+          expect(saved.isValid, isTrue);
+          // The faces are where they belong, without asking the user.
+          for (final face in kScanOrder) {
+            final want = seenFace(truth, size, face);
+            for (var i = 0; i < size * size; i++) {
+              expect(
+                labDistance(labOf(saved.samples[face]![i]), labOf(want[i])),
+                lessThan(8),
+              );
+            }
+          }
+          await tester.pump(const Duration(seconds: 2));
+        },
+      );
+    }
+
+    for (var size = 2; size <= 6; size++) {
+      testWidgets('a solved $size×$size scans hands free', (tester) async {
+        await open(tester, size);
+        final solved = CubeState.solved(size).toFacelets();
+        for (var k = 0; k < 6; k++) {
+          final colors = seenFace(solved, size, kScanOrder[k]);
+          final grid = gridNow(tester);
+          await show(
+            tester,
+            () => picture(size, colors, grid, scale: 0.9, seed: k),
+            frames: 40,
+            until: () => session(size).samples.length > k,
           );
+          expect(session(size).samples.length, k + 1, reason: 'face $k');
+          await tester.pump();
         }
-      }
-      await tester.pump(const Duration(seconds: 2));
-    });
+        expect(session(size).phase, ScanPhase.review);
+        expect(session(size).isValid, isTrue);
+        await tester.pump(const Duration(seconds: 2));
+      });
+    }
 
     testWidgets('the turn arrow points the physical way in RTL too', (
       tester,
