@@ -2451,18 +2451,6 @@ class AppLocalizationsUz extends AppLocalizations {
   String get homePractice => 'Taymer va kunlik sinov';
 
   @override
-  String get homeTapToPlay => '3D da oʻynash uchun kubikni bosing';
-
-  @override
-  String get homeScanSolveDesc => 'Kamera yoki qoʻlda kiritish';
-
-  @override
-  String get homeAcademyDesc => 'Qadamma-qadam darslar';
-
-  @override
-  String get homePatternsDesc => 'Hayratlanarli 3D naqshlar';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2477,9 +2465,6 @@ class AppLocalizationsUz extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Bugungi sinov sizni kutmoqda';
 
   @override
   String get scanChoiceSubtitle => 'Nimadan boshlaymiz?';
@@ -2940,8 +2925,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get scanSameFace => 'Bu tomon allaqachon skanerlangan';
 
   @override
-  String get scanPreviewBadge =>
-      'Dastlabki koʻrinish · ranglar 6 tomondan keyin tekshiriladi';
+  String get scanPreviewBadge => 'Ranglar oxirida tekshiriladi';
 
   @override
   String get scanRescanThisFace => 'Bu tomonni qayta skanerlash';

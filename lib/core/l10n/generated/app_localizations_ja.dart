@@ -2273,18 +2273,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get homePractice => 'タイマー＆デイリー';
 
   @override
-  String get homeTapToPlay => 'キューブをタップして3Dで遊ぶ';
-
-  @override
-  String get homeScanSolveDesc => 'カメラまたは手動入力';
-
-  @override
-  String get homeAcademyDesc => 'ステップごとのレッスン';
-
-  @override
-  String get homePatternsDesc => '美しい3Dパターン';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2298,9 +2286,6 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => '今日のチャレンジが待っています';
 
   @override
   String get scanChoiceSubtitle => 'どの方法で始めますか？';
@@ -2749,7 +2734,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get scanSameFace => 'この面はスキャン済みです';
 
   @override
-  String get scanPreviewBadge => 'プレビュー · 最終的な色は6面の後に確認';
+  String get scanPreviewBadge => '色は最後に確認します';
 
   @override
   String get scanRescanThisFace => 'この面をスキャンし直す';

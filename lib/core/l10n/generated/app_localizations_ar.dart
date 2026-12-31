@@ -475,7 +475,8 @@ class AppLocalizationsAr extends AppLocalizations {
       'من الوجه الأمامي، أمِل الجزء السفلي نحوك ليواجه الكاميرا.';
 
   @override
-  String get scanAlignHint => 'أظهر الوجه كاملًا، وسيتم الالتقاط تلقائيًا';
+  String get scanAlignHint =>
+      'أظهر وجهًا كاملًا من المكعب، وسيتم الالتقاط تلقائيًا';
 
   @override
   String get scanCapture => 'التقاط الوجه';
@@ -2454,18 +2455,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homePractice => 'المؤقت والتحدي اليومي';
 
   @override
-  String get homeTapToPlay => 'اضغط على المكعب للعب بالأبعاد الثلاثية';
-
-  @override
-  String get homeScanSolveDesc => 'الكاميرا أو الإدخال اليدوي';
-
-  @override
-  String get homeAcademyDesc => 'دروس خطوة بخطوة';
-
-  @override
-  String get homePatternsDesc => 'أنماط ثلاثية الأبعاد مذهلة';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2483,9 +2472,6 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'تحدي اليوم بانتظارك';
 
   @override
   String get scanChoiceSubtitle => 'كيف تريد أن تبدأ؟';
@@ -2939,8 +2925,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanSameFace => 'تم مسح هذا الوجه من قبل';
 
   @override
-  String get scanPreviewBadge =>
-      'معاينة · تُفحص الألوان النهائية بعد الأوجه الستة';
+  String get scanPreviewBadge => 'تُفحص الألوان في النهاية';
 
   @override
   String get scanRescanThisFace => 'أعد مسح هذا الوجه';

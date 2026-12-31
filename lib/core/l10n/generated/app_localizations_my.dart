@@ -476,7 +476,7 @@ class AppLocalizationsMy extends AppLocalizations {
 
   @override
   String get scanAlignHint =>
-      'မျက်နှာတစ်ခုလုံးကို ပြပါ၊ အလိုအလျောက် ရိုက်ပါမည်';
+      'ကုဗ၏ မျက်နှာတစ်ဖက်လုံးကို ပြပါ၊ အလိုအလျောက် ရိုက်ပါမည်';
 
   @override
   String get scanCapture => 'မျက်နှာကို ရိုက်ယူ';
@@ -2439,18 +2439,6 @@ class AppLocalizationsMy extends AppLocalizations {
   String get homePractice => 'အချိန်တိုင်းနှင့် နေ့စဉ်';
 
   @override
-  String get homeTapToPlay => '3D ဖြင့် ကစားရန် ကုဗကို တို့ပါ';
-
-  @override
-  String get homeScanSolveDesc => 'ကင်မရာ သို့ လက်ဖြင့်';
-
-  @override
-  String get homeAcademyDesc => 'အဆင့်လိုက် သင်ခန်းစာ';
-
-  @override
-  String get homePatternsDesc => 'လှပသော 3D ပုံစံများ';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2464,9 +2452,6 @@ class AppLocalizationsMy extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'ယနေ့စိန်ခေါ်မှု စောင့်နေသည်';
 
   @override
   String get scanChoiceSubtitle => 'ဘယ်လို စတင်မလဲ?';
@@ -2925,8 +2910,7 @@ class AppLocalizationsMy extends AppLocalizations {
   String get scanSameFace => 'ဤမျက်နှာကို စကင်ဖတ်ပြီးပါပြီ';
 
   @override
-  String get scanPreviewBadge =>
-      'အစမ်းကြည့်ခြင်း · နောက်ဆုံးအရောင်များကို မျက်နှာ 6 ခုပြီးမှ စစ်ဆေးမည်';
+  String get scanPreviewBadge => 'အရောင်များကို နောက်ဆုံးတွင် စစ်ဆေးမည်';
 
   @override
   String get scanRescanThisFace => 'ဤမျက်နှာကို ပြန်စကင်ဖတ်ပါ';

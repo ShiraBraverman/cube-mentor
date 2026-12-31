@@ -2414,18 +2414,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get homePractice => 'Hẹn giờ & Thử thách ngày';
 
   @override
-  String get homeTapToPlay => 'Chạm vào khối để chơi 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Camera hoặc nhập tay';
-
-  @override
-  String get homeAcademyDesc => 'Bài học từng bước';
-
-  @override
-  String get homePatternsDesc => 'Họa tiết 3D ấn tượng';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2439,9 +2427,6 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Thử thách hôm nay đang chờ';
 
   @override
   String get scanChoiceSubtitle => 'Bạn muốn bắt đầu thế nào?';
@@ -2898,8 +2883,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanSameFace => 'Mặt này đã được quét rồi';
 
   @override
-  String get scanPreviewBadge =>
-      'Xem trước · màu cuối cùng được kiểm tra sau 6 mặt';
+  String get scanPreviewBadge => 'Màu sẽ được kiểm tra ở cuối';
 
   @override
   String get scanRescanThisFace => 'Quét lại mặt này';

@@ -921,7 +921,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanAlignHint.
   ///
   /// In en, this message translates to:
-  /// **'Show one whole face, it captures by itself'**
+  /// **'Show one side of your cube. It snaps by itself!'**
   String get scanAlignHint;
 
   /// No description provided for @scanCapture.
@@ -4170,30 +4170,6 @@ abstract class AppLocalizations {
   /// **'Timer & Daily Challenge'**
   String get homePractice;
 
-  /// Small hint under the home carousel cube: tapping the cube opens the 3D Playground.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap the cube to play in 3D'**
-  String get homeTapToPlay;
-
-  /// Short line (3-4 words) under the Scan & Solve home card.
-  ///
-  /// In en, this message translates to:
-  /// **'Camera or manual entry'**
-  String get homeScanSolveDesc;
-
-  /// Short line (3-4 words) under the Academy home card.
-  ///
-  /// In en, this message translates to:
-  /// **'Step-by-step lessons'**
-  String get homeAcademyDesc;
-
-  /// Short line (3-4 words) under the Cool Patterns home card.
-  ///
-  /// In en, this message translates to:
-  /// **'Stunning 3D designs'**
-  String get homePatternsDesc;
-
   /// Compact Academy progress badge on the home card: finished lessons / all lessons.
   ///
   /// In en, this message translates to:
@@ -4205,12 +4181,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 day} other{{count} days}}'**
   String homeDailyStreak(int count);
-
-  /// Shown under the Timer & Daily Challenge home card when there is no streak.
-  ///
-  /// In en, this message translates to:
-  /// **'Today\'s challenge awaits'**
-  String get homeDailyAwaits;
 
   /// Subtitle of the Scan & Solve choice sheet.
   ///
@@ -4905,7 +4875,7 @@ abstract class AppLocalizations {
   /// Scanner: small badge under the grid saying the live color dots are only a preview.
   ///
   /// In en, this message translates to:
-  /// **'Preview · final colors checked after 6 faces'**
+  /// **'Colors are checked at the end'**
   String get scanPreviewBadge;
 
   /// Scan review: primary button that rescans only the face with the flagged stickers.

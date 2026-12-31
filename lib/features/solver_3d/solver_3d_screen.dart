@@ -308,6 +308,7 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
         bottom: center(cube, kNormalDown),
         flipBack: flip == null && widget.scanSource == ScanSource.camera,
         flipYellowFrom: flip == null ? null : center(cube, kNormalUp),
+        cube: held,
       ),
     );
     if (!mounted) return;
@@ -580,7 +581,7 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                   start: _challengeStart,
                   finishedMillis: _challengeMillis,
                 )
-              else
+              else if (!session.hasPlayback || solved)
                 _StatusPill(
                   label: solved ? l10n.solved : l10n.scrambled,
                   positive: solved,
@@ -595,12 +596,14 @@ class _Solver3DScreenState extends ConsumerState<Solver3DScreen> {
                 ),
                 onPressed: controller.toggleXray,
               ),
-              IconButton(
-                key: const ValueKey('toggle-notation'),
-                tooltip: l10n.notationPad,
-                icon: const Icon(Icons.keyboard_outlined),
-                onPressed: () => showNotationSheet(context, size),
-              ),
+              // Free play only: during a solution the one way on is Next.
+              if (!session.hasPlayback)
+                IconButton(
+                  key: const ValueKey('toggle-notation'),
+                  tooltip: l10n.notationPad,
+                  icon: const Icon(Icons.keyboard_outlined),
+                  onPressed: () => showNotationSheet(context, size),
+                ),
               const SizedBox(width: 4),
             ],
           ),
@@ -818,19 +821,27 @@ class _RescueButton extends StatelessWidget {
     return TextButton.icon(
       key: const ValueKey('solve-rescue'),
       style: TextButton.styleFrom(
-        foregroundColor: AppColors.textPrimary,
+        // Quieter than Next.
+        foregroundColor: AppColors.textSecondary,
         backgroundColor: AppColors.glassFill,
         shape: StadiumBorder(side: BorderSide(color: AppColors.glassBorder)),
         padding: const EdgeInsets.symmetric(horizontal: 12),
       ),
       onPressed: onPressed,
-      icon: const Icon(Icons.help_outline_rounded, size: 18),
+      // Hebrew is read right to left but its question mark is not mirrored
+      // (Arabic and Urdu mirror it).
+      icon: Directionality(
+        textDirection: Localizations.localeOf(context).languageCode == 'he'
+            ? TextDirection.ltr
+            : Directionality.of(context),
+        child: const Icon(Icons.help_outline_rounded, size: 18),
+      ),
       label: Text(l10n.solveSomethingWrong),
     );
   }
 }
 
-/// Guide-only controls: Previous, Next and Exit, one move per tap (there is
+/// Guide-only controls: Previous, a big bright Next and Exit, one move per tap (there is
 /// no auto-play: every move is made by the user's own hand). Progress is
 /// shown once, by stage, in the step dock above (never a move count).
 class _GuideDock extends ConsumerWidget {
@@ -866,11 +877,11 @@ class _GuideDock extends ConsumerWidget {
         // Material's bidirectionality guidelines.
         textDirection: TextDirection.ltr,
         children: [
-          // Previous and Next share the room, with their labels spelled out
-          // so new users know which way they go.
+          // Labels spelled out, so new users know which way they go. Next is
+          // the one filled button: what to press, move after move.
           Expanded(
-            child: Align(
-              alignment: Alignment.centerRight,
+            flex: 4,
+            child: Center(
               child: _StepButton(
                 key: const ValueKey('playback-prev'),
                 tooltip: l10n.previousMove,
@@ -885,25 +896,25 @@ class _GuideDock extends ConsumerWidget {
               ),
             ),
           ),
-          const SizedBox(width: AppSpace.sm),
+          const SizedBox(width: AppSpace.xs),
           Expanded(
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: _StepButton(
-                key: const ValueKey('playback-next'),
-                tooltip: l10n.nextMove,
-                label: l10n.playbackNext,
-                icon: Icons.skip_next_rounded,
-                iconAfter: true,
-                onPressed: free && session.canStepForward
-                    ? () {
-                        ref.read(feedbackProvider).step();
-                        beforeTurning(controller.stepForward);
-                      }
-                    : null,
-              ),
+            flex: 5,
+            child: _StepButton(
+              key: const ValueKey('playback-next'),
+              tooltip: l10n.nextMove,
+              label: l10n.playbackNext,
+              icon: Icons.skip_next_rounded,
+              iconAfter: true,
+              primary: true,
+              onPressed: free && session.canStepForward
+                  ? () {
+                      ref.read(feedbackProvider).step();
+                      beforeTurning(controller.stepForward);
+                    }
+                  : null,
             ),
           ),
+          const SizedBox(width: AppSpace.xxs),
           IconButton(
             key: const ValueKey('guide-exit'),
             tooltip: l10n.guideExit,
@@ -926,7 +937,11 @@ class _StepButton extends StatelessWidget {
     required this.icon,
     required this.onPressed,
     this.iconAfter = false,
+    this.primary = false,
   });
+
+  /// Filled with the accent color (Next).
+  final bool primary;
 
   final String tooltip;
   final String label;
@@ -947,7 +962,9 @@ class _StepButton extends StatelessWidget {
       child: TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.textPrimary,
+          foregroundColor: primary ? AppColors.onAccent : AppColors.textPrimary,
+          backgroundColor: primary ? AppColors.accent : null,
+          disabledBackgroundColor: primary ? AppColors.glassFill : null,
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: AppSpace.xs),
           textStyle: Theme.of(context).textTheme.labelLarge
@@ -955,6 +972,7 @@ class _StepButton extends StatelessWidget {
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
           textDirection: TextDirection.ltr,
           children: iconAfter
               ? [text, const SizedBox(width: 4), glyph]

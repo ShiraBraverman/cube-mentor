@@ -551,11 +551,10 @@ void main() {
         .pop();
     await _advance(tester);
     expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('home-academy-progress')),
-        matching: find.text('1 / 30'),
-      ),
-      findsOneWidget,
+      tester
+          .widget<Text>(find.byKey(const ValueKey('home-academy-progress')))
+          .data,
+      '1 / 30',
     );
   });
 

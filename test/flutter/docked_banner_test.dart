@@ -14,6 +14,7 @@ import 'package:cube_mentor/core/vision/scan_analyzer.dart';
 import 'package:cube_mentor/features/academy/academy_screen.dart';
 import 'package:cube_mentor/features/academy/lesson_screen.dart';
 import 'package:cube_mentor/features/academy/model/lesson_catalog.dart';
+import 'package:cube_mentor/features/home/root_shell.dart';
 import 'package:cube_mentor/features/patterns/pattern_preview_screen.dart';
 import 'package:cube_mentor/features/patterns/patterns.dart';
 import 'package:cube_mentor/features/patterns/patterns_screen.dart';
@@ -145,6 +146,34 @@ void main() {
   ]) {
     final name = '360x${height.round()} $locale';
 
+    testWidgets('home: size, cube, Scan & Solve above the banner ($name)', (
+      tester,
+    ) async {
+      await open(tester, const RootShell(), height: height, locale: locale);
+      // The whole screen fits: nothing hides under the ad.
+      expectDocked(tester, [
+        key('home-scan-solve'),
+        key('home-academy'),
+        key('home-patterns'),
+        key('home-practice'),
+        key('home-cube-secrets'),
+      ], reason: name);
+      final scan = tester.getSize(key('home-scan-solve'));
+      expect(scan.width, 320, reason: name);
+      expect(scan.height, greaterThan(64), reason: name);
+      for (var size = 2; size <= 6; size++) {
+        final tile = tester.getSize(key('size-$size'));
+        expect(tile.shortestSide, greaterThanOrEqualTo(48), reason: name);
+      }
+      for (final id in ['academy', 'patterns', 'practice', 'cube-secrets']) {
+        expect(
+          tester.getSize(key('home-$id')).height,
+          greaterThanOrEqualTo(48),
+          reason: '$name $id',
+        );
+      }
+    });
+
     testWidgets('scanner: under the camera and the shutter ($name)', (
       tester,
     ) async {
@@ -182,6 +211,12 @@ void main() {
         expect(
           grid.width,
           greaterThanOrEqualTo(height < 700 ? 245 : 259),
+          reason: step,
+        );
+        // The footer is a strip under the picture, never over it.
+        expect(
+          tester.getSize(find.byType(ScanCaptureFooter)).height,
+          lessThan(110),
           reason: step,
         );
         expect(
@@ -332,6 +367,7 @@ void main() {
     final box = key('app-banner-placeholder');
     for (final locale in ['en', 'he']) {
       for (final screen in [
+        const RootShell(),
         const ScannerScreen(size: 3, cameraOverride: false),
         Solver3DScreen(size: 3, initialCube: solving),
         const TimerScreen(size: 3),
@@ -411,6 +447,7 @@ void main() {
   testWidgets('DISABLE_ADS: every slot is 0 dp high', (tester) async {
     for (final locale in ['en', 'he']) {
       for (final screen in [
+        const RootShell(),
         const ScannerScreen(size: 3, cameraOverride: false),
         Solver3DScreen(size: 3, initialCube: solving),
         const TimerScreen(size: 3),

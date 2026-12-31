@@ -2399,18 +2399,6 @@ class AppLocalizationsLo extends AppLocalizations {
   String get homePractice => 'ຈັບເວລາ ແລະ ສິ່ງທ້າທາຍປະຈຳວັນ';
 
   @override
-  String get homeTapToPlay => 'ແຕະລູກບາດເພື່ອຫຼິ້ນແບບ 3D';
-
-  @override
-  String get homeScanSolveDesc => 'ກ້ອງ ຫຼື ໃສ່ສີເອງ';
-
-  @override
-  String get homeAcademyDesc => 'ບົດຮຽນເທື່ອລະຂັ້ນ';
-
-  @override
-  String get homePatternsDesc => 'ລວດລາຍ 3D ທີ່ໜ້າຕື່ນຕາ';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2424,9 +2412,6 @@ class AppLocalizationsLo extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'ສິ່ງທ້າທາຍມື້ນີ້ລໍຖ້າທ່ານຢູ່';
 
   @override
   String get scanChoiceSubtitle => 'ທ່ານຢາກເລີ່ມແບບໃດ?';
@@ -2880,7 +2865,7 @@ class AppLocalizationsLo extends AppLocalizations {
   String get scanSameFace => 'ດ້ານນີ້ສະແກນແລ້ວ';
 
   @override
-  String get scanPreviewBadge => 'ຕົວຢ່າງ · ກວດສີຈິງຫຼັງຈາກຄົບ 6 ດ້ານ';
+  String get scanPreviewBadge => 'ກວດສີໃຫ້ຕອນທ້າຍ';
 
   @override
   String get scanRescanThisFace => 'ສະແກນດ້ານນີ້ຄືນ';

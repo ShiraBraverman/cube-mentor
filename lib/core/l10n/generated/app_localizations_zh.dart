@@ -2239,18 +2239,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homePractice => '计时器与每日挑战';
 
   @override
-  String get homeTapToPlay => '点击魔方，在 3D 中玩';
-
-  @override
-  String get homeScanSolveDesc => '相机或手动输入';
-
-  @override
-  String get homeAcademyDesc => '分步课程';
-
-  @override
-  String get homePatternsDesc => '炫酷 3D 花样';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2264,9 +2252,6 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => '今日挑战等你来';
 
   @override
   String get scanChoiceSubtitle => '想怎么开始？';
@@ -2713,7 +2698,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanSameFace => '这一面已经扫描过了';
 
   @override
-  String get scanPreviewBadge => '预览 · 扫完 6 个面后再核对最终颜色';
+  String get scanPreviewBadge => '颜色会在最后核对';
 
   @override
   String get scanRescanThisFace => '重新扫描这个面';
@@ -6101,18 +6086,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get homePractice => '計時器與每日挑戰';
 
   @override
-  String get homeTapToPlay => '點一下方塊，在 3D 中玩';
-
-  @override
-  String get homeScanSolveDesc => '相機或手動輸入';
-
-  @override
-  String get homeAcademyDesc => '逐步課程';
-
-  @override
-  String get homePatternsDesc => '炫目 3D 花式';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -6126,9 +6099,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => '今日挑戰等你來';
 
   @override
   String get scanChoiceSubtitle => '想怎麼開始？';
@@ -6575,7 +6545,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get scanSameFace => '這一面已經掃描過了';
 
   @override
-  String get scanPreviewBadge => '預覽 · 掃完 6 個面後再確認最終顏色';
+  String get scanPreviewBadge => '顏色會在最後核對';
 
   @override
   String get scanRescanThisFace => '重新掃描這個面';

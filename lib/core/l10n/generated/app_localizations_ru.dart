@@ -2461,18 +2461,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get homePractice => 'Таймер и задание дня';
 
   @override
-  String get homeTapToPlay => 'Нажмите на кубик, чтобы играть в 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Камера или ручной ввод';
-
-  @override
-  String get homeAcademyDesc => 'Уроки шаг за шагом';
-
-  @override
-  String get homePatternsDesc => 'Эффектные 3D-узоры';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2489,9 +2477,6 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Задание дня ждёт вас';
 
   @override
   String get scanChoiceSubtitle => 'С чего начнём?';
@@ -2949,8 +2934,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanSameFace => 'Эта грань уже отсканирована';
 
   @override
-  String get scanPreviewBadge =>
-      'Предпросмотр · итоговые цвета проверяются после 6 граней';
+  String get scanPreviewBadge => 'Цвета проверяются в конце';
 
   @override
   String get scanRescanThisFace => 'Пересканировать эту грань';

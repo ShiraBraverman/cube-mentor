@@ -190,9 +190,11 @@ void main() {
       // Nothing scanned: every sticker is blank, the front hint shows.
       expect(miniCubeStickers(tester).every((c) => c == null), isTrue);
       expect(
-        find.text(lookupAppLocalizations(const Locale('en')).scanHintFront),
+        find.text(lookupAppLocalizations(const Locale('en')).scanAlignHint),
         findsOneWidget,
       );
+      // One line to read, not a paragraph.
+      expect(find.byKey(const ValueKey('scan-face-hint')), findsNothing);
 
       controller.capture(faceSamples(truth, 3, kFaceF));
       await tester.pump();
@@ -201,7 +203,6 @@ void main() {
         final front = i ~/ 9 == kFaceF;
         expect(stickers[i] != null, front, reason: 'sticker $i');
       }
-      expect(find.text('Right face'), findsWidgets);
       expect(find.text('Turn left'), findsOneWidget);
       final guide = tester.widget<MiniCube>(
         find.byKey(const ValueKey('scan-minicube')),
@@ -234,7 +235,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('a face pill or a face on the cube starts a rescan', (
+    testWidgets('a face badge or a face on the cube starts a rescan', (
       tester,
     ) async {
       final container = await pumpCapture(tester);
@@ -247,20 +248,11 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
       expect(container.read(scanSessionProvider(3)).face, kFaceL);
 
-      // Unscanned pills do nothing.
-      // The strip keeps the current face in view; bring others in first.
-      await tester.ensureVisible(
-        find.byKey(const ValueKey('scan-pill-$kFaceU')),
-      );
-      await tester.pump();
+      // Unscanned badges do nothing.
       await tester.tap(find.byKey(const ValueKey('scan-pill-$kFaceU')));
       await tester.pump();
       expect(container.read(scanSessionProvider(3)).face, kFaceL);
 
-      await tester.ensureVisible(
-        find.byKey(const ValueKey('scan-pill-$kFaceR')),
-      );
-      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('scan-pill-$kFaceR')));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));

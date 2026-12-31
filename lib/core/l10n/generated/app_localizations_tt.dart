@@ -2410,18 +2410,6 @@ class AppLocalizationsTt extends AppLocalizations {
   String get homePractice => 'Таймер һәм көндәлек бурыч';
 
   @override
-  String get homeTapToPlay => '3D уйнау өчен кубикка басыгыз';
-
-  @override
-  String get homeScanSolveDesc => 'Камера яки кулдан кертү';
-
-  @override
-  String get homeAcademyDesc => 'Адымлап дәресләр';
-
-  @override
-  String get homePatternsDesc => 'Гаҗәеп 3D бизәкләр';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2435,9 +2423,6 @@ class AppLocalizationsTt extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Бүгенге бурыч көтә';
 
   @override
   String get scanChoiceSubtitle => 'Ничек башлыйсыз?';
@@ -2894,8 +2879,7 @@ class AppLocalizationsTt extends AppLocalizations {
   String get scanSameFace => 'Бу як инде сканерланган';
 
   @override
-  String get scanPreviewBadge =>
-      'Алдан карау · соңгы төсләр 6 яктан соң тикшерелә';
+  String get scanPreviewBadge => 'Төсләр ахырда тикшерелә';
 
   @override
   String get scanRescanThisFace => 'Бу якны кабат сканерлагыз';

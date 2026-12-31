@@ -2460,18 +2460,6 @@ class AppLocalizationsPl extends AppLocalizations {
   String get homePractice => 'Stoper i wyzwanie dnia';
 
   @override
-  String get homeTapToPlay => 'Dotknij kostki, by grać w 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Aparat lub ręczne wpisanie';
-
-  @override
-  String get homeAcademyDesc => 'Lekcje krok po kroku';
-
-  @override
-  String get homePatternsDesc => 'Efektowne wzory 3D';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2488,9 +2476,6 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Dzisiejsze wyzwanie czeka';
 
   @override
   String get scanChoiceSubtitle => 'Jak chcesz zacząć?';
@@ -2950,8 +2935,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get scanSameFace => 'Ta ściana jest już zeskanowana';
 
   @override
-  String get scanPreviewBadge =>
-      'Podgląd · ostateczne kolory sprawdzimy po 6 ścianach';
+  String get scanPreviewBadge => 'Kolory sprawdzimy na końcu';
 
   @override
   String get scanRescanThisFace => 'Zeskanuj tę ścianę ponownie';

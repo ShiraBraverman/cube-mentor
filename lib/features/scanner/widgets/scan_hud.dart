@@ -64,7 +64,7 @@ double scanGuideSide(BuildContext context) =>
 
 /// Compact bar on top of the live camera picture, always there while
 /// scanning. First row: back, how many faces are done ("2/6" and a check
-/// mark for each) and the flashlight. Second row: a cube that fills in with
+/// mark for each; tapping one scans that face again) and the flashlight. Second row: a cube that fills in with
 /// the scanned colors and makes the next turn over and over, beside an
 /// arrow and two words. It never covers the middle of the picture.
 class ScanHud extends StatelessWidget {
@@ -114,7 +114,11 @@ class ScanHud extends StatelessWidget {
                   else
                     const SizedBox(width: 12),
                   Expanded(
-                    child: _Progress(session: session, done: done),
+                    child: _Progress(
+                      session: session,
+                      done: done,
+                      onFaceTap: onFaceTap,
+                    ),
                   ),
                   const SizedBox(width: 8),
                   // Keeps its place while the camera starts.
@@ -174,47 +178,67 @@ class ScanHud extends StatelessWidget {
 }
 
 /// "2/6" and one round badge per face in scan order: a check mark when it is
-/// scanned, a ring for the one to scan now.
+/// scanned, a ring for the one to scan now. The badges share the full width
+/// and height of the row, so a scanned one is easy to tap for a rescan.
 class _Progress extends StatelessWidget {
-  const _Progress({required this.session, required this.done});
+  const _Progress({
+    required this.session,
+    required this.done,
+    required this.onFaceTap,
+  });
 
   final ScanSession session;
   final bool done;
+  final ValueChanged<int> onFaceTap;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Semantics(
-      container: true,
-      label: l10n.scanFaceProgress(session.captureStep, 6),
-      child: ExcludeSemantics(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                '${session.samples.length}/6',
-                key: const ValueKey('scan-step'),
-                textDirection: TextDirection.ltr,
-                style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w800,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-              ),
-              const SizedBox(width: 10),
-              for (final face in kScanOrder)
-                Padding(
-                  padding: const EdgeInsetsDirectional.only(end: 6),
-                  child: _Badge(
-                    key: ValueKey('scan-badge-$face'),
-                    scanned: session.samples.containsKey(face),
-                    current: !done && face == session.face,
-                  ),
-                ),
-            ],
+    return Row(
+      children: [
+        Semantics(
+          container: true,
+          label: l10n.scanFaceProgress(session.captureStep, 6),
+          excludeSemantics: true,
+          child: Text(
+            '${session.samples.length}/6',
+            key: const ValueKey('scan-step'),
+            textDirection: TextDirection.ltr,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: Colors.white,
+              fontWeight: FontWeight.w800,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ),
+        const SizedBox(width: 4),
+        for (final face in kScanOrder) _badge(l10n, face),
+      ],
+    );
+  }
+
+  Widget _badge(AppLocalizations l10n, int face) {
+    final scanned = session.samples.containsKey(face);
+    final current = !done && face == session.face;
+    final onTap = scanned && !current && !done ? () => onFaceTap(face) : null;
+    return Expanded(
+      child: Semantics(
+        button: onTap != null,
+        label: onTap == null
+            ? null
+            : '${l10n.scanRescanThisFace} · ${faceName(l10n, face)}',
+        onTap: onTap,
+        excludeSemantics: true,
+        child: GestureDetector(
+          key: ValueKey('scan-pill-$face'),
+          behavior: HitTestBehavior.opaque,
+          onTap: onTap,
+          child: Center(
+            child: _Badge(
+              key: ValueKey('scan-badge-$face'),
+              scanned: scanned,
+              current: current,
+            ),
           ),
         ),
       ),
@@ -368,7 +392,8 @@ class _AllDone extends StatelessWidget {
   );
 }
 
-/// Nothing to turn. The first face: how to start and how to hold the cube.
+/// Nothing to turn. The first face: one bold line, what to do (any side will
+/// do, the scan sorts out the order; screen readers get the longer how-to).
 /// A rescan: which face to show. Tall scripts and long hints scroll inside
 /// a capped height, so the grid keeps the middle of the screen.
 class _HoldHint extends StatelessWidget {
@@ -397,20 +422,23 @@ class _HoldHint extends StatelessWidget {
             Text(
               first ? l10n.scanAlignHint : faceName(l10n, session.face),
               key: const ValueKey('scan-main-hint'),
-              style: textTheme.titleSmall?.copyWith(
-                color: Colors.white,
-                fontWeight: FontWeight.w800,
+              semanticsLabel: first
+                  ? '${l10n.scanAlignHint}. ${l10n.scanHintFront}'
+                  : null,
+              style: (first ? textTheme.titleMedium : textTheme.titleSmall)
+                  ?.copyWith(color: Colors.white, fontWeight: FontWeight.w800),
+            ),
+            if (!first) ...[
+              const SizedBox(height: 2),
+              Text(
+                // "Any face toward you" is for the first scan only.
+                session.face == kFaceF
+                    ? l10n.scanTapToRescan
+                    : faceHint(l10n, session.face),
+                key: const ValueKey('scan-face-hint'),
+                style: textTheme.labelSmall?.copyWith(color: Colors.white70),
               ),
-            ),
-            const SizedBox(height: 2),
-            Text(
-              // "Any face toward you" is for the first scan only.
-              !first && session.face == kFaceF
-                  ? l10n.scanTapToRescan
-                  : faceHint(l10n, session.face),
-              key: const ValueKey('scan-face-hint'),
-              style: textTheme.labelSmall?.copyWith(color: Colors.white70),
-            ),
+            ],
           ],
         ),
       ),

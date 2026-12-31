@@ -14,6 +14,7 @@ import '../../../shared/widgets/game_glyphs.dart';
 import '../../../shared/widgets/sticker_burst.dart';
 import '../../../shared/widgets/cube_icons/cube_icons.dart';
 import '../../academy/widgets/hold_prompt.dart';
+import 'cube_preview.dart';
 
 /// Asks how to solve the playground cube, like the post-scan review: Fast
 /// Solve (the primary, highlighted choice) or the guided 3-crown solve.
@@ -450,7 +451,12 @@ class HoldCubeDialog extends StatelessWidget {
     this.bottom,
     this.flipBack = false,
     this.flipYellowFrom,
+    this.cube,
   });
+
+  /// The scanned cube in the hold to reach, drawn in 3D so it can be matched
+  /// with the real one at a glance; without it the two center colors show.
+  final CubeState? cube;
 
   /// Set when the cube must first be flipped yellow-up (the one orientation
   /// rule of the guided solve and the Academy): the color on top now.
@@ -522,9 +528,15 @@ class HoldCubeDialog extends StatelessWidget {
                           )
                         else if (flipBack)
                           FlipBackCue(from: bottom, to: front),
-                        if ((flipBack || flipYellow) && named)
+                        if ((flipBack || flipYellow) && (named || cube != null))
                           const SizedBox(width: AppSpace.lg),
-                        if (named)
+                        if (cube case final cube?)
+                          SizedBox.square(
+                            key: const ValueKey('hold-cube-picture'),
+                            dimension: 116,
+                            child: CubePreview(size: cube.size, cube: cube),
+                          )
+                        else if (named)
                           SizedBox(
                             width: 48,
                             height: 56,
@@ -535,27 +547,7 @@ class HoldCubeDialog extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: AppSpace.md),
-                    if (flipYellow) ...[
-                      Text(
-                        l10n.holdFlipYellowBody,
-                        key: const ValueKey('hold-cube-flip-yellow-body'),
-                        textAlign: TextAlign.center,
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpace.xs),
-                    ] else if (flipBack) ...[
-                      Text(
-                        l10n.holdFlipBack,
-                        key: const ValueKey('hold-cube-flip'),
-                        textAlign: TextAlign.center,
-                        style: textTheme.bodyMedium?.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                      const SizedBox(height: AppSpace.xs),
-                    ],
+                    // What to do first, in bold; the how-to is the small print.
                     Text(
                       named
                           ? holdPrompt(l10n, top, front, scheme: scheme)
@@ -566,6 +558,27 @@ class HoldCubeDialog extends StatelessWidget {
                         fontWeight: FontWeight.w700,
                       ),
                     ),
+                    if (flipYellow) ...[
+                      const SizedBox(height: AppSpace.xs),
+                      Text(
+                        l10n.holdFlipYellowBody,
+                        key: const ValueKey('hold-cube-flip-yellow-body'),
+                        textAlign: TextAlign.center,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ] else if (flipBack) ...[
+                      const SizedBox(height: AppSpace.xs),
+                      Text(
+                        l10n.holdFlipBack,
+                        key: const ValueKey('hold-cube-flip'),
+                        textAlign: TextAlign.center,
+                        style: textTheme.bodySmall?.copyWith(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),

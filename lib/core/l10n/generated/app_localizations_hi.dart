@@ -473,7 +473,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'सामने वाले फ़ेस से, निचले हिस्से को अपनी ओर झुकाएँ ताकि वह कैमरे की ओर हो।';
 
   @override
-  String get scanAlignHint => 'पूरा फ़ेस दिखाएँ, कैप्चर अपने आप होगा';
+  String get scanAlignHint =>
+      'क्यूब का एक पूरा फ़ेस दिखाएँ, कैप्चर अपने आप होगा';
 
   @override
   String get scanCapture => 'फ़ेस कैप्चर करें';
@@ -2419,18 +2420,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get homePractice => 'टाइमर और डेली चैलेंज';
 
   @override
-  String get homeTapToPlay => '3D में खेलने के लिए क्यूब पर टैप करें';
-
-  @override
-  String get homeScanSolveDesc => 'कैमरा या ख़ुद दर्ज करें';
-
-  @override
-  String get homeAcademyDesc => 'क़दम-दर-क़दम पाठ';
-
-  @override
-  String get homePatternsDesc => 'शानदार 3D पैटर्न';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2445,9 +2434,6 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'आज का चैलेंज इंतज़ार में है';
 
   @override
   String get scanChoiceSubtitle => 'आप कैसे शुरू करना चाहेंगे?';
@@ -2903,8 +2889,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get scanSameFace => 'यह फ़ेस पहले ही स्कैन हो चुका है';
 
   @override
-  String get scanPreviewBadge =>
-      'पूर्वावलोकन · अंतिम रंग 6 फ़ेस के बाद जाँचे जाएँगे';
+  String get scanPreviewBadge => 'रंग आख़िर में जाँचे जाते हैं';
 
   @override
   String get scanRescanThisFace => 'इस फ़ेस को फिर से स्कैन करें';

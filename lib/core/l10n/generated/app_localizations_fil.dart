@@ -479,7 +479,8 @@ class AppLocalizationsFil extends AppLocalizations {
       'Mula sa harap, ikiling ang ibaba papunta sa iyo para humarap ito sa camera.';
 
   @override
-  String get scanAlignHint => 'Ipakita ang buong mukha, kusa itong kukunan';
+  String get scanAlignHint =>
+      'Ipakita ang isang buong mukha ng cube, kusa itong kukunan';
 
   @override
   String get scanCapture => 'Kunan ang mukha';
@@ -2434,18 +2435,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get homePractice => 'Timer at Araw-araw na Hamon';
 
   @override
-  String get homeTapToPlay => 'I-tap ang cube para maglaro sa 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Camera o mano-manong input';
-
-  @override
-  String get homeAcademyDesc => 'Mga aralin, hakbang-hakbang';
-
-  @override
-  String get homePatternsDesc => 'Magagandang 3D pattern';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2460,9 +2449,6 @@ class AppLocalizationsFil extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Naghihintay ang hamon ngayon';
 
   @override
   String get scanChoiceSubtitle => 'Paano mo gustong magsimula?';
@@ -2923,8 +2909,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get scanSameFace => 'Na-scan na ang mukhang ito';
 
   @override
-  String get scanPreviewBadge =>
-      'Preview · susuriin ang mga huling kulay pagkatapos ng 6 na mukha';
+  String get scanPreviewBadge => 'Sinusuri ang mga kulay sa dulo';
 
   @override
   String get scanRescanThisFace => 'I-scan ulit ang mukhang ito';

@@ -2280,18 +2280,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get homePractice => '타이머 & 오늘의 도전';
 
   @override
-  String get homeTapToPlay => '큐브를 탭해 3D로 플레이';
-
-  @override
-  String get homeScanSolveDesc => '카메라 또는 직접 입력';
-
-  @override
-  String get homeAcademyDesc => '단계별 강의';
-
-  @override
-  String get homePatternsDesc => '멋진 3D 패턴';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2305,9 +2293,6 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => '오늘의 도전이 기다려요';
 
   @override
   String get scanChoiceSubtitle => '어떻게 시작할까요?';
@@ -2758,7 +2743,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanSameFace => '이미 스캔한 면이에요';
 
   @override
-  String get scanPreviewBadge => '미리보기 · 최종 색은 6면을 모두 찍은 뒤 확인합니다';
+  String get scanPreviewBadge => '색은 마지막에 확인해요';
 
   @override
   String get scanRescanThisFace => '이 면 다시 스캔';

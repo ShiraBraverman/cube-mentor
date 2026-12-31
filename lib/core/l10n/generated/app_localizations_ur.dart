@@ -474,7 +474,8 @@ class AppLocalizationsUr extends AppLocalizations {
       'سامنے سے شروع کر کے نیچے والا حصہ اپنی طرف جھکائیں تاکہ وہ کیمرے کی طرف ہو۔';
 
   @override
-  String get scanAlignHint => 'پورا رخ دکھائیں، تصویر خود بخود لی جائے گی';
+  String get scanAlignHint =>
+      'کیوب کا ایک پورا رخ دکھائیں، تصویر خود بخود لی جائے گی';
 
   @override
   String get scanCapture => 'رخ کی تصویر لیں';
@@ -2426,18 +2427,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get homePractice => 'ٹائمر اور روزانہ چیلنج';
 
   @override
-  String get homeTapToPlay => '3D میں کھیلنے کے لیے کیوب دبائیں';
-
-  @override
-  String get homeScanSolveDesc => 'کیمرا یا ہاتھ سے اندراج';
-
-  @override
-  String get homeAcademyDesc => 'قدم بہ قدم اسباق';
-
-  @override
-  String get homePatternsDesc => 'حیرت انگیز 3D ڈیزائن';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2452,9 +2441,6 @@ class AppLocalizationsUr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'آج کا چیلنج آپ کا منتظر ہے';
 
   @override
   String get scanChoiceSubtitle => 'کیسے شروع کرنا چاہیں گے؟';
@@ -2913,8 +2899,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get scanSameFace => 'یہ رخ پہلے ہی اسکین ہو چکا ہے';
 
   @override
-  String get scanPreviewBadge =>
-      'پیش نظارہ · حتمی رنگ 6 رخوں کے بعد جانچے جاتے ہیں';
+  String get scanPreviewBadge => 'رنگ آخر میں جانچے جاتے ہیں';
 
   @override
   String get scanRescanThisFace => 'یہ رخ دوبارہ اسکین کریں';

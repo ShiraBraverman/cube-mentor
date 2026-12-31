@@ -16,7 +16,9 @@ class RootShell extends StatelessWidget {
       child: Scaffold(
         key: ValueKey('root-shell'),
         body: HomeScreen(),
-        bottomNavigationBar: SafeArea(top: false, child: AppBannerAd()),
+        // Its own gap keeps the cards 16 dp or more away from the ad, and its
+        // room is held while it loads, so no card moves under a finger.
+        bottomNavigationBar: DockedBanner(),
       ),
     );
   }

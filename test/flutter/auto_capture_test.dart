@@ -797,7 +797,6 @@ void main() {
                   footer: ScanCaptureFooter(
                     session: session,
                     shutter: const SizedBox.square(dimension: 84),
-                    onPillTap: (_) {},
                     onManual: () {},
                   ),
                   grid: const ScanGridOverlay(n: 3, colors: null, hold: 0.5),

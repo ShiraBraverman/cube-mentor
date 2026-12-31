@@ -545,8 +545,7 @@ void main() {
       await tester.pump();
       await tester.tap(find.byKey(const ValueKey('scan-rescan-$kFaceB')));
       await tester.pump();
-      // The face name also appears on its pill.
-      expect(find.text('Back face'), findsNWidgets(2));
+      expect(find.text('Back face'), findsOneWidget);
       expect(find.text('6/6'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('scan-cancel-rescan')));
       await tester.pump();

@@ -302,7 +302,8 @@ void main() {
       for (final size in [2, 3, 4, 5, 6]) {
         final truth = scrambledFacelets(size, 14);
         final container = await pumpReview(tester, size: size, truth: truth);
-        expect(find.byKey(const ValueKey('scan-palette-bar')), findsOneWidget);
+        // A clean scan: no palette in the way until something is changed.
+        expect(find.byKey(const ValueKey('scan-palette-bar')), findsNothing);
         // Net stickers are tap targets on every size.
         expect(find.byKey(const ValueKey('scan-sticker-0')), findsOneWidget);
         final face = find.byKey(const ValueKey('scan-face-$kFaceR'));
@@ -405,10 +406,8 @@ void main() {
     });
   });
 
-  group('capture strip', () {
-    testWidgets('the face strip scrolls to the top and bottom faces', (
-      tester,
-    ) async {
+  group('face badges', () {
+    testWidgets('all six fit in the top bar, easy to tap', (tester) async {
       for (final dir in [TextDirection.ltr, TextDirection.rtl]) {
         tester.view.physicalSize = const Size(360 * 3, 780 * 3);
         tester.view.devicePixelRatio = 3;
@@ -435,19 +434,16 @@ void main() {
         final ctrl = container.read(scanSessionProvider(3).notifier)..restart();
         await tester.pump();
         final truth = scrambledFacelets(3, 16);
-        final strip = tester.getRect(find.byKey(const ValueKey('scan-pills')));
         for (final face in [kFaceF, kFaceR, kFaceB, kFaceL, kFaceU]) {
           ctrl.capture(faceSamples(truth, 3, face));
           await settle(tester);
-          final current = container.read(scanSessionProvider(3)).face;
-          final pill = tester.getRect(
-            find.byKey(ValueKey('scan-pill-$current')),
-          );
-          expect(
-            pill.left >= strip.left - 0.5 && pill.right <= strip.right + 0.5,
-            isTrue,
-            reason: '$dir: face $current at $pill, strip $strip',
-          );
+          for (var f = 0; f < 6; f++) {
+            final badge = tester.getRect(find.byKey(ValueKey('scan-pill-$f')));
+            expect(badge.height, 48, reason: '$dir: face $f');
+            expect(badge.width, greaterThan(32), reason: '$dir: face $f');
+            expect(badge.left, greaterThanOrEqualTo(0));
+            expect(badge.right, lessThanOrEqualTo(360));
+          }
         }
         expect(tester.takeException(), isNull);
       }

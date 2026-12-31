@@ -474,7 +474,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get scanAlignHint =>
-      'Bir yüzün tamamını göster, kendiliğinden çekilir';
+      'Küpün bir yüzünü tam göster, kendiliğinden çekilir';
 
   @override
   String get scanCapture => 'Yüzü yakala';
@@ -2422,18 +2422,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get homePractice => 'Zamanlayıcı ve Günlük Görev';
 
   @override
-  String get homeTapToPlay => '3D oynamak için küpe dokun';
-
-  @override
-  String get homeScanSolveDesc => 'Kamera veya elle giriş';
-
-  @override
-  String get homeAcademyDesc => 'Adım adım dersler';
-
-  @override
-  String get homePatternsDesc => 'Göz alıcı 3D desenler';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2448,9 +2436,6 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Bugünün görevi seni bekliyor';
 
   @override
   String get scanChoiceSubtitle => 'Nasıl başlamak istersin?';
@@ -2907,8 +2892,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanSameFace => 'Bu yüz zaten tarandı';
 
   @override
-  String get scanPreviewBadge =>
-      'Önizleme · son renkler 6 yüzden sonra kontrol edilir';
+  String get scanPreviewBadge => 'Renkler en sonda kontrol edilir';
 
   @override
   String get scanRescanThisFace => 'Bu yüzü yeniden tara';

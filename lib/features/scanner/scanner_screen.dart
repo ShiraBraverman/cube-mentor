@@ -221,7 +221,6 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
     Widget footer(Widget? shutter) => ScanCaptureFooter(
       session: session,
       shutter: shutter,
-      onPillTap: rescan,
       onManual: manual,
       onCancelRescan: rescanning ? _controller.cancelRescan : null,
     );
@@ -263,14 +262,14 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
   }
 }
 
-/// Bottom overlay while capturing: the captured-faces strip, then manual
-/// entry beside the shutter.
+/// Bottom overlay while capturing: the shutter in the middle, manual entry
+/// before it and, during a rescan, Cancel after it. Progress is shown once,
+/// in the bar on top.
 class ScanCaptureFooter extends StatelessWidget {
   const ScanCaptureFooter({
     super.key,
     required this.session,
     required this.shutter,
-    required this.onPillTap,
     required this.onManual,
     this.onCancelRescan,
   });
@@ -279,7 +278,6 @@ class ScanCaptureFooter extends StatelessWidget {
 
   /// Null when there is no camera (the manual button is the way on).
   final Widget? shutter;
-  final ValueChanged<int> onPillTap;
   final VoidCallback onManual;
   final VoidCallback? onCancelRescan;
 
@@ -293,175 +291,50 @@ class ScanCaptureFooter extends StatelessWidget {
       top: false,
       child: Padding(
         padding: const EdgeInsets.all(8),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _FacePills(
-              current: session.face,
-              scanned: session.samples.keys.toSet(),
-              onTap: onPillTap,
-              trailing: cancel == null
-                  ? null
-                  : TextButton(
-                      key: const ValueKey('scan-cancel-rescan'),
-                      onPressed: cancel,
-                      child: Text(l10n.scanCancelRescan, style: small),
-                    ),
-            ),
-            const SizedBox(height: 6),
-            Row(
-              children: [
-                Expanded(
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: TextButton.icon(
-                      key: const ValueKey('scan-manual'),
-                      onPressed: onManual,
-                      style: TextButton.styleFrom(
-                        foregroundColor: Colors.white,
-                      ),
-                      icon: const Icon(Icons.edit_rounded, size: 16),
-                      label: Text(
-                        l10n.scanManualInput,
-                        // Three lines: "Ilagay ang mga kulay nang
-                        // mano-mano" and others need them on a 360 dp phone.
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                        style: small,
-                      ),
+        // Only as high as its buttons: the rest is for the camera.
+        child: IntrinsicHeight(
+          child: Row(
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    key: const ValueKey('scan-manual'),
+                    onPressed: onManual,
+                    style: TextButton.styleFrom(foregroundColor: Colors.white),
+                    icon: const Icon(Icons.edit_rounded, size: 16),
+                    label: Text(
+                      l10n.scanManualInput,
+                      // Three lines: "Ilagay ang mga kulay nang
+                      // mano-mano" and others need them on a 360 dp phone.
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: small,
                     ),
                   ),
                 ),
-                const SizedBox(width: 8),
-                ?shutter,
-                const SizedBox(width: 8),
-                // Balances the manual button so the shutter stays centered.
-                const Expanded(child: SizedBox.shrink()),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// One pill per face in scan order: scanned ones can be tapped to rescan.
-/// The strip scrolls by itself to keep the current face in view (the top
-/// and bottom pills sit past the edge of a narrow phone).
-class _FacePills extends StatefulWidget {
-  const _FacePills({
-    required this.current,
-    required this.scanned,
-    required this.onTap,
-    this.trailing,
-  });
-
-  final int current;
-  final Set<int> scanned;
-  final ValueChanged<int> onTap;
-  final Widget? trailing;
-
-  @override
-  State<_FacePills> createState() => _FacePillsState();
-}
-
-class _FacePillsState extends State<_FacePills> {
-  final Map<int, GlobalKey> _keys = {
-    for (final face in kScanOrder) face: GlobalKey(),
-  };
-
-  @override
-  void initState() {
-    super.initState();
-    _reveal(animate: false);
-  }
-
-  @override
-  void didUpdateWidget(_FacePills oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.current != widget.current) _reveal(animate: true);
-  }
-
-  void _reveal({required bool animate}) {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final pill = _keys[widget.current]?.currentContext;
-      if (!mounted || pill == null) return;
-      Scrollable.ensureVisible(
-        pill,
-        alignment: 0.5,
-        duration: animate ? const Duration(milliseconds: 300) : Duration.zero,
-        curve: Curves.easeOutCubic,
-      );
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final textTheme = Theme.of(context).textTheme;
-    // The pills scroll; the cancel button stays in reach at the end.
-    return Row(
-      children: [
-        Expanded(
-          child: SingleChildScrollView(
-            key: const ValueKey('scan-pills'),
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final face in kScanOrder) ...[
-                  _pill(face, l10n, textTheme),
-                  const SizedBox(width: 6),
-                ],
-              ],
-            ),
-          ),
-        ),
-        ?widget.trailing,
-      ],
-    );
-  }
-
-  Widget _pill(int face, AppLocalizations l10n, TextTheme textTheme) {
-    final isCurrent = face == widget.current;
-    final done = widget.scanned.contains(face);
-    final onTap = widget.onTap;
-    return Material(
-      key: _keys[face],
-      type: MaterialType.transparency,
-      child: InkWell(
-        key: ValueKey('scan-pill-$face'),
-        borderRadius: BorderRadius.circular(16),
-        onTap: done && !isCurrent ? () => onTap(face) : null,
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            color: isCurrent
-                ? AppColors.accent.withValues(alpha: 0.3)
-                : Colors.black.withValues(alpha: 0.35),
-            border: Border.all(
-              color: isCurrent ? AppColors.accent : AppColors.glassBorder,
-            ),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(
-                done
-                    ? Icons.check_circle_rounded
-                    : (isCurrent
-                          ? Icons.photo_camera_rounded
-                          : Icons.radio_button_unchecked_rounded),
-                size: 12,
-                color: done
-                    ? AppColors.accentSecondary
-                    : AppColors.textSecondary,
               ),
-              const SizedBox(width: 4),
-              Text(
-                faceName(l10n, face),
-                style: textTheme.labelSmall?.copyWith(color: Colors.white),
+              const SizedBox(width: 8),
+              ?shutter,
+              const SizedBox(width: 8),
+              // As wide as the manual button, so the shutter stays centered.
+              Expanded(
+                child: cancel == null
+                    ? const SizedBox.shrink()
+                    : Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: TextButton(
+                          key: const ValueKey('scan-cancel-rescan'),
+                          onPressed: cancel,
+                          child: Text(
+                            l10n.scanCancelRescan,
+                            textAlign: TextAlign.center,
+                            maxLines: 3,
+                            overflow: TextOverflow.ellipsis,
+                            style: small,
+                          ),
+                        ),
+                      ),
               ),
             ],
           ),
@@ -565,6 +438,10 @@ class _ReviewBody extends ConsumerWidget {
     final broken = scanned && !session.isValid;
     final problem = broken ? problemFace(session) : null;
     final brush = ref.watch(scanBrushProvider);
+    // A clean scan has nothing to paint: only the net and the solve buttons.
+    // The colors come back with the first sticker that is changed.
+    final painting =
+        !scanned || broken || session.uncertain.isNotEmpty || brush != null;
 
     // Every size alike: a tap paints the sticker with the picked color (or
     // cycles it when none is picked); a long press on a face opens it
@@ -685,9 +562,8 @@ class _ReviewBody extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 8),
-        // The six colors stay open under the net: pick one, then tap.
-        const ScanPaletteBar(),
-        const SizedBox(height: 10),
+        // The six colors under the net: pick one, then tap.
+        if (painting) ...[const ScanPaletteBar(), const SizedBox(height: 10)],
         // Fast Solve is the primary action; the guided, stage-by-stage
         // solve is the quieter outlined choice under it.
         FilledButton.icon(
@@ -1095,8 +971,8 @@ class FaceEditorScreen extends ConsumerWidget {
   }
 }
 
-/// The six sticker colors, always open on the review and in the face
-/// editor: tap one to paint stickers with it, tap it again to go back to
+/// The six sticker colors, on the review (unless a scan came out clean) and
+/// in the face editor: tap one to paint stickers with it, tap it again to go back to
 /// cycling colors.
 class ScanPaletteBar extends ConsumerWidget {
   const ScanPaletteBar({super.key});

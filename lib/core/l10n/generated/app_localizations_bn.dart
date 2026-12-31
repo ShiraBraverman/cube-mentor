@@ -2411,18 +2411,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get homePractice => 'টাইমার ও দৈনিক চ্যালেঞ্জ';
 
   @override
-  String get homeTapToPlay => '3D-তে খেলতে কিউবে ট্যাপ করুন';
-
-  @override
-  String get homeScanSolveDesc => 'ক্যামেরা বা হাতে লিখুন';
-
-  @override
-  String get homeAcademyDesc => 'ধাপে ধাপে পাঠ';
-
-  @override
-  String get homePatternsDesc => 'চমৎকার 3D প্যাটার্ন';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2437,9 +2425,6 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'আজকের চ্যালেঞ্জ অপেক্ষায়';
 
   @override
   String get scanChoiceSubtitle => 'কীভাবে শুরু করতে চান?';
@@ -2897,7 +2882,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get scanSameFace => 'এই দিকটি আগেই স্ক্যান করা হয়েছে';
 
   @override
-  String get scanPreviewBadge => 'প্রিভিউ · ৬টি দিক শেষে চূড়ান্ত রং যাচাই হবে';
+  String get scanPreviewBadge => 'রং শেষে যাচাই হবে';
 
   @override
   String get scanRescanThisFace => 'এই দিকটি আবার স্ক্যান করুন';

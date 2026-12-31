@@ -477,7 +477,8 @@ class AppLocalizationsPt extends AppLocalizations {
       'A partir da frente, incline a base na sua direção para que fique virada para a câmara.';
 
   @override
-  String get scanAlignHint => 'Mostra uma face inteira: a captura é automática';
+  String get scanAlignHint =>
+      'Mostra uma face inteira do cubo: a captura é automática';
 
   @override
   String get scanCapture => 'Capturar face';
@@ -2447,18 +2448,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get homePractice => 'Cronómetro e desafio diário';
 
   @override
-  String get homeTapToPlay => 'Toca no cubo para jogar em 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Câmara ou introdução manual';
-
-  @override
-  String get homeAcademyDesc => 'Lições passo a passo';
-
-  @override
-  String get homePatternsDesc => 'Padrões 3D incríveis';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2473,9 +2462,6 @@ class AppLocalizationsPt extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'O desafio de hoje espera-te';
 
   @override
   String get scanChoiceSubtitle => 'Como queres começar?';
@@ -2936,8 +2922,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scanSameFace => 'Esta face já foi digitalizada';
 
   @override
-  String get scanPreviewBadge =>
-      'Pré-visualização · as cores finais são verificadas após as 6 faces';
+  String get scanPreviewBadge => 'As cores são verificadas no fim';
 
   @override
   String get scanRescanThisFace => 'Digitalizar esta face de novo';
@@ -4712,7 +4697,8 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
       'A partir da frente, incline a base na sua direção para que ela fique virada para a câmera.';
 
   @override
-  String get scanAlignHint => 'Mostre uma face inteira: a captura é automática';
+  String get scanAlignHint =>
+      'Mostre uma face inteira do cubo: a captura é automática';
 
   @override
   String get scanCapture => 'Capturar face';
@@ -6677,18 +6663,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get homePractice => 'Cronômetro e desafio diário';
 
   @override
-  String get homeTapToPlay => 'Toque no cubo para jogar em 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Câmera ou entrada manual';
-
-  @override
-  String get homeAcademyDesc => 'Aulas passo a passo';
-
-  @override
-  String get homePatternsDesc => 'Padrões 3D incríveis';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -6703,9 +6677,6 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'O desafio de hoje te espera';
 
   @override
   String get scanChoiceSubtitle => 'Como você quer começar?';
@@ -7166,8 +7137,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   String get scanSameFace => 'Esta face já foi escaneada';
 
   @override
-  String get scanPreviewBadge =>
-      'Prévia · as cores finais são conferidas após as 6 faces';
+  String get scanPreviewBadge => 'As cores são conferidas no final';
 
   @override
   String get scanRescanThisFace => 'Escanear esta face de novo';

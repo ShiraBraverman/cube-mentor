@@ -478,7 +478,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get scanAlignHint =>
-      'Tunjukkan seluruh muka, tangkapan dibuat automatik';
+      'Tunjukkan satu muka kiub, tangkapan dibuat automatik';
 
   @override
   String get scanCapture => 'Tangkap muka';
@@ -2443,18 +2443,6 @@ class AppLocalizationsMs extends AppLocalizations {
   String get homePractice => 'Pemasa & Cabaran Harian';
 
   @override
-  String get homeTapToPlay => 'Ketik kiub untuk bermain dalam 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Kamera atau input manual';
-
-  @override
-  String get homeAcademyDesc => 'Pelajaran langkah demi langkah';
-
-  @override
-  String get homePatternsDesc => 'Reka bentuk 3D yang memukau';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2468,9 +2456,6 @@ class AppLocalizationsMs extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Cabaran hari ini menanti';
 
   @override
   String get scanChoiceSubtitle => 'Bagaimana anda mahu bermula?';
@@ -2931,8 +2916,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get scanSameFace => 'Muka ini sudah diimbas';
 
   @override
-  String get scanPreviewBadge =>
-      'Pratonton · warna akhir disemak selepas 6 muka';
+  String get scanPreviewBadge => 'Warna disemak pada akhirnya';
 
   @override
   String get scanRescanThisFace => 'Imbas semula muka ini';

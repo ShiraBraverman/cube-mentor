@@ -274,7 +274,7 @@
   "scanHintLeft": "From the front, turn the whole cube right once.",
   "scanHintUp": "From the front, tip the top toward you so it faces the camera.",
   "scanHintDown": "From the front, tip the bottom toward you so it faces the camera.",
-  "scanAlignHint": "Show one whole face, it captures by itself",
+  "scanAlignHint": "Show one side of your cube. It snaps by itself!",
   "scanCapture": "Capture face",
   "scanGlareTip": "Glare detected: tilt the cube slightly, or hold your phone over it to block the overhead light.",
   "scanDimTip": "Too dim: move to brighter light or turn on the flashlight.",
@@ -1378,22 +1378,6 @@
   "@homePractice": {
     "description": "Home action card (and hub title) for the speed timer and the daily challenge."
   },
-  "homeTapToPlay": "Tap the cube to play in 3D",
-  "@homeTapToPlay": {
-    "description": "Small hint under the home carousel cube: tapping the cube opens the 3D Playground."
-  },
-  "homeScanSolveDesc": "Camera or manual entry",
-  "@homeScanSolveDesc": {
-    "description": "Short line (3-4 words) under the Scan & Solve home card."
-  },
-  "homeAcademyDesc": "Step-by-step lessons",
-  "@homeAcademyDesc": {
-    "description": "Short line (3-4 words) under the Academy home card."
-  },
-  "homePatternsDesc": "Stunning 3D designs",
-  "@homePatternsDesc": {
-    "description": "Short line (3-4 words) under the Cool Patterns home card."
-  },
   "homeAcademyCount": "{done} / {total}",
   "@homeAcademyCount": {
     "description": "Compact Academy progress badge on the home card: finished lessons / all lessons.",
@@ -1414,10 +1398,6 @@
         "type": "int"
       }
     }
-  },
-  "homeDailyAwaits": "Today's challenge awaits",
-  "@homeDailyAwaits": {
-    "description": "Shown under the Timer & Daily Challenge home card when there is no streak."
   },
   "scanChoiceSubtitle": "How would you like to start?",
   "@scanChoiceSubtitle": {
@@ -2109,7 +2089,7 @@
   "@scanSameFace": {
     "description": "Scanner: pill under the grid when the cube face in view was captured before, so it is not captured again."
   },
-  "scanPreviewBadge": "Preview · final colors checked after 6 faces",
+  "scanPreviewBadge": "Colors are checked at the end",
   "@scanPreviewBadge": {
     "description": "Scanner: small badge under the grid saying the live color dots are only a preview."
   },

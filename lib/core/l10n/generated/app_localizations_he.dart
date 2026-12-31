@@ -2416,18 +2416,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get homePractice => 'טיימר ואתגר יומי';
 
   @override
-  String get homeTapToPlay => 'הקישו על הקובייה לשחק בתלת־ממד';
-
-  @override
-  String get homeScanSolveDesc => 'מצלמה או הזנה ידנית';
-
-  @override
-  String get homeAcademyDesc => 'שיעורים צעד אחר צעד';
-
-  @override
-  String get homePatternsDesc => 'דוגמאות מרהיבות בתלת־ממד';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2443,9 +2431,6 @@ class AppLocalizationsHe extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'האתגר של היום מחכה';
 
   @override
   String get scanChoiceSubtitle => 'איך תרצו להתחיל?';
@@ -2902,8 +2887,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get scanSameFace => 'הפאה הזאת כבר נסרקה';
 
   @override
-  String get scanPreviewBadge =>
-      'תצוגה מקדימה · הצבעים הסופיים ייבדקו אחרי 6 פאות';
+  String get scanPreviewBadge => 'הצבעים נבדקים בסוף';
 
   @override
   String get scanRescanThisFace => 'סרקו שוב את הפאה הזו';

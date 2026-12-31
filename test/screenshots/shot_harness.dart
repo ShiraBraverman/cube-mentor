@@ -561,7 +561,6 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
             ),
             child: const Icon(Icons.camera_rounded, size: 30),
           ),
-          onPillTap: (_) {},
           onManual: () {},
         ),
         grid: photo == null

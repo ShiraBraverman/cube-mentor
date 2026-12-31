@@ -5,17 +5,16 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
-import '../secrets/cube_secrets_chip.dart';
 import 'cube_carousel.dart';
 import 'home_actions.dart';
 import 'language_sheet.dart';
 import 'settings_sheet.dart';
 
-/// The home screen: the endless cube carousel as the hero size selector
-/// (a tap on the cube opens the 3D Playground) with the Cube Secrets chip
-/// in its top corner, and, right below it, four
-/// action cards (Scan & Solve, Academy, Cool Patterns, Timer & Daily
-/// Challenge) opening on the selected size.
+/// The home screen, read from top to bottom like the way to a solved cube:
+/// pick the size (labeled tiles over the endless cube carousel; a tap on the
+/// cube opens the 3D Playground), then the one big Scan & Solve button.
+/// Academy, Cool Patterns, Timer & Daily Challenge and Cube Secrets are
+/// smaller, quieter cards under it.
 /// Everything fits above the fold; very short screens scroll as a fallback.
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -35,14 +34,25 @@ class HomeScreen extends ConsumerWidget {
                   AppSpace.gutter,
                   AppSpace.md,
                   AppSpace.gutter,
-                  AppSpace.md,
+                  // The docked banner keeps its own gap below.
+                  AppSpace.xs,
                 );
                 final top = [
                   const HomeHeader(),
-                  SectionHeader(title: l10n.chooseCubeSize, top: AppSpace.sm),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
+                    child: Text(
+                      l10n.chooseCubeSize,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  const CubeSizePicker(),
+                  const SizedBox(height: AppSpace.xs),
                 ];
                 const actions = [
                   SizedBox(height: AppSpace.xs),
+                  HomeScanButton(),
+                  SizedBox(height: AppSpace.sm),
                   HomeActionGrid(),
                 ];
                 // Very short screens (landscape, split screen) scroll, and
@@ -50,18 +60,17 @@ class HomeScreen extends ConsumerWidget {
                 // cards would squeeze the cube.
                 final textScale =
                     MediaQuery.textScalerOf(context).scale(16) / 16;
+                // Burmese and Urdu stand much taller than other scripts.
+                final language = Localizations.localeOf(context).languageCode;
+                final tall = language == 'my' || language == 'ur' ? 70 : 0;
                 if (constraints.maxHeight <
-                    _kMinFoldHeight * textScale.clamp(1.0, 2.0)) {
+                    (_kMinFoldHeight + tall) * textScale.clamp(1.0, 2.0)) {
                   return SingleChildScrollView(
                     padding: padding,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         ...top,
-                        const Align(
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: CubeSecretsChip(),
-                        ),
                         const CubeCarousel(height: _kMinHeroHeight),
                         ...actions,
                       ],
@@ -71,7 +80,7 @@ class HomeScreen extends ConsumerWidget {
                 // Otherwise the hero takes whatever the header and the
                 // action cards leave: no scrolling. It sits on the cards, so
                 // any spare height goes above the cube, never between the
-                // dots and the cards.
+                // cube and Scan & Solve.
                 return Padding(
                   padding: padding,
                   child: Column(
@@ -80,33 +89,20 @@ class HomeScreen extends ConsumerWidget {
                       ...top,
                       Expanded(
                         child: LayoutBuilder(
-                          builder: (context, hero) => Stack(
-                            children: [
-                              Align(
-                                alignment: Alignment.bottomCenter,
-                                // Never overflows: a hero shorter than the
-                                // smallest carousel shrinks it a little.
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  alignment: Alignment.bottomCenter,
-                                  child: SizedBox(
-                                    width: hero.maxWidth,
-                                    child: CubeCarousel(
-                                      height:
-                                          (hero.maxHeight - _kCarouselChrome)
-                                              .clamp(100.0, 440.0),
-                                    ),
-                                  ),
+                          builder: (context, hero) => Align(
+                            alignment: Alignment.bottomCenter,
+                            // Never overflows: a hero shorter than the
+                            // smallest carousel shrinks it a little.
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: Alignment.bottomCenter,
+                              child: SizedBox(
+                                width: hero.maxWidth,
+                                child: CubeCarousel(
+                                  height: hero.maxHeight.clamp(120.0, 440.0),
                                 ),
                               ),
-                              // The Cube Secrets album entry floats in the
-                              // hero's top corner: it costs the fold no height.
-                              const PositionedDirectional(
-                                top: 0,
-                                end: 0,
-                                child: CubeSecretsChip(),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
                       ),
@@ -124,14 +120,10 @@ class HomeScreen extends ConsumerWidget {
 }
 
 /// Below this height the home screen scrolls instead of fitting the fold.
-const double _kMinFoldHeight = 600;
+const double _kMinFoldHeight = 510;
 
 /// Smallest comfortable hero (cube and stage) height.
 const double _kMinHeroHeight = 200;
-
-/// Height the carousel adds below its hero: the dots row (48 dp touch
-/// targets).
-const double _kCarouselChrome = 48;
 
 /// App title with the language and settings buttons.
 class HomeHeader extends StatelessWidget {

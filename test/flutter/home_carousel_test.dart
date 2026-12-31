@@ -125,11 +125,18 @@ void main() {
     expect(tester.widget<Solver3DScreen>(find.byType(Solver3DScreen)).size, 3);
   });
 
-  testWidgets('a one-time coach mark shows a hand tapping the cube', (
+  testWidgets('a one-time coach mark shows a hand tapping Scan & Solve', (
     tester,
   ) async {
     final container = await _pumpHome(tester, values: const {});
-    expect(find.byKey(const ValueKey('home-coach-hand')), findsOneWidget);
+    final hand = find.byKey(const ValueKey('home-coach-hand'));
+    expect(hand, findsOneWidget);
+    expect(
+      tester
+          .getRect(find.byKey(const ValueKey('home-scan-solve')))
+          .contains(tester.getCenter(hand)),
+      isTrue,
+    );
     // Any touch on the cube dismisses it for good.
     await tester.tap(find.byKey(const ValueKey('size-4')));
     await tester.drag(
@@ -209,11 +216,6 @@ void main() {
       ),
       findsOneWidget,
     );
-    // The daily challenge is always a 3x3.
-    expect(
-      find.descendant(of: card, matching: find.text('3×3')),
-      findsOneWidget,
-    );
   });
 
   testWidgets('a sideways swipe anywhere on the hero switches cubes', (
@@ -289,7 +291,6 @@ void main() {
     expect(container.read(selectedCubeSizeProvider), 4);
 
     expect(find.byIcon(Icons.local_fire_department_rounded), findsNothing);
-    expect(find.text('האתגר של היום מחכה'), findsOneWidget);
     expect(find.text('טיימר ואתגר יומי'), findsOneWidget);
   });
 }

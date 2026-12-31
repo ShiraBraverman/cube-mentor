@@ -474,7 +474,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'From the front, tip the bottom toward you so it faces the camera.';
 
   @override
-  String get scanAlignHint => 'Show one whole face, it captures by itself';
+  String get scanAlignHint => 'Show one side of your cube. It snaps by itself!';
 
   @override
   String get scanCapture => 'Capture face';
@@ -2435,18 +2435,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homePractice => 'Timer & Daily Challenge';
 
   @override
-  String get homeTapToPlay => 'Tap the cube to play in 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Camera or manual entry';
-
-  @override
-  String get homeAcademyDesc => 'Step-by-step lessons';
-
-  @override
-  String get homePatternsDesc => 'Stunning 3D designs';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2461,9 +2449,6 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Today\'s challenge awaits';
 
   @override
   String get scanChoiceSubtitle => 'How would you like to start?';
@@ -2923,7 +2908,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanSameFace => 'This face is already scanned';
 
   @override
-  String get scanPreviewBadge => 'Preview · final colors checked after 6 faces';
+  String get scanPreviewBadge => 'Colors are checked at the end';
 
   @override
   String get scanRescanThisFace => 'Rescan this face';

@@ -2457,18 +2457,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get homePractice => 'Timer & Tages-Challenge';
 
   @override
-  String get homeTapToPlay => 'Tippe auf den Würfel, um in 3D zu spielen';
-
-  @override
-  String get homeScanSolveDesc => 'Kamera oder manuelle Eingabe';
-
-  @override
-  String get homeAcademyDesc => 'Lektionen Schritt für Schritt';
-
-  @override
-  String get homePatternsDesc => 'Faszinierende 3D-Muster';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2483,9 +2471,6 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Die Tages-Challenge wartet';
 
   @override
   String get scanChoiceSubtitle => 'Wie möchtest du starten?';
@@ -2946,8 +2931,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanSameFace => 'Diese Seite ist schon gescannt';
 
   @override
-  String get scanPreviewBadge =>
-      'Vorschau · endgültige Farben werden nach 6 Seiten geprüft';
+  String get scanPreviewBadge => 'Die Farben werden am Ende geprüft';
 
   @override
   String get scanRescanThisFace => 'Diese Seite neu scannen';

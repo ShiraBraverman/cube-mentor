@@ -30,13 +30,14 @@ int carouselSize(int item) => kCubeSizes[item];
 /// the carousel (following the finger, settling on the nearest cube); one
 /// that starts up, down or diagonally orbits the cube freely in 360 degrees
 /// for the rest of that touch. A tap opens the 3D Playground on the shown
-/// size. Chevrons and the dots below switch with one tap.
+/// size. The chevrons switch with one tap, and so do the labeled size tiles
+/// above the hero ([CubeSizePicker]).
 ///
 /// Only one large cube shows at rest. A swipe slides it toward the screen
 /// edge, shrinking a little and fading out completely as it gets there,
-/// while the next cube grows and fades in from the other edge. A pulsing
-/// "Play in 3D" button sits under it, the cube gives a little wiggle every
-/// few seconds, and a one-time coach mark shows a hand tapping it.
+/// while the next cube grows and fades in from the other edge. A quiet
+/// "Play in 3D" pill sits under it (the bright button of the screen is
+/// Scan & Solve) and the cube gives a little wiggle every few seconds.
 class CubeCarousel extends ConsumerStatefulWidget {
   const CubeCarousel({super.key, this.height = 280});
 
@@ -154,10 +155,6 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
     if (delta == 0) return;
     _animateTo(current + delta);
   }
-
-  /// A dot tap: the size is selected at once (the carousel follows).
-  void _selectItem(int item) =>
-      ref.read(selectedCubeSizeProvider.notifier).select(carouselSize(item));
 
   /// A tap on the hero opens the free 3D Playground on the selected size
   /// (the cube shown, or the one the carousel is sliding to).
@@ -291,159 +288,149 @@ class _CubeCarouselState extends ConsumerState<CubeCarousel>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    // Selecting a size elsewhere (the dots) brings its cube into view.
+    // Selecting a size elsewhere (the size tiles) brings its cube into view.
     ref.listen(selectedCubeSizeProvider, (_, size) {
       if (carouselSize(_item) != size) _goToItem(kCubeSizes.indexOf(size));
     });
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(
-          height: widget.height,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              const Positioned.fill(child: RotatingCubeStage()),
-              Positioned.fill(
-                top: AppSpace.xl,
-                child: Semantics(
-                  button: true,
-                  label:
-                      '${l10n.modePlayground}, '
-                      '${l10n.cubeSizeLabel(carouselSize(_item))}',
-                  onTap: _openPlayground,
-                  child: RawGestureDetector(
-                    key: const ValueKey('cube-carousel'),
-                    behavior: HitTestBehavior.opaque,
-                    gestures: {
-                      // A touch that does not travel is a tap; the eager pan
-                      // wins as soon as the finger moves.
-                      TapGestureRecognizer:
-                          GestureRecognizerFactoryWithHandlers<
-                            TapGestureRecognizer
-                          >(TapGestureRecognizer.new, (r) {
-                            r.onTap = _onCubeTap;
-                          }),
-                      EagerPanGestureRecognizer:
-                          GestureRecognizerFactoryWithHandlers<
-                            EagerPanGestureRecognizer
-                          >(EagerPanGestureRecognizer.new, (r) {
-                            r
-                              ..onStart = _onDragStart
-                              ..onUpdate = _onDragUpdate
-                              ..onEnd = _onDragEnd
-                              ..onCancel = _onDragCancel;
-                          }),
-                    },
-                    // The pages run past the page gutters to the screen
-                    // edges; only the button lane under them stays free.
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Positioned(
-                          left: -AppSpace.gutter,
-                          right: -AppSpace.gutter,
-                          top: 0,
-                          bottom: _kPlayLane,
-                          child: PageView.builder(
-                            controller: _pages,
-                            // Every drag goes through the recognizer above.
-                            physics: const NeverScrollableScrollPhysics(),
-                            onPageChanged: _onPageChanged,
-                            itemBuilder: (context, page) {
-                              final size = carouselSize(page % kCarouselItems);
-                              return AnimatedBuilder(
-                                animation: Listenable.merge([_pages, _nudge]),
-                                builder: (context, child) {
-                                  final offset = _offsetOf(page);
-                                  final nudge = offset.abs() < 0.01
-                                      ? _nudge.value
-                                      : 0.0;
-                                  return _FadeItem(
-                                    offset: offset,
-                                    child: Transform.rotate(
-                                      angle: nudge * 0.07,
-                                      child: Transform.scale(
-                                        scale: 1 + 0.05 * nudge.abs(),
-                                        child: child,
-                                      ),
-                                    ),
-                                  );
-                                },
-                                child: CubePreview(
-                                  key: ValueKey('carousel-cube-$size'),
-                                  size: size,
-                                  orbit: _orbit,
+    return SizedBox(
+      height: widget.height,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          const Positioned.fill(child: RotatingCubeStage()),
+          Positioned.fill(
+            child: Semantics(
+              button: true,
+              label:
+                  '${l10n.modePlayground}, '
+                  '${l10n.cubeSizeLabel(carouselSize(_item))}',
+              onTap: _openPlayground,
+              child: RawGestureDetector(
+                key: const ValueKey('cube-carousel'),
+                behavior: HitTestBehavior.opaque,
+                gestures: {
+                  // A touch that does not travel is a tap; the eager pan
+                  // wins as soon as the finger moves.
+                  TapGestureRecognizer:
+                      GestureRecognizerFactoryWithHandlers<
+                        TapGestureRecognizer
+                      >(TapGestureRecognizer.new, (r) {
+                        r.onTap = _onCubeTap;
+                      }),
+                  EagerPanGestureRecognizer:
+                      GestureRecognizerFactoryWithHandlers<
+                        EagerPanGestureRecognizer
+                      >(EagerPanGestureRecognizer.new, (r) {
+                        r
+                          ..onStart = _onDragStart
+                          ..onUpdate = _onDragUpdate
+                          ..onEnd = _onDragEnd
+                          ..onCancel = _onDragCancel;
+                      }),
+                },
+                // The pages run past the page gutters to the screen
+                // edges; only the button lane under them stays free.
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    Positioned(
+                      left: -AppSpace.gutter,
+                      right: -AppSpace.gutter,
+                      // The cube keeps a margin inside its own box: it may
+                      // reach a little into the lanes around it.
+                      top: -12,
+                      bottom: _kPlayLane - 12,
+                      child: PageView.builder(
+                        controller: _pages,
+                        // Every drag goes through the recognizer above.
+                        physics: const NeverScrollableScrollPhysics(),
+                        onPageChanged: _onPageChanged,
+                        itemBuilder: (context, page) {
+                          final size = carouselSize(page % kCarouselItems);
+                          return AnimatedBuilder(
+                            animation: Listenable.merge([_pages, _nudge]),
+                            builder: (context, child) {
+                              final offset = _offsetOf(page);
+                              final nudge = offset.abs() < 0.01
+                                  ? _nudge.value
+                                  : 0.0;
+                              return _FadeItem(
+                                offset: offset,
+                                child: Transform.rotate(
+                                  angle: nudge * 0.07,
+                                  child: Transform.scale(
+                                    scale: 1 + 0.05 * nudge.abs(),
+                                    child: child,
+                                  ),
                                 ),
                               );
                             },
-                          ),
-                        ),
-                      ],
+                            child: CubePreview(
+                              key: ValueKey('carousel-cube-$size'),
+                              size: size,
+                              orbit: _orbit,
+                            ),
+                          );
+                        },
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
-              PositionedDirectional(
-                // Below the chevrons, so the button may use the full width.
-                start: 0,
-                end: 0,
-                bottom: 0,
-                child: Center(child: _PlayButton(onTap: _openPlayground)),
-              ),
-              if (!ref.watch(homeCoachSeenProvider))
-                Positioned.fill(
-                  top: AppSpace.xl,
-                  bottom: _kPlayLane,
-                  child: IgnorePointer(
-                    child: Center(child: _CoachHand(onDone: _dismissCoach)),
-                  ),
-                ),
-              PositionedDirectional(
-                top: 0,
-                start: 0,
-                end: 0,
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: _Title(
-                    key: ValueKey('hero-title-$_item'),
-                    item: _item,
-                  ),
-                ),
-              ),
-              PositionedDirectional(
-                start: 0,
-                top: 0,
-                bottom: 0,
-                child: Center(
-                  child: _Chevron(
-                    key: const ValueKey('carousel-prev'),
-                    icon: Icons.chevron_left_rounded,
-                    tooltip: l10n.carouselPrevious,
-                    onTap: () => _step(-1),
-                  ),
-                ),
-              ),
-              PositionedDirectional(
-                end: 0,
-                top: 0,
-                bottom: 0,
-                child: Center(
-                  child: _Chevron(
-                    key: const ValueKey('carousel-next'),
-                    icon: Icons.chevron_right_rounded,
-                    tooltip: l10n.carouselNext,
-                    onTap: () => _step(1),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
-        _Dots(active: _item, onSelect: _selectItem),
-      ],
+          PositionedDirectional(
+            // Below the chevrons, so the button may use the full width.
+            start: 0,
+            end: 0,
+            bottom: 0,
+            child: Center(child: _PlayButton(onTap: _openPlayground)),
+          ),
+          PositionedDirectional(
+            top: 0,
+            start: 0,
+            // A caption: a swipe or tap that starts on it is for the cube.
+            child: IgnorePointer(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: _Title(
+                  key: ValueKey('hero-title-$_item'),
+                  item: _item,
+                  // Short heroes: the chevrons need the room under it.
+                  level: widget.height >= 210,
+                ),
+              ),
+            ),
+          ),
+          PositionedDirectional(
+            start: 0,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: _Chevron(
+                key: const ValueKey('carousel-prev'),
+                icon: Icons.chevron_left_rounded,
+                tooltip: l10n.carouselPrevious,
+                onTap: () => _step(-1),
+              ),
+            ),
+          ),
+          PositionedDirectional(
+            end: 0,
+            top: 0,
+            bottom: 0,
+            child: Center(
+              child: _Chevron(
+                key: const ValueKey('carousel-next'),
+                icon: Icons.chevron_right_rounded,
+                tooltip: l10n.carouselNext,
+                onTap: () => _step(1),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -499,103 +486,43 @@ class _FadeItem extends StatelessWidget {
 }
 
 /// Height kept free under the cube for the "Play in 3D" button.
-const double _kPlayLane = 48;
+const double _kPlayLane = 36;
 
-/// The prominent "Play in 3D" button under the cube, gently breathing so
-/// it reads as the way in.
-class _PlayButton extends StatefulWidget {
+/// The quiet "Play in 3D" pill under the cube: free play is a side trip, so
+/// it never competes with Scan & Solve.
+class _PlayButton extends StatelessWidget {
   const _PlayButton({required this.onTap});
 
   final VoidCallback onTap;
 
   @override
-  State<_PlayButton> createState() => _PlayButtonState();
-}
-
-class _PlayButtonState extends State<_PlayButton>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _pulse = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1300),
-  )..repeat(reverse: true);
-
-  @override
-  void dispose() {
-    _pulse.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final style = Theme.of(context).textTheme.titleSmall
-        ?.copyWith(color: AppColors.onAccent, fontWeight: FontWeight.w800);
-    return AnimatedBuilder(
-      animation: _pulse,
-      builder: (context, child) {
-        final t = Curves.easeInOut.transform(_pulse.value);
-        return Transform.scale(
-          scale: 1 + 0.045 * t,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-              boxShadow: [
-                BoxShadow(
-                  color: AppColors.accentSecondary.withValues(
-                    alpha: 0.25 + 0.3 * t,
-                  ),
-                  blurRadius: 10 + 10 * t,
-                  spreadRadius: -2,
-                ),
-              ],
-            ),
-            child: child,
-          ),
-        );
-      },
-      child: Material(
-        type: MaterialType.transparency,
-        child: InkWell(
-          key: const ValueKey('carousel-play'),
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          onTap: widget.onTap,
-          child: Ink(
-            // A full 48 dp touch target.
-            height: 48,
-            padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 18, 0),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(AppRadius.pill),
-              gradient: const LinearGradient(
-                colors: [AppColors.accentSecondary, AppColors.accent],
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.play_arrow_rounded,
-                  size: 24,
-                  color: AppColors.onAccent,
-                ),
-                const SizedBox(width: AppSpace.xxs),
-                Flexible(
-                  child: Text(
-                    l10n.homePlay3d,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: style,
-                  ),
-                ),
-              ],
-            ),
-          ),
+    return TextButton.icon(
+      key: const ValueKey('carousel-play'),
+      onPressed: onTap,
+      style: TextButton.styleFrom(
+        foregroundColor: AppColors.textPrimary,
+        backgroundColor: AppColors.surface.withValues(alpha: 0.72),
+        // A 36 dp pill inside a full 48 dp touch target.
+        minimumSize: const Size(48, 36),
+        tapTargetSize: MaterialTapTargetSize.padded,
+        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 16, 0),
+        shape: const StadiumBorder(
+          side: BorderSide(color: AppColors.glassBorder),
         ),
+        textStyle: Theme.of(context).textTheme.labelLarge,
+      ),
+      icon: const Icon(Icons.threed_rotation_rounded, size: 18),
+      label: Text(
+        AppLocalizations.of(context).homePlay3d,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
       ),
     );
   }
 }
 
-/// Whether the one-time "tap the cube" coach mark was already shown.
+/// Whether the one-time "tap Scan & Solve" coach mark was already shown.
 class HomeCoachSeen extends Notifier<bool> {
   static const key = 'home.coachTapSeen';
 
@@ -613,18 +540,18 @@ final homeCoachSeenProvider = NotifierProvider<HomeCoachSeen, bool>(
   HomeCoachSeen.new,
 );
 
-/// The first-launch coach mark: a hand tapping the cube with a ripple, a
-/// few times, then gone for good ([homeCoachSeenProvider]).
-class _CoachHand extends StatefulWidget {
-  const _CoachHand({required this.onDone});
+/// The first-launch coach mark: a hand tapping the Scan & Solve button with
+/// a ripple, a few times, then gone for good ([homeCoachSeenProvider]).
+class CoachHand extends StatefulWidget {
+  const CoachHand({super.key, required this.onDone});
 
   final VoidCallback onDone;
 
   @override
-  State<_CoachHand> createState() => _CoachHandState();
+  State<CoachHand> createState() => _CoachHandState();
 }
 
-class _CoachHandState extends State<_CoachHand>
+class _CoachHandState extends State<CoachHand>
     with SingleTickerProviderStateMixin {
   /// Number of taps shown, 1.4 s each.
   static const int _taps = 4;
@@ -650,9 +577,7 @@ class _CoachHandState extends State<_CoachHand>
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Semantics(
-      label: l10n.homeTapToPlay,
+    return ExcludeSemantics(
       child: AnimatedBuilder(
         key: const ValueKey('home-coach-hand'),
         animation: _controller,
@@ -708,40 +633,46 @@ class _CoachHandState extends State<_CoachHand>
   }
 }
 
-/// "3×3  Classic" above the cube.
+/// "3×3" over "Classic" in the corner beside the cube.
 class _Title extends StatelessWidget {
-  const _Title({super.key, required this.item});
+  const _Title({super.key, required this.item, required this.level});
 
   final int item;
+
+  /// Shows the level name too.
+  final bool level;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final textTheme = Theme.of(context).textTheme;
     final size = carouselSize(item);
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.baseline,
-      textBaseline: TextBaseline.alphabetic,
-      children: [
-        Text(
-          l10n.cubeSizeLabel(size),
-          key: const ValueKey('hero-size'),
-          textDirection: TextDirection.ltr,
-          style: textTheme.headlineLarge,
-        ),
-        const SizedBox(width: AppSpace.sm),
-        Flexible(
-          child: Text(
-            cubeLevelName(l10n, size),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: textTheme.titleMedium?.copyWith(
-              color: AppColors.textSecondary,
-              fontWeight: FontWeight.w500,
-            ),
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 104),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            l10n.cubeSizeLabel(size),
+            key: const ValueKey('hero-size'),
+            textDirection: TextDirection.ltr,
+            style: textTheme.headlineMedium,
           ),
-        ),
-      ],
+          if (level)
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                cubeLevelName(l10n, size),
+                maxLines: 1,
+                style: textTheme.labelLarge?.copyWith(
+                  color: AppColors.textSecondary,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }
@@ -785,66 +716,132 @@ class _Chevron extends StatelessWidget {
   }
 }
 
-/// One dot per cube size; the current one stretches into a pill.
-class _Dots extends StatelessWidget {
-  const _Dots({required this.active, required this.onSelect});
-
-  final int active;
-  final ValueChanged<int> onSelect;
+/// The size selector: one big labeled tile per cube size in a row, each with
+/// a little grid of that many squares, so the cube in the hand is found by
+/// counting, without reading.
+class CubeSizePicker extends ConsumerWidget {
+  const CubeSizePicker({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final selected = ref.watch(selectedCubeSizeProvider);
     return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        for (var item = 0; item < kCarouselItems; item++)
-          Semantics(
-            button: true,
-            selected: item == active,
-            label:
-                '${l10n.cubeSizeLabel(carouselSize(item))} '
-                '${cubeLevelName(l10n, carouselSize(item))}',
-            child: InkWell(
-              key: ValueKey('size-${carouselSize(item)}'),
-              borderRadius: BorderRadius.circular(12),
-              onTap: () => onSelect(item),
-              // Small dots, each inside a 48 x 48 dp touch target.
-              child: SizedBox(
-                width: _kDotTarget,
-                height: _kDotTarget,
-                child: Center(
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 220),
-                    curve: Curves.easeOutCubic,
-                    width: item == active ? 22 : 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      color: item == active
-                          ? AppColors.accent
-                          : AppColors.glassBorder,
-                      boxShadow: item == active
-                          ? [
-                              BoxShadow(
-                                color: AppColors.accent.withValues(alpha: 0.5),
-                                blurRadius: 8,
-                              ),
-                            ]
-                          : null,
-                    ),
-                  ),
-                ),
-              ),
+        for (final size in kCubeSizes) ...[
+          if (size != kCubeSizes.first) const SizedBox(width: 6),
+          Expanded(
+            child: _SizeTile(
+              key: ValueKey('size-$size'),
+              size: size,
+              selected: size == selected,
+              label:
+                  '${l10n.cubeSizeLabel(size)} '
+                  '${cubeLevelName(l10n, size)}',
+              onTap: () =>
+                  ref.read(selectedCubeSizeProvider.notifier).select(size),
             ),
           ),
+        ],
       ],
     );
   }
 }
 
-/// Touch target of each size dot under the carousel.
-const double _kDotTarget = 48;
+class _SizeTile extends StatelessWidget {
+  const _SizeTile({
+    super.key,
+    required this.size,
+    required this.selected,
+    required this.label,
+    required this.onTap,
+  });
+
+  final int size;
+  final bool selected;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = selected ? AppColors.onAccent : AppColors.textPrimary;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? AppColors.accent : AppColors.glassFillStrong,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.sm),
+          side: BorderSide(
+            color: selected ? AppColors.accent : AppColors.glassBorder,
+          ),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: kSizeTileHeight),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CustomPaint(
+                  size: const Size.square(20),
+                  painter: _GridPainter(size, ink),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  AppLocalizations.of(context).cubeSizeLabel(size),
+                  textDirection: TextDirection.ltr,
+                  maxLines: 1,
+                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                    color: ink,
+                    fontWeight: FontWeight.w800,
+                    height: 1.2,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Least height of a size tile.
+const double kSizeTileHeight = 52;
+
+/// One face of an n x n cube: n rows of n squares.
+class _GridPainter extends CustomPainter {
+  const _GridPainter(this.n, this.color);
+
+  final int n;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final gap = n > 4 ? 1.0 : 1.5;
+    final cell = (size.width - gap * (n - 1)) / n;
+    final paint = Paint()..color = color;
+    for (var row = 0; row < n; row++) {
+      for (var col = 0; col < n; col++) {
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTWH(col * (cell + gap), row * (cell + gap), cell, cell),
+            Radius.circular(cell * 0.2),
+          ),
+          paint,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GridPainter old) => old.n != n || old.color != color;
+}
 
 /// Short name of a cube size's level ("Classic", "Master"...).
 String cubeLevelName(AppLocalizations l10n, int size) => switch (size) {

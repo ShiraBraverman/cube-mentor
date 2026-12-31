@@ -1,4 +1,5 @@
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/cube/cube_state.dart';
@@ -8,6 +9,7 @@ import '../../core/theme/ui_kit.dart';
 import '../patterns/patterns.dart';
 import '../solver_3d/render/cube_geometry.dart';
 import '../solver_3d/widgets/cube_preview.dart';
+import 'home_controller.dart';
 
 /// The pattern shown for each cube size on the intro's Patterns page: the
 /// most eye-catching look of each size.
@@ -22,16 +24,18 @@ const List<(int, String)> kOnboardingPatterns = [
 /// Live pattern showcase for the first-launch intro: a large spinning cube
 /// the user can drag around, cycling through one pattern per size, above a
 /// row of small cubes (2x2 to 6x6) that pick the size directly. The cycle
-/// stops once the user touches either.
-class OnboardingPatternShowcase extends StatefulWidget {
+/// stops once the user touches either. The size tapped here is the one the
+/// home screen opens on.
+class OnboardingPatternShowcase extends ConsumerStatefulWidget {
   const OnboardingPatternShowcase({super.key});
 
   @override
-  State<OnboardingPatternShowcase> createState() =>
+  ConsumerState<OnboardingPatternShowcase> createState() =>
       _OnboardingPatternShowcaseState();
 }
 
-class _OnboardingPatternShowcaseState extends State<OnboardingPatternShowcase>
+class _OnboardingPatternShowcaseState
+    extends ConsumerState<OnboardingPatternShowcase>
     with SingleTickerProviderStateMixin {
   /// Time each size stays on the large cube while cycling.
   static const _dwell = Duration(milliseconds: 3200);
@@ -85,6 +89,9 @@ class _OnboardingPatternShowcaseState extends State<OnboardingPatternShowcase>
   }
 
   void _select(int index) {
+    ref
+        .read(selectedCubeSizeProvider.notifier)
+        .select(kOnboardingPatterns[index].$1);
     setState(() {
       _userDriven = true;
       _index = index;

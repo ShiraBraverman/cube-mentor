@@ -1,8 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/feedback/feedback_service.dart';
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/secrets/cube_secrets.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/theme/glass.dart';
 import '../../core/theme/ui_kit.dart';
 import '../../shared/widgets/cube_icons/cube_icons.dart';
@@ -14,15 +17,151 @@ import '../daily/daily_controller.dart';
 import '../patterns/patterns_screen.dart';
 import '../scanner/camera/camera_scan_view.dart';
 import '../scanner/scanner_screen.dart';
+import '../secrets/cube_secrets_screen.dart';
 import '../train/train_screen.dart';
+import 'cube_carousel.dart';
 import 'home_controller.dart';
 
-/// The four core experiences as a balanced 2x2 grid of glass cards, each
-/// opening on the cube size selected in the carousel above (which already
-/// shows that size, so the cards carry no size badge). Each card has a short
-/// line under its title; the Academy card shows its lesson count and the
-/// Timer & Daily Challenge card the daily streak with a fixed 3x3 badge
-/// (the daily challenge is always a 3x3).
+/// The one big button of the home screen: Scan & Solve, the full width under
+/// the cube, with the picked size on it. On the first launch a hand taps it
+/// ([CoachHand]).
+class HomeScanButton extends ConsumerWidget {
+  const HomeScanButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final textTheme = Theme.of(context).textTheme;
+    final size = ref.watch(selectedCubeSizeProvider);
+    final sizeLabel = l10n.cubeSizeLabel(size);
+    final radius = BorderRadius.circular(AppRadius.lg);
+    void dismissCoach() => ref.read(homeCoachSeenProvider.notifier).markSeen();
+    return Semantics(
+      button: true,
+      label: '${l10n.modeScanSolve}, $sizeLabel, ${l10n.onboardingScanBody}',
+      excludeSemantics: true,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: radius,
+              gradient: const LinearGradient(
+                colors: [AppColors.accentSecondary, AppColors.accent],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppColors.accentSecondary.withValues(alpha: 0.35),
+                  blurRadius: 20,
+                  spreadRadius: -4,
+                ),
+              ],
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                key: const ValueKey('home-scan-solve'),
+                borderRadius: radius,
+                onTap: () {
+                  playFeedback(context, FeedbackCue.tap);
+                  dismissCoach();
+                  openScanSolve(context, size);
+                },
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    AppSpace.sm,
+                    AppSpace.xs,
+                    AppSpace.sm,
+                    AppSpace.xs,
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 56,
+                        height: 56,
+                        padding: const EdgeInsets.all(6),
+                        decoration: BoxDecoration(
+                          color: AppColors.onAccent.withValues(alpha: 0.82),
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: const AnimatedScannerCubeIcon(),
+                      ),
+                      const SizedBox(width: AppSpace.sm),
+                      Expanded(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text(
+                                l10n.modeScanSolve,
+                                maxLines: 1,
+                                style: textTheme.titleLarge?.copyWith(
+                                  color: AppColors.onAccent,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              l10n.onboardingScanBody,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: textTheme.bodySmall?.copyWith(
+                                color: AppColors.onAccent,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: AppSpace.xs),
+                      Container(
+                        key: const ValueKey('home-scan-size'),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColors.onAccent.withValues(alpha: 0.82),
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                        ),
+                        child: Text(
+                          sizeLabel,
+                          textDirection: TextDirection.ltr,
+                          style: textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+          if (!ref.watch(homeCoachSeenProvider))
+            // Beside the words, over the size: never hides what to tap.
+            PositionedDirectional(
+              end: 0,
+              top: -8,
+              bottom: -28,
+              child: IgnorePointer(
+                child: Center(child: CoachHand(onDone: dismissCoach)),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The other experiences as a compact 2x2 grid of glass cards: Academy, Cool
+/// Patterns, Timer & Daily Challenge and Cube Secrets, all the same size and
+/// quieter than [HomeScanButton]. The lesson count, the daily streak and the
+/// discovered secrets stand under the titles; the other cards are a title and
+/// a picture.
 class HomeActionGrid extends ConsumerWidget {
   const HomeActionGrid({super.key});
 
@@ -32,6 +171,7 @@ class HomeActionGrid extends ConsumerWidget {
     final size = ref.watch(selectedCubeSizeProvider);
     final academy = ref.watch(academyProgressProvider);
     final streak = ref.watch(dailyProvider.select((d) => d.streak));
+    final secrets = ref.watch(cubeSecretsProvider.select((s) => s.unlocked));
 
     void open(Widget screen) =>
         Navigator.of(context)
@@ -45,7 +185,7 @@ class HomeActionGrid extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(child: a),
-          const SizedBox(width: AppSpace.sm),
+          const SizedBox(width: AppSpace.xs),
           Expanded(child: b),
         ],
       ),
@@ -57,58 +197,54 @@ class HomeActionGrid extends ConsumerWidget {
         children: [
           row(
             HomeActionCard(
-              key: const ValueKey('home-scan-solve'),
-              icon: const AnimatedScannerCubeIcon(),
-              title: l10n.modeScanSolve,
-              subtitle: l10n.homeScanSolveDesc,
-              accent: AppColors.accent,
-              // The hero action: accent border, tint and glow draw the eye.
-              primary: true,
-              onTap: () => openScanSolve(context, size),
-            ),
-            HomeActionCard(
               key: const ValueKey('home-academy'),
               icon: const AnimatedAcademyCubeIcon(),
               title: l10n.homeAcademy,
-              subtitle: l10n.homeAcademyDesc,
-              badge: l10n.homeAcademyCount(
+              subtitle: l10n.homeAcademyCount(
                 academy.completedCount,
                 kLessons.length,
               ),
-              badgeKey: const ValueKey('home-academy-progress'),
-              semanticBadge: l10n.homeAcademyProgress(
+              subtitleKey: const ValueKey('home-academy-progress'),
+              // "0 / 30" reads left to right in every language.
+              subtitleDirection: TextDirection.ltr,
+              semanticSubtitle: l10n.homeAcademyProgress(
                 academy.completedCount,
                 kLessons.length,
               ),
               accent: AppColors.gold,
               onTap: () => open(AcademyScreen(initialSize: size)),
             ),
-          ),
-          const SizedBox(height: AppSpace.sm),
-          row(
             HomeActionCard(
               key: const ValueKey('home-patterns'),
               icon: const AnimatedPatternCubeIcon(),
               title: l10n.homePatterns,
-              subtitle: l10n.homePatternsDesc,
               accent: AppColors.accentSecondary,
               onTap: () => open(PatternsScreen(initialSize: size)),
             ),
+          ),
+          const SizedBox(height: AppSpace.xs),
+          row(
             HomeActionCard(
               key: const ValueKey('home-practice'),
               icon: const AnimatedTimerCubeIcon(),
               title: l10n.homePractice,
-              subtitle: streak > 0
-                  ? l10n.homeDailyStreak(streak)
-                  : l10n.homeDailyAwaits,
+              subtitle: streak > 0 ? l10n.homeDailyStreak(streak) : null,
               subtitleKey: const ValueKey('home-daily-streak'),
-              subtitleColor: AppColors.danger,
               // The streak reads "<flame> 4 days"; the flame is a painted
               // glyph so it renders the same on every device.
               subtitleGlyph: streak > 0 ? Glyph.flame : null,
-              badge: l10n.cubeSizeLabel(kDailySize),
               accent: AppColors.danger,
               onTap: () => open(TrainScreen(size: size)),
+            ),
+            HomeActionCard(
+              key: const ValueKey('home-cube-secrets'),
+              icon: const GameGlyph(Glyph.bulb, size: 28),
+              title: l10n.cubeSecretsTitle,
+              // How many so far, never out of how many.
+              subtitle: l10n.cubeSecretsDiscovered(secrets),
+              subtitleKey: const ValueKey('home-cube-secrets-count'),
+              accent: AppColors.gold,
+              onTap: () => open(const CubeSecretsScreen()),
             ),
           ),
         ],
@@ -117,9 +253,8 @@ class HomeActionGrid extends ConsumerWidget {
   }
 }
 
-/// One home action: animated mini-cube icon on an accent tile, an optional
-/// badge beside it, a short title (up to two lines) and a short line under
-/// it.
+/// One secondary home action: animated mini-cube icon on an accent tile and,
+/// beside it, a short title (up to three lines) with an optional status line.
 class HomeActionCard extends StatelessWidget {
   const HomeActionCard({
     super.key,
@@ -129,12 +264,9 @@ class HomeActionCard extends StatelessWidget {
     required this.onTap,
     this.subtitle,
     this.subtitleKey,
-    this.subtitleColor,
     this.subtitleGlyph,
-    this.badge,
-    this.badgeKey,
-    this.semanticBadge,
-    this.primary = false,
+    this.subtitleDirection,
+    this.semanticSubtitle,
   });
 
   final Widget icon;
@@ -144,145 +276,76 @@ class HomeActionCard extends StatelessWidget {
   final String? subtitle;
   final Key? subtitleKey;
 
-  /// Color of [subtitle]; secondary text by default.
-  final Color? subtitleColor;
-
   /// Small painted emblem before [subtitle], e.g. the streak flame.
   final Glyph? subtitleGlyph;
 
-  /// A small pill beside the icon, e.g. "3×3" or the lesson count.
-  final String? badge;
-  final Key? badgeKey;
+  /// Reading direction of [subtitle]; the app's own by default.
+  final TextDirection? subtitleDirection;
 
-  /// Spoken in place of [badge] by screen readers.
-  final String? semanticBadge;
+  /// Spoken in place of [subtitle] by screen readers.
+  final String? semanticSubtitle;
   final Color accent;
-
-  /// Null disables the card (dimmed).
-  final VoidCallback? onTap;
-
-  /// Highlights the card as the screen's main action.
-  final bool primary;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final language = Localizations.localeOf(context).languageCode;
+    final tall = AppTheme.minLineHeightFor(language) != null;
     return Semantics(
       button: true,
-      enabled: onTap != null,
-      label: [title, ?subtitle, ?(semanticBadge ?? badge)].join(', '),
+      label: [title, ?(semanticSubtitle ?? subtitle)].join(', '),
       excludeSemantics: true,
-      child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 200),
-        opacity: onTap == null ? 0.45 : 1,
-        child: GlassCard(
-          onTap: onTap,
-          selected: primary,
-          accent: accent,
-          borderRadius: AppRadius.lg,
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpace.sm,
-            AppSpace.sm,
-            AppSpace.sm,
-            AppSpace.sm,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: GlassCard(
+        onTap: onTap,
+        accent: accent,
+        padding: const EdgeInsets.all(AppSpace.xs),
+        child: Row(
+          children: [
+            CubeIconTile(accent: accent, size: 40, child: icon),
+            const SizedBox(width: AppSpace.xs),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CubeIconTile(
-                    accent: accent,
-                    size: 44,
-                    glow: true,
-                    child: icon,
-                  ),
-                  if (badge case final label?) ...[
-                    const SizedBox(width: AppSpace.xs),
-                    Flexible(
-                      child: _SizeBadge(
-                        key: badgeKey,
-                        label: label,
-                        color: accent,
-                      ),
+                  Text(
+                    title,
+                    // Long words ("Tages-Challenge") need the third one.
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                    style: textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      // Tall scripts keep the line height they need.
+                      height: tall ? null : 1.2,
                     ),
-                  ],
+                  ),
+                  if (subtitle case final line?)
+                    Row(
+                      children: [
+                        if (subtitleGlyph case final glyph?) ...[
+                          GameGlyph(glyph, size: 14, color: accent),
+                          const SizedBox(width: 2),
+                        ],
+                        Flexible(
+                          child: Text(
+                            line,
+                            key: subtitleKey,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textDirection: subtitleDirection,
+                            style: textTheme.labelSmall?.copyWith(
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                 ],
               ),
-              const SizedBox(height: AppSpace.xs),
-              Text(
-                title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-              if (subtitle case final line?) ...[
-                const SizedBox(height: 2),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    if (subtitleGlyph case final glyph?) ...[
-                      GameGlyph(
-                        glyph,
-                        size: 16,
-                        color: subtitleColor ?? AppColors.textSecondary,
-                      ),
-                      const SizedBox(width: 2),
-                    ],
-                    Flexible(
-                      child: Text(
-                        line,
-                        key: subtitleKey,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: textTheme.bodySmall?.copyWith(
-                          color: subtitleColor ?? AppColors.textSecondary,
-                          fontWeight: subtitleColor == null
-                              ? FontWeight.w500
-                              : FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ],
-          ),
+            ),
+          ],
         ),
-      ),
-    );
-  }
-}
-
-/// Small pill with a size or a count. Unlike `AppPill` it has no layout
-/// builder, so the grid rows can size the cards to the taller one.
-class _SizeBadge extends StatelessWidget {
-  const _SizeBadge({super.key, required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-        color: color.withValues(alpha: 0.14),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
-      ),
-      child: Text(
-        label,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-        // Digits and the times sign read left to right in every language.
-        textDirection: TextDirection.ltr,
-        style: Theme.of(context).textTheme.labelMedium
-            ?.copyWith(color: color, fontWeight: FontWeight.w800),
       ),
     );
   }

@@ -2461,18 +2461,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get homePractice => 'Таймер і штодзённы выклік';
 
   @override
-  String get homeTapToPlay => 'Націсніце на кубік, каб гуляць у 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Камера або ўвод уручную';
-
-  @override
-  String get homeAcademyDesc => 'Урокі крок за крокам';
-
-  @override
-  String get homePatternsDesc => 'Уражлівыя 3D-узоры';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2489,9 +2477,6 @@ class AppLocalizationsBe extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Вас чакае сённяшні выклік';
 
   @override
   String get scanChoiceSubtitle => 'З чаго пачнём?';
@@ -2950,8 +2935,7 @@ class AppLocalizationsBe extends AppLocalizations {
   String get scanSameFace => 'Гэтая грань ужо адсканавана';
 
   @override
-  String get scanPreviewBadge =>
-      'Папярэдні прагляд · колеры правяраюцца пасля 6 граняў';
+  String get scanPreviewBadge => 'Колеры правяраюцца ў канцы';
 
   @override
   String get scanRescanThisFace => 'Сканаваць гэту грань зноў';

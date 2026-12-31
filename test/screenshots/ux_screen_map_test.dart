@@ -231,8 +231,9 @@ void main() {
       );
     }
     await _advance(t, 30);
-    await _tap(t, 'scan-palette-green', 4);
     await _longPress(t, 'scan-face-$kFaceF', 30);
+    // The editor's own palette (a clean scan's review has none).
+    await _tap(t, 'scan-palette-green', 8);
   });
   final scrambled = CubeState.solved(3)
       .applyAll(MoveNotation.parseSequence("R2 U F' L D2 B R' U2 F", 3));
@@ -644,7 +645,6 @@ class _SimulatedCameraProblem extends ConsumerWidget {
         footer: ScanCaptureFooter(
           session: session,
           shutter: null,
-          onPillTap: (_) {},
           onManual: () {},
         ),
         fillCenter: true,

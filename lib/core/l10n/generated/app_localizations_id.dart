@@ -2420,18 +2420,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get homePractice => 'Timer & Tantangan Harian';
 
   @override
-  String get homeTapToPlay => 'Ketuk kubus untuk bermain 3D';
-
-  @override
-  String get homeScanSolveDesc => 'Kamera atau input manual';
-
-  @override
-  String get homeAcademyDesc => 'Pelajaran langkah demi langkah';
-
-  @override
-  String get homePatternsDesc => 'Pola 3D yang memukau';
-
-  @override
   String homeAcademyCount(int done, int total) {
     return '$done / $total';
   }
@@ -2445,9 +2433,6 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get homeDailyAwaits => 'Tantangan hari ini menanti';
 
   @override
   String get scanChoiceSubtitle => 'Mau mulai dari mana?';
@@ -2907,8 +2892,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanSameFace => 'Sisi ini sudah dipindai';
 
   @override
-  String get scanPreviewBadge =>
-      'Pratinjau · warna akhir diperiksa setelah 6 sisi';
+  String get scanPreviewBadge => 'Warna diperiksa di akhir';
 
   @override
   String get scanRescanThisFace => 'Pindai ulang sisi ini';
