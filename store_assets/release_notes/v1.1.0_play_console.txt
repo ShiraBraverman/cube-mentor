@@ -1,0 +1,334 @@
+<en-US>
+Scanning your cube just got hands-free!
+
+• New Auto-Scan: show each side to the camera and it's captured by itself, no tapping and no pop-ups in the way
+• Turned a side the wrong way or mixed up the order? We sort it out for you
+• Works with 2×2, 3×3, 4×4, 5×5 and 6×6 cubes
+• Clearer Home screen: pick your cube size, then scan
+• Bigger 3D cube and simpler buttons while you solve
+• Now in 29 languages
+
+Happy cubing!
+</en-US>
+<iw-IL>
+סריקת הקובייה עכשיו בלי ידיים!
+
+• סריקה אוטומטית חדשה: מראים כל צד למצלמה והוא נקלט לבד, בלי ללחוץ ובלי חלונות שמפריעים
+• סובבתם צד הפוך או התבלבלתם בסדר? אנחנו מסדרים את זה בשבילכם
+• מתאים לקוביות 2×2, 3×3, 4×4, 5×5 ו־6×6
+• מסך בית ברור יותר: בוחרים גודל קובייה וסורקים
+• קובייה תלת־ממדית גדולה יותר וכפתורים פשוטים יותר בזמן הפתרון
+• עכשיו ב־29 שפות
+
+פתרון מהנה!
+</iw-IL>
+<ar>
+مسح المكعب أصبح تلقائيًا!
+
+• مسح تلقائي جديد: وجّه كل وجه نحو الكاميرا ليُلتقط وحده، بلا نقر وبلا نوافذ تعيقك
+• أدرت وجهًا بشكل خاطئ أو اختلط الترتيب؟ نحن نرتّبه لك
+• يدعم مكعبات 2×2 و3×3 و4×4 و5×5 و6×6
+• شاشة رئيسية أوضح: اختر حجم المكعب ثم امسحه
+• مكعب ثلاثي الأبعاد أكبر وأزرار أبسط أثناء الحل
+• متوفر الآن بـ 29 لغة
+
+حلًّا ممتعًا!
+</ar>
+<es-ES>
+¡Escanear tu cubo ahora es automático!
+
+• Nuevo escaneo automático: muestra cada cara a la cámara y se captura sola, sin tocar nada y sin ventanas que estorben
+• ¿Giraste mal una cara o cambiaste el orden? Lo arreglamos por ti
+• Para cubos 2×2, 3×3, 4×4, 5×5 y 6×6
+• Inicio más claro: elige el tamaño y escanea
+• Cubo 3D más grande y botones más sencillos al resolver
+• Ahora en 29 idiomas
+
+¡A disfrutar del cubo!
+</es-ES>
+<es-419>
+¡Escanear tu cubo ahora es automático!
+
+• Nuevo escaneo automático: muestra cada cara a la cámara y se captura sola, sin tocar nada y sin ventanas que estorben
+• ¿Giraste mal una cara o cambiaste el orden? Lo arreglamos por ti
+• Para cubos 2×2, 3×3, 4×4, 5×5 y 6×6
+• Inicio más claro: elige el tamaño y escanea
+• Cubo 3D más grande y botones más sencillos al resolver
+• Ahora en 29 idiomas
+
+¡A disfrutar del cubo!
+</es-419>
+<pt-BR>
+Escanear seu cubo agora é automático!
+
+• Novo escaneamento automático: mostre cada face à câmera e ela é capturada sozinha, sem toques e sem janelas atrapalhando
+• Girou uma face errado ou trocou a ordem? A gente arruma para você
+• Para cubos 2×2, 3×3, 4×4, 5×5 e 6×6
+• Tela inicial mais clara: escolha o tamanho e escaneie
+• Cubo 3D maior e botões mais simples na hora de resolver
+• Agora em 29 idiomas
+
+Bom cubo!
+</pt-BR>
+<pt-PT>
+Digitalizar o seu cubo agora é automático!
+
+• Nova digitalização automática: mostre cada face à câmara e ela é captada sozinha, sem toques e sem janelas a atrapalhar
+• Rodou mal uma face ou trocou a ordem? Nós corrigimos
+• Para cubos 2×2, 3×3, 4×4, 5×5 e 6×6
+• Ecrã inicial mais claro: escolha o tamanho e digitalize
+• Cubo 3D maior e botões mais simples durante a resolução
+• Agora em 29 idiomas
+
+Divirta-se com o cubo!
+</pt-PT>
+<fr-FR>
+Le scan de votre cube devient automatique !
+
+• Nouveau scan automatique : montrez chaque face à la caméra, elle est capturée toute seule, sans toucher l'écran ni fenêtre gênante
+• Une face tournée ou un ordre mélangé ? On s'en occupe
+• Pour les cubes 2×2, 3×3, 4×4, 5×5 et 6×6
+• Accueil plus clair : choisissez la taille, puis scannez
+• Cube 3D plus grand et boutons plus simples pendant la résolution
+• Maintenant en 29 langues
+
+Amusez-vous bien !
+</fr-FR>
+<de-DE>
+Würfel scannen geht jetzt automatisch!
+
+• Neuer Auto-Scan: Halte jede Seite vor die Kamera, sie wird von selbst erfasst, ohne Tippen und ohne störende Fenster
+• Seite verdreht oder Reihenfolge vertauscht? Wir bringen das in Ordnung
+• Für 2×2-, 3×3-, 4×4-, 5×5- und 6×6-Würfel
+• Klarerer Startbildschirm: Größe wählen, dann scannen
+• Größerer 3D-Würfel und einfachere Tasten beim Lösen
+• Jetzt in 29 Sprachen
+
+Viel Spaß beim Lösen!
+</de-DE>
+<ru-RU>
+Кубик теперь сканируется сам!
+
+• Новое автосканирование: покажите камере каждую сторону, и она снимется сама, без нажатий и мешающих окон
+• Повернули сторону не так или перепутали порядок? Мы всё исправим
+• Для кубиков 2×2, 3×3, 4×4, 5×5 и 6×6
+• Понятный главный экран: выберите размер и сканируйте
+• Крупный 3D-кубик и простые кнопки во время сборки
+• Теперь на 29 языках
+
+Приятной сборки!
+</ru-RU>
+<uk>
+Кубик тепер сканується сам!
+
+• Нове автосканування: покажіть камері кожну сторону, і вона зніметься сама, без натискань і зайвих вікон
+• Повернули сторону не так або переплутали порядок? Ми все виправимо
+• Для кубиків 2×2, 3×3, 4×4, 5×5 і 6×6
+• Зрозуміліший головний екран: виберіть розмір і скануйте
+• Більший 3D-кубик і простіші кнопки під час збирання
+• Тепер 29 мовами
+
+Приємного збирання!
+</uk>
+<be>
+Кубік цяпер скануецца сам!
+
+• Новае аўтасканаванне: пакажыце камеры кожны бок, і ён здымецца сам, без націсканняў і лішніх вокнаў
+• Павярнулі бок не так або пераблыталі парадак? Мы ўсё выправім
+• Для кубікаў 2×2, 3×3, 4×4, 5×5 і 6×6
+• Больш зразумелы галоўны экран: выберыце памер і скануйце
+• Большы 3D-кубік і прасцейшыя кнопкі падчас зборкі
+• Цяпер на 29 мовах
+
+Прыемнай зборкі!
+</be>
+<pl-PL>
+Skanowanie kostki działa teraz automatycznie!
+
+• Nowy autoskan: pokaż każdą ściankę do kamery, a zapisze się sama, bez stukania i bez przeszkadzających okienek
+• Ścianka obrócona albo zła kolejność? Poprawimy to za ciebie
+• Do kostek 2×2, 3×3, 4×4, 5×5 i 6×6
+• Czytelniejszy ekran główny: wybierz rozmiar i skanuj
+• Większa kostka 3D i prostsze przyciski podczas układania
+• Teraz w 29 językach
+
+Miłego układania!
+</pl-PL>
+<tr-TR>
+Küpünü taramak artık otomatik!
+
+• Yeni Otomatik Tarama: her yüzü kameraya göster, kendiliğinden kaydedilsin; dokunmak yok, araya giren pencere yok
+• Bir yüzü ters mi çevirdin, sırayı mı karıştırdın? Biz düzeltiriz
+• 2×2, 3×3, 4×4, 5×5 ve 6×6 küpler için
+• Daha net ana ekran: boyutu seç, sonra tara
+• Çözerken daha büyük 3D küp ve daha sade düğmeler
+• Artık 29 dilde
+
+İyi eğlenceler!
+</tr-TR>
+<id>
+Memindai kubus kini otomatis!
+
+• Pindai Otomatis baru: arahkan tiap sisi ke kamera dan sisi itu terekam sendiri, tanpa ketukan dan tanpa jendela yang mengganggu
+• Sisi terputar atau urutannya tertukar? Kami yang bereskan
+• Untuk kubus 2×2, 3×3, 4×4, 5×5, dan 6×6
+• Beranda lebih jelas: pilih ukuran, lalu pindai
+• Kubus 3D lebih besar dan tombol lebih sederhana saat menyelesaikan
+• Kini dalam 29 bahasa
+
+Selamat bermain!
+</id>
+<ms-MY>
+Mengimbas kiub kini automatik!
+
+• Imbasan Automatik baharu: tunjukkan setiap sisi kepada kamera dan ia dirakam sendiri, tanpa ketikan dan tanpa tetingkap yang mengganggu
+• Sisi terpusing atau tersalah turutan? Kami betulkan untuk anda
+• Untuk kiub 2×2, 3×3, 4×4, 5×5 dan 6×6
+• Skrin utama lebih jelas: pilih saiz, kemudian imbas
+• Kiub 3D lebih besar dan butang lebih ringkas semasa menyelesaikan
+• Kini dalam 29 bahasa
+
+Selamat mencuba!
+</ms-MY>
+<fil>
+Awtomatiko na ang pag-scan ng cube mo!
+
+• Bagong Auto-Scan: ipakita ang bawat mukha sa camera at kusa itong makukuhanan, walang pipindutin at walang sagabal na pop-up
+• Mali ang ikot o nagkapalit ang ayos? Kami na ang mag-aayos
+• Para sa 2×2, 3×3, 4×4, 5×5 at 6×6 na cube
+• Mas malinaw na Home: piliin ang laki, saka mag-scan
+• Mas malaking 3D cube at mas simpleng mga button habang nagso-solve
+• Nasa 29 na wika na ngayon
+
+Mag-enjoy sa pag-solve!
+</fil>
+<vi>
+Quét khối lập phương giờ đã tự động!
+
+• Tự động quét mới: đưa từng mặt trước camera, ứng dụng tự chụp, không cần chạm, không có cửa sổ che màn hình
+• Xoay nhầm một mặt hay lộn thứ tự? Ứng dụng tự sắp xếp lại
+• Dùng cho khối 2×2, 3×3, 4×4, 5×5 và 6×6
+• Trang chủ rõ ràng hơn: chọn kích thước rồi quét
+• Khối 3D lớn hơn, nút đơn giản hơn khi giải
+• Nay có 29 ngôn ngữ
+
+Chúc bạn giải vui!
+</vi>
+<hi-IN>
+अब क्यूब अपने आप स्कैन होता है!
+
+• नया ऑटो-स्कैन: हर साइड कैमरे को दिखाएँ और वह खुद कैप्चर हो जाएगी, न टैप करना है, न बीच में कोई पॉप-अप
+• कोई साइड गलत घुमा दी या क्रम बदल गया? हम उसे ठीक कर देंगे
+• 2×2, 3×3, 4×4, 5×5 और 6×6 क्यूब के लिए
+• साफ़ होम स्क्रीन: साइज़ चुनें, फिर स्कैन करें
+• हल करते समय बड़ा 3D क्यूब और आसान बटन
+• अब 29 भाषाओं में
+
+मज़े से हल करें!
+</hi-IN>
+<bn-BD>
+এখন কিউব নিজে থেকেই স্ক্যান হয়!
+
+• নতুন অটো-স্ক্যান: প্রতিটি পাশ ক্যামেরায় দেখান, নিজে থেকেই ধরা পড়বে; ট্যাপ নেই, মাঝখানে কোনো পপ-আপ নেই
+• কোনো পাশ ভুল ঘুরেছে বা ক্রম গুলিয়ে গেছে? আমরা ঠিক করে দেব
+• 2×2, 3×3, 4×4, 5×5 ও 6×6 কিউবের জন্য
+• আরও পরিষ্কার হোম: সাইজ বাছুন, তারপর স্ক্যান করুন
+• সমাধানের সময় বড় 3D কিউব ও সহজ বোতাম
+• এখন ২৯টি ভাষায়
+
+আনন্দে সমাধান করুন!
+</bn-BD>
+<ur>
+اب کیوب خود بخود اسکین ہوتا ہے!
+
+• نیا آٹو اسکین: ہر رخ کیمرے کو دکھائیں، وہ خود محفوظ ہو جائے گا، نہ ٹیپ کرنا ہے نہ کوئی پاپ اپ رکاوٹ بنے گا
+• کوئی رخ غلط گھوم گیا یا ترتیب بدل گئی؟ ہم اسے ٹھیک کر دیں گے
+• 2×2، 3×3، 4×4، 5×5 اور 6×6 کیوب کے لیے
+• زیادہ واضح ہوم اسکرین: سائز چنیں، پھر اسکین کریں
+• حل کرتے وقت بڑا 3D کیوب اور آسان بٹن
+• اب 29 زبانوں میں
+
+مزے سے حل کریں!
+</ur>
+<ja-JP>
+キューブのスキャンが自動になりました！
+
+• 新しい自動スキャン：各面をカメラに見せるだけで自動で読み取り。タップ不要、邪魔なポップアップもありません
+• 面の向きや順番を間違えても、アプリが正しく直します
+• 2×2、3×3、4×4、5×5、6×6に対応
+• ホーム画面がわかりやすく：サイズを選んでスキャンするだけ
+• 解いている間の3Dキューブが大きくなり、ボタンもシンプルに
+• 29言語に対応
+
+キューブを楽しんでください！
+</ja-JP>
+<ko-KR>
+이제 큐브가 자동으로 스캔됩니다!
+
+• 새로운 자동 스캔: 각 면을 카메라에 보여 주면 저절로 촬영됩니다. 누를 필요도, 화면을 가리는 팝업도 없어요
+• 면을 잘못 돌렸거나 순서가 바뀌었나요? 앱이 알아서 맞춰 드려요
+• 2×2, 3×3, 4×4, 5×5, 6×6 큐브 지원
+• 더 명확한 홈 화면: 크기를 고르고 스캔하세요
+• 풀이 중 더 커진 3D 큐브와 더 간단한 버튼
+• 이제 29개 언어 지원
+
+즐거운 큐빙 되세요!
+</ko-KR>
+<zh-CN>
+扫描魔方，现在全自动！
+
+• 全新自动扫描：把每一面对准摄像头即可自动拍下，无需点按，也没有弹窗遮挡
+• 某一面转错了方向，或顺序弄乱了？应用会帮你理好
+• 支持 2×2、3×3、4×4、5×5 和 6×6 魔方
+• 首页更清晰：选择阶数，然后扫描
+• 还原时 3D 魔方更大，按钮更简洁
+• 现已支持 29 种语言
+
+祝你玩得开心！
+</zh-CN>
+<zh-TW>
+掃描魔術方塊，現在全自動！
+
+• 全新自動掃描：把每一面對準相機就會自動拍下，不必點按，也沒有彈出視窗遮擋
+• 某一面轉錯方向，或順序弄亂了？App 會幫你整理好
+• 支援 2×2、3×3、4×4、5×5 和 6×6 方塊
+• 首頁更清楚：選擇階數，然後掃描
+• 還原時 3D 方塊更大，按鈕更簡潔
+• 現已支援 29 種語言
+
+祝你玩得開心！
+</zh-TW>
+<th>
+สแกนลูกบาศก์ได้อัตโนมัติแล้ว!
+
+• สแกนอัตโนมัติแบบใหม่: หันแต่ละด้านให้กล้อง แล้วแอปจะบันทึกให้เอง ไม่ต้องแตะ ไม่มีหน้าต่างมาบัง
+• หมุนด้านผิดหรือสลับลำดับ? เราจัดให้ถูกเอง
+• ใช้ได้กับขนาด 2×2, 3×3, 4×4, 5×5 และ 6×6
+• หน้าแรกชัดเจนขึ้น: เลือกขนาดแล้วสแกน
+• ลูกบาศก์ 3D ใหญ่ขึ้นและปุ่มใช้ง่ายขึ้นขณะแก้
+• รองรับ 29 ภาษาแล้ว
+
+ขอให้สนุกกับการแก้ลูกบาศก์!
+</th>
+<lo-LA>
+ສະແກນລູກບາດໄດ້ອັດຕະໂນມັດແລ້ວ!
+
+• ສະແກນອັດຕະໂນມັດແບບໃໝ່: ຫັນແຕ່ລະດ້ານໃສ່ກ້ອງ ແລ້ວແອັບຈະບັນທຶກໃຫ້ເອງ ບໍ່ຕ້ອງແຕະ ບໍ່ມີໜ້າຕ່າງມາບັງ
+• ໝຸນດ້ານຜິດ ຫຼື ສະຫຼັບລຳດັບ? ພວກເຮົາຈັດໃຫ້ຖືກເອງ
+• ໃຊ້ໄດ້ກັບຂະໜາດ 2×2, 3×3, 4×4, 5×5 ແລະ 6×6
+• ໜ້າຫຼັກຊັດເຈນຂຶ້ນ: ເລືອກຂະໜາດແລ້ວສະແກນ
+• ລູກບາດ 3D ໃຫຍ່ຂຶ້ນ ແລະ ປຸ່ມງ່າຍຂຶ້ນຕອນແກ້
+• ຮອງຮັບ 29 ພາສາແລ້ວ
+
+ຂໍໃຫ້ມ່ວນກັບການແກ້ລູກບາດ!
+</lo-LA>
+<my-MM>
+ကုဗတုံးကို အလိုအလျောက် စကန်ဖတ်နိုင်ပါပြီ!
+
+• အလိုအလျောက်စကန် အသစ်: မျက်နှာတစ်ဖက်စီကို ကင်မရာသို့ ပြလိုက်ရုံဖြင့် သူ့ဘာသာ မှတ်ယူပါသည်။ နှိပ်စရာမလို၊ ဝင်းဒိုးများ မနှောင့်ယှက်ပါ
+• လှည့်ပုံမှား သို့မဟုတ် အစဉ်မှားနေပါသလား။ ကျွန်ုပ်တို့ ပြင်ပေးပါမည်
+• 2×2, 3×3, 4×4, 5×5 နှင့် 6×6 အတွက်
+• ပိုရှင်းသော ပင်မစာမျက်နှာ: အရွယ်ရွေးပြီး စကန်ဖတ်ပါ
+• ပိုကြီးသော 3D ကုဗတုံးနှင့် ပိုရိုးရှင်းသော ခလုတ်များ
+• ယခု ဘာသာစကား ၂၉ မျိုးဖြင့်
+</my-MM>

@@ -27,7 +27,8 @@ Store-policy notes baked into the copy:
   and the user's best time, all kept on the device (no leaderboard, no
   nicknames, no sign-in). Ads need a connection, so the copy says
   "offline-first" rather than "fully offline" for the app as a whole.
-- 28 languages (29 app locales: Portuguese has Brazil and Portugal).
+- 29 languages: every entry of the in-app language list counts (Portuguese
+  for Brazil and Portugal, Chinese Simplified and Traditional).
 - Uzbek and Tatar are not Play listing languages; their copy is kept for
   the website or other stores.
 """
@@ -78,7 +79,7 @@ OFFLINE, PRIVATE, NO ACCOUNT
 • Scanning, solving, lessons, timer and daily challenge all work without internet
 • Camera images are analyzed on your phone and never uploaded, and your progress stays on your device
 
-28 LANGUAGES
+29 LANGUAGES
 English, Hebrew, Arabic, Spanish, Portuguese (Brazil and Portugal), French, German, Russian, Polish, Turkish, Indonesian, Filipino, Hindi, Bengali, Japanese, Korean, Chinese (Simplified and Traditional), Vietnamese, Burmese, Malay, Thai, Lao, Ukrainian, Belarusian, Urdu, Uzbek and Tatar.
 
 Whether you want to solve your very first 3x3 cube or speed up your 5x5, CubeMentor is the cube coach in your pocket.
@@ -129,7 +130,7 @@ Download CubeMentor now, grab your cube and solve it today: your first solved cu
 • סריקה, פתרון, שיעורים, טיימר ואתגר יומי עובדים בלי אינטרנט
 • תמונות המצלמה מנותחות בטלפון ולעולם לא נשלחות, וההתקדמות שלכם נשמרת במכשיר
 
-28 שפות
+29 שפות
 עברית, אנגלית, ערבית, ספרדית, פורטוגזית (ברזיל ופורטוגל), צרפתית, גרמנית, רוסית, פולנית, טורקית, אינדונזית, פיליפינית, הינדי, בנגלית, יפנית, קוריאנית, סינית (מפושטת ומסורתית), וייטנאמית, בורמזית, מלאית, תאית, לאו, אוקראינית, בלארוסית, אורדו, אוזבקית וטטרית.
 
 בין אם אתם רוצים לפתור את קוביית ה־3x3 הראשונה שלכם ובין אם להאיץ את ה־5x5, CubeMentor היא מאמנת הקובייה שבכיס שלכם.
@@ -180,7 +181,7 @@ SIN CONEXIÓN, PRIVADO, SIN CUENTA
 • Escaneo, solución, lecciones, cronómetro y reto diario funcionan sin internet
 • Las imágenes de la cámara se analizan en tu teléfono y nunca se suben, y tu progreso se queda en tu dispositivo
 
-28 IDIOMAS
+29 IDIOMAS
 Español, inglés, hebreo, árabe, portugués (Brasil y Portugal), francés, alemán, ruso, polaco, turco, indonesio, filipino, hindi, bengalí, japonés, coreano, chino (simplificado y tradicional), vietnamita, birmano, malayo, tailandés, lao, ucraniano, bielorruso, urdu, uzbeko y tártaro.
 
 Tanto si quieres resolver tu primer cubo 3x3 como si buscas bajar tu tiempo en el 5x5, CubeMentor es el entrenador de cubos que llevas en el bolsillo.
@@ -216,7 +217,7 @@ Inspeção, +2/DNF, melhor tempo e médias ao5 / ao12 / ao100 para cada tamanho.
 BIBLIOTECA DE PADRÕES
 Xadrez, cubo dentro do cubo e muito mais, no cubo 3D.
 
-28 IDIOMAS, RESOLUÇÃO OFFLINE
+29 IDIOMAS, RESOLUÇÃO OFFLINE
 Sem conta, sem registo e sem internet para digitalizar e resolver. Esquemas de cores ocidental e japonês.
 
 Descarregue o CubeMentor agora, pegue no seu cubo e resolva-o hoje: o seu primeiro cubo resolvido está a poucos minutos de distância!""",
@@ -265,7 +266,7 @@ OFFLINE, PRIVADO, SEM CONTA
 • Escaneamento, solução, aulas, cronômetro e desafio diário funcionam sem internet
 • As imagens da câmera são analisadas no celular e nunca são enviadas, e seu progresso fica no aparelho
 
-28 IDIOMAS
+29 IDIOMAS
 Português (Brasil e Portugal), inglês, espanhol, hebraico, árabe, francês, alemão, russo, polonês, turco, indonésio, filipino, hindi, bengali, japonês, coreano, chinês (simplificado e tradicional), vietnamita, birmanês, malaio, tailandês, laosiano, ucraniano, bielorrusso, urdu, uzbeque e tártaro.
 
 Seja para montar seu primeiro cubo 3x3 ou para baixar seu tempo no 5x5, o CubeMentor é o treinador de cubo no seu bolso.
@@ -316,7 +317,7 @@ OFFLINE, PRIVAT, TANPA AKUN
 • Memindai, menyelesaikan, pelajaran, timer, dan tantangan harian berjalan tanpa internet
 • Gambar kamera dianalisis di ponselmu dan tidak pernah diunggah, dan kemajuanmu tetap di perangkat
 
-28 BAHASA
+29 BAHASA
 Indonesia, Inggris, Ibrani, Arab, Spanyol, Portugis (Brasil dan Portugal), Prancis, Jerman, Rusia, Polandia, Turki, Filipino, Hindi, Bengali, Jepang, Korea, Mandarin (Sederhana dan Tradisional), Vietnam, Burma, Melayu, Thai, Lao, Ukraina, Belarus, Urdu, Uzbek, dan Tatar.
 
 Entah kamu ingin menyelesaikan kubus 3x3 pertamamu atau mempercepat waktu 5x5, CubeMentor adalah pelatih kubus di sakumu.
@@ -367,7 +368,7 @@ Unduh CubeMentor sekarang, ambil kubusmu dan selesaikan hari ini juga: kubus per
 • स्कैन, हल, पाठ, टाइमर और दैनिक चुनौती बिना इंटरनेट के चलते हैं
 • कैमरे की तस्वीरें आपके फ़ोन पर ही जाँची जाती हैं और कभी अपलोड नहीं होतीं, और आपकी प्रगति डिवाइस पर ही रहती है
 
-28 भाषाएँ
+29 भाषाएँ
 हिन्दी, अंग्रेज़ी, बांग्ला, हिब्रू, अरबी, स्पेनिश, पुर्तगाली (ब्राज़ील और पुर्तगाल), फ़्रेंच, जर्मन, रूसी, पोलिश, तुर्की, इंडोनेशियाई, फ़िलिपिनो, जापानी, कोरियाई, चीनी (सरलीकृत और पारंपरिक), वियतनामी, बर्मी, मलय, थाई, लाओ, यूक्रेनी, बेलारूसी, उर्दू, उज़्बेक और तातार।
 
 चाहे आप अपना पहला 3x3 क्यूब हल करना चाहते हों या 5x5 पर समय घटाना, CubeMentor आपकी जेब में आपका क्यूब कोच है।
@@ -403,7 +404,7 @@ Inspection, +2/DNF, best time at ao5 / ao12 / ao100 na average para sa bawat lak
 PATTERN LIBRARY
 Checkerboard, cube-in-cube at iba pa, sa 3D cube.
 
-28 WIKA, OFFLINE NA PAGLUTAS
+29 WIKA, OFFLINE NA PAGLUTAS
 Walang account, walang sign-up, walang internet na kailangan para mag-scan at lumutas. May Western at Japanese na color scheme.
 
 I-download na ang CubeMentor, kunin ang iyong cube at lutasin ito ngayon din: ilang minuto na lang ang layo ng una mong nalutas na cube!""",
@@ -452,7 +453,7 @@ I-download na ang CubeMentor, kunin ang iyong cube at lutasin ito ngayon din: il
 • المسح والحل والدروس والمؤقت والتحدي اليومي تعمل دون إنترنت
 • تُحلَّل صور الكاميرا على هاتفك ولا تُرفع أبدًا، ويبقى تقدّمك على جهازك
 
-28 لغة
+29 لغة
 العربية، الإنجليزية، العبرية، الإسبانية، البرتغالية (البرازيل والبرتغال)، الفرنسية، الألمانية، الروسية، البولندية، التركية، الإندونيسية، الفلبينية، الهندية، البنغالية، اليابانية، الكورية، الصينية (المبسطة والتقليدية)، الفيتنامية، البورمية، الملايوية، التايلاندية، اللاوية، الأوكرانية، البيلاروسية، الأردية، الأوزبكية والتترية.
 
 سواء أردت حل أول مكعب 3x3 أو تسريع زمنك على 5x5، فإن CubeMentor هو مدرّب المكعب في جيبك.
@@ -488,7 +489,7 @@ Inspection, +2/DNF, meilleur temps et moyennes ao5 / ao12 / ao100 pour chaque ta
 BIBLIOTHÈQUE DE MOTIFS
 Damier, cube dans le cube et bien d'autres, sur le cube 3D.
 
-28 LANGUES, RÉSOLUTION HORS LIGNE
+29 LANGUES, RÉSOLUTION HORS LIGNE
 Aucun compte, aucune inscription, pas besoin d'internet pour scanner et résoudre. Schémas de couleurs occidental et japonais.
 
 Téléchargez CubeMentor maintenant, prenez votre cube et résolvez-le dès aujourd’hui : votre premier cube résolu n’est qu’à quelques minutes !""",
@@ -522,7 +523,7 @@ Inspektion, +2/DNF, Bestzeit und ao5- / ao12- / ao100-Schnitte für jede Würfel
 MUSTER-BIBLIOTHEK
 Schachbrett, Würfel im Würfel und mehr – auf dem 3D-Würfel.
 
-28 SPRACHEN, LÖSEN OHNE INTERNET
+29 SPRACHEN, LÖSEN OHNE INTERNET
 Kein Konto, keine Anmeldung, kein Internet zum Scannen und Lösen nötig. Westliches und japanisches Farbschema.
 
 Lade CubeMentor jetzt herunter, schnapp dir deinen Würfel und löse ihn noch heute: Dein erster gelöster Würfel ist nur ein paar Minuten entfernt!""",
@@ -571,7 +572,7 @@ Lade CubeMentor jetzt herunter, schnapp dir deinen Würfel und löse ihn noch he
 • Сканирование, сборка, уроки, таймер и испытание дня работают без интернета
 • Снимки камеры анализируются на телефоне и никуда не загружаются, а прогресс хранится на устройстве
 
-28 ЯЗЫКОВ
+29 ЯЗЫКОВ
 Русский, английский, иврит, арабский, испанский, португальский (Бразилия и Португалия), французский, немецкий, польский, турецкий, индонезийский, филиппинский, хинди, бенгальский, японский, корейский, китайский (упрощённый и традиционный), вьетнамский, бирманский, малайский, тайский, лаосский, украинский, белорусский, урду, узбекский и татарский.
 
 Хотите собрать свой первый кубик 3x3 или ускорить сборку 5x5? CubeMentor — тренер по кубику у вас в кармане.
@@ -607,7 +608,7 @@ Inspekcja, +2/DNF, najlepszy czas i średnie ao5 / ao12 / ao100 dla każdego roz
 BIBLIOTEKA WZORÓW
 Szachownica, kostka w kostce i wiele więcej na kostce 3D.
 
-28 JĘZYKÓW, UKŁADANIE OFFLINE
+29 JĘZYKÓW, UKŁADANIE OFFLINE
 Bez konta, bez rejestracji i bez internetu do skanowania i układania. Zachodni i japoński schemat kolorów.
 
 Pobierz CubeMentor już teraz, chwyć kostkę i ułóż ją jeszcze dziś: Twoja pierwsza ułożona kostka jest tylko kilka minut stąd!""",
@@ -641,7 +642,7 @@ HIZ SAYACI
 DESEN KÜTÜPHANESİ
 Dama tahtası, küp içinde küp ve daha fazlası 3D küpte.
 
-28 DİL, ÇEVRİMDIŞI ÇÖZÜM
+29 DİL, ÇEVRİMDIŞI ÇÖZÜM
 Hesap yok, kayıt yok, taramak ve çözmek için internet gerekmez. Batı ve Japon renk şemaları desteklenir.
 
 CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğün küp sadece birkaç dakika uzağında!""",
@@ -690,7 +691,7 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
 • スキャン、解法、レッスン、タイマー、デイリーチャレンジはインターネットなしで使えます
 • カメラ画像はスマホの中で解析され、アップロードされません。進み具合も端末に保存されます
 
-28言語に対応
+29言語に対応
 日本語、英語、ヘブライ語、アラビア語、スペイン語、ポルトガル語（ブラジル・ポルトガル）、フランス語、ドイツ語、ロシア語、ポーランド語、トルコ語、インドネシア語、フィリピン語、ヒンディー語、ベンガル語、韓国語、中国語（簡体字・繁体字）、ベトナム語、ビルマ語、マレー語、タイ語、ラオ語、ウクライナ語、ベラルーシ語、ウルドゥー語、ウズベク語、タタール語。
 
 はじめての3×3キューブを完成させたい人も、5×5をもっと速く解きたい人も。CubeMentor はポケットの中のキューブコーチです。
@@ -741,7 +742,7 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
 • 스캔, 풀이, 레슨, 타이머, 데일리 챌린지 모두 인터넷 없이 사용
 • 카메라 이미지는 휴대폰 안에서 분석되고 업로드되지 않으며, 진도도 기기에만 저장돼요
 
-28개 언어
+29개 언어
 한국어, 영어, 히브리어, 아랍어, 스페인어, 포르투갈어(브라질·포르투갈), 프랑스어, 독일어, 러시아어, 폴란드어, 튀르키예어, 인도네시아어, 필리핀어, 힌디어, 벵골어, 일본어, 중국어(간체·번체), 베트남어, 버마어, 말레이어, 태국어, 라오어, 우크라이나어, 벨라루스어, 우르두어, 우즈베크어, 타타르어.
 
 처음으로 3×3 큐브를 맞추고 싶을 때도, 5×5를 더 빨리 풀고 싶을 때도. CubeMentor는 주머니 속 큐브 코치입니다.
@@ -792,7 +793,7 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
 • 扫描、还原、课程、计时器和每日挑战都不需要网络
 • 相机画面只在手机上分析，绝不上传，学习进度也只保存在你的设备上
 
-支持 28 种语言
+支持 29 种语言
 简体中文、繁体中文、英语、希伯来语、阿拉伯语、西班牙语、葡萄牙语（巴西和葡萄牙）、法语、德语、俄语、波兰语、土耳其语、印尼语、菲律宾语、印地语、孟加拉语、日语、韩语、越南语、缅甸语、马来语、泰语、老挝语、乌克兰语、白俄罗斯语、乌尔都语、乌兹别克语和鞑靼语。
 
 无论你是想还原人生第一个三阶魔方，还是想把五阶拧得更快，CubeMentor 都是你口袋里的魔方教练。
@@ -843,7 +844,7 @@ CubeMentor’u hemen indir, küpünü eline al ve bugün çöz: ilk çözdüğü
 • 掃描、還原、課程、計時器和每日挑戰都不需要網路
 • 相機畫面只在手機上分析，絕不上傳，學習進度也只儲存在你的裝置上
 
-支援 28 種語言
+支援 29 種語言
 繁體中文、簡體中文、英文、希伯來文、阿拉伯文、西班牙文、葡萄牙文（巴西與葡萄牙）、法文、德文、俄文、波蘭文、土耳其文、印尼文、菲律賓文、印地文、孟加拉文、日文、韓文、越南文、緬甸文、馬來文、泰文、寮文、烏克蘭文、白俄羅斯文、烏爾都文、烏茲別克文與韃靼文。
 
 無論你是想還原人生第一顆三階方塊，還是想把五階轉得更快，CubeMentor 都是你口袋裡的方塊教練。
@@ -879,7 +880,7 @@ Thời gian quan sát, +2/DNF, kỷ lục và trung bình ao5 / ao12 / ao100 cho
 THƯ VIỆN HOA VĂN
 Bàn cờ, khối trong khối và nhiều mẫu khác trên khối 3D.
 
-28 NGÔN NGỮ, GIẢI NGOẠI TUYẾN
+29 NGÔN NGỮ, GIẢI NGOẠI TUYẾN
 Không tài khoản, không đăng ký, không cần internet để quét và giải. Hỗ trợ phối màu phương Tây và Nhật Bản.
 
 Tải CubeMentor ngay, cầm khối lập phương lên và giải nó ngay hôm nay: khối lập phương đầu tiên bạn giải xong chỉ còn cách vài phút!""",
@@ -913,7 +914,7 @@ Tải CubeMentor ngay, cầm khối lập phương lên và giải nó ngay hôm
 ပုံစံ စာကြည့်တိုက်
 စစ်တုရင်ကွက်၊ ကုဗထဲက ကုဗ စသည်တို့ကို 3D ကုဗပေါ်တွင်။
 
-ဘာသာစကား 28 မျိုး၊ အော့ဖ်လိုင်းဖြင့် ဖြေရှင်း
+ဘာသာစကား 29 မျိုး၊ အော့ဖ်လိုင်းဖြင့် ဖြေရှင်း
 အကောင့်မလို၊ စာရင်းသွင်းရန်မလို၊ စကင်ဖတ်ရန်နှင့် ဖြေရှင်းရန် အင်တာနက် မလိုပါ။
 
 CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်ပြီး သင့်ကုဗကို ကိုင်ကာ ဒီနေ့ပဲ ဖြေရှင်းလိုက်ပါ- သင်၏ ပထမဆုံး ဖြေရှင်းပြီးသော ကုဗသည် မိနစ်အနည်းငယ်သာ လိုပါတော့သည်!""",
@@ -947,7 +948,7 @@ CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်�
 প্যাটার্ন লাইব্রেরি
 চেকারবোর্ড, কিউবের ভেতর কিউব ও আরও অনেক কিছু 3D কিউবে।
 
-28টি ভাষা, অফলাইনে সমাধান
+29টি ভাষা, অফলাইনে সমাধান
 কোনো অ্যাকাউন্ট নেই, সাইন-আপ নেই, স্ক্যান ও সমাধানে ইন্টারনেট লাগে না। পশ্চিমা ও জাপানি রঙের বিন্যাস সমর্থিত।
 
 এখনই CubeMentor ডাউনলোড করুন, আপনার কিউবটি হাতে নিন আর আজই সমাধান করুন: আপনার প্রথম সমাধান করা কিউব মাত্র কয়েক মিনিট দূরে!""",
@@ -981,7 +982,7 @@ CubeMentor ကို ယခုပဲ ဒေါင်းလုဒ်လုပ်�
 ҮРНӘКЛӘР КИТАПХАНӘСЕ
 Шахмат тактасы, кубик эчендә кубик һәм башкалар 3D-кубикта.
 
-28 ТЕЛ, ОФЛАЙН ЧИШЕЛЕШ
+29 ТЕЛ, ОФЛАЙН ЧИШЕЛЕШ
 Аккаунт та, теркәлү дә кирәкми, сканерлау һәм җыю өчен интернет кирәкми. Көнбатыш һәм япон төс схемалары.
 
 CubeMentor’ны хәзер үк йөкләгез, кубигыгызны алыгыз һәм аны бүген үк җыегыз: беренче җыелган кубигыгызга бары берничә минут кына калды!""",
@@ -1015,7 +1016,7 @@ Masa pemeriksaan, +2/DNF, masa terbaik dan purata ao5 / ao12 / ao100 bagi setiap
 KOLEKSI CORAK DAN RAHSIA KIUB
 Papan dam, kiub dalam kiub dan banyak lagi pada kiub 3D, serta fakta mengejutkan tentang rekod dunia, robot kiub dan matematik di sebaliknya.
 
-28 BAHASA, PENYELESAIAN LUAR TALIAN
+29 BAHASA, PENYELESAIAN LUAR TALIAN
 Tiada akaun, tiada pendaftaran, dan internet tidak diperlukan untuk mengimbas dan menyelesaikan kiub. Skema warna Barat dan Jepun.
 
 Muat turun CubeMentor sekarang, capai kiub anda dan selesaikannya hari ini: kiub pertama anda yang siap hanya beberapa minit lagi!""",
@@ -1049,7 +1050,7 @@ Muat turun CubeMentor sekarang, capai kiub anda dan selesaikannya hari ini: kiub
 คลังลวดลายและความลับของคิวบ์
 ตาหมากรุก คิวบ์ในคิวบ์ และลายอื่นๆ บนคิวบ์ 3D พร้อมเรื่องน่าทึ่งเกี่ยวกับสถิติโลก หุ่นยนต์แก้คิวบ์ และคณิตศาสตร์เบื้องหลัง
 
-28 ภาษา แก้ได้แบบออฟไลน์
+29 ภาษา แก้ได้แบบออฟไลน์
 ไม่ต้องมีบัญชี ไม่ต้องสมัคร สแกนและแก้ได้โดยไม่ต้องใช้อินเทอร์เน็ต รองรับแผนผังสีแบบตะวันตกและญี่ปุ่น
 
 ดาวน์โหลด CubeMentor เลย หยิบคิวบ์ขึ้นมาแล้วแก้ให้ได้ตั้งแต่วันนี้ อีกไม่กี่นาทีคุณก็จะแก้คิวบ์ลูกแรกสำเร็จ!""",
@@ -1083,7 +1084,7 @@ Muat turun CubeMentor sekarang, capai kiub anda dan selesaikannya hari ini: kiub
 ຄັງລວດລາຍ ແລະ ຄວາມລັບຂອງລູກບາດ
 ຕາໝາກຮຸກ, ລູກບາດໃນລູກບາດ ແລະ ລາຍອື່ນໆເທິງລູກບາດ 3D ພ້ອມເລື່ອງໜ້າທຶ່ງກ່ຽວກັບສະຖິຕິໂລກ, ຫຸ່ນຍົນແກ້ລູກບາດ ແລະ ຄະນິດສາດເບື້ອງຫຼັງ.
 
-28 ພາສາ, ແກ້ໄດ້ແບບອອບລາຍ
+29 ພາສາ, ແກ້ໄດ້ແບບອອບລາຍ
 ບໍ່ຕ້ອງມີບັນຊີ, ບໍ່ຕ້ອງລົງທະບຽນ, ສະແກນ ແລະ ແກ້ໄດ້ໂດຍບໍ່ຕ້ອງໃຊ້ອິນເຕີເນັດ. ຮອງຮັບແຜນຜັງສີແບບຕາເວັນຕົກ ແລະ ຍີ່ປຸ່ນ.
 
 ດາວໂຫຼດ CubeMentor ດຽວນີ້, ຈັບລູກບາດຂຶ້ນມາ ແລ້ວແກ້ໃຫ້ໄດ້ມື້ນີ້ເລີຍ: ອີກບໍ່ເທົ່າໃດນາທີທ່ານກໍຈະແກ້ລູກບາດໜ່ວຍທຳອິດສຳເລັດ!""",
@@ -1117,7 +1118,7 @@ Muat turun CubeMentor sekarang, capai kiub anda dan selesaikannya hari ini: kiub
 БІБЛІОТЕКА ВІЗЕРУНКІВ І СЕКРЕТИ КУБИКА
 Шахівниця, кубик у кубику та інші візерунки на 3D-кубику, а ще дивовижні факти про світові рекорди, роботів-складачів і математику головоломки.
 
-28 МОВ, ЗБИРАННЯ БЕЗ ІНТЕРНЕТУ
+29 МОВ, ЗБИРАННЯ БЕЗ ІНТЕРНЕТУ
 Без акаунта, без реєстрації, інтернет для сканування і збирання не потрібен. Західна та японська схеми кольорів.
 
 Завантажте CubeMentor просто зараз, візьміть кубик і зберіть його вже сьогодні: до вашого першого зібраного кубика лишилося кілька хвилин!""",
@@ -1151,7 +1152,7 @@ Muat turun CubeMentor sekarang, capai kiub anda dan selesaikannya hari ini: kiub
 БІБЛІЯТЭКА ЎЗОРАЎ І САКРЭТЫ КУБІКА
 Шахматная дошка, кубік у кубіку і іншыя ўзоры на 3D-кубіку, а яшчэ дзіўныя факты пра сусветныя рэкорды, робатаў-зборшчыкаў і матэматыку галаваломкі.
 
-28 МОЎ, ЗБОРКА БЕЗ ІНТЭРНЭТУ
+29 МОЎ, ЗБОРКА БЕЗ ІНТЭРНЭТУ
 Без акаўнта, без рэгістрацыі, інтэрнэт для сканавання і зборкі не патрэбны. Заходняя і японская схемы колераў.
 
 Спампуйце CubeMentor проста цяпер, вазьміце кубік і збярыце яго ўжо сёння: да вашага першага сабранага кубіка засталося некалькі хвілін!""",
@@ -1185,7 +1186,7 @@ Koʻzdan kechirish, +2/DNF, eng yaxshi vaqt va har bir oʻlcham uchun ao5 / ao12
 NAQSHLAR VA KUBIK SIRLARI
 Shaxmat taxtasi, kubik ichida kubik va boshqa naqshlar 3D kubikda, shuningdek, jahon rekordlari, robotlar va boshqotirma matematikasi haqida hayratli faktlar.
 
-28 TIL, INTERNETSIZ TERISH
+29 TIL, INTERNETSIZ TERISH
 Hisob ham, roʻyxatdan oʻtish ham kerak emas, skanerlash va terish uchun internet shart emas. Gʻarbiy va yaponcha rang sxemalari.
 
 CubeMentor ilovasini hoziroq yuklab oling, kubigingizni qoʻlga oling va bugunoq tering: birinchi terilgan kubigingizgacha bir necha daqiqa qoldi!""",
@@ -1219,7 +1220,7 @@ CubeMentor ilovasini hoziroq yuklab oling, kubigingizni qoʻlga oling va bugunoq
 نمونے اور کیوب کے راز
 شطرنج کی بساط، کیوب کے اندر کیوب اور مزید نمونے 3D کیوب پر، ساتھ ہی عالمی ریکارڈز، کیوب حل کرنے والے روبوٹس اور اس کے پیچھے کی ریاضی کے حیران کن حقائق۔
 
-28 زبانیں، انٹرنیٹ کے بغیر حل
+29 زبانیں، انٹرنیٹ کے بغیر حل
 نہ اکاؤنٹ، نہ سائن اپ، اور اسکین اور حل کرنے کے لیے انٹرنیٹ کی ضرورت نہیں۔ مغربی اور جاپانی رنگوں کی ترتیب۔
 
 ابھی CubeMentor ڈاؤن لوڈ کریں، اپنا کیوب اٹھائیں اور آج ہی حل کریں: آپ کا پہلا حل شدہ کیوب بس چند منٹ دور ہے!""",
