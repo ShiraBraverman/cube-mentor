@@ -25,6 +25,7 @@ import 'package:cube_mentor/features/scanner/model/scan_session.dart';
 import 'package:cube_mentor/features/scanner/scanner_screen.dart';
 import 'package:cube_mentor/features/scanner/widgets/scan_layout.dart';
 import 'package:cube_mentor/features/scanner/widgets/capture_flash.dart';
+import 'package:cube_mentor/features/scanner/widgets/same_face_warning.dart';
 import 'package:cube_mentor/features/scanner/widgets/scan_hud.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
@@ -443,9 +444,13 @@ class SimulatedCameraScan extends ConsumerStatefulWidget {
     this.hold = 0,
     this.captured = false,
     this.loose = false,
+    this.sameFace = false,
   });
 
   final CameraPhoto? photo;
+
+  /// The face in view was scanned before: the amber warning.
+  final bool sameFace;
 
   static const _face = 'GRWBGYOWG';
 
@@ -479,6 +484,9 @@ class SimulatedCameraScan extends ConsumerStatefulWidget {
 
 class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
   Rect? _grid;
+
+  /// The picture's size: the screen without the banner.
+  Size _viewport = Size.zero;
 
   static const _looseAngle = 0.2;
 
@@ -535,8 +543,8 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
                   widget.loose ? _looseAngle : -0.025,
                 )
               : _PhotoPainter(_grid, photo),
-          child: widget.loose && _cube != null
-              ? _outline(_cube!, MediaQuery.sizeOf(context))
+          child: widget.loose && !widget.sameFace && _cube != null
+              ? _outline(_cube!, _viewport)
               : null,
         ),
         header: ScanHud(
@@ -574,19 +582,26 @@ class _SimulatedCameraScanState extends ConsumerState<SimulatedCameraScan> {
         flash: widget.captured && _cube != null && session.samples.isNotEmpty
             ? CaptureFlash(
                 key: ValueKey(session.face),
-                face: _quad(_cube!, MediaQuery.sizeOf(context)),
-                preview: MediaQuery.sizeOf(context),
+                face: _quad(_cube!, _viewport),
+                preview: _viewport,
               )
+            : widget.sameFace && _cube != null
+            ? SameFaceFrame(face: _quad(_cube!, _viewport), preview: _viewport)
             : null,
+        warning: widget.sameFace ? const SameFaceWarning() : null,
         tip: widget.captured
             ? const ScanStatusPill(status: ScanStatus.captured)
             : widget.hold > 0
             ? const ScanStatusPill(status: ScanStatus.holdStill)
             : const ScanPreviewBadge(),
-        onGridRect: (grid, _) {
+        onGridRect: (grid, viewport) {
           if (grid != _grid) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (mounted) setState(() => _grid = grid);
+              if (!mounted) return;
+              setState(() {
+                _grid = grid;
+                _viewport = viewport;
+              });
             });
           }
         },

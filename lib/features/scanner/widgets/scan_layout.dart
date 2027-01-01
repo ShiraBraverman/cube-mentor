@@ -29,6 +29,7 @@ class ScanLayout extends StatelessWidget {
     this.fillCenter = false,
     this.onGridRect,
     this.flash,
+    this.warning,
   });
 
   final Widget background;
@@ -46,6 +47,10 @@ class ScanLayout extends StatelessWidget {
   /// A short mark on the picture (a face was captured), over the grid and
   /// under the overlays. Like the picture, never mirrored.
   final Widget? flash;
+
+  /// A notice floating over the picture, centered on the top edge of the
+  /// grid and always clear of the header. Nothing else moves for it.
+  final Widget? warning;
 
   @override
   Widget build(BuildContext context) {
@@ -75,6 +80,7 @@ class ScanLayout extends StatelessWidget {
                   child: flash!,
                 ),
               ),
+            if (warning != null) LayoutId(id: _Slot.warning, child: warning!),
             LayoutId(id: _Slot.header, child: header),
             LayoutId(id: _Slot.footer, child: footer),
           ],
@@ -84,7 +90,7 @@ class ScanLayout extends StatelessWidget {
   }
 }
 
-enum _Slot { header, footer, grid, tip, flash }
+enum _Slot { header, footer, grid, tip, flash, warning }
 
 /// Square grid side for a [width]-wide screen with [height] free between
 /// the overlays (and the tip slot already taken out).
@@ -129,6 +135,7 @@ class _ScanLayoutDelegate extends MultiChildLayoutDelegate {
         layoutChild(_Slot.tip, const BoxConstraints.tightFor(width: 0));
         positionChild(_Slot.tip, Offset.zero);
       }
+      _placeWarning(size, top: top, bottom: bottom, edge: top);
       onGridRect?.call(Offset(gutter, top) & box, size);
       return;
     }
@@ -151,7 +158,33 @@ class _ScanLayoutDelegate extends MultiChildLayoutDelegate {
         Offset((size.width - tipSize.width) / 2, grid.bottom + 8),
       );
     }
+    _placeWarning(size, top: top, bottom: bottom, edge: grid.top);
     onGridRect?.call(grid, size);
+  }
+
+  /// Centers the warning on [edge], between [top] and [bottom].
+  void _placeWarning(
+    Size size, {
+    required double top,
+    required double bottom,
+    required double edge,
+  }) {
+    if (!hasChild(_Slot.warning)) return;
+    const gap = 6.0;
+    final box = layoutChild(
+      _Slot.warning,
+      BoxConstraints(
+        maxWidth: math.min(size.width - 24, 420),
+        maxHeight: math.max(0, bottom - top - 2 * gap),
+      ),
+    );
+    positionChild(
+      _Slot.warning,
+      Offset(
+        (size.width - box.width) / 2,
+        math.max(top + gap, edge - box.height / 2),
+      ),
+    );
   }
 
   @override

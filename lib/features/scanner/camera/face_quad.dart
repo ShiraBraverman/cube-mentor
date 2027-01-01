@@ -1,6 +1,6 @@
 import 'dart:math' as math;
-import 'dart:ui';
 
+import 'package:flutter/animation.dart';
 import 'package:flutter/foundation.dart';
 
 /// Where a cube face is in the picture, in normalized (0..1) coordinates of
@@ -53,4 +53,12 @@ class FaceQuad {
 
   @override
   int get hashCode => Object.hash(origin, across, down);
+}
+
+/// Moves an outline smoothly to [end], starting right on it.
+class FaceQuadTween extends Tween<FaceQuad> {
+  FaceQuadTween(FaceQuad end) : super(end: end);
+
+  @override
+  FaceQuad lerp(double t) => FaceQuad.lerp(begin ?? end!, end!, t);
 }

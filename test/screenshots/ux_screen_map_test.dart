@@ -170,6 +170,11 @@ void main() {
     // In the middle of the first of the two turns.
     await t.pump(const Duration(milliseconds: 1100));
   });
+  // The face just taken is shown again: an amber pill and frame.
+  shot('54_scan_same_face', (t) async {
+    await scanned(t, 1, const SimulatedCameraScan(sameFace: true, loose: true));
+    await t.pump(const Duration(milliseconds: 700));
+  });
   // Without a camera the scanner opens straight on manual entry.
   shot(
     '06_scanner_manual',

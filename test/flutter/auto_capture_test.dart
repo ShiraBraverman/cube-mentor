@@ -20,7 +20,9 @@ import 'package:cube_mentor/core/settings/locale_controller.dart';
 import 'package:cube_mentor/features/scanner/widgets/mini_cube.dart';
 import 'package:cube_mentor/features/scanner/widgets/scan_layout.dart';
 import 'package:cube_mentor/features/scanner/widgets/capture_flash.dart';
+import 'package:cube_mentor/features/scanner/widgets/same_face_warning.dart';
 import 'package:cube_mentor/features/scanner/widgets/scan_hud.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -800,7 +802,7 @@ void main() {
                     onManual: () {},
                   ),
                   grid: const ScanGridOverlay(n: 3, colors: null, hold: 0.5),
-                  tip: const ScanStatusPill(status: ScanStatus.sameFace),
+                  tip: const ScanStatusPill(status: ScanStatus.holdStill),
                 ),
               ),
               locale: language.locale,
@@ -840,6 +842,140 @@ void main() {
         }
         // The picture under the bar does not jump from face to face.
         expect(grids, hasLength(1), reason: language.tag);
+      }
+    });
+
+    testWidgets('a scanned face gets the warning, a new one clears it', (
+      tester,
+    ) async {
+      await open(tester, 3);
+      final truth = scrambledFacelets(3, 6);
+      final front = seenFace(truth, 3, kFaceF);
+      final right = seenFace(truth, 3, kFaceR);
+      final grid = gridNow(tester);
+      final pill = find.byKey(const ValueKey('scan-same-face'));
+      final frame = find.byKey(const ValueKey('scan-same-face-frame'));
+      await show(
+        tester,
+        () => picture(3, front, grid),
+        frames: 20,
+        until: () => session(3).samples.isNotEmpty,
+      );
+      // Away from the grid, so the frame has to follow the cube.
+      CameraFrame again() =>
+          picture(3, front, grid, scale: 0.8, shift: const Offset(0.3, 0.4));
+      await show(tester, again, frames: 24);
+      final before = tester.getRect(find.byType(ScanGridOverlay));
+      await show(tester, again, frames: 6);
+      expect(pill, findsOneWidget);
+      expect(frame, findsOneWidget);
+      // Nothing moved for it, and no modal came up.
+      expect(tester.getRect(find.byType(ScanGridOverlay)), before);
+      expect(find.byType(ModalBarrier).hitTestable(), findsNothing);
+      final face = tester.widget<SameFaceFrame>(frame).face;
+      final want = Offset(
+        grid.center.dx + 0.3 * grid.width / 3,
+        grid.center.dy + 0.4 * grid.height / 3,
+      );
+      expect((face.center - want).distance, lessThan(0.02));
+      // One blurred frame (nothing recognized) does not make it blink.
+      final blurred = picture(3, List.filled(9, kDesk), grid, line: kDesk);
+      await show(tester, () => blurred, frames: 1);
+      expect(pill, findsOneWidget);
+      await show(tester, again, frames: 1);
+      expect(pill, findsOneWidget);
+      // The next face: gone with its first frame, no fade, and captured.
+      await show(tester, () => picture(3, right, grid), frames: 1);
+      expect(pill, findsNothing);
+      expect(frame, findsNothing);
+      await show(
+        tester,
+        () => picture(3, right, grid),
+        frames: 12,
+        until: () => session(3).samples.length == 2,
+      );
+      expect(session(3).samples.length, 2);
+      await tester.pump(const Duration(seconds: 2));
+    });
+
+    testWidgets('the scanned-face warning fits small phones everywhere', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final session = ScanSession(
+        size: 3,
+        phase: ScanPhase.capture,
+        face: kFaceR,
+        turnFrom: kFaceF,
+        samples: {kFaceF: seenFace(scrambledFacelets(3, 6), 3, kFaceF)},
+      );
+      for (final screen in const [Size(360, 640), Size(360, 780)]) {
+        tester.view.physicalSize = screen;
+        for (final language in kAppLanguages) {
+          Rect? grid;
+          for (final warn in [false, true]) {
+            await tester.pumpWidget(
+              testApp(
+                Scaffold(
+                  // The banner.
+                  bottomNavigationBar: const SizedBox(height: 60),
+                  body: ScanLayout(
+                    background: const SizedBox(),
+                    header: ScanHud(
+                      session: session,
+                      showBack: true,
+                      torch: const IconButton(
+                        onPressed: null,
+                        icon: Icon(Icons.flashlight_on_rounded),
+                      ),
+                      onFaceTap: (_) {},
+                    ),
+                    footer: ScanCaptureFooter(
+                      session: session,
+                      shutter: const SizedBox.square(dimension: 64),
+                      onManual: () {},
+                    ),
+                    grid: const ScanGridOverlay(n: 3, colors: null),
+                    tip: const ScanPreviewBadge(),
+                    warning: warn ? const SameFaceWarning() : null,
+                  ),
+                ),
+                locale: language.locale,
+              ),
+            );
+            await tester.pump(const Duration(milliseconds: 300));
+            final why = '${language.tag} $screen';
+            expect(tester.takeException(), isNull, reason: why);
+            final now = tester.getRect(find.byType(ScanGridOverlay));
+            expect(grid ?? now, now, reason: why);
+            grid = now;
+          }
+          final why = '${language.tag} $screen';
+          final pill = tester.getRect(find.byType(SameFaceWarning));
+          final hud = tester.getRect(find.byType(ScanHud));
+          final footer = tester.getRect(find.byType(ScanCaptureFooter));
+          expect(pill.top, greaterThan(hud.bottom), reason: why);
+          expect(pill.bottom, lessThan(footer.top), reason: why);
+          expect(pill.left, greaterThanOrEqualTo(12), reason: why);
+          expect(pill.right, lessThanOrEqualTo(348), reason: why);
+          expect(pill.center.dx, closeTo(180, 0.5), reason: why);
+          // At most the top row of stickers is under it.
+          expect(pill.bottom, lessThan(grid!.top + grid.height / 3));
+          // The whole text, in letters twice as wide as the real ones.
+          final text = tester.renderObject<RenderParagraph>(
+            find.descendant(
+              of: find.byType(SameFaceWarning),
+              matching: find.byWidgetPredicate(
+                (w) =>
+                    w is RichText &&
+                    w.text.toPlainText() ==
+                        lookupAppLocalizations(language.locale).scanSameFace,
+              ),
+            ),
+          );
+          expect(text.didExceedMaxLines, isFalse, reason: why);
+        }
       }
     });
 

@@ -12,6 +12,7 @@ import '../../../core/theme/screen_room.dart';
 import '../../../core/vision/color_science.dart';
 import '../widgets/capture_flash.dart';
 import '../widgets/lighting_tip.dart';
+import '../widgets/same_face_warning.dart';
 import '../widgets/scan_layout.dart';
 import 'auto_capture.dart';
 import 'face_finder.dart';
@@ -154,6 +155,9 @@ class _CameraScanViewState extends State<CameraScanView>
   /// worth telling the user yet.
   Duration? _sameSince;
   bool _tellSame = false;
+
+  /// Frames in a row without any face while the warning is up.
+  int _sameMissed = 0;
 
   /// The check mark on the face just captured; a new key for every capture.
   ({FaceQuad face, Size preview, Key key})? _flash;
@@ -382,10 +386,15 @@ class _CameraScanViewState extends State<CameraScanView>
       paused: widget.paused,
     );
     if (reading.phase == AutoCapturePhase.sameFace) {
+      _sameMissed = 0;
       final since = _sameSince ??= at;
       _tellSame =
           at - since >= (_auto.moved ? kSameFaceDelay : kSameFaceAfterCapture);
-    } else {
+    } else if (!_tellSame ||
+        reading.phase != AutoCapturePhase.searching ||
+        ++_sameMissed > AutoCaptureDetector.graceFrames) {
+      // Gone with the first frame of another face. A single blurred frame
+      // of the same one does not make the warning blink.
       _sameSince = null;
       _tellSame = false;
     }
@@ -540,6 +549,11 @@ class _CameraScanViewState extends State<CameraScanView>
         widget.paused || _reading.phase == AutoCapturePhase.sameFace;
     final outlined = scanned ? null : _found;
     final flash = _flash;
+    final warn = _tellSame && !widget.paused && flash == null;
+    final pictureGrid = _pictureGrid;
+    final picture = _picture;
+    final warnFace =
+        _found ?? (pictureGrid == null ? null : FaceQuad.rect(pictureGrid));
     final torch = ready && _hasTorch
         ? IconButton(
             key: const ValueKey('scan-torch-toggle'),
@@ -608,7 +622,7 @@ class _CameraScanViewState extends State<CameraScanView>
         glare: _found == null ? _glare : const {},
         balance: _balance,
         hold: outlined == null ? held : 0,
-        faded: outlined != null,
+        faded: outlined != null || warn,
       ),
       // Under the grid, never over it, and it never blocks a capture. In
       // good light the slot says the dots are only a preview.
@@ -626,11 +640,6 @@ class _CameraScanViewState extends State<CameraScanView>
                   key: ValueKey('scan-hold-still'),
                   status: ScanStatus.holdStill,
                 ),
-                AutoCapturePhase.sameFace when _tellSame =>
-                  const ScanStatusPill(
-                    key: ValueKey('scan-same-face'),
-                    status: ScanStatus.sameFace,
-                  ),
                 AutoCapturePhase.sameFace || AutoCapturePhase.searching =>
                   const ScanPreviewBadge(key: ValueKey('scan-preview-badge')),
               }
@@ -645,14 +654,23 @@ class _CameraScanViewState extends State<CameraScanView>
         _screenGrid = grid;
         _viewport = viewport;
       },
-      flash: flash == null
-          ? null
-          : CaptureFlash(
+      flash: flash != null
+          ? CaptureFlash(
               key: flash.key,
               face: flash.face,
               preview: flash.preview,
               onDone: () => setState(() => _flash = null),
-            ),
+            )
+          : warn && warnFace != null && picture != null
+          ? SameFaceFrame(
+              key: const ValueKey('scan-same-face-frame'),
+              face: warnFace,
+              preview: picture,
+            )
+          : null,
+      warning: warn
+          ? const SameFaceWarning(key: ValueKey('scan-same-face'))
+          : null,
     );
   }
 }
@@ -753,7 +771,7 @@ class FoundFaceOverlay extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IgnorePointer(
     child: TweenAnimationBuilder<FaceQuad>(
-      tween: _FaceTween(face),
+      tween: FaceQuadTween(face),
       duration: const Duration(milliseconds: 110),
       builder: (_, at, _) => CustomPaint(
         painter: _FoundFacePainter(
@@ -772,13 +790,6 @@ class FoundFaceOverlay extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _FaceTween extends Tween<FaceQuad> {
-  _FaceTween(FaceQuad end) : super(end: end);
-
-  @override
-  FaceQuad lerp(double t) => FaceQuad.lerp(begin ?? end!, end!, t);
 }
 
 class _FoundFacePainter extends CustomPainter {
@@ -968,10 +979,10 @@ class ScanPreviewBadge extends StatelessWidget {
   }
 }
 
-enum ScanStatus { captured, holdStill, sameFace }
+enum ScanStatus { captured, holdStill }
 
 /// Short, bold word under the grid while a face is being captured by
-/// itself, or why the face in view is not taken.
+/// itself.
 class ScanStatusPill extends StatelessWidget {
   const ScanStatusPill({super.key, required this.status});
 
@@ -990,11 +1001,6 @@ class ScanStatusPill extends StatelessWidget {
         AppColors.accentSecondary,
         Icons.center_focus_strong_rounded,
         l10n.scanHoldStill,
-      ),
-      ScanStatus.sameFace => (
-        AppColors.gold,
-        Icons.check_circle_rounded,
-        l10n.scanSameFace,
       ),
     };
     return IgnorePointer(

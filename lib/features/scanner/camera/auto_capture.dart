@@ -334,7 +334,7 @@ class AutoCaptureDetector {
 
     if (!fits || !goodLight) return _miss(now);
     final seenBefore =
-        _leaving != null ||
+        (_leaving != null && _awayFrames == 0) ||
         known.any(
           (face) => sameFaceTurned(labs, [for (final c in face) labOf(c)]),
         );
@@ -342,7 +342,8 @@ class AutoCaptureDetector {
       _drop();
       return const AutoCaptureReading(AutoCapturePhase.sameFace);
     }
-    if (paused) {
+    // Another face already, but the hold waits for a second look at it.
+    if (paused || _leaving != null) {
       _drop();
       return const AutoCaptureReading(AutoCapturePhase.holding);
     }
